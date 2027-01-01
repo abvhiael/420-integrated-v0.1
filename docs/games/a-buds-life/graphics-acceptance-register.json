@@ -595,7 +595,7 @@
       "predecessor": null,
       "additionalDependencies": [],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "D01\u2013D14: style, palette, typography, character/environment/illustration standards, specifications, naming, storytelling standard/registry, eight original reference plates, inventory, roadmap, acceptance register.",
+      "requiredDeliverables": "D01–D14: style, palette, typography, character/environment/illustration standards, specifications, naming, storytelling standard/registry, eight original reference plates, inventory, roadmap, acceptance register.",
       "specificAcceptance": "All 14 deliverables reconciled; 8/8 source PNGs technically qualified; 566 editorial details structurally validated; exact-source scoped qualification, evidence and merge. D03 exact font binaries and production specimens remain explicit downstream gates, not silently waived.",
       "deliverableRefs": [
         "GFX-01-D01",
@@ -1114,7 +1114,7 @@
       ],
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "12 progression sheets, 72 neutral age-specific bodies and 72 age-specific portraits across six stages.",
-      "specificAcceptance": "12 \u00d7 6 age matrix, recognizable continuity, no age-stage swaps; approved contact anchors and independent transparent files.",
+      "specificAcceptance": "12 × 6 age matrix, recognizable continuity, no age-stage swaps; approved contact anchors and independent transparent files.",
       "deliverableRefs": [
         "docs/games/a-buds-life/artwork-inventory.json",
         "docs/games/a-buds-life/asset-naming-conventions.md",
@@ -1137,7 +1137,7 @@
             "qualification/abl-gfx04/final/portrait-review.html"
           ],
           "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
-          "notes": "GFX-01\u201303 closed; original inventory exact-match and nine verified corrective blobs."
+          "notes": "GFX-01–03 closed; original inventory exact-match and nine verified corrective blobs."
         },
         {
           "gateId": "GATE-02",
@@ -1267,7 +1267,7 @@
       ],
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "504 additional non-neutral pose combinations; eight standard poses including 72 retained neutrals, 576 total. Expression studies and necessary modular props.",
-      "specificAcceptance": "Complete 12 \u00d7 6 \u00d7 8 matrix, pose compatibility and scale; avoid double-counting neutrals, verify scene reuse.",
+      "specificAcceptance": "Complete 12 × 6 × 8 matrix, pose compatibility and scale; avoid double-counting neutrals, verify scene reuse.",
       "deliverableRefs": [
         "docs/games/a-buds-life/character-pose-standard.json",
         "docs/games/a-buds-life/character-pose-standard.md",
@@ -1585,7 +1585,7 @@
         },
         {
           "id": "GFX-05.03",
-          "title": "Racket Raccoon \u2014 42 additional standard poses",
+          "title": "Racket Raccoon — 42 additional standard poses",
           "status": "closed",
           "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef",
           "deliverableRefs": [
@@ -1612,7 +1612,7 @@
         },
         {
           "id": "GFX-05.04",
-          "title": "Marigold Marten \u2014 42 additional standard poses",
+          "title": "Marigold Marten — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.03",
           "predecessorClosureReceipt": "qualification/abl-gfx05-03/merge-and-closure.json",
@@ -1648,7 +1648,7 @@
         },
         {
           "id": "GFX-05.05",
-          "title": "Catastrophe Jack \u2014 42 additional standard poses",
+          "title": "Catastrophe Jack — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.04",
           "predecessorClosureReceipt": "qualification/abl-gfx05-04/merge-and-closure.json",
@@ -1684,7 +1684,7 @@
         },
         {
           "id": "GFX-05.06",
-          "title": "Prickly Pete \u2014 42 additional standard poses",
+          "title": "Prickly Pete — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.05",
           "deliverableRefs": [
@@ -1720,7 +1720,7 @@
         },
         {
           "id": "GFX-05.07",
-          "title": "Skunky Brewster \u2014 42 additional standard poses",
+          "title": "Skunky Brewster — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.06",
           "deliverableRefs": [
@@ -1756,7 +1756,7 @@
         },
         {
           "id": "GFX-05.08",
-          "title": "Possum Malone \u2014 42 additional standard poses",
+          "title": "Possum Malone — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.07",
           "deliverableRefs": [
@@ -1792,7 +1792,7 @@
         },
         {
           "id": "GFX-05.09",
-          "title": "Fox Mulderp \u2014 42 additional standard poses",
+          "title": "Fox Mulderp — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.08",
           "deliverableRefs": [
@@ -1835,7 +1835,7 @@
         },
         {
           "id": "GFX-05.10",
-          "title": "Prairie Dawn \u2014 42 additional standard poses",
+          "title": "Prairie Dawn — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.09",
           "deliverableRefs": [
@@ -1876,7 +1876,7 @@
         },
         {
           "id": "GFX-05.11",
-          "title": "Molasses Mortimer \u2014 42 additional standard poses",
+          "title": "Molasses Mortimer — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.10",
           "deliverableRefs": [
@@ -1916,7 +1916,7 @@
         },
         {
           "id": "GFX-05.12",
-          "title": "Buddy Badger \u2014 42 additional standard poses",
+          "title": "Buddy Badger — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.11",
           "deliverableRefs": [
@@ -1957,7 +1957,7 @@
         },
         {
           "id": "GFX-05.13",
-          "title": "Ophelia Opossum \u2014 42 additional standard poses",
+          "title": "Ophelia Opossum — 42 additional standard poses",
           "status": "closed",
           "predecessor": "GFX-05.12",
           "deliverableRefs": [
@@ -1998,7 +1998,7 @@
         },
         {
           "id": "GFX-05.14",
-          "title": "Benny Beaver \u2014 42 additional standard poses",
+          "title": "Benny Beaver — 42 additional standard poses",
           "predecessor": "GFX-05.13",
           "status": "closed",
           "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02",
@@ -2294,7 +2294,7 @@
       "milestoneId": "GFX-07",
       "title": "Vehicle master artwork",
       "sequence": 7,
-      "status": "in-progress-visual-disposition-pending",
+      "status": "qualified-pending-merge",
       "predecessor": "GFX-06",
       "additionalDependencies": [
         "GFX-01",
@@ -2315,58 +2315,87 @@
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pass-source-scope",
+          "status": "pass",
           "evidenceRefs": [
-            "docs/games/a-buds-life/vehicle-registry.json"
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
           ],
-          "approvalRef": "Owner revised roster; all vehicles selectable from start.",
-          "notes": "22 exact source paths registered; GFX-01\u201306 closed."
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "GFX-01–06 closed; owner revised scope to 22 identities; exact source commit and files registered."
         },
         {
           "gateId": "GATE-02",
-          "status": "pass-static-candidate-production",
+          "status": "pass",
           "evidenceRefs": [
-            "docs/games/a-buds-life/vehicle-registry.json"
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
           ],
-          "approvalRef": null,
-          "notes": "88 physical candidates generated and registered."
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "88 physical artwork candidates produced and reconciled: 22 right, 22 left, 22 selection and 22 shadows."
         },
         {
           "gateId": "GATE-03",
-          "status": "partial-technical-pass-visual-pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx07/technical-qualification.json"
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
           ],
-          "approvalRef": null,
-          "notes": "88 PNGs decoded and checksummed; visual/asymmetric markings pending."
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "All 88 PNGs decoded, dimension/alpha/hash checked; six exact contact sheets visually reviewed. Reviewer art-only exceptions recorded; no lettering repair or runtime fit asserted."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Eight technical evidence files retained in the immutable candidate commit and integration branch."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "All 88 Git blob identities and byte lengths matched; all 88 manifest/report/registry SHA-256 records reconciled; six review files read back."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Vehicle registry, inventory, specs, naming and roadmap reconciled; static dispositions recorded, both owner-deferred designs excluded."
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Scoped production run succeeded, 88 derived PNGs and archived evidence independently reconciled; temporary workflow removed; unrelated automatic runs separately recorded, no global CI pass."
         },
         {
           "gateId": "GATE-08",
@@ -2390,20 +2419,29 @@
           "notes": "No gate completion asserted."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
-      "pullRequest": null,
+      "qualifiedSourceCommit": "025349aaa0277e857a1129c3be657a0a7b7c88e8",
+      "archiveRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx07/independent-readback.json"
+      ],
+      "pullRequest": 1966,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [
-        "Original sixteen right-facing variants were mirrored at owner direction; reversed lettering remains on several vehicles. New left-facing variants mirror asymmetric details. Final markings disposition is outstanding.",
-        "Tractor source tyre edge is slightly flattened at the nameplate boundary.",
-        "Technical evidence, visual acceptance and integration pending."
+      "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+      "openIssues": [],
+      "deferredRequirementRefs": [
+        "DEF-05",
+        "DEF-06"
       ],
-      "deferredRequirementRefs": []
+      "closureScope": "Static master artwork only, intentional mirrored board-token art and recorded visual exceptions; runtime board fit, ownership implementation and selection UI remain downstream.",
+      "ciDisposition": {
+        "artworkRun": 53079725325,
+        "artworkConclusion": "success",
+        "global": "Unrelated automatic runs/action_required not considered scoped pass; no bypass or all-CI claim."
+      }
     },
     {
       "milestoneId": "GFX-08",
@@ -2518,7 +2556,7 @@
         "GFX-08"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Approve canonical 512 event identities, eight decks \u00d7 64, effects/copy and titles through authorized content review; card layout, backs, readable transcripts, static scene plan and illustration template.",
+      "requiredDeliverables": "Approve canonical 512 event identities, eight decks × 64, effects/copy and titles through authorized content review; card layout, backs, readable transcripts, static scene plan and illustration template.",
       "specificAcceptance": "Exactly 512 registered event IDs, deck counts, no unapproved effects; one background coverage requirement per event; prototype art, contrast and content consistency. No game engine.",
       "deliverableRefs": [],
       "gateResults": [
@@ -3903,7 +3941,7 @@
         "GFX-22"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Approve projection/lighting, scale grid, tile logical bounds, bleed, seams, layer/occlusion contract, vehicle footprint, zoom/minimap and protected corridor templates; provisional 48 tiles (24 \u00d7 2), 48,000 \u00d7 2,400 canvas; isolated non-gameplay visual specimens and measured renderer/texture budgets.",
+      "requiredDeliverables": "Approve projection/lighting, scale grid, tile logical bounds, bleed, seams, layer/occlusion contract, vehicle footprint, zoom/minimap and protected corridor templates; provisional 48 tiles (24 × 2), 48,000 × 2,400 canvas; isolated non-gameplay visual specimens and measured renderer/texture budgets.",
       "specificAcceptance": "Calibrated visual previews, seam tests, viewport and scale review, marker/vehicle readability, loading/cache budget evidence where demonstrable; document deferred engine integration explicitly. No final regional art before accepted topology and templates.",
       "deliverableRefs": [],
       "gateResults": [
@@ -4896,7 +4934,7 @@
       ],
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "Five canonical measure icons: Wealth, Happiness, Health, Karma, Freedom; readable meter/score artwork and graphic state treatments.",
-      "specificAcceptance": "Five identities, 0\u2013100 each/500 combined preserved; legibility and non-colour state distinction, no new scoring rules.",
+      "specificAcceptance": "Five identities, 0–100 each/500 combined preserved; legibility and non-colour state distinction, no new scoring rules.",
       "deliverableRefs": [],
       "gateResults": [
         {
@@ -5098,8 +5136,8 @@
         "GFX-34"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Original 1\u201310 spinner assembly, separate dial/pointer/layers, shared pivot, readable values and reduced-motion-compatible artwork.",
-      "specificAcceptance": "Values 1\u201310 exactly, pivot/alpha/scale and visual state review; no dice or gameplay RNG implementation.",
+      "requiredDeliverables": "Original 1–10 spinner assembly, separate dial/pointer/layers, shared pivot, readable values and reduced-motion-compatible artwork.",
+      "specificAcceptance": "Values 1–10 exactly, pivot/alpha/scale and visual state review; no dice or gameplay RNG implementation.",
       "deliverableRefs": [],
       "gateResults": [
         {
@@ -5819,7 +5857,7 @@
       "requirementId": "DEF-02",
       "title": "Production ink, texture, contrast and scale calibration specimens",
       "ownerMilestone": "GFX-23",
-      "criteria": "Representative class-specific specimens also required at GFX-03\u201339; final review GFX-39. No actual specimen qualification claimed.",
+      "criteria": "Representative class-specific specimens also required at GFX-03–39; final review GFX-39. No actual specimen qualification claimed.",
       "status": "pending-owning-milestone",
       "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
@@ -5859,7 +5897,7 @@
       "requirementId": "DEF-06",
       "title": "Specialized content, dimensions, component states and runtime profiles",
       "ownerMilestone": "GFX-06",
-      "criteria": "Resolve applicable supporting characters at GFX-06, vehicle/accessory counts GFX-07/08, event registry GFX-09, career/housing/business/currency GFX-18\u201321, rendering profiles GFX-23, UI/navigation/spinner/badges GFX-34\u201337.",
+      "criteria": "Resolve applicable supporting characters at GFX-06, vehicle/accessory counts GFX-07/08, event registry GFX-09, career/housing/business/currency GFX-18–21, rendering profiles GFX-23, UI/navigation/spinner/badges GFX-34–37.",
       "status": "pending-owning-milestone",
       "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
@@ -5869,7 +5907,7 @@
       "requirementId": "DEF-07",
       "title": "Individual environmental concept approvals, rights and placement, production and continuity",
       "ownerMilestone": "GFX-22",
-      "criteria": "Approve concepts/rights before relevant production; GFX-24\u201329 actual art, GFX-30 world continuity. All 566 remain proposed; 102 discovery candidates not activated.",
+      "criteria": "Approve concepts/rights before relevant production; GFX-24–29 actual art, GFX-30 world continuity. All 566 remain proposed; 102 discovery candidates not activated.",
       "status": "pending-owning-milestone",
       "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
@@ -6078,7 +6116,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01\u201304 and GFX-05.01\u201314 closed; all twelve character static-art packages integrated. Overall GFX-05 parent acceptance remains separate; no runtime approval."
+    "acceptanceBoundary": "GFX-01–04 and GFX-05.01–14 closed; all twelve character static-art packages integrated. Overall GFX-05 parent acceptance remains separate; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -6095,7 +6133,7 @@
     "gameplayImplementationAuthorized": false,
     "livePublicationAuthorized": false,
     "nextMilestone": "GFX-05",
-    "condition": "GFX-01\u201304 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
+    "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
     "revision": 6,

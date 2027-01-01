@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "53ed3609169348ea6f9091f21fbacec56118d044",
+  "qualifiedCandidate": "025349aaa0277e857a1129c3be657a0a7b7c88e8",
+  "workflowRun": 53079725325,
+  "workflowConclusion": "success",
+  "filesMatchedByGitBlobAndLength": 88,
+  "sha256ManifestMatchesReport": 88,
+  "reportMatchesRegistry": 88,
+  "archiveReadback": [
+    {
+      "path": "qualification/abl-gfx07/SHA256SUMS.txt",
+      "gitBlob": "c9fbd031dc324032b76fd570320497038e3c4a4d",
+      "byteLength": 14052
+    },
+    {
+      "path": "qualification/abl-gfx07/review-1-dark.jpg",
+      "gitBlob": "a35f1564be0a9f0d8146b85bddbd8c317881af14",
+      "byteLength": 196588
+    },
+    {
+      "path": "qualification/abl-gfx07/review-1-light.jpg",
+      "gitBlob": "3375a556f49dd9803360b1e9aa7a368c0b49b39a",
+      "byteLength": 211529
+    },
+    {
+      "path": "qualification/abl-gfx07/review-2-dark.jpg",
+      "gitBlob": "f8fca03ca86452697f5bc59d440701f14ff7be19",
+      "byteLength": 195430
+    },
+    {
+      "path": "qualification/abl-gfx07/review-2-light.jpg",
+      "gitBlob": "7a70e7c2adb109196134c20da2d6cf9a0e9458f6",
+      "byteLength": 211675
+    },
+    {
+      "path": "qualification/abl-gfx07/review-3-dark.jpg",
+      "gitBlob": "3baf11a43758a8d039694cebb1261c27f77362cd",
+      "byteLength": 138321
+    },
+    {
+      "path": "qualification/abl-gfx07/review-3-light.jpg",
+      "gitBlob": "13572dc89bba194d3b3d634a675055ae8f8b12d8",
+      "byteLength": 149699
+    },
+    {
+      "path": "qualification/abl-gfx07/technical-qualification.json",
+      "gitBlob": "910b7ed7043de40fda5f77455e3334e64e475731",
+      "byteLength": 169293
+    }
+  ],
+  "method": "Independent directory metadata comparison, fetched manifest/report/registry reconciliation and readback of all six archived review JPEGs. Git blob identity verifies exact archived objects; SHA-256 values cross-checked against manifest, not independently recomputed for all remote PNGs.",
+  "globalCi": "Unrelated automatic runs observed; no global CI pass or runtime approval claimed."
+}

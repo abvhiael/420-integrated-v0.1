@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "milestone": "GFX-07",
-  "status": "technical-candidates-produced-visual-disposition-pending",
+  "status": "static-art-qualified-pending-merge",
   "sourceCommit": "53ed3609169348ea6f9091f21fbacec56118d044",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/vehicles/",
   "vehicleCount": 22,
@@ -235,7 +235,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -271,7 +271,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-hippie-van-front-three-quarter-left",
@@ -284,7 +285,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -320,7 +321,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-hippie-van-selection",
@@ -333,7 +335,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -369,7 +371,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-hippie-van",
@@ -382,7 +385,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -418,7 +421,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-beater-front-three-quarter-right",
@@ -431,7 +435,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -467,7 +471,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-beater-front-three-quarter-left",
@@ -480,7 +485,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -516,7 +521,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-beater-selection",
@@ -529,7 +535,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -565,7 +571,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-beater",
@@ -578,7 +585,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -614,7 +621,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-scoot-front-three-quarter-right",
@@ -627,7 +635,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -663,7 +671,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-scoot-front-three-quarter-left",
@@ -676,7 +685,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -712,7 +721,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-scoot-selection",
@@ -725,7 +735,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -761,7 +771,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-scoot",
@@ -774,7 +785,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -810,7 +821,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-family-wagon-front-three-quarter-right",
@@ -823,7 +835,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -859,7 +871,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-family-wagon-front-three-quarter-left",
@@ -872,7 +885,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -908,7 +921,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-family-wagon-selection",
@@ -921,7 +935,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -957,7 +971,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-family-wagon",
@@ -970,7 +985,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1006,7 +1021,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-magic-bus-front-three-quarter-right",
@@ -1019,7 +1035,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1055,7 +1071,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-magic-bus-front-three-quarter-left",
@@ -1068,7 +1085,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1104,7 +1121,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-magic-bus-selection",
@@ -1117,7 +1135,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1153,7 +1171,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-magic-bus",
@@ -1166,7 +1185,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1202,7 +1221,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-free-spirit-front-three-quarter-right",
@@ -1215,7 +1235,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1251,7 +1271,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-free-spirit-front-three-quarter-left",
@@ -1264,7 +1285,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1300,7 +1321,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-free-spirit-selection",
@@ -1313,7 +1335,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1349,7 +1371,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-free-spirit",
@@ -1362,7 +1385,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1398,7 +1421,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-hearse-front-three-quarter-right",
@@ -1411,7 +1435,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1447,7 +1471,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-hearse-front-three-quarter-left",
@@ -1460,7 +1485,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1496,7 +1521,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-hearse-selection",
@@ -1509,7 +1535,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1545,7 +1571,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-hearse",
@@ -1558,7 +1585,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1594,7 +1621,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-skateboard-front-three-quarter-right",
@@ -1607,7 +1635,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1643,7 +1671,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-skateboard-front-three-quarter-left",
@@ -1656,7 +1685,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1692,7 +1721,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-skateboard-selection",
@@ -1705,7 +1735,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1741,7 +1771,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-skateboard",
@@ -1754,7 +1785,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1790,7 +1821,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-motorcycle-front-three-quarter-right",
@@ -1803,7 +1835,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1839,7 +1871,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-motorcycle-front-three-quarter-left",
@@ -1852,7 +1885,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1888,7 +1921,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-motorcycle-selection",
@@ -1901,7 +1935,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1937,7 +1971,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-motorcycle",
@@ -1950,7 +1985,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -1986,7 +2021,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-limousine-front-three-quarter-right",
@@ -1999,7 +2035,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2035,7 +2071,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-limousine-front-three-quarter-left",
@@ -2048,7 +2085,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2084,7 +2121,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-limousine-selection",
@@ -2097,7 +2135,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2133,7 +2171,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-limousine",
@@ -2146,7 +2185,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2182,7 +2221,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tractor-front-three-quarter-right",
@@ -2195,7 +2235,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2231,7 +2271,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tractor-front-three-quarter-left",
@@ -2244,7 +2285,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2280,7 +2321,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tractor-selection",
@@ -2293,7 +2335,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2329,7 +2371,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-tractor",
@@ -2342,7 +2385,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2378,7 +2421,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-ambulance-front-three-quarter-right",
@@ -2391,7 +2435,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2427,7 +2471,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-ambulance-front-three-quarter-left",
@@ -2440,7 +2485,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2476,7 +2521,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-ambulance-selection",
@@ -2489,7 +2535,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2525,7 +2571,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-ambulance",
@@ -2538,7 +2585,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2574,7 +2621,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tour-bus-front-three-quarter-right",
@@ -2587,7 +2635,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2623,7 +2671,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tour-bus-front-three-quarter-left",
@@ -2636,7 +2685,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2672,7 +2721,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-tour-bus-selection",
@@ -2685,7 +2735,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2721,7 +2771,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-tour-bus",
@@ -2734,7 +2785,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2770,7 +2821,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-electric-coupe-front-three-quarter-right",
@@ -2783,7 +2835,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2819,7 +2871,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-electric-coupe-front-three-quarter-left",
@@ -2832,7 +2885,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2868,7 +2921,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-electric-coupe-selection",
@@ -2881,7 +2935,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2917,7 +2971,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-electric-coupe",
@@ -2930,7 +2985,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -2966,7 +3021,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-humvee-front-three-quarter-right",
@@ -2979,7 +3035,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3015,7 +3071,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-humvee-front-three-quarter-left",
@@ -3028,7 +3085,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3064,7 +3121,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-humvee-selection",
@@ -3077,7 +3135,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3113,7 +3171,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-humvee",
@@ -3126,7 +3185,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3162,7 +3221,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-roadster-front-three-quarter-right",
@@ -3175,7 +3235,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3211,7 +3271,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-roadster-front-three-quarter-left",
@@ -3224,7 +3285,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3260,7 +3321,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-roadster-selection",
@@ -3273,7 +3335,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3309,7 +3371,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-roadster",
@@ -3322,7 +3385,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3358,7 +3421,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bug-front-three-quarter-right",
@@ -3371,7 +3435,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3407,7 +3471,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bug-front-three-quarter-left",
@@ -3420,7 +3485,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3456,7 +3521,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bug-selection",
@@ -3469,7 +3535,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3505,7 +3571,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-bug",
@@ -3518,7 +3585,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3554,7 +3621,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bat-cruiser-front-three-quarter-right",
@@ -3567,7 +3635,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3603,7 +3671,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bat-cruiser-front-three-quarter-left",
@@ -3616,7 +3685,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3652,7 +3721,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-bat-cruiser-selection",
@@ -3665,7 +3735,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3701,7 +3771,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-bat-cruiser",
@@ -3714,7 +3785,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3750,7 +3821,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-wiener-wagon-front-three-quarter-right",
@@ -3763,7 +3835,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3799,7 +3871,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-wiener-wagon-front-three-quarter-left",
@@ -3812,7 +3885,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3848,7 +3921,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-wiener-wagon-selection",
@@ -3861,7 +3935,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3897,7 +3971,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-wiener-wagon",
@@ -3910,7 +3985,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3946,7 +4021,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-rat-rod-front-three-quarter-right",
@@ -3959,7 +4035,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -3995,7 +4071,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-rat-rod-front-three-quarter-left",
@@ -4008,7 +4085,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4044,7 +4121,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-rat-rod-selection",
@@ -4057,7 +4135,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4093,7 +4171,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-rat-rod",
@@ -4106,7 +4185,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4142,7 +4221,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-dune-buggy-front-three-quarter-right",
@@ -4155,7 +4235,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4191,7 +4271,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-dune-buggy-front-three-quarter-left",
@@ -4204,7 +4285,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4240,7 +4321,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-dune-buggy-selection",
@@ -4253,7 +4335,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4289,7 +4371,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-dune-buggy",
@@ -4302,7 +4385,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4338,7 +4421,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-lowrider-front-three-quarter-right",
@@ -4351,7 +4435,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4387,7 +4471,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-lowrider-front-three-quarter-left",
@@ -4400,7 +4485,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4436,7 +4521,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-vehicle-lowrider-selection",
@@ -4449,7 +4535,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4485,7 +4571,8 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     },
     {
       "assetId": "abl-shadow-vehicle-lowrider",
@@ -4498,7 +4585,7 @@
       "variant": "base",
       "revision": 1,
       "classification": "runtime-candidate",
-      "approvalState": "review",
+      "approvalState": "approved",
       "runtimeEligibility": false,
       "width": 1024,
       "height": 1024,
@@ -4534,8 +4621,37 @@
         "fullPixelDecode": true,
         "reportRef": "qualification/abl-gfx07/technical-qualification.json",
         "runtimeApproval": false
-      }
+      },
+      "approvalScope": "Static artwork only; visual dispositions recorded; runtimeEligibility remains false."
     }
   ],
-  "qualificationRef": "qualification/abl-gfx07/technical-qualification.json"
+  "qualificationRef": "qualification/abl-gfx07/technical-qualification.json",
+  "visualDisposition": {
+    "scope": "Static-art reviewer disposition; owner requested milestone finalization, but did not separately approve every visual exception. No runtime approval.",
+    "reviewed": "All 22 rows of both light and dark exact-candidate contact sheets; right, left, selection, shadow.",
+    "exceptions": [
+      {
+        "id": "mirror-markings",
+        "disposition": "Retain intentional horizontally mirrored board-token variants as stylized proxies. Decorative lettering and asymmetric details may reverse; selection illustrations use the original design direction. No independent opposite-side redraw or lettering correction is claimed. Not a blocker for static master collection; re-evaluate actual rendered legibility at GFX-23 if necessary."
+      },
+      {
+        "id": "tractor-tyre",
+        "disposition": "Retain minor flattened source edge as an artwork-only exception; silhouette remains identifiable."
+      },
+      {
+        "id": "selection-resolution",
+        "disposition": "Selection PNGs are centered 1024-square derivatives from the accepted source, not newly painted higher-detail masters. Display at larger size in selection UI downstream."
+      },
+      {
+        "id": "anchors-and-shadows",
+        "disposition": "Normalized static contact proxy at (0.5,0.9375); center for selection. One soft direction-neutral shadow per vehicle; actual board scale and lighting remain GFX-23. No baked player ownership."
+      }
+    ],
+    "deferredDesigns": [
+      "monster-truck",
+      "dragon-van"
+    ],
+    "allVehiclesAvailableAtStart": true
+  },
+  "archiveReadbackRef": "qualification/abl-gfx07/independent-readback.json"
 }

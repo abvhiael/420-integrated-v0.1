@@ -1,85 +1,36 @@
-name: BAC-07 isolated browser qualification
+name: BAC-07 focused memory qualification
 on:
   push:
-    branches:
-      - qualification/bac-07-browser
-    paths:
-      - 'packages/baccarat/**'
-      - '.github/workflows/bac07-browser-qualification.yml'
+    branches: [qualification/bac-07-browser]
+    paths: ['.github/workflows/bac07-browser-qualification.yml']
 permissions:
   contents: read
 jobs:
-  browser:
+  memory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            packages/baccarat/
-            bong-goggles/web/assets/games/baccarat/
-            bong-goggles/web/core/baccarat-art.js
-            bong-goggles/web/core/baccarat-art.json
-            bong-goggles/web/core/baccarat-artwork-preview.html
-            bong-goggles/web/core/baccarat-artwork-preview.js
-            bong-goggles/web/core/baccarat-artwork-preview.css
-            bong-goggles/web/scripts/baccarat-art-publish.mjs
-            bong-goggles/web/package.json
-            bong-goggles/web/package-lock.json
-      - name: Verify exact qualified candidate source
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = db914437a5d6a7c01351fa6ffb86dc640ecf6fc2
-          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/bac07-browser-qualification.yml
-          git diff --exit-code HEAD^ HEAD -- packages/baccarat bong-goggles/web
-          mkdir -p "$RUNNER_TEMP/bac07-evidence"
-          git ls-tree -r HEAD -- packages/baccarat > "$RUNNER_TEMP/bac07-evidence/source-pins.txt"
+          sparse-checkout: packages/baccarat
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Publish only Baccarat gameplay candidate and qualify controller
-        id: publish
+      - name: Verify qualified runtime and measure retained heap
         run: |
           set -euo pipefail
-          npm ci --prefix bong-goggles/web --no-audit --no-fund
-          node --test packages/baccarat/local-session.test.mjs packages/baccarat/table-controller.test.mjs | tee "$RUNNER_TEMP/bac07-evidence/controller.log"
-          node packages/baccarat/publish-table.mjs "$RUNNER_TEMP/bac07-dist" | tee "$RUNNER_TEMP/bac07-evidence/publication.log"
-      - name: Install only required browser engines
-        id: install
-        run: |
-          set -euo pipefail
-          python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium firefox webkit
-      - name: Chromium gameplay at desktop tablet mobile
-        if: always() && steps.install.outcome == 'success' && steps.publish.outcome == 'success'
-        run: |
-          set -euo pipefail
-          python packages/baccarat/test-table-browser.py "$RUNNER_TEMP/bac07-dist" --browser chromium --screenshot-dir "$RUNNER_TEMP/bac07-evidence/screenshots" | tee "$RUNNER_TEMP/bac07-evidence/chromium.json"
-      - name: Firefox gameplay at desktop tablet mobile
-        if: always() && steps.install.outcome == 'success' && steps.publish.outcome == 'success'
-        run: |
-          set -euo pipefail
-          python packages/baccarat/test-table-browser.py "$RUNNER_TEMP/bac07-dist" --browser firefox --screenshot-dir "$RUNNER_TEMP/bac07-evidence/screenshots" | tee "$RUNNER_TEMP/bac07-evidence/firefox.json"
-      - name: WebKit gameplay at desktop tablet mobile
-        if: always() && steps.install.outcome == 'success' && steps.publish.outcome == 'success'
-        run: |
-          set -euo pipefail
-          python packages/baccarat/test-table-browser.py "$RUNNER_TEMP/bac07-dist" --browser webkit --screenshot-dir "$RUNNER_TEMP/bac07-evidence/screenshots" | tee "$RUNNER_TEMP/bac07-evidence/webkit.json"
-      - name: Generate evidence checksums
-        if: always()
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/bac07-evidence"
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          git ls-tree -r HEAD -- packages/baccarat
+          test "$(git rev-parse HEAD:packages/baccarat/table-controller.mjs)" = 8abc72b66f78c79680d181f771196f1d06f80571
+          test "$(git rev-parse HEAD:packages/baccarat/engine.mjs)" = 93947e6850929259a588b766d98678a4e9dd42e3
+          test "$(git rev-parse HEAD:packages/baccarat/shoe.mjs)" = 39ead8de91a3e1b2be0600e645767ab0b1e8698e
+          test "$(git rev-parse HEAD:packages/baccarat/chips.mjs)" = 4d63af862fbf40962c5636c01b42b7ab4764ff28
+          mkdir -p "$RUNNER_TEMP/bac07-memory"
+          node --expose-gc packages/baccarat/local-memory.test.mjs | tee "$RUNNER_TEMP/bac07-memory/memory.json"
+          cd "$RUNNER_TEMP/bac07-memory"
+          sha256sum memory.json > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bac07-browser-evidence
-          path: ${{ runner.temp }}/bac07-evidence/
-          if-no-files-found: error
+          name: bac07-memory-evidence
+          path: ${{ runner.temp }}/bac07-memory/

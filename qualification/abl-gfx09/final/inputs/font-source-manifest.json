@@ -1,0 +1,142 @@
+{
+  "upstreamRepository": "google/fonts",
+  "upstreamCommit": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+  "files": [
+    {
+      "family": "bangers",
+      "filename": "Bangers-Regular.ttf",
+      "gitBlob": "9b0f8c1f1b45e7bb4971b7d6a8604f9aacacdd32",
+      "bytes": 93148,
+      "weight": 400,
+      "sourcePath": "ofl/bangers/Bangers-Regular.ttf"
+    },
+    {
+      "family": "bangers",
+      "filename": "OFL.txt",
+      "gitBlob": "bf717d4be410cf7616b9bd345b40ab4817a26e6f",
+      "bytes": 4479,
+      "weight": null,
+      "sourcePath": "ofl/bangers/OFL.txt"
+    },
+    {
+      "family": "atkinsonhyperlegible",
+      "filename": "AtkinsonHyperlegible-Regular.ttf",
+      "gitBlob": "b3cc4200fcf09d600eac74002ab4ea65b404a536",
+      "bytes": 54348,
+      "weight": 400,
+      "sourcePath": "ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf"
+    },
+    {
+      "family": "atkinsonhyperlegible",
+      "filename": "AtkinsonHyperlegible-Bold.ttf",
+      "gitBlob": "ca3f613847de62b8da83d2dab500ec391c8fe477",
+      "bytes": 55256,
+      "weight": 700,
+      "sourcePath": "ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"
+    },
+    {
+      "family": "atkinsonhyperlegible",
+      "filename": "OFL.txt",
+      "gitBlob": "2befc89b0ee81d5a37e6ca6503bb0db099feb70f",
+      "bytes": 4352,
+      "weight": null,
+      "sourcePath": "ofl/atkinsonhyperlegible/OFL.txt"
+    },
+    {
+      "family": "ibmplexmono",
+      "filename": "IBMPlexMono-Regular.ttf",
+      "gitBlob": "0c9770d5183ba60dc4350d3e011b782a320761ae",
+      "bytes": 135580,
+      "weight": 400,
+      "sourcePath": "ofl/ibmplexmono/IBMPlexMono-Regular.ttf"
+    },
+    {
+      "family": "ibmplexmono",
+      "filename": "IBMPlexMono-SemiBold.ttf",
+      "gitBlob": "8f8998a139d8f61d3b96bdd3b512fca501a1f6b9",
+      "bytes": 140216,
+      "weight": 600,
+      "sourcePath": "ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf"
+    },
+    {
+      "family": "ibmplexmono",
+      "filename": "OFL.txt",
+      "gitBlob": "c35c4c618fab33da8695177b3a6cefe0810b7b28",
+      "bytes": 4456,
+      "weight": null,
+      "sourcePath": "ofl/ibmplexmono/OFL.txt"
+    },
+    {
+      "family": "comicneue",
+      "filename": "ComicNeue-Regular.ttf",
+      "gitBlob": "88e9417f0e247c141adbcaa2464107d8d5b55aa1",
+      "bytes": 57248,
+      "weight": 400,
+      "sourcePath": "ofl/comicneue/ComicNeue-Regular.ttf"
+    },
+    {
+      "family": "comicneue",
+      "filename": "ComicNeue-Bold.ttf",
+      "gitBlob": "378eb2004a5bdb5ff06e97fc709ec4f1fc205d80",
+      "bytes": 55716,
+      "weight": 700,
+      "sourcePath": "ofl/comicneue/ComicNeue-Bold.ttf"
+    },
+    {
+      "family": "comicneue",
+      "filename": "OFL.txt",
+      "gitBlob": "1a1fefa43bba6bb1b5a2530d780b3fa0d122cb43",
+      "bytes": 4390,
+      "weight": null,
+      "sourcePath": "ofl/comicneue/OFL.txt"
+    },
+    {
+      "family": "kalam",
+      "filename": "Kalam-Regular.ttf",
+      "gitBlob": "0c956a29348e69bff24a1ae8952fd0b42569311c",
+      "bytes": 427360,
+      "weight": 400,
+      "sourcePath": "ofl/kalam/Kalam-Regular.ttf"
+    },
+    {
+      "family": "kalam",
+      "filename": "Kalam-Bold.ttf",
+      "gitBlob": "321272d977887fefb4911789a2691d3131d1bcf0",
+      "bytes": 460896,
+      "weight": 700,
+      "sourcePath": "ofl/kalam/Kalam-Bold.ttf"
+    },
+    {
+      "family": "kalam",
+      "filename": "OFL.txt",
+      "gitBlob": "6dd809659a8ccace7ccee108d024d33cd4f936da",
+      "bytes": 4373,
+      "weight": null,
+      "sourcePath": "ofl/kalam/OFL.txt"
+    },
+    {
+      "family": "oleoscript",
+      "filename": "OleoScript-Regular.ttf",
+      "gitBlob": "a34baa1b95952ac15b14de378bf78bb57921cd94",
+      "bytes": 34980,
+      "weight": 400,
+      "sourcePath": "ofl/oleoscript/OleoScript-Regular.ttf"
+    },
+    {
+      "family": "oleoscript",
+      "filename": "OleoScript-Bold.ttf",
+      "gitBlob": "1a58168c8a6f10e7528d5a20aa47d172e2449373",
+      "bytes": 34628,
+      "weight": 700,
+      "sourcePath": "ofl/oleoscript/OleoScript-Bold.ttf"
+    },
+    {
+      "family": "oleoscript",
+      "filename": "OFL.txt",
+      "gitBlob": "7aa3e240b2a3b0dc3881046c2776cedd083a7127",
+      "bytes": 4419,
+      "weight": null,
+      "sourcePath": "ofl/oleoscript/OFL.txt"
+    }
+  ]
+}

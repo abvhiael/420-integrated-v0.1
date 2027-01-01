@@ -1,2 +1,0 @@
-# ShutterBud asynchronous worker boundary
-The restricted executable coordinates existing publication, visual/live/safety/experience/sponsored retention, gateway cleanup and approved notification delivery jobs. SB-20 isolates task deadlines and prevents overlapping maintenance cycles. Scheduled publication failures retain durable retry state; canonical Media and reward integration qualification uses local fixtures. No separately deployed worker or new financial authority is asserted. See [recovery runbook](../../docs/shutterbud/SB-20-READINESS.md).

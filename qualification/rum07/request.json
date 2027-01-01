@@ -1,9 +1,0 @@
-{
-  "candidate": "2761bc9e7b5471352e446f0eb74aad95a8f3d090",
-  "attempt": 3,
-  "scope": "PostgreSQL only; independently verify and preserve completed parity and registration receipts",
-  "prior_runs": [
-    52632214113,
-    52633461681
-  ]
-}

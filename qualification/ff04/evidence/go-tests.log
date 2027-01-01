@@ -1,8 +1,0 @@
-=== RUN   TestScenarioMatrix
-    rules_test.go:39: FF04 Go parity: 1256924 cases across 9 matrices
---- PASS: TestScenarioMatrix (0.37s)
-=== RUN   TestRobAndBonusFixtures
-    rules_test.go:62: FF04 Go rob classes=84 exchanges=280 bonus exclusions=3
---- PASS: TestRobAndBonusFixtures (0.01s)
-PASS
-ok  	bonggoggles/forty-fives/rules	0.374s

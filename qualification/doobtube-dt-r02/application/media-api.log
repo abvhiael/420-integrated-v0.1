@@ -1,6 +1,0 @@
-=== RUN   TestIdempotentWriteReplaysAndRejectsFingerprintReuse
---- PASS: TestIdempotentWriteReplaysAndRejectsFingerprintReuse (0.00s)
-=== RUN   TestSigningIntentMatchesExactWalletChainNetworkAndPayload
---- PASS: TestSigningIntentMatchesExactWalletChainNetworkAndPayload (0.00s)
-PASS
-ok  	github.com/420integrated/420-integrated/media/api	0.005s

@@ -1,9 +1,0 @@
-=== RUN   TestFF08AuthenticatedLifecycle
-    ff08_multiplayer_integration_test.go:55: migration pq: syntax error at end of input at position 66:54 (42601)
---- FAIL: TestFF08AuthenticatedLifecycle (0.27s)
-=== RUN   TestFF08PostgresEndurance
-    ff08_multiplayer_integration_test.go:102: migration pq: syntax error at end of input at position 66:54 (42601)
---- FAIL: TestFF08PostgresEndurance (0.30s)
-FAIL
-FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	0.617s
-FAIL

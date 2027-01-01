@@ -1,6 +1,0 @@
-.github/workflows/pt14-compatibility.yml: OK
-bong-goggles/web/core/potopoly-policy-classic.js: OK
-bong-goggles/web/core/potopoly-worker-client.js: OK
-bong-goggles/web/scripts/potopoly-worker-bundle.mjs: OK
-bong-goggles/web/scripts/qualify-pt14-compatibility.mjs: OK
-bong-goggles/web/scripts/qualify-web.mjs: OK

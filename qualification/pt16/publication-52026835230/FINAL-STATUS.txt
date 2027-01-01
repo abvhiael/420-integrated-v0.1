@@ -1,1 +1,0 @@
-PASS: exact canonical live wallet-free release; authenticated activation remains gated

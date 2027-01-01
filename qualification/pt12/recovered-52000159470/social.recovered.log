@@ -1,6 +1,0 @@
-2026-12-26T19:56:09.9403654Z === RUN   TestPT12AchievementThresholds
-2026-12-26T19:56:09.9410389Z --- PASS: TestPT12AchievementThresholds (0.00s)
-2026-12-26T19:56:09.9411127Z === RUN   TestPT12SocialAuthorityAndHistory
-2026-12-26T19:56:32.7806225Z --- PASS: TestPT12SocialAuthorityAndHistory (22.84s)
-2026-12-26T19:56:32.7809100Z PASS
-2026-12-26T19:56:33.7865805Z ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	23.880s

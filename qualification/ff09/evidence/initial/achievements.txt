@@ -1,6 +1,0 @@
-=== RUN   TestFF09AuthoritativeAchievementFacts
---- PASS: TestFF09AuthoritativeAchievementFacts (0.14s)
-=== RUN   TestFF09AchievementThresholds
---- PASS: TestFF09AchievementThresholds (0.00s)
-PASS
-ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	1.169s

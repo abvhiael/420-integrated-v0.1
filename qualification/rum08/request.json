@@ -1,5 +1,0 @@
-{
-  "candidate": "76f51a56a9a2fb886839133bee0fcc9ba9bfc88d",
-  "scope": "RUM-08 authenticated browser, responsive, rematch consent, grants, local regression",
-  "production": false
-}

@@ -1,8 +1,0 @@
-=== RUN   TestFF07RuleFixtures
-    state_test.go:37: FF07 rule fixture cases=1716
---- PASS: TestFF07RuleFixtures (0.01s)
-=== RUN   TestFF07StateAndReplayParity
-    state_test.go:63: FF07 full-state parity matches=38 commands=7161 recovery=178 rotations=192
---- PASS: TestFF07StateAndReplayParity (11.03s)
-PASS
-ok  	bonggoggles/forty-fives/rules	11.045s

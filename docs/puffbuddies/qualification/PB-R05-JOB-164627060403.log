@@ -1,8 +1,0 @@
-2027-01-01T16:02:38.0572824Z [command]/usr/bin/git log -1 --format=%H
-2027-01-01T16:02:38.0594061Z aa1d9d05a500a739b501dedea3dbe6e9e585b29c
-2027-01-01T16:02:38.0799733Z ##[group]Run actions/setup-python@v5
-2027-01-01T16:02:43.4884175Z test_schema_concurrency_and_rollback (puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_schema_concurrency_and_rollback) ... ok
-2027-01-01T16:02:46.6873283Z test_executable_backend_two_profiles_and_recovery (puffbuddies.tests.test_pb_r05_postgres.PostgreSQLBackendTests.test_executable_backend_two_profiles_and_recovery) ... ok
-2027-01-01T16:02:46.6875404Z Ran 2 tests in 3.407s
-2027-01-01T16:02:46.6875719Z OK
-2027-01-01T16:02:46.6893176Z PB-R05 actual executable HTTPS/PostgreSQL restart, match and deletion qualification PASS

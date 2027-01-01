@@ -34,6 +34,10 @@ export function createMobileApi({apiBase,sessionProvider,fetchImpl=globalThis.fe
     matches:()=>request("/matches"),
     messengerEntry:(profileId)=>request("/messenger/entry",{method:"POST",body:{profileId}}),
     notifications:()=>request("/notifications"),
+    notificationPreferences:()=>request("/notifications/preferences"),
+    saveNotificationPreferences:(preferences)=>request("/notifications/preferences",{method:"PUT",body:{preferences}}),
+    openNotification:(notificationId)=>request("/notifications/open",{method:"POST",body:{notificationId}}),
+
     safetyAction:(profileId,action,details={})=>request("/safety/action",{method:"POST",body:{profileId,action,details}}),
     visibility:(visibility)=>request("/profile/visibility",{method:"PUT",body:{visibility}}),
     lifecycle:(action)=>request("/lifecycle",{method:"POST",body:{action}}),

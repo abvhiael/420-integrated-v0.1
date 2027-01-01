@@ -4,6 +4,7 @@ import ipaddress
 import hmac
 from socketserver import ThreadingMixIn
 from puffbuddies.integrations.messenger_bridge import MessengerBridge,SOURCE
+from puffbuddies.domain.notice_delivery import NotificationOwner,flush
 import json
 import os
 from pathlib import Path
@@ -52,6 +53,8 @@ class RuntimeConfig:
     messenger_ingress: str | None=field(default=None,repr=False)
     messenger_source_key: str | None=field(default=None,repr=False)
     messenger_context_key: str | None=field(default=None,repr=False)
+    notification_event_key: str | None=field(default=None,repr=False)
+    notification_event_origin: str | None=None
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -92,6 +95,9 @@ class RuntimeConfig:
                 raise ValueError("independent Wallet login control credential required")
         elif not (self.local_sqlite_qualification or self.local_postgres_qualification):
             raise ValueError("Wallet login control credential required")
+        if self.notification_event_key is not None:
+            if not re.fullmatch(r"[!-~]{32,4096}",self.notification_event_key) or self.notification_event_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key]:raise ValueError("independent Notifications event credential required")
+        elif self.notification_event_origin is not None:raise ValueError("Notifications event credential required")
         if self.database_fence_dir and Path(self.database_fence_dir).resolve()==Path(self.directory).resolve():
             raise ValueError("independent recovery fence directory required")
 
@@ -120,7 +126,7 @@ class RuntimeConfig:
                    cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
                    env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
                    env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
-                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()),cfg.get("messenger"),env.get("PB_MESSENGER_INGRESS"),env.get("PB_MESSENGER_SOURCE_KEY"),env.get("PB_MESSENGER_CONTEXT_KEY"))
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()),cfg.get("messenger"),env.get("PB_MESSENGER_INGRESS"),env.get("PB_MESSENGER_SOURCE_KEY"),env.get("PB_MESSENGER_CONTEXT_KEY"),env.get("PB_NOTIFICATION_EVENT_KEY"),env.get("PB_NOTIFICATION_EVENT_ORIGIN"))
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -145,8 +151,9 @@ class Runtime:
         messenger=None
         if config.messenger_config is not None:
             messenger=MessengerBridge(config.messenger_config,config.messenger_ingress,config.messenger_source_key,config.messenger_context_key,self.providers.chain.config.chain_id,clock)
+        notice_owner=NotificationOwner(config.notification_event_origin or config.private_bindings["420Notifications"]["origin"],config.notification_event_key,self.providers) if config.notification_event_key else None
         self.gateway=DomainGateway(self.store,self.providers,eligibility_policy=config.eligibility_policy,
-            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links,messenger=messenger)
+            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links,messenger=messenger,notice_owner=notice_owner)
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,
             rate_limiter=self.store,replay_guard=self.store,audit_sink=self.store,allowed_hosts=config.hosts,
             require_https=require_https)
@@ -177,6 +184,8 @@ class Runtime:
             if self.providers.notifications_for(p).selected_subscription("pb-readiness-nonmember") is not None:
                 raise RuntimeError("unexpected positive notification probe")
             ok=self.store.healthy()
+            if self.gateway.notice_owner is not None:
+                with self.store.transaction():flush(self.gateway)
         except Exception:
             ok=False
         with self.status_lock:

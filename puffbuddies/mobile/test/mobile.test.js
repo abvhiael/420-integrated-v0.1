@@ -95,3 +95,13 @@ test("iOS and Android source expose baseline safety without premium condition",(
  const android=fs.readFileSync(path.join(root,"android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt"),"utf8");
  for(const source of [ios,android]){assert.match(source,/Block/);assert.match(source,/Report/);assert.match(source,/Unmatch/);assert.match(source,/Delete/);}
 });
+
+test("mobile notifications preserve only current recipient feed and server-selected navigation",async()=>{
+ const native={secureGet:async()=>"t",secureSet:async()=>{},secureDelete:async()=>{}};
+ const id="a".repeat(64),calls=[];
+ const shell=new PuffBuddiesMobileShell({runtime:{deploymentStatus:"repository-qualified-not-deployed",apiBase:"https://api.example.invalid"},nativeBridge:native,
+ fetchImpl:async(url,opts)=>{calls.push({url,opts});return {ok:true,status:200,json:async()=>url.endsWith("/open")?{authorityGeneration:2,route:"matches",authoritative:false,read:true}:{authorityGeneration:1,items:[{notificationId:id,kind:"MATCHED",read:false,authoritative:false}]}}}});
+ const data=await shell.action("REFRESH_NOTIFICATIONS");assert.equal(data.items.length,1);
+ const opened=await shell.action("OPEN_NOTIFICATION",{notificationId:id});assert.equal(opened.route,"matches");assert.deepEqual(shell.state.notifications,[]);
+ assert.equal(JSON.parse(calls[1].opts.body).notificationId,id);
+});

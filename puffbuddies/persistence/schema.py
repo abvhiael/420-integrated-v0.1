@@ -31,6 +31,10 @@ COMMON_FORBIDDEN=frozenset({
 })
 
 TABLES={
+"notification_event":TableSpec("notification_event","puffbuddies",Sensitivity.HIGHLY_SENSITIVE,DeleteClass.ORDINARY_DELETE,
+ frozenset({"left_profile_id","right_profile_id","kind","source","epoch","created","expires","status"}),COMMON_FORBIDDEN),
+"notification_preferences":TableSpec("notification_preferences","puffbuddies",Sensitivity.PRIVATE,DeleteClass.ORDINARY_DELETE,
+ frozenset({"profile_id","matches","messages","account","safety"}),COMMON_FORBIDDEN),
 "profile":TableSpec("profile","puffbuddies",Sensitivity.PRIVATE,DeleteClass.ORDINARY_DELETE,
  frozenset({"profile_id","mode","lifecycle","display_fields","media_refs","visibility_version"}),COMMON_FORBIDDEN),
 "eligibility_projection":TableSpec("eligibility_projection","puffbuddies",Sensitivity.HIGHLY_SENSITIVE,DeleteClass.ORDINARY_DELETE,

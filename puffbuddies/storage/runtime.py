@@ -108,6 +108,29 @@ class RuntimeStore:
         return tuple(StoredRecord(table,k,v,json.loads(raw)) for k,v,raw in self.db.execute(
             "SELECT key,version,value FROM records WHERE tab=? AND key>? ORDER BY key LIMIT ?",(table,after,limit)))
 
+    def notice_rows(self,recipient=None,*,pending=False,status=None,limit=100):
+        if type(limit) is not int or not 1<=limit<=10000:raise ValueError("notice batch")
+        if recipient is not None and not re.fullmatch(r"pb-[0-9a-f]{48}",recipient):raise ValueError("notice recipient")
+        clauses=["tab=?"];args=["notification_event"]
+        if recipient is not None:
+            clauses.append("value LIKE ?");args.append('%"left_profile_id":"'+recipient+'"%')
+        if pending:status="pending"
+        if status is not None:
+            if status not in ("pending","delivered","suppressed","retired"):raise ValueError("notice status")
+            clauses.append("value LIKE ?");args.append('%"status":"'+status+'"%')
+        args.append(limit)
+        return tuple(StoredRecord("notification_event",k,v,json.loads(raw)) for k,v,raw in self.db.execute(
+            "SELECT key,version,value FROM records WHERE "+" AND ".join(clauses)+" ORDER BY key LIMIT ?",tuple(args)))
+    def notice_case(self,case,row):
+        if not getattr(self,"notification_enabled",False):return
+        import time
+        from puffbuddies.domain.notice_delivery import stage
+        status=row.values["status"]
+        recipients=[row.values["actor_profile_id"]]
+        if status in ("RESTRICTED_PENDING_REVIEW","ACTIONED","APPEALED","CLOSED"):recipients.append(row.values["subject_profile_id"])
+        for p in set(recipients):
+            stage(self,p,"safety_update",row.key+":"+str(row.version),int(time.time()))
+
     def participant_pairs(self,profile,*,limit=50):
         if not isinstance(profile,str) or not re.fullmatch(r"pb-[0-9a-f]{48}",profile) or type(limit) is not int or not 1<=limit<=100:
             raise ValueError("bounded private participant query required")
@@ -185,6 +208,8 @@ class RuntimeStore:
             self.db.execute("DELETE FROM replay WHERE expires<=?",(now,))
             self.db.execute("DELETE FROM rate WHERE bucket<?",(now//60-1,))
             self.db.execute("DELETE FROM audit WHERE stamp<?",(now-7*86400,))
+            for row in self.notice_rows(limit=10000):
+                if row.values["expires"]<=now:self.delete("notification_event",row.key,expected_version=row.version)
             # Expiry is evaluated again on every protected operation. The worker
             # proactively advances generations for persisted expired conclusions.
             for row in self.rows("eligibility_projection",limit=10000):

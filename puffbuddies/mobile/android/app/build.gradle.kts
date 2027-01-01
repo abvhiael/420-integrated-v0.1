@@ -9,5 +9,6 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         manifestPlaceholders["puffBuddiesLinkHost"] = providers.gradleProperty("PUFFBUDDIES_LINK_HOST").orNull ?: "invalid.example"
+        manifestPlaceholders["puffBuddiesAPIBase"] = providers.gradleProperty("PUFFBUDDIES_API_BASE").orNull ?: ""
     }
 }

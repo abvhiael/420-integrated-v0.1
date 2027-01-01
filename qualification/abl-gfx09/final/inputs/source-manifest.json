@@ -1,0 +1,301 @@
+{
+  "sourceCommit": "8594461bd01e1a87a29401ca3f1ecd62760b8688",
+  "transport": [
+    {
+      "name": "backgrounds/abl-history-card-bad-trips-009-background.png",
+      "bytes": 3959325,
+      "sha256": "2bf48a8b20d61a12716b7cb29a7b13bbcad4e98dc52b8352ad5c0bc95376f1a4",
+      "gitBlob": "6070342bcd08f8c9081e53d31dace21169d00fa6",
+      "chunks": [
+        {
+          "file": "abl-history-card-bad-trips-009-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "85936c475627d156a5b076aaef1168e724678720",
+          "sha256": "80ed7904a639b4e800ec379b5cdd75d2c59b444aa0e9bd9e0db2a23e5508e616"
+        },
+        {
+          "file": "abl-history-card-bad-trips-009-background-part02.b64.txt",
+          "lines": 606,
+          "bytes": 1859325,
+          "gitBlob": "e9ef327ccc06d30927d41d146c5794567f645757",
+          "sha256": "16553666c97ff810806a0db16a2f77a77ed33d6dcce03382811ba564d13d1d32"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-cosmic-encounters-028-background.png",
+      "bytes": 4028165,
+      "sha256": "ab2bb1b7853b4fc42709c3701875a0bda68ca6f639494879ec68e36de219e55f",
+      "gitBlob": "32af3825da9cdbbcb51c0d09d010d029b9d339d4",
+      "chunks": [
+        {
+          "file": "abl-history-card-cosmic-encounters-028-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "c2c02c7d68eeaabd3fca37d0de4c153905d4ea06",
+          "sha256": "a64f9d23f8426a6a1acb175f467b7b1e18847b5cfba02b64856b24aa4e4d7760"
+        },
+        {
+          "file": "abl-history-card-cosmic-encounters-028-background-part02.b64.txt",
+          "lines": 628,
+          "bytes": 1928165,
+          "gitBlob": "73bf5760325f36945b539528d0c436ba2524a712",
+          "sha256": "d7e23594c8db46f6281d29bf19c8ecb124541023c4734ef20551fdc550638156"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-golden-years-064-background.png",
+      "bytes": 3928039,
+      "sha256": "e94f7751286efd4e9f535a221dedeca7b7dc934e38b13ba9a793a4c37bfe4299",
+      "gitBlob": "3beb3c2eb0ac7abe3992aa24947de6641b55193a",
+      "chunks": [
+        {
+          "file": "abl-history-card-golden-years-064-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "4f8ae3653defed2f01c260c62982b23a1db1acb4",
+          "sha256": "f3c178958b2c2623374a55eb1aa11e45a3f4fbec88b33f934eba273f913d39c5"
+        },
+        {
+          "file": "abl-history-card-golden-years-064-background-part02.b64.txt",
+          "lines": 596,
+          "bytes": 1828039,
+          "gitBlob": "a68c8c3232b211e3c49ad7f14ed22cfdf35fc4ab",
+          "sha256": "f653b406c1929ee910865894165059e0d918d71fa31094eb801ed775a76c8f8e"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-good-karma-008-background.png",
+      "bytes": 3765212,
+      "sha256": "f3d8a72b567cb6d37b34c22a8e9bc1f53358a898944f29ec58343fbe334a1445",
+      "gitBlob": "fb7b800856c31b359ccb906ed14d78d3feaaddf1",
+      "chunks": [
+        {
+          "file": "abl-history-card-good-karma-008-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "2f3e6e24d54338c317534aafd7cc12a55d50a355",
+          "sha256": "45726c39827ee790ae69ca125aa3d58f23ee7abb75be9743b504e366e2590010"
+        },
+        {
+          "file": "abl-history-card-good-karma-008-background-part02.b64.txt",
+          "lines": 543,
+          "bytes": 1665212,
+          "gitBlob": "5af67e871d4899c46d232b5f2ab16d6591a1c722",
+          "sha256": "18830728f5c7c819c6447e64f1addc37ed77688de9938b7edc08d9e22248762a"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-green-opportunities-033-background.png",
+      "bytes": 3542624,
+      "sha256": "bd305aa6a0c225eb9bf1899cf8411e83bc06265948e8a794b5a07394c19b443c",
+      "gitBlob": "cb17a5f491ded4a2151df69dfeb4163e0dd8bfaa",
+      "chunks": [
+        {
+          "file": "abl-history-card-green-opportunities-033-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "1039422e17c3cf8e71fa68a917c749b70e7ac03b",
+          "sha256": "5f9d900f61fe749ae8c5167b265230bc42d9b4f3f82356261baa7782131de969"
+        },
+        {
+          "file": "abl-history-card-green-opportunities-033-background-part02.b64.txt",
+          "lines": 470,
+          "bytes": 1442624,
+          "gitBlob": "4b6d27ce726ed987592cb014c9e5966533cd5c55",
+          "sha256": "26e129d234aa616ddd2f6aa24608f654036613c762c5f3e6235f378da4f5a1b7"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-life-happens-015-background.png",
+      "bytes": 4034142,
+      "sha256": "09a892f199302dd73f8c3d7a7202b086c393cf6b5223db6d90a12d7a4b05b22a",
+      "gitBlob": "771aaf523720e2c320f707bc30becb7986428064",
+      "chunks": [
+        {
+          "file": "abl-history-card-life-happens-015-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "f1b70ed2de7183de6371e2e1eb59c58a717bcf54",
+          "sha256": "11e50ddfb0a2b2c687a24680187f63861965bfc009e6045af2fde503d1c783c5"
+        },
+        {
+          "file": "abl-history-card-life-happens-015-background-part02.b64.txt",
+          "lines": 630,
+          "bytes": 1934142,
+          "gitBlob": "1ce0daf05a467a0d9aaf0dd94b31fdefab0ae046",
+          "sha256": "b98ebf524693921d8f30c6797fb64e0ef44604c6bb5215aced76816c9736bdd6"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-midlife-crisis-011-background.png",
+      "bytes": 3973650,
+      "sha256": "452318812b8e7554754fd492ed0a5486e6531d7fe525071b085f6ba330612bdc",
+      "gitBlob": "01994c96c108f7e018c7e83db835f198d1f6a4b0",
+      "chunks": [
+        {
+          "file": "abl-history-card-midlife-crisis-011-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "9ab7f83ade10363ed22ec0c1351e242531c395dd",
+          "sha256": "dcbc30556604006caa44446ba6c5a14f3c7f1757ff2ac9a68bb4b7f8898ad26c"
+        },
+        {
+          "file": "abl-history-card-midlife-crisis-011-background-part02.b64.txt",
+          "lines": 610,
+          "bytes": 1873650,
+          "gitBlob": "a119e0171f96d84a5049ef91537813d4922d3626",
+          "sha256": "0a0470a394799eb050565f6c6c6582d5599f9db39aca600cf76bca5bbde68190"
+        }
+      ]
+    },
+    {
+      "name": "backgrounds/abl-history-card-munchies-019-background.png",
+      "bytes": 3782753,
+      "sha256": "a15f9d64e2662e5dfeac7c403b2a8dcd211dfbc58dc88d771b213b1a2d74953d",
+      "gitBlob": "3a4638a7f491035c8939e234ffb8df6d9b8f028f",
+      "chunks": [
+        {
+          "file": "abl-history-card-munchies-019-background-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "e193e098a01f4fcdf0b2cb9b419da5fcd30a1427",
+          "sha256": "ac9c59813f264ef836108e17c5286b0ea836983665fc9defcec166661498802c"
+        },
+        {
+          "file": "abl-history-card-munchies-019-background-part02.b64.txt",
+          "lines": 548,
+          "bytes": 1682753,
+          "gitBlob": "055be552e9f7ade255ee321c61bfde8bfaaa77bf",
+          "sha256": "c39a22be2eecd70e39f447484d3fd0f9a7a1fa6cda2f52836312b9895660e52e"
+        }
+      ]
+    },
+    {
+      "name": "foregrounds/abl-history-card-munchies-019-foreground-table.png",
+      "bytes": 4320245,
+      "sha256": "c59cd6e59870d96168b45903a873a0d778fff8ee3887e2b08df49921ca35e3b7",
+      "gitBlob": "d5aefa34b552ae85df0e817a086ca5d55f7238f9",
+      "chunks": [
+        {
+          "file": "abl-history-card-munchies-019-foreground-table-part01.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "d5267b6a919adb9a82e2dc5eb5b6891226e1668f",
+          "sha256": "630275d5d7168ed21811eabc9a1bebbf3f25e595650d4c7c258ae197e7027d64"
+        },
+        {
+          "file": "abl-history-card-munchies-019-foreground-table-part02.b64.txt",
+          "lines": 684,
+          "bytes": 2100000,
+          "gitBlob": "d6264d13d62b549ff3c19e7db14c0aaedceb6a51",
+          "sha256": "7e2b381aaccf191804719e854639e5dd3c21e677ee5a565b7d1f1ea4ff1d8377"
+        },
+        {
+          "file": "abl-history-card-munchies-019-foreground-table-part03.b64.txt",
+          "lines": 40,
+          "bytes": 120245,
+          "gitBlob": "0dc188c74af90480dbb7df81ed90c0c0cc3bb405",
+          "sha256": "e6d0424f4fd6fe6e81ee544c808c50abcb77c9d77a44575cfc7199360e0817ea"
+        }
+      ]
+    }
+  ],
+  "canonicalSourceBlobs": [
+    {
+      "path": "docs/games/a-buds-life/event-registry.json",
+      "blob": "65b3fc093008703f98e19dea1a4fbebb0514ed18"
+    },
+    {
+      "path": "qualification/abl-gfx09/prototype-review/prototype-registry.json",
+      "blob": "4894f683b8ce89d7c217d9e667737d7f5a174afe"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-good-karma-frame.png",
+      "blob": "4aada1a0ec70584642db273e65e767447fc82ee9"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/petunia-petal.png",
+      "blob": "35782e2e7e8fc7753b2da7f4fae202b2c3c8114c"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-celebrating.png",
+      "blob": "367ba176df5c0dfc96552e87be6d7d29eddea311"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-bad-trips-frame.png",
+      "blob": "e72c0f6c669325ffc056f0e713ca56680e592687"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-beater-front-three-quarter-right.png",
+      "blob": "ae69c96ab139c6880dc549198edb854c6d8dddf4"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-disappointed.png",
+      "blob": "d42aa0e46549e6303ab0f387fd9079637e9d3ac8"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-green-opportunities-frame.png",
+      "blob": "a85748bbc5fd0eb4690b1637452c2217d2a65155"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/rusty-strings.png",
+      "blob": "21d5363d5a695eefec2ce3e04eb50c92be1e128a"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+      "blob": "8afc5a3ce15e0c96c94a9113acc011beddee3f9b"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-life-happens-frame.png",
+      "blob": "62b8dbf45396575ad1f82888f0b0a9d744cdcee9"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/family-characters/ruby-raccoon.png",
+      "blob": "7a971f1db38b5e850a20d7197716a9223a95d5a1"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-affectionate.png",
+      "blob": "74387660c268e9c9e146c658d3f7c0a83c5b4ecc"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-munchies-frame.png",
+      "blob": "b6976032fd9ebff1d29807797e12ae9ecd43d705"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-surprised.png",
+      "blob": "8bbc7f632bf23a4df5c1e83e9e62bff70524b183"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-midlife-crisis-frame.png",
+      "blob": "d4347426a5fb68d08a2fefdedd217aba176466c7"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-surprised.png",
+      "blob": "8a633cd586cca5cb654db4d1d516892a43e2473d"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-cosmic-encounters-frame.png",
+      "blob": "146ca7b3f169127147a310bbe5e61968aa343917"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-contemplating.png",
+      "blob": "f4509b06ed2ff3bb1e245eddfb747d841d6d4d00"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/cards/frames/abl-card-golden-years-frame.png",
+      "blob": "1326cf8ed95f28608b9075f0f3c6995d8862b722"
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-celebrating.png",
+      "blob": "bbfe7d7b24cf819c830e0175b1e71f08d3abb294"
+    }
+  ],
+  "isolation": "Exact artwork-only snapshot, not a merge candidate. No unrelated workflows or application files."
+}

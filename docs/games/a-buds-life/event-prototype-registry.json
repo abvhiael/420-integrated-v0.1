@@ -1,0 +1,1450 @@
+{
+  "milestone": "GFX-09",
+  "status": "qualified-static-candidate",
+  "records": [
+    {
+      "cardId": "good-karma-008",
+      "eventId": "event-good-karma-008",
+      "sceneId": "card-good-karma-008",
+      "templateId": "CMP-02",
+      "title": "The Quiet Compliment",
+      "narrative": "One sincere compliment changes somebody's entire afternoon. You leave the conversation feeling better about yourself than you expected to feel.",
+      "effectText": "+2 Karma; +2 Happiness",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "germination",
+        "preferredPose": "celebrating",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-good-karma-008-background.png",
+        "sha256": "f3d8a72b567cb6d37b34c22a8e9bc1f53358a898944f29ec58343fbe334a1445",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-008/abl-history-card-good-karma-008-background.png",
+        "gitBlob": "fb7b800856c31b359ccb906ed14d78d3feaaddf1"
+      },
+      "composition": {
+        "filename": "abl-history-card-good-karma-008-composition.png",
+        "sha256": "a655fc088441f65cf4d52ea16b63b7aa7c95422b9783f31b0977103db5b71a06",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.73,
+              0.9
+            ],
+            "sourceAnchorPixels": [
+              255.5,
+              500.0
+            ],
+            "sourceVisibleBounds": [
+              60,
+              12,
+              451,
+              499
+            ],
+            "visibleHeightFraction": 0.38,
+            "scaleFactor": 0.8427104722792608,
+            "renderedBounds": [
+              1235,
+              559,
+              1569,
+              973
+            ],
+            "placement": [
+              1187,
+              551
+            ],
+            "slotId": "secondary",
+            "sourceFile": "petunia-petal.png",
+            "canonicalAssetId": "petunia-petal",
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "registeredSourceSha256": "69c772d9edea7c546e5df926417f02245cddf135628d59556be903cb0bf6c8ed",
+            "binding": "contextual florist; optional",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/petunia-petal.png",
+            "sceneAnchorErrorPixels": 0.4897,
+            "renderedVisibleHeightFraction": 0.38333,
+            "registeredGitBlob": "35782e2e7e8fc7753b2da7f4fae202b2c3c8114c"
+          },
+          {
+            "sceneAnchor": [
+              0.47,
+              0.91
+            ],
+            "sourceAnchorPixels": [
+              229,
+              552
+            ],
+            "sourceVisibleBounds": [
+              50,
+              134,
+              381,
+              552
+            ],
+            "visibleHeightFraction": 0.55,
+            "scaleFactor": 1.4210526315789473,
+            "renderedBounds": [
+              645,
+              385,
+              1122,
+              986
+            ],
+            "placement": [
+              577,
+              198
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-germination-celebrating.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-germination-celebrating",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-celebrating.png",
+            "registeredSourceSha256": "aa0d8fa0ec0fc59edf3707f791693e9980360d4b21238f39e2891f670e2f811f",
+            "registeredGitBlob": "367ba176df5c0dfc96552e87be6d7d29eddea311",
+            "registeredOriginalAnchor": [
+              229,
+              552
+            ],
+            "registeredOriginalScale": 0.0020740569,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.1074,
+            "renderedVisibleHeightFraction": 0.55648
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-good-karma-008/abl-history-card-good-karma-008-composition.png",
+        "gitBlob": "391917474c1550a91383bd2496ed9d62d468e807"
+      },
+      "face": {
+        "filename": "abl-card-good-karma-008-face.png",
+        "sha256": "2c66d8b31a0cd9432af1ac348af1eb147e1c3ce6673b56e4a82a2bc0a0539266",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-good-karma-frame.png",
+        "frameSha256": "7bffdd7a09d5299b83619efafe086bd5b45aa55bb9158adf52e762b4cf1c5126",
+        "windowBounds": [
+          132,
+          459,
+          886,
+          888
+        ],
+        "narrativeBounds": [
+          185,
+          931,
+          839,
+          1115
+        ],
+        "effectBounds": [
+          215,
+          1163,
+          809,
+          1263
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 29,
+        "effectSizePx": 35,
+        "titleLines": [
+          "THE QUIET COMPLIMENT"
+        ],
+        "narrativeLines": [
+          "One sincere compliment changes somebody's entire",
+          "afternoon. You leave the conversation feeling better",
+          "about yourself than you expected to feel."
+        ],
+        "effectLines": [
+          "+2 Karma; +2 Happiness"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 9.54,
+            "solidGlyphPixelsSampled": 11301,
+            "medianContrast": 12.59
+          },
+          "effect": {
+            "minimumContrast": 8.87,
+            "solidGlyphPixelsSampled": 3262,
+            "medianContrast": 11.6
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/good-karma/faces/abl-card-good-karma-008-face.png",
+        "gitBlob": "bbc079d5cee79c2292c9bdcbf4f5ef09c2d5464e"
+      }
+    },
+    {
+      "cardId": "bad-trips-009",
+      "eventId": "event-bad-trips-009",
+      "sceneId": "card-bad-trips-009",
+      "templateId": "CMP-09",
+      "title": "The Scenic Wrong Turn",
+      "narrative": "A shortcut suggested by a confident stranger takes you miles in the wrong direction. The scenery is lovely, but your schedule is fucked.",
+      "effectText": "−$250 Bud Bucks; -3 Freedom",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "taking-root",
+        "preferredPose": "disappointed",
+        "partner": null,
+        "vehicle": "beater"
+      },
+      "background": {
+        "filename": "abl-history-card-bad-trips-009-background.png",
+        "sha256": "2bf48a8b20d61a12716b7cb29a7b13bbcad4e98dc52b8352ad5c0bc95376f1a4",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-bad-trips-009/abl-history-card-bad-trips-009-background.png",
+        "gitBlob": "6070342bcd08f8c9081e53d31dace21169d00fa6"
+      },
+      "composition": {
+        "filename": "abl-history-card-bad-trips-009-composition.png",
+        "sha256": "f82b68eaace60555d54b59c915cbbaddd3b8a8dbc5c885ed33e47992e3701f50",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.67,
+              0.85
+            ],
+            "sourceAnchorPixels": [
+              512.0,
+              960.0
+            ],
+            "sourceVisibleBounds": [
+              48,
+              352,
+              975,
+              958
+            ],
+            "visibleHeightFraction": 0.34,
+            "scaleFactor": 0.605940594059406,
+            "renderedBounds": [
+              1003,
+              548,
+              1569,
+              920
+            ],
+            "placement": [
+              976,
+              337
+            ],
+            "slotId": "secondary",
+            "sourceFile": "abl-vehicle-beater-front-three-quarter-right.png",
+            "canonicalAssetId": "abl-vehicle-beater-front-three-quarter-right",
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "registeredSourceSha256": "2840a6d2bad0ffc43ab8fd95558b4f25d0627f6dc41a890e012e241b3c7ca215",
+            "binding": "synthetic selected vehicle; optional",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-beater-front-three-quarter-right.png",
+            "sceneAnchorErrorPixels": 0.4717,
+            "renderedVisibleHeightFraction": 0.34444,
+            "registeredGitBlob": "ae69c96ab139c6880dc549198edb854c6d8dddf4"
+          },
+          {
+            "sceneAnchor": [
+              0.28,
+              0.92
+            ],
+            "sourceAnchorPixels": [
+              240,
+              552
+            ],
+            "sourceVisibleBounds": [
+              72,
+              139,
+              360,
+              552
+            ],
+            "visibleHeightFraction": 0.49,
+            "scaleFactor": 1.2813559322033898,
+            "renderedBounds": [
+              321,
+              461,
+              693,
+              996
+            ],
+            "placement": [
+              230,
+              286
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-taking-root-disappointed.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-taking-root-disappointed",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-disappointed.png",
+            "registeredSourceSha256": "6231c6bda0b0d37bfbcd6f48f2cdaee14bff7c4d92cce04c536332f699b54e25",
+            "registeredGitBlob": "d42aa0e46549e6303ab0f387fd9079637e9d3ac8",
+            "registeredOriginalAnchor": [
+              240,
+              552
+            ],
+            "registeredOriginalScale": 0.0020490143,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.3926,
+            "renderedVisibleHeightFraction": 0.49537
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-bad-trips-009/abl-history-card-bad-trips-009-composition.png",
+        "gitBlob": "273f43ff49ea5b4ce8ffb7fced4ab25e5451f4f0"
+      },
+      "face": {
+        "filename": "abl-card-bad-trips-009-face.png",
+        "sha256": "09b5d4833378501f36b005dd564aaa88e69c80ede8129e148ccce3dd12a4619e",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-bad-trips-frame.png",
+        "frameSha256": "366a4bcfcf1f0f614c863bd640166b36059e80d4bc0c88bc7b5a245c5f600d26",
+        "windowBounds": [
+          144,
+          457,
+          881,
+          887
+        ],
+        "narrativeBounds": [
+          240,
+          930,
+          784,
+          1111
+        ],
+        "effectBounds": [
+          230,
+          1163,
+          794,
+          1263
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 27,
+        "effectSizePx": 35,
+        "titleLines": [
+          "THE SCENIC WRONG TURN"
+        ],
+        "narrativeLines": [
+          "A shortcut suggested by a confident stranger",
+          "takes you miles in the wrong direction. The",
+          "scenery is lovely, but your schedule is fucked."
+        ],
+        "effectLines": [
+          "−$250 Bud Bucks; -3 Freedom"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 9.21,
+            "solidGlyphPixelsSampled": 10920,
+            "medianContrast": 12.54
+          },
+          "effect": {
+            "minimumContrast": 8.43,
+            "solidGlyphPixelsSampled": 4250,
+            "medianContrast": 10.73
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/bad-trips/faces/abl-card-bad-trips-009-face.png",
+        "gitBlob": "cbb0f9626efff39b5ddc6f42a6cf6d7e3d482c49"
+      }
+    },
+    {
+      "cardId": "green-opportunities-033",
+      "eventId": "event-green-opportunities-033",
+      "sceneId": "card-green-opportunities-033",
+      "templateId": "CMP-07",
+      "title": "Play a Gig",
+      "narrative": "A neighbourhood venue books you for a short performance. The crowd is receptive, the equipment behaves and somebody actually remembers to pay you.",
+      "effectText": "+$750 Bud Bucks; +3 Happiness",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "vegetative-growth",
+        "preferredPose": "celebrating",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-green-opportunities-033-background.png",
+        "sha256": "bd305aa6a0c225eb9bf1899cf8411e83bc06265948e8a794b5a07394c19b443c",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-green-opportunities-033/abl-history-card-green-opportunities-033-background.png",
+        "gitBlob": "cb17a5f491ded4a2151df69dfeb4163e0dd8bfaa"
+      },
+      "composition": {
+        "filename": "abl-history-card-green-opportunities-033-composition.png",
+        "sha256": "868109bdf33d6dea91c864e777eae97753e3f02a0f7ff2a224e91b50114f648f",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.68,
+              0.625
+            ],
+            "sourceAnchorPixels": [
+              256.0,
+              500.0
+            ],
+            "sourceVisibleBounds": [
+              63,
+              13,
+              448,
+              497
+            ],
+            "visibleHeightFraction": 0.44,
+            "scaleFactor": 0.9818181818181818,
+            "renderedBounds": [
+              1114,
+              195,
+              1497,
+              675
+            ],
+            "placement": [
+              1054,
+              184
+            ],
+            "slotId": "secondary",
+            "sourceFile": "rusty-strings.png",
+            "canonicalAssetId": "rusty-strings",
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "registeredSourceSha256": "44884a8ad9cbf2feb76ecf8dc0ae632b2eaacb010a1f0f736c10d59cbad68753",
+            "binding": "contextual musician; optional",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/rusty-strings.png",
+            "sceneAnchorErrorPixels": 0.2334,
+            "renderedVisibleHeightFraction": 0.44444,
+            "registeredGitBlob": "21d5363d5a695eefec2ce3e04eb50c92be1e128a"
+          },
+          {
+            "sceneAnchor": [
+              0.42,
+              0.625
+            ],
+            "sourceAnchorPixels": [
+              230,
+              552
+            ],
+            "sourceVisibleBounds": [
+              42,
+              135,
+              389,
+              552
+            ],
+            "visibleHeightFraction": 0.46,
+            "scaleFactor": 1.1913669064748202,
+            "renderedBounds": [
+              579,
+              175,
+              999,
+              678
+            ],
+            "placement": [
+              532,
+              18
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-vegetative-growth-celebrating",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-vegetative-growth-celebrating.png",
+            "registeredSourceSha256": "eed9d87e0c49d94d1f72aa7cb51f65e1a7a9bdbcd8e8cb0a102a3ef83c29cd7b",
+            "registeredGitBlob": "8afc5a3ce15e0c96c94a9113acc011beddee3f9b",
+            "registeredOriginalAnchor": [
+              230,
+              552
+            ],
+            "registeredOriginalScale": 0.0022596486,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.4667,
+            "renderedVisibleHeightFraction": 0.46574
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-green-opportunities-033/abl-history-card-green-opportunities-033-composition.png",
+        "gitBlob": "365375518657dad4a9595a5465f0795033c9c14c"
+      },
+      "face": {
+        "filename": "abl-card-green-opportunities-033-face.png",
+        "sha256": "43c442fcc02faae537ff288762f172d86057f8f27c9919e85a09fd3885ffb7ae",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-green-opportunities-frame.png",
+        "frameSha256": "8537985081812c49bfaa5869c205fbdc789fc53b6868b04c45cf0c97ac670d52",
+        "windowBounds": [
+          140,
+          463,
+          883,
+          890
+        ],
+        "narrativeBounds": [
+          190,
+          931,
+          834,
+          1116
+        ],
+        "effectBounds": [
+          220,
+          1168,
+          804,
+          1264
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 27,
+        "effectSizePx": 35,
+        "titleLines": [
+          "PLAY A GIG"
+        ],
+        "narrativeLines": [
+          "A neighbourhood venue books you for a short",
+          "performance. The crowd is receptive, the equipment",
+          "behaves and somebody actually remembers to pay you."
+        ],
+        "effectLines": [
+          "+$750 Bud Bucks; +3 Happiness"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 10.46,
+            "solidGlyphPixelsSampled": 7693,
+            "medianContrast": 12.61
+          },
+          "effect": {
+            "minimumContrast": 8.78,
+            "solidGlyphPixelsSampled": 4633,
+            "medianContrast": 11.39
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/green-opportunities/faces/abl-card-green-opportunities-033-face.png",
+        "gitBlob": "194e7152ecf33b46e68dbe8fb837ddc068dc97ab"
+      }
+    },
+    {
+      "cardId": "life-happens-015",
+      "eventId": "event-life-happens-015",
+      "sceneId": "card-life-happens-015",
+      "templateId": "CMP-03",
+      "title": "The Wedding Day",
+      "narrative": "A celebration of your committed relationship brings friends and family together. The details are less important than the two critters at its centre.",
+      "effectText": "−$10,000 Bud Bucks; +6 Happiness; +2 Karma",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "taking-root",
+        "preferredPose": "affectionate",
+        "partner": "ruby-raccoon",
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-life-happens-015-background.png",
+        "sha256": "09a892f199302dd73f8c3d7a7202b086c393cf6b5223db6d90a12d7a4b05b22a",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-life-happens-015/abl-history-card-life-happens-015-background.png",
+        "gitBlob": "771aaf523720e2c320f707bc30becb7986428064"
+      },
+      "composition": {
+        "filename": "abl-history-card-life-happens-015-composition.png",
+        "sha256": "64eddaeea16066b45f7e0146e2f57a43e08015885b390492011b80e2ec94747a",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.635,
+              0.895
+            ],
+            "sourceAnchorPixels": [
+              255.5,
+              500.0
+            ],
+            "sourceVisibleBounds": [
+              145,
+              20,
+              366,
+              499
+            ],
+            "visibleHeightFraction": 0.5,
+            "scaleFactor": 1.1273486430062631,
+            "renderedBounds": [
+              1092,
+              423,
+              1346,
+              968
+            ],
+            "placement": [
+              931,
+              403
+            ],
+            "slotId": "secondary",
+            "sourceFile": "ruby-raccoon.png",
+            "canonicalAssetId": "ruby-raccoon",
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "registeredSourceSha256": "bbe4a5a5086bf3490af9504eddddd082c6615854dffa903baef402e6ebe0c334",
+            "binding": "synthetic confirmed wedding partner",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/family-characters/ruby-raccoon.png",
+            "sceneAnchorErrorPixels": 0.291,
+            "renderedVisibleHeightFraction": 0.50463,
+            "registeredGitBlob": "7a971f1db38b5e850a20d7197716a9223a95d5a1"
+          },
+          {
+            "sceneAnchor": [
+              0.415,
+              0.895
+            ],
+            "sourceAnchorPixels": [
+              220,
+              552
+            ],
+            "sourceVisibleBounds": [
+              29,
+              128,
+              403,
+              552
+            ],
+            "visibleHeightFraction": 0.52,
+            "scaleFactor": 1.3245283018867926,
+            "renderedBounds": [
+              541,
+              401,
+              1043,
+              969
+            ],
+            "placement": [
+              506,
+              235
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-taking-root-affectionate.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-taking-root-affectionate",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-taking-root-affectionate.png",
+            "registeredSourceSha256": "4b05710819fae02062dffee17b2ae6f8a4ab478a8768801440c11f5f88530c6f",
+            "registeredGitBlob": "74387660c268e9c9e146c658d3f7c0a83c5b4ecc",
+            "registeredOriginalAnchor": [
+              220,
+              552
+            ],
+            "registeredOriginalScale": 0.0018594029,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.6322,
+            "renderedVisibleHeightFraction": 0.52593
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-life-happens-015/abl-history-card-life-happens-015-composition.png",
+        "gitBlob": "3860a54b431f9b64a4cb47a69cae0bd963a3c605"
+      },
+      "face": {
+        "filename": "abl-card-life-happens-015-face.png",
+        "sha256": "036b8e2e5d2427f00a32d933973659b0be990f89bd382fba3efcead742d28dd7",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-life-happens-frame.png",
+        "frameSha256": "54e27ba31dffcde666c80c185cdbf87dee32f9aea6d4c59636cd4a3b4e88eabb",
+        "windowBounds": [
+          140,
+          459,
+          882,
+          886
+        ],
+        "narrativeBounds": [
+          215,
+          931,
+          809,
+          1116
+        ],
+        "effectBounds": [
+          226,
+          1163,
+          798,
+          1262
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 27,
+        "effectSizePx": 31,
+        "titleLines": [
+          "THE WEDDING DAY"
+        ],
+        "narrativeLines": [
+          "A celebration of your committed relationship",
+          "brings friends and family together. The details are",
+          "less important than the two critters at its centre."
+        ],
+        "effectLines": [
+          "−$10,000 Bud Bucks; +6 Happiness;",
+          "+2 Karma"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 10.75,
+            "solidGlyphPixelsSampled": 9600,
+            "medianContrast": 12.65
+          },
+          "effect": {
+            "minimumContrast": 8.62,
+            "solidGlyphPixelsSampled": 4651,
+            "medianContrast": 11.29
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/life-happens/faces/abl-card-life-happens-015-face.png",
+        "gitBlob": "3043aac1054ff6b072cd7e4760ad65825524d095"
+      }
+    },
+    {
+      "cardId": "munchies-019",
+      "eventId": "event-munchies-019",
+      "sceneId": "card-munchies-019",
+      "templateId": "CMP-11",
+      "title": "The Midnight Snack Incident",
+      "narrative": "A harmless late-night craving becomes a sprawling expedition through the cupboards. By the end, your kitchen resembles the aftermath of a food festival.",
+      "effectText": "−$100 Bud Bucks; +2 Happiness; -1 Health",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "germination",
+        "preferredPose": "surprised",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-munchies-019-background.png",
+        "sha256": "a15f9d64e2662e5dfeac7c403b2a8dcd211dfbc58dc88d771b213b1a2d74953d",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-munchies-019/abl-history-card-munchies-019-background.png",
+        "gitBlob": "3a4638a7f491035c8939e234ffb8df6d9b8f028f"
+      },
+      "composition": {
+        "filename": "abl-history-card-munchies-019-composition.png",
+        "sha256": "5d3365e5a5cea9cbb1003b7963afa6ebab694d8d4214ac2873752d2067b3cfa0",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.36,
+              0.95
+            ],
+            "sourceAnchorPixels": [
+              232,
+              552
+            ],
+            "sourceVisibleBounds": [
+              56,
+              133,
+              376,
+              552
+            ],
+            "visibleHeightFraction": 0.53,
+            "scaleFactor": 1.3661097852028639,
+            "renderedBounds": [
+              449,
+              450,
+              889,
+              1029
+            ],
+            "placement": [
+              374,
+              272
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-germination-surprised.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-germination-surprised",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-germination-surprised.png",
+            "registeredSourceSha256": "e0118b2673ba318ad7d38a425b55cc22779d69abfc90b334af3ffad4f405f4c5",
+            "registeredGitBlob": "8bbc7f632bf23a4df5c1e83e9e62bff70524b183",
+            "registeredOriginalAnchor": [
+              232,
+              552
+            ],
+            "registeredOriginalScale": 0.0018723304,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.4057,
+            "renderedVisibleHeightFraction": 0.53611
+          }
+        ],
+        "foregrounds": [
+          {
+            "file": "abl-history-card-munchies-019-foreground-table.png",
+            "sha256": "c59cd6e59870d96168b45903a873a0d778fff8ee3887e2b08df49921ca35e3b7",
+            "layerId": "table",
+            "method": "Scene-aligned extraction of front table, static mask; placed over character lower-body overlap.",
+            "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-munchies-019/abl-history-card-munchies-019-foreground-table.png",
+            "playerOcclusionPixels": 22620
+          }
+        ],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-munchies-019/abl-history-card-munchies-019-composition.png",
+        "gitBlob": "a8ff2ea9b16997f3f5acfb1ae5caea80077e825d"
+      },
+      "face": {
+        "filename": "abl-card-munchies-019-face.png",
+        "sha256": "ab12dfb47d295a8b50f7b31aa12810f10a8bc5cb4130d96184d888d4573af5b1",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-munchies-frame.png",
+        "frameSha256": "3f60ccc90ff84afbe4196b0595e5d9d2936a7e014b86f6bfb7387fff7734bb01",
+        "windowBounds": [
+          145,
+          466,
+          885,
+          899
+        ],
+        "narrativeBounds": [
+          198,
+          941,
+          826,
+          1120
+        ],
+        "effectBounds": [
+          227,
+          1174,
+          797,
+          1270
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 28,
+        "effectSizePx": 30,
+        "titleLines": [
+          "THE MIDNIGHT SNACK INCIDENT"
+        ],
+        "narrativeLines": [
+          "A harmless late-night craving becomes a sprawling",
+          "expedition through the cupboards. By the end, your",
+          "kitchen resembles the aftermath of a food festival."
+        ],
+        "effectLines": [
+          "−$100 Bud Bucks; +2 Happiness;",
+          "-1 Health"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 10.11,
+            "solidGlyphPixelsSampled": 14002,
+            "medianContrast": 12.52
+          },
+          "effect": {
+            "minimumContrast": 9.01,
+            "solidGlyphPixelsSampled": 3897,
+            "medianContrast": 11.54
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/munchies/faces/abl-card-munchies-019-face.png",
+        "gitBlob": "70b7e5a52f614cdf016e82435386a8cbd2762f89"
+      }
+    },
+    {
+      "cardId": "midlife-crisis-011",
+      "eventId": "event-midlife-crisis-011",
+      "sceneId": "card-midlife-crisis-011",
+      "templateId": "CMP-01",
+      "title": "The Garage Band Revival",
+      "narrative": "A few old friends decide to make noise together again. The rehearsal is gloriously imperfect, and the old excitement returns without asking permission.",
+      "effectText": "−$500 Bud Bucks; +4 Happiness; +2 Freedom",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "flowering",
+        "preferredPose": "surprised",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-midlife-crisis-011-background.png",
+        "sha256": "452318812b8e7554754fd492ed0a5486e6531d7fe525071b085f6ba330612bdc",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-midlife-crisis-011/abl-history-card-midlife-crisis-011-background.png",
+        "gitBlob": "01994c96c108f7e018c7e83db835f198d1f6a4b0"
+      },
+      "composition": {
+        "filename": "abl-history-card-midlife-crisis-011-composition.png",
+        "sha256": "0797045aefe35a43e39eeefcd89fa296700dd3c6081581112b09b2e99c25fdb6",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.78,
+              0.88
+            ],
+            "sourceAnchorPixels": [
+              256.0,
+              500.0
+            ],
+            "sourceVisibleBounds": [
+              63,
+              13,
+              448,
+              497
+            ],
+            "visibleHeightFraction": 0.49,
+            "scaleFactor": 1.0933884297520662,
+            "renderedBounds": [
+              1284,
+              417,
+              1711,
+              951
+            ],
+            "placement": [
+              1218,
+              404
+            ],
+            "slotId": "secondary",
+            "sourceFile": "rusty-strings.png",
+            "canonicalAssetId": "rusty-strings",
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "registeredSourceSha256": "44884a8ad9cbf2feb76ecf8dc0ae632b2eaacb010a1f0f736c10d59cbad68753",
+            "binding": "optional fellow musician in prototype",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/supporting-characters/rusty-strings.png",
+            "sceneAnchorErrorPixels": 0.621,
+            "renderedVisibleHeightFraction": 0.49444,
+            "registeredGitBlob": "21d5363d5a695eefec2ce3e04eb50c92be1e128a"
+          },
+          {
+            "sceneAnchor": [
+              0.48,
+              0.93
+            ],
+            "sourceAnchorPixels": [
+              232,
+              551
+            ],
+            "sourceVisibleBounds": [
+              46,
+              131,
+              386,
+              552
+            ],
+            "visibleHeightFraction": 0.56,
+            "scaleFactor": 1.436579572446556,
+            "renderedBounds": [
+              651,
+              398,
+              1146,
+              1008
+            ],
+            "placement": [
+              588,
+              213
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-flowering-surprised.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-flowering-surprised",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-flowering-surprised.png",
+            "registeredSourceSha256": "91b8193932deb6bc3445b540fbe024bdd182f438e2d6953318b853b069938c6d",
+            "registeredGitBlob": "8a633cd586cca5cb654db4d1d516892a43e2473d",
+            "registeredOriginalAnchor": [
+              232,
+              551
+            ],
+            "registeredOriginalScale": 0.0022321945,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.3106,
+            "renderedVisibleHeightFraction": 0.56481
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-midlife-crisis-011/abl-history-card-midlife-crisis-011-composition.png",
+        "gitBlob": "b43157ddd09ada0ebbd5be69c070203d8f20411c"
+      },
+      "face": {
+        "filename": "abl-card-midlife-crisis-011-face.png",
+        "sha256": "f773e9de7e19ae5e8fb12579498bf341976c791f505f0cd70b40910af9f25625",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-midlife-crisis-frame.png",
+        "frameSha256": "fc64ccf846c9675278bf0d4e8c73a3cc92a4bca5b910b230902e47b57e865565",
+        "windowBounds": [
+          156,
+          469,
+          887,
+          898
+        ],
+        "narrativeBounds": [
+          215,
+          941,
+          809,
+          1120
+        ],
+        "effectBounds": [
+          237,
+          1175,
+          787,
+          1270
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 26,
+        "effectSizePx": 29,
+        "titleLines": [
+          "THE GARAGE BAND REVIVAL"
+        ],
+        "narrativeLines": [
+          "A few old friends decide to make noise together",
+          "again. The rehearsal is gloriously imperfect, and the",
+          "old excitement returns without asking permission."
+        ],
+        "effectLines": [
+          "−$500 Bud Bucks; +4 Happiness;",
+          "+2 Freedom"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 10.2,
+            "solidGlyphPixelsSampled": 11974,
+            "medianContrast": 12.52
+          },
+          "effect": {
+            "minimumContrast": 8.46,
+            "solidGlyphPixelsSampled": 3934,
+            "medianContrast": 10.73
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/midlife-crisis/faces/abl-card-midlife-crisis-011-face.png",
+        "gitBlob": "37c0ad0cc704766af7cddc18959e675b87444660"
+      }
+    },
+    {
+      "cardId": "cosmic-encounters-028",
+      "eventId": "event-cosmic-encounters-028",
+      "sceneId": "card-cosmic-encounters-028",
+      "templateId": "CMP-16",
+      "title": "The Cosmic Customer Service Desk",
+      "narrative": "You imagine filing a complaint with the universe about several recent inconveniences. The imaginary clerk seems sympathetic, but offers no realistic refund.",
+      "effectText": "+3 Happiness",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "ripening",
+        "preferredPose": "contemplating",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-cosmic-encounters-028-background.png",
+        "sha256": "ab2bb1b7853b4fc42709c3701875a0bda68ca6f639494879ec68e36de219e55f",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-cosmic-encounters-028/abl-history-card-cosmic-encounters-028-background.png",
+        "gitBlob": "32af3825da9cdbbcb51c0d09d010d029b9d339d4"
+      },
+      "composition": {
+        "filename": "abl-history-card-cosmic-encounters-028-composition.png",
+        "sha256": "c158a5c3d2a85394d205d4f4ea41cf42053c52fc90e70a1658310f2b02e40061",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.36,
+              0.96
+            ],
+            "sourceAnchorPixels": [
+              243,
+              551
+            ],
+            "sourceVisibleBounds": [
+              79,
+              129,
+              353,
+              551
+            ],
+            "visibleHeightFraction": 0.52,
+            "scaleFactor": 1.3308056872037914,
+            "renderedBounds": [
+              469,
+              472,
+              841,
+              1040
+            ],
+            "placement": [
+              368,
+              303
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-ripening-contemplating.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-ripening-contemplating",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-ripening-contemplating.png",
+            "registeredSourceSha256": "e4ea4657aa00cc497a4567da40ab724861602de9a7ae1395976c9733e9c07b28",
+            "registeredGitBlob": "f4509b06ed2ff3bb1e245eddfb747d841d6d4d00",
+            "registeredOriginalAnchor": [
+              243,
+              551
+            ],
+            "registeredOriginalScale": 0.0019137754,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.254,
+            "renderedVisibleHeightFraction": 0.52593
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-cosmic-encounters-028/abl-history-card-cosmic-encounters-028-composition.png",
+        "gitBlob": "cca3653f9846b1dc21a8462ac859372c1f4ed5df"
+      },
+      "face": {
+        "filename": "abl-card-cosmic-encounters-028-face.png",
+        "sha256": "a6968a133032f010b60e12ee7f995707caef3b9f9964b2c5b7852133a3b60611",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-cosmic-encounters-frame.png",
+        "frameSha256": "a98c32ccce067c7b72a47d12ce51314d483c9a4b0f7cd607a3425de1a4b7cb56",
+        "windowBounds": [
+          145,
+          466,
+          877,
+          899
+        ],
+        "narrativeBounds": [
+          191,
+          941,
+          833,
+          1120
+        ],
+        "effectBounds": [
+          223,
+          1174,
+          801,
+          1270
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 27,
+        "effectSizePx": 35,
+        "titleLines": [
+          "THE COSMIC CUSTOMER SERVICE DESK"
+        ],
+        "narrativeLines": [
+          "You imagine filing a complaint with the universe about",
+          "several recent inconveniences. The imaginary clerk",
+          "seems sympathetic, but offers no realistic refund."
+        ],
+        "effectLines": [
+          "+3 Happiness"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 9.27,
+            "solidGlyphPixelsSampled": 14801,
+            "medianContrast": 12.54
+          },
+          "effect": {
+            "minimumContrast": 8.44,
+            "solidGlyphPixelsSampled": 1945,
+            "medianContrast": 11.31
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/cosmic-encounters/faces/abl-card-cosmic-encounters-028-face.png",
+        "gitBlob": "4397702ee0a865f4970aaceb5a47c3b88d5a1f84"
+      }
+    },
+    {
+      "cardId": "golden-years-064",
+      "eventId": "event-golden-years-064",
+      "sceneId": "card-golden-years-064",
+      "templateId": "CMP-12",
+      "title": "The Story of Your Life",
+      "narrative": "You revisit the remarkable collection of ordinary and extraordinary moments that brought you here. Whatever happens next, these experiences belong to you and no one else.",
+      "effectText": "+6 Happiness; +3 Karma; +3 Freedom",
+      "contentStatus": "owner-approved-artwork-content-baseline",
+      "effectStatus": "owner-approved-artwork-baseline-unbalanced",
+      "sampleContext": {
+        "fictional": true,
+        "player": "racket-raccoon",
+        "stage": "harvest",
+        "preferredPose": "celebrating",
+        "partner": null,
+        "vehicle": null
+      },
+      "background": {
+        "filename": "abl-history-card-golden-years-064-background.png",
+        "sha256": "e94f7751286efd4e9f535a221dedeca7b7dc934e38b13ba9a793a4c37bfe4299",
+        "size": [
+          1920,
+          1080
+        ],
+        "source": "Independent environment; enlarged from 2×2 illustrated master. No fixed protagonist.",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-golden-years-064/abl-history-card-golden-years-064-background.png",
+        "gitBlob": "3beb3c2eb0ac7abe3992aa24947de6641b55193a"
+      },
+      "composition": {
+        "filename": "abl-history-card-golden-years-064-composition.png",
+        "sha256": "b5fedc9fd2fe154cef95900d97fd27e98c45bade7347267f6306f0f59c8d8781",
+        "size": [
+          1920,
+          1080
+        ],
+        "layers": [
+          {
+            "sceneAnchor": [
+              0.45,
+              0.94
+            ],
+            "sourceAnchorPixels": [
+              236,
+              552
+            ],
+            "sourceVisibleBounds": [
+              41,
+              135,
+              391,
+              552
+            ],
+            "visibleHeightFraction": 0.5,
+            "scaleFactor": 1.2949640287769784,
+            "renderedBounds": [
+              609,
+              472,
+              1068,
+              1018
+            ],
+            "placement": [
+              559,
+              300
+            ],
+            "slotId": "player",
+            "sourceFile": "abl-character-racket-raccoon-harvest-celebrating.png",
+            "canonicalAssetId": "abl-character-racket-raccoon-harvest-celebrating",
+            "canonicalPath": "bong-goggles/web/assets/games/a-buds-life/characters/racket-raccoon/poses/abl-character-racket-raccoon-harvest-celebrating.png",
+            "registeredSourceSha256": "4d33bc58ca0571d199fbaf38a2b008639f6b3c8cbcea0ea384366d1ef60c7e9d",
+            "registeredGitBlob": "bbfe7d7b24cf819c830e0175b1e71f08d3abb294",
+            "registeredOriginalAnchor": [
+              236,
+              552
+            ],
+            "registeredOriginalScale": 0.0019376059,
+            "sourceDisposition": "Original canonical registered PNG, SHA-256 matched",
+            "sceneAnchorErrorPixels": 0.4737,
+            "renderedVisibleHeightFraction": 0.50556
+          }
+        ],
+        "foregrounds": [],
+        "qualification": "Exact source static artwork, registered anchors and scene bounds; runtime binding downstream",
+        "path": "bong-goggles/web/assets/games/a-buds-life/history/scenes/card-golden-years-064/abl-history-card-golden-years-064-composition.png",
+        "gitBlob": "cfb29fbec36278bd25b735a51a4db58ecb00801f"
+      },
+      "face": {
+        "filename": "abl-card-golden-years-064-face.png",
+        "sha256": "49f9e8c38aac0f312ed414ba9c70b234faafff229ccbfe1bcd77ef3d9893b863",
+        "size": [
+          1024,
+          1536
+        ],
+        "frame": "abl-card-golden-years-frame.png",
+        "frameSha256": "48063d44c2f36464793276c98c2ea91f48f3027df90fc36025dd266db28ddbdb",
+        "windowBounds": [
+          126,
+          469,
+          875,
+          899
+        ],
+        "narrativeBounds": [
+          214,
+          941,
+          810,
+          1120
+        ],
+        "effectBounds": [
+          220,
+          1175,
+          804,
+          1270
+        ],
+        "headlineSizePx": 46,
+        "bodySizePx": 24,
+        "effectSizePx": 32,
+        "titleLines": [
+          "THE STORY OF YOUR LIFE"
+        ],
+        "narrativeLines": [
+          "You revisit the remarkable collection of ordinary and",
+          "extraordinary moments that brought you here. Whatever",
+          "happens next, these experiences belong to you and no",
+          "one else."
+        ],
+        "effectLines": [
+          "+6 Happiness; +3 Karma; +3 Freedom"
+        ],
+        "typeFit": "pass; actual glyph bounds and exact source copy verified",
+        "contrastMetrics": {
+          "narrative": {
+            "minimumContrast": 10.62,
+            "solidGlyphPixelsSampled": 9963,
+            "medianContrast": 12.57
+          },
+          "effect": {
+            "minimumContrast": 9.01,
+            "solidGlyphPixelsSampled": 3684,
+            "medianContrast": 11.47
+          }
+        },
+        "textContrastMethod": "Solid glyph pixels against localized paper-halo backing; no WCAG/browser certification",
+        "typefaces": {
+          "headline": "Bangers-Regular",
+          "narrative": "ComicNeue-Bold",
+          "effect": "AtkinsonHyperlegible-Bold",
+          "cardNumber": "IBMPlexMono-Regular"
+        },
+        "approvedFontFallbacks": {
+          "headline": [],
+          "narrative": [],
+          "effect": []
+        },
+        "path": "bong-goggles/web/assets/games/a-buds-life/cards/golden-years/faces/abl-card-golden-years-064-face.png",
+        "gitBlob": "941b986c50184382acc898fa0b4cc00287b214b5"
+      }
+    }
+  ],
+  "qualificationRef": "qualification/abl-gfx09/final/qualification.json"
+}

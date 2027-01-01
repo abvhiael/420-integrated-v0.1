@@ -216,7 +216,9 @@ class SubscriptionBilling:
         self.reconcile(profile,session)
         state,_=self._load(profile)
         pending=state["pending"]
-        if pending is None or pending["cancelled"]:
+        if pending is None:
+            return self.view(state)
+        if pending["cancelled"]:
             raise PremiumDenied("no payable subscription quote")
         now=int(self.clock())
         deadline=pending["start"]+INVOICE_SECONDS

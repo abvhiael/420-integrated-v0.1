@@ -450,6 +450,11 @@ $("check-deletion").addEventListener("click",()=>guarded(async()=>{
   setOutput("settings-output",safeText(data.state||"Deletion status unavailable."));
 },"settings-output"));
 
+function subscriptionNative(value){
+  if(typeof value!=="string"||!/^(0|[1-9][0-9]{0,77})$/.test(value))return "Unavailable";
+  const units=BigInt(value),scale=10n**18n,part=(units%scale).toString().padStart(18,"0").replace(/0+$/,"");
+  return (units/scale).toString()+(part?"."+part:"")+" $420";
+}
 async function refreshPremium(){
   const data=await api.premium();clientState.applyAuthorityGeneration(generationOf(data));clientState.premium=data.features||[];
   const root=$("premium-list");root.replaceChildren();
@@ -461,12 +466,7 @@ async function refreshPremium(){
     const card=document.createElement("article"),name=document.createElement("h3"),price=document.createElement("p"),features=document.createElement("p");
     name.textContent="PuffBuddies "+({FREE:"Free",PLUS:"Plus",PREMIUM:"Premium"})[offer.tier];
     const usd=(offer.usdCents/100).toFixed(2);
-    let native="Unavailable";
-    if(typeof offer.nativeUnits==="string"&&/^(0|[1-9][0-9]{0,77})$/.test(offer.nativeUnits)){
-      const units=BigInt(offer.nativeUnits),scale=10n**18n;
-      const fraction=(units%scale).toString().padStart(18,"0").replace(/0+$/,"");
-      native=(units/scale).toString()+(fraction?"."+fraction:"")+" $420";
-    }
+    const native=subscriptionNative(offer.nativeUnits);
     price.textContent="$"+usd+" USD / "+native+(offer.tier==="FREE"?"":" per month (estimate)");
     features.textContent=(offer.features||[]).map(safeText).join(" · ")||"All core features and safety controls";
     card.append(name,price,features);
@@ -494,7 +494,7 @@ async function refreshPremium(){
     }
     const pending=subscription.pending;
     if(pending){
-      const message=document.createElement("p");message.textContent="Pending "+safeText(pending.tier)+". Refresh to recover a submitted payment.";
+      const message=document.createElement("p");message.textContent="Pending "+safeText(pending.tier)+": $"+(pending.usdCents/100).toFixed(2)+" USD / "+subscriptionNative(pending.nativeUnits)+" (locked until "+new Date(pending.expiresAt*1000).toLocaleTimeString()+"). Refresh to recover a submitted payment.";
       if(pending.cancelled)message.textContent+=" No new checkout will be opened; existing payments are still reconciled.";
       actions.append(message);
       if(!pending.cancelled&&data.checkoutAvailable===true){
@@ -509,8 +509,7 @@ async function refreshPremium(){
                !/^[1-9][0-9]*$/.test(p.get("chain")||"")||!/^0x[0-9a-f]{64}$/.test(p.get("id")||""))throw Error("Invalid 420Pay checkout");
             const a=document.createElement("a");a.href=url.href;a.rel="noopener noreferrer";a.target="_blank";
             const q=result.pending;
-            const units=BigInt(q.nativeUnits),scale=10n**18n,part=(units%scale).toString().padStart(18,"0").replace(/0+$/,"");
-            a.textContent="Open 420Pay: $"+(q.usdCents/100).toFixed(2)+" USD / "+(units/scale).toString()+(part?"."+part:"")+" $420";
+            a.textContent="Open 420Pay: $"+(q.usdCents/100).toFixed(2)+" USD / "+subscriptionNative(q.nativeUnits);
             checkout.replaceWith(a);
           }else{await refreshPremium();$("premium-checkout-status").textContent="Invoice is not yet finalized. Recover the same checkout after refreshing.";}
         },"premium-checkout-status"));

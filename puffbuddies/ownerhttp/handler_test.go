@@ -161,3 +161,19 @@ func TestPBActualOwnerStrictRequest(t *testing.T){
  r:=httptest.NewRequest("POST","http://localhost/private/420Wallet",bytes.NewReader(raw));r.Header.Set("Authorization","Bearer "+x.cfg.ReadCredentials["420Wallet"]);r.Header.Set("Content-Type","application/json")
  out:=httptest.NewRecorder();h.ServeHTTP(out,r);if out.Code!=403{t.Fatal("plaintext accepted")}
 }
+
+func TestPBSubscriptionPaymentAccount(t *testing.T){
+ x:=setup(t);token:=x.grant(t)
+ session,e:=x.cfg.Wallet.Introspect(context.Background(),token)
+ if e!=nil||session==nil{t.Fatal("session unavailable")}
+ req:=map[string]any{"session_ref":session.SessionRef,"subject_ref":session.SubjectRef,"authority_generation":session.Generation}
+ q:=envelope("420Wallet","subscription-payment-account",req)
+ var out struct{Result struct{Payer string `json:"payer_ref"`}}
+ x.post(t,"/private/420Wallet",x.cfg.ReadCredentials["420Wallet"],q,200,&out)
+ if !strings.EqualFold(out.Result.Payer,x.walletKey.Address()){t.Fatal("payer binding mismatch")}
+ x.post(t,"/private/420Wallet",x.cfg.ReadCredentials["420Identity"],q,403,nil)
+ req["subject_ref"]="wrong";x.post(t,"/private/420Wallet",x.cfg.ReadCredentials["420Wallet"],envelope("420Wallet","subscription-payment-account",req),403,nil)
+ req["subject_ref"]=session.SubjectRef
+ x.post(t,"/control/420Wallet/revoke",x.cfg.ControlCredentials["420Wallet"],map[string]string{"token":token},200,nil)
+ x.post(t,"/private/420Wallet",x.cfg.ReadCredentials["420Wallet"],q,403,nil)
+}

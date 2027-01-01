@@ -29,8 +29,12 @@ from puffbuddies.domain.messenger_integration import MessengerAccountBinding
 from puffbuddies.domain.types import ProfileId
 from puffbuddies.runtime import RuntimeConfig, Runtime, main
 from puffbuddies.storage.runtime import RuntimeStore
-from puffbuddies.tests.test_pb_r03_provider_composition import Fixture, Handler, A, B
+from puffbuddies.tests.test_pb_r03_provider_composition import Fixture, Handler, A, B, MERCHANT, addr, abi, pin, CODE_HASH, BLOCK
 
+from puffbuddies.integrations.subscription_oracle import ORACLE_SERVICE_KEY, READ_NUMERIC
+from puffbuddies.integrations.subscription_pay import COMPONENTS, CURRENCY_420, ZERO
+from puffbuddies.domain.subscription_billing import NATIVE_ASSET
+MERCHANT_KEY="test-merchant-executor-only-"*3
 NAMES=("420Wallet","420Identity","420Notifications")
 CREDENTIALS={n:("fixture-read-"+n+"-")*4 for n in NAMES}
 
@@ -52,7 +56,48 @@ class LiveClockFixture(Fixture):
         self.fail_notifications=False
         self.revoked_tokens=set()
         self.recipient=None
+        self.subscriptions=False
+        self.oracle=addr(301)
+        self.pay_pins={k:addr(302+i) for i,k in enumerate(("invoice","merchant","native_quote"))}
+        self.feed="0x"+"77"*32
+        self.merchant_id="0x"+"88"*32
+        self.assets="0x"+"99"*32
+        self.price=1
+        self.invoices={}
+        self.payments={}
+        self.issued=0
+        self.lose_ack=False
     def rpc(self,req):
+        if self.subscriptions and req["method"]=="eth_call":
+            call,block=req["params"]
+            assert block=={"blockHash":BLOCK,"requireCanonical":True}
+            target=call["to"]
+            selector,args=call["data"][2:10],call["data"][10:]
+            result=None
+            if target==self.registry and selector=="da47d856" and args==ORACLE_SERVICE_KEY:
+                result=abi(self.oracle,CODE_HASH,0,7,950,1)
+            elif target==self.oracle and selector==READ_NUMERIC and args==self.feed[2:]:
+                result=abi(self.price,int(time.time())-1,2,10000,0,3)
+            elif target==self.registry and selector=="5c23bdf5":
+                for k in self.pay_pins:
+                    if args==COMPONENTS[k]:result=abi(self.pay_pins[k])
+            elif target==self.pay_pins["merchant"] and args==self.merchant_id[2:]:
+                if selector=="20003022":result=abi(MERCHANT,0,0,1,1,1)
+                elif selector=="10a76eda":result=abi(MERCHANT,1,0)
+            elif target==self.pay_pins["native_quote"] and selector=="e7eceeea":
+                result=abi(self.assets)
+            elif target==self.pay_pins["invoice"]:
+                if selector=="cb802c8b":result="0x"+"".join(self.invoices.get(args,[ZERO]*15))
+                elif selector=="40aa1f40":result=abi(int(args in self.payments))
+            elif target==self.components["payment"]:
+                if selector=="4ae4f1c6":result=abi(sha256(args.encode()).hexdigest() if args in self.payments else 0)
+                elif selector=="e66eefc8":
+                    ref=next(k for k in self.payments if sha256(k.encode()).hexdigest()==args)
+                    status,refund,payer=self.payments[ref]
+                    amount=int(self.invoices[ref][4],16)
+                    result=abi(ref,payer,MERCHANT,NATIVE_ASSET,amount,NATIVE_ASSET,amount,1,1,1,0,refund,status)
+            if result is not None:return {"jsonrpc":"2.0","id":req["id"],"result":result}
+
         out=super().rpc(req)
         if req["method"]=="eth_getBlockByNumber" and req["params"][0]=="finalized" and not self.stale:
             out["result"]["timestamp"]=hex(int(time.time())-1)
@@ -64,6 +109,18 @@ class OwnerRPCHandler(Handler):
         req=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         if self.path=="/":
             return self.reply(f.rpc(req))
+        if self.path=="/private/subscription-merchant":
+            if self.headers.get("Authorization")!="Bearer "+MERCHANT_KEY:return self.reply({},403)
+            d=req["descriptor"];ref=req["commandId"]
+            assert set(req)=={"descriptor","commandId"} and ref==d["invoiceId"]
+            assert d["target"]==f.pay_pins["invoice"] and d["controller"]==MERCHANT and d["value"]=="0"
+            raw=d["calldata"];assert raw[:10]=="0x0219a633" and len(raw)==10+16*64
+            words=[raw[i:i+64] for i in range(10,len(raw),64)]
+            assert words[0]==ref[2:] and words[4]==CURRENCY_420
+            old=f.invoices.setdefault(words[0],words[1:]);assert old==words[1:]
+            f.issued+=1
+            if f.lose_ack:f.lose_ack=False;return self.reply({},503)
+            return self.reply({"accepted":True})
         name=req["service"]
         if name not in CREDENTIALS or self.path!="/private/"+name or self.headers.get("Authorization")!="Bearer "+CREDENTIALS[name]:
             return self.reply({},403)
@@ -72,6 +129,13 @@ class OwnerRPCHandler(Handler):
         op=req["operation"]
         if name=="420Wallet":
             if f.fail_wallet:return self.reply({},503)
+            if op=="subscription-payment-account":
+                token=body["session_ref"].removeprefix("session:")
+                if token not in ("alice-token","bob-token") or token in f.revoked_tokens or body["subject_ref"]!="subject:"+token or body["authority_generation"]!=1:return self.reply({},403)
+                result=body | {"payer_ref":A if token=="alice-token" else B}
+                envelope={k:req[k] for k in ("schema","application","service","revision","chain_id","operation","nonce")}
+                envelope.update(observed_at_epoch=now,result=result)
+                return self.reply(envelope)
             token=body["token"]
             active=token in ("alice-token","bob-token","charlie-token")+getattr(f,"extra_tokens",()) and token not in f.revoked_tokens
             result={"active":active,"token_sha256":sha256(token.encode()).hexdigest(),"session":None}
@@ -197,6 +261,64 @@ class BackendTests(unittest.TestCase):
         self.ok("/profile/visibility",token,"PUT",{"visibility":"DISCOVERABLE"})
         self.assertEqual(self.ok("/lifecycle",token,"POST",{"action":"REACTIVATE"})["state"],"ACTIVE")
         return p,data
+
+    def test_subscription_tls_checkout_recovery(self):
+        f=self.fixture;f.subscriptions=True
+        cfg=f.config(self.origin);cfg["subscription_oracle"]={"feed_id":f.feed,"revision":7,"contract":pin(f.oracle)}
+        Path(self.config_data["provider_config"]).write_text(json.dumps(cfg))
+        self.config_data["subscription_billing"]={"merchant_id":f.merchant_id,"merchant":MERCHANT,"payout":MERCHANT,"pay_origin":self.origin,
+          "pins":{k:pin(v) for k,v in f.pay_pins.items()},"execution_origin":self.origin,"execution_path":"/private/subscription-merchant","refund_seconds":2592000}
+        self.config_path.write_text(json.dumps(self.config_data))
+        self.env.update(PB_SUBSCRIPTION_INVOICE_KEY="a"*64,PB_SUBSCRIPTION_MERCHANT_KEY=MERCHANT_KEY)
+        self.start_process()
+        p,_=self.onboard("alice-token","Alice")
+        q,_=self.onboard("bob-token","Bob")
+        path="/premium/subscription"
+        def action(body):return self.ok(path,"alice-token","POST",body)
+        def premium():return self.ok("/premium/entitlements")
+        data=premium()
+        self.assertTrue(data["checkoutAvailable"])
+        self.assertEqual(data["offers"][1]["nativeUnits"],str(399*10**18))
+        pending=action({"action":"select","tier":"PLUS"})["pending"]
+        f.price=10
+        self.assertEqual(premium()["offers"][1]["nativeUnits"],str(399*10**17))
+        f.lose_ack=True
+        self.assertEqual(self.request(path,"alice-token","POST",{"action":"checkout"})[0],503)
+        self.assertEqual(f.issued,1)
+        ref=next(iter(f.invoices))
+        result=action({"action":"checkout"})
+        self.assertIn(ref,result["checkoutUrl"])
+        self.assertEqual(result["pending"],pending)
+        self.assertEqual(f.issued,1)
+        self.assertIsNone(self.ok("/premium/entitlements","bob-token")["subscription"])
+        f.payments[ref]=(4,0,A)
+        self.assertEqual(premium()["features"],[])
+        f.payments[ref]=(5,0,B)
+        self.assertEqual(self.request("/premium/entitlements")[0],403)
+        f.payments[ref]=(5,0,A)
+        self.assertEqual(action({"action":"checkout"})["activeTier"],"PLUS")
+        self.assertEqual(len(premium()["features"]),3)
+        self.stop_process();self.start_process()
+        self.assertEqual(premium()["activeTier"],"PLUS")
+        self.assertEqual(action({"action":"select","tier":"PREMIUM"})["nextTier"],"PREMIUM")
+        self.assertEqual(action({"action":"cancel"})["activeTier"],"PLUS")
+        self.assertEqual(f.issued,1)
+        self.ok("/safety/action","bob-token","POST",{"profileId":p,"action":"BLOCK"})
+        self.assertEqual(self.ok("/discovery")["items"],[])
+        f.payments[ref]=(7,1,A)
+        self.assertEqual(premium()["features"],[])
+        self.assertEqual(premium()["activeTier"],"FREE")
+        f.decisions[p]="INELIGIBLE"
+        self.assertEqual(self.request(path,"alice-token","POST",{"action":"select","tier":"PREMIUM"})[0],403)
+        self.stop_process()
+        store=RuntimeStore(str(self.state))
+        try:
+            with store.transaction():
+                record=store.get("subscription",p)
+                self.assertIsNone(record.values["active"])
+                self.assertNotIn(ref,str(record.values))
+                self.assertNotIn(A,str(record.values))
+        finally:store.close()
 
     def test_subscription_catalogue_and_unconfigured_checkout(self):
         self.start_process()

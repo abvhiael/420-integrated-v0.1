@@ -104,7 +104,7 @@ class RuntimeConfig:
         if self.subscription_billing is not None:
             if not isinstance(self.subscription_billing,dict) or set(self.subscription_billing)!={"merchant_id","merchant","payout","pay_origin","pins","execution_origin","execution_path","refund_seconds"}:
                 raise ValueError("explicit subscription merchant configuration required")
-            if not isinstance(self.subscription_invoice_key,str) or not re.fullmatch(r"[0-9a-f]{64}",self.subscription_invoice_key) or int(self.subscription_invoice_key,16)==0:
+            if not isinstance(self.subscription_invoice_key,str) or not re.fullmatch(r"[0-9a-f]{64}",self.subscription_invoice_key) or int(self.subscription_invoice_key,16)==0 or self.subscription_invoice_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key,self.notification_event_key]:
                 raise ValueError("independent stable subscription invoice key required")
             if (not isinstance(self.subscription_merchant_key,str) or not re.fullmatch(r"[!-~]{32,4096}",self.subscription_merchant_key)
                     or self.subscription_merchant_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key,self.notification_event_key,self.subscription_invoice_key]):

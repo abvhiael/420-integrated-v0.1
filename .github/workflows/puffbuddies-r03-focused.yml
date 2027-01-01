@@ -1,0 +1,26 @@
+name: PuffBuddies PB-R03 focused provider composition
+on:
+  push:
+    branches: [implementation/pb-r03-provider-composition]
+    paths:
+      - 'puffbuddies/integrations/**'
+      - 'puffbuddies/tests/test_pb_r03_provider_composition.py'
+      - '.github/workflows/puffbuddies-r03-focused.yml'
+permissions:
+  contents: read
+jobs:
+  pb-r03:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            puffbuddies
+            contracts/src/libraries/ServiceIds420.sol
+            scripts/verify-puffbuddies-pb13.py
+          sparse-checkout-cone-mode: false
+      - name: Focused native provider composition and retained authority regression
+        run: |
+          python -m unittest -v puffbuddies.tests.test_pb_r03_provider_composition puffbuddies.tests.test_pb_13_cross_app_integration puffbuddies.tests.test_pb_13_integration puffbuddies.tests.test_pb_r02_protocol_compatibility puffbuddies.tests.test_pb_r02_consumer_regression
+          python scripts/verify-puffbuddies-pb13.py

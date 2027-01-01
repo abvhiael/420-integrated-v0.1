@@ -2294,7 +2294,7 @@
       "milestoneId": "GFX-07",
       "title": "Vehicle master artwork",
       "sequence": 7,
-      "status": "planned-ready",
+      "status": "qualified-pending-merge",
       "predecessor": "GFX-06",
       "additionalDependencies": [
         "GFX-01",
@@ -2305,58 +2305,97 @@
         "GFX-06"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "16 vehicle identities, approved directional views, consistent three-quarter projection, selection views and independently compositable shadows where needed.",
-      "specificAcceptance": "16/16 identities; scale, wheel contact, readable silhouettes and asymmetric markings; directional coverage and later board fit qualification explicitly tracked.",
-      "deliverableRefs": [],
+      "requiredDeliverables": "22 vehicle identities selectable at start, 44 directional sprites, 22 selection images and 22 separate shadows; 88 PNGs.",
+      "specificAcceptance": "22/22 identities, transparent 1024-square artwork, directional coverage, scale, contact proxies and asymmetric markings; monster truck and dragon van deferred.",
+      "deliverableRefs": [
+        "docs/games/a-buds-life/vehicle-registry.json",
+        "docs/games/a-buds-life/artwork-inventory.json",
+        "qualification/abl-gfx07/technical-qualification.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "GFX-01–06 closed; owner revised scope to 22 identities; exact source commit and files registered."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "88 physical artwork candidates produced and reconciled: 22 right, 22 left, 22 selection and 22 shadows."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "All 88 PNGs decoded, dimension/alpha/hash checked; six exact contact sheets visually reviewed. Reviewer art-only exceptions recorded; no lettering repair or runtime fit asserted."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Eight technical evidence files retained in the immutable candidate commit and integration branch."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "All 88 Git blob identities and byte lengths matched; all 88 manifest/report/registry SHA-256 records reconciled; six review files read back."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Vehicle registry, inventory, specs, naming and roadmap reconciled; static dispositions recorded, both owner-deferred designs excluded."
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+            "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53079725325",
+            "qualification/abl-gfx07/artwork-disposition.json",
+            "qualification/abl-gfx07/independent-readback.json"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Scoped production run succeeded, 88 derived PNGs and archived evidence independently reconciled; temporary workflow removed; unrelated automatic runs separately recorded, no global CI pass."
         },
         {
           "gateId": "GATE-08",
@@ -2380,16 +2419,29 @@
           "notes": "No gate completion asserted."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
-      "pullRequest": null,
+      "qualifiedSourceCommit": "025349aaa0277e857a1129c3be657a0a7b7c88e8",
+      "archiveRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx07/independent-readback.json"
+      ],
+      "pullRequest": 1966,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
+      "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
       "openIssues": [],
-      "deferredRequirementRefs": []
+      "deferredRequirementRefs": [
+        "DEF-05",
+        "DEF-06"
+      ],
+      "closureScope": "Static master artwork only, intentional mirrored board-token art and recorded visual exceptions; runtime board fit, ownership implementation and selection UI remain downstream.",
+      "ciDisposition": {
+        "artworkRun": 53079725325,
+        "artworkConclusion": "success",
+        "global": "Unrelated automatic runs/action_required not considered scoped pass; no bypass or all-CI claim."
+      }
     },
     {
       "milestoneId": "GFX-08",

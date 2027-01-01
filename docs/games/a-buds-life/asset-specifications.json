@@ -158,7 +158,7 @@
         "GFX-07"
       ],
       "classification": "runtime-candidate",
-      "notes": "Directional view, wheel or ground contact, scale and ownership overlay compatibility."
+      "notes": "Directional view, wheel or ground contact, scale and ownership overlay compatibility. GFX-07: 22 identities, all available at start; each has left/right and selection 1024-square PNGs. Flat vehicle directory override; static ground proxies and separate dynamic ownership."
     },
     {
       "id": "vehicle-accessory",
@@ -321,7 +321,7 @@
         "GFX-23–32"
       ],
       "classification": "runtime-candidate",
-      "notes": "Match parent sprite or declared scene extent/transform; independently movable."
+      "notes": "Match parent sprite or declared scene extent/transform; independently movable. GFX-07: 22 direction-neutral 1024-square vehicle shadow PNGs in flat vehicles directory."
     },
     {
       "id": "currency-note",

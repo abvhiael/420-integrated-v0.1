@@ -1,0 +1,27 @@
+{
+  "scope": "Static-art reviewer disposition; owner requested milestone finalization, but did not separately approve every visual exception. No runtime approval.",
+  "reviewed": "All 22 rows of both light and dark exact-candidate contact sheets; right, left, selection, shadow.",
+  "exceptions": [
+    {
+      "id": "mirror-markings",
+      "disposition": "Retain intentional horizontally mirrored board-token variants as stylized proxies. Decorative lettering and asymmetric details may reverse; selection illustrations use the original design direction. No independent opposite-side redraw or lettering correction is claimed. Not a blocker for static master collection; re-evaluate actual rendered legibility at GFX-23 if necessary."
+    },
+    {
+      "id": "tractor-tyre",
+      "disposition": "Retain minor flattened source edge as an artwork-only exception; silhouette remains identifiable."
+    },
+    {
+      "id": "selection-resolution",
+      "disposition": "Selection PNGs are centered 1024-square derivatives from the accepted source, not newly painted higher-detail masters. Display at larger size in selection UI downstream."
+    },
+    {
+      "id": "anchors-and-shadows",
+      "disposition": "Normalized static contact proxy at (0.5,0.9375); center for selection. One soft direction-neutral shadow per vehicle; actual board scale and lighting remain GFX-23. No baked player ownership."
+    }
+  ],
+  "deferredDesigns": [
+    "monster-truck",
+    "dragon-van"
+  ],
+  "allVehiclesAvailableAtStart": true
+}

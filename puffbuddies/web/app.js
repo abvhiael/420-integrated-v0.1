@@ -160,6 +160,17 @@ function renderCards(id,items,kind){
       const unmatch=document.createElement("button");unmatch.type="button";unmatch.textContent="Unmatch";
       unmatch.addEventListener("click",()=>safety(item.profileId,"UNMATCH",{},item.consentEpoch));card.append(unmatch);
     }
+    if(kind==="match"||kind==="discovery"){
+      const block=document.createElement("button");block.type="button";block.textContent="Block";
+      block.addEventListener("click",()=>safety(item.profileId,"BLOCK",{}));card.append(block);
+      const report=document.createElement("button");report.type="button";report.textContent="Report";
+      report.addEventListener("click",()=>{
+        const form=$("safety-form");
+        form.elements.namedItem("profileId").value=item.profileId;
+        form.elements.namedItem("action").value="REPORT";
+        form.scrollIntoView({block:"center"});
+      });card.append(report);
+    }
     root.append(card);
   }
   if(!root.children.length){const p=document.createElement("p");p.textContent="No current results.";root.append(p)}

@@ -63,17 +63,19 @@ def main():
         meta, blob = read_file(commit, path + "/" + e["metadata"])
         sums, sumblob = read_file(commit, path + "/SHA256SUMS")
         rows = [line.split(maxsplit=1) for line in sums.decode().splitlines() if line.strip()]
-        require(rows and all(len(row) == 2 and re.fullmatch("[0-9a-f]{64}", row[0]) for row in rows), "invalid checksum manifest")
+        require(len(rows) == e["manifestEntries"] and blob == e["metadataBlob"] and sumblob == e["manifestBlob"] and all(len(row) == 2 and re.fullmatch("[0-9a-f]{64}", row[0]) for row in rows), "invalid checksum manifest")
         hashes = {name.lstrip("*").removeprefix("./"): value for value, name in rows}
         require(hashes.get(e["metadata"]) == hashlib.sha256(meta).hexdigest(), "metadata checksum mismatch: " + path)
         data = json.loads(meta)
-        require(e["sourceSha"] in json.dumps(data), "qualified source binding mismatch")
-        merge = api("compare/" + e["mergeSha"] + "..." + sha)
+        require(data.get(e["metadataSourceKey"]) == e["sourceSha"], "qualified source binding mismatch")
+        merge = api("compare/" + e["mergeSha"] + "..." + sha + "?per_page=1")
         require(merge["status"] in ("ahead", "identical") and merge["behind_by"] == 0, "retained milestone not in release ancestry")
         if e.get("pr"):
             p = api("pulls/" + str(e["pr"]))
             require(p["merged"] and p["merge_commit_sha"] == e["mergeSha"], "early PR merge not verified")
             receipt, receiptblob = read_file(commit, path + "/" + e["closure"])
+            closure_sums, _ = read_file(commit, path + "/closure/SHA256SUMS")
+            require(any(line.split()[0] == hashlib.sha256(receipt).hexdigest() and line.split()[-1].endswith("receipt.json") for line in closure_sums.decode().splitlines() if line.strip()), "early closure checksum mismatch")
             c = json.loads(receipt)
             require(c["status"] in ("CLOSED", "CLOSED_REPOSITORY_LOCAL") and (c.get("merged_sha") or c.get("merge_sha")) == e["mergeSha"], "early closure mismatch")
         else:
@@ -84,6 +86,8 @@ def main():
     deps = r["dependencies"]
     require({d["name"] for d in deps} == set(config["dependencies"]) and len(deps) == 6, "dependency registry mismatch")
     require(all(d["repositoryStatus"] == "RETAINED_LOCAL_QUALIFICATION" and d["liveStatus"] == "NOT_RUN" and d["qualification"] in expected for d in deps), "incorrect dependency disposition")
+    runtime_config = (ROOT / "cmd/reefer-review/runtime_config.go").read_text()
+    require(all(d["serviceId"] in runtime_config for d in deps), "runtime service identity mismatch")
     security = (ROOT / r["security"]["repositoryRegister"]).read_text()
     require("CLOSED — repository/local qualification" in security and "Live and independent security acceptance remains open" in security, "security acceptance missing")
     for name in ("RR-R17-RUNBOOK.md", "RR-R17-LIVE-HANDOFF.md"):

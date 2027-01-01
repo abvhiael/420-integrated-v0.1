@@ -77,7 +77,11 @@
       "archivePath": "qualification/8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
       "metadata": "manifest.json",
       "closure": "closure/receipt.json",
-      "pr": 1937
+      "pr": 1937,
+      "metadataBlob": "11f2d2f41e9cdb1257e13c817965c0590c293dc0",
+      "manifestBlob": "1c9b399b6248135335e4a9d3e34728baa3b4481f",
+      "manifestEntries": 33,
+      "metadataSourceKey": "implementation_sha"
     },
     {
       "milestones": [
@@ -89,7 +93,11 @@
       "archivePath": "qualification/dcc9bcded207327d58459141c15377657dd10a2c",
       "metadata": "manifest.json",
       "closure": "closure/receipt.json",
-      "pr": 1940
+      "pr": 1940,
+      "metadataBlob": "0ddc08f9a316ad2b3a4eb4dd4f1b16849f8cfffd",
+      "manifestBlob": "ef45e16131e8ce583ad1983c83849c399c2c72ee",
+      "manifestEntries": 25,
+      "metadataSourceKey": "implementation_sha"
     },
     {
       "milestones": [
@@ -101,7 +109,11 @@
       "archivePath": "qualification/1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
       "metadata": "manifest.json",
       "closure": "closure/receipt.json",
-      "pr": 1941
+      "pr": 1941,
+      "metadataBlob": "0186d73457bf9541ac008cac55a6627dda146e75",
+      "manifestBlob": "29c671575c441cdaddf7a222efe77cc70581ed6a",
+      "manifestEntries": 25,
+      "metadataSourceKey": "implementation_sha"
     },
     {
       "milestones": [
@@ -112,7 +124,11 @@
       "archiveCommit": "1e34077ac71078abf1d715dbfb70126f56d94902",
       "archivePath": "qualification/156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2/rr-r05",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R05-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R05-CLOSURE.md",
+      "metadataBlob": "203804fcbce1062458eed189b6b26ac0d09e8333",
+      "manifestBlob": "73fd7949e490336ac480cce045a50105098793f1",
+      "manifestEntries": 19,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -123,7 +139,11 @@
       "archiveCommit": "787b05b39d18b11766bc2d91d32aefdd664b190e",
       "archivePath": "qualification/1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb/rr-r06",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R06-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R06-CLOSURE.md",
+      "metadataBlob": "bffa15546c9dd97290b5fecc4999f29a3995f13d",
+      "manifestBlob": "025a397d0e7547cbc53974758ce112654887e45c",
+      "manifestEntries": 40,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -134,7 +154,11 @@
       "archiveCommit": "0cef4bb59508928577ec6de76c1ce99e27eb45bd",
       "archivePath": "qualification/b292a7c5293442c15b21bb0a3978986af3f402b1/rr-r07",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R07-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R07-CLOSURE.md",
+      "metadataBlob": "2090e5d486343f60dacde78a42d2e963b0fcfd8d",
+      "manifestBlob": "81ff29be6489ffa87a1be456d1f3540cdab63042",
+      "manifestEntries": 13,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -145,7 +169,11 @@
       "archiveCommit": "508696a15fc700800ecf54d9acc054e05915d26b",
       "archivePath": "qualification/43cd58512d3ad51c88809f14d10d244cbbfb491d/rr-r08",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R08-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R08-CLOSURE.md",
+      "metadataBlob": "47908c8299c6d5e06dec37ef0f4d026d65b4e2c1",
+      "manifestBlob": "f48aa24658c82e0f6457362a7d4e66a0ffd4a68e",
+      "manifestEntries": 21,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -156,7 +184,11 @@
       "archiveCommit": "da8596ff3949e224f03aeeff6d507a229bf35c7f",
       "archivePath": "qualification/f49f5658d5bc35523704451e58487d8476484deb/rr-r09",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R09-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R09-CLOSURE.md",
+      "metadataBlob": "ecbd962c451ffb43337d57fa9a21927829038398",
+      "manifestBlob": "eed3a585cf8c6cf1b386adce09eee37c81eb5262",
+      "manifestEntries": 33,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -167,7 +199,11 @@
       "archiveCommit": "ee511ecc017459254d3614162a3273e092eca854",
       "archivePath": "qualification/5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc/rr-r10",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R10-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R10-CLOSURE.md",
+      "metadataBlob": "492056ee457e0dc317ae15658c516d614ac55381",
+      "manifestBlob": "b84b161ea98ebd89170c1a27d9b6c307ef857e58",
+      "manifestEntries": 13,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -178,7 +214,11 @@
       "archiveCommit": "d8ad7f2df25b0ecff42c631ffe043db6823dace4",
       "archivePath": "qualification/f55159c891c20f3e94327a570a3849a341b31884/rr-r11",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R11-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R11-CLOSURE.md",
+      "metadataBlob": "83005149c23a69b6d0e39cd9b47aaa8c8111591f",
+      "manifestBlob": "0d4f66722a7c6b59739a046f5ceea4c9079db5e5",
+      "manifestEntries": 15,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -189,7 +229,11 @@
       "archiveCommit": "38d75b65e357f7d63129a08edfe660bf44bbce5f",
       "archivePath": "qualification/3f26243e0889eebb1ef6e7a19140c6425d487903/rr-r12",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R12-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R12-CLOSURE.md",
+      "metadataBlob": "11bbe871921edebdb176c81180bd3b779a6c4676",
+      "manifestBlob": "7926c17ebd31097b9f71931a9841a5bb6cad72c4",
+      "manifestEntries": 22,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -200,7 +244,11 @@
       "archiveCommit": "77ef9efdb1e0ec038f9b14b11eeae92305b61705",
       "archivePath": "qualification/eb4c4805a17588dd451005dbc5f4a7f8d31268b2/rr-r13",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R13-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R13-CLOSURE.md",
+      "metadataBlob": "05dafa42a467e45e4bd2d6bca1e10bfafbaf98f1",
+      "manifestBlob": "90c236813b9765c54edb4248235cf0ac4c8101d8",
+      "manifestEntries": 16,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -211,7 +259,11 @@
       "archiveCommit": "a776d4eac23753985bb1f814ec92cb4c0f259b5e",
       "archivePath": "qualification/41159f101461d6f3972a833c633d5d0faf60373c/rr-r14",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R14-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R14-CLOSURE.md",
+      "metadataBlob": "29dff2752f0468dafb65e62e97e4ff9d20ea2d87",
+      "manifestBlob": "caba2922696f69bb4199b45d739c7e484969383e",
+      "manifestEntries": 32,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -222,7 +274,11 @@
       "archiveCommit": "a1fecb9e119a31ee6ca64baf064751de974cae3d",
       "archivePath": "qualification/816296db678b884bb7d4a280327a8dc5eaa34eb4/rr-r15",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R15-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R15-CLOSURE.md",
+      "metadataBlob": "c06acc6c638422d86cf123496eb0a0348d3bc703",
+      "manifestBlob": "88909ec32ddd1a183bee6a102550c6090b6bb5c0",
+      "manifestEntries": 8,
+      "metadataSourceKey": "qualified_source_sha"
     },
     {
       "milestones": [
@@ -233,7 +289,11 @@
       "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
       "archivePath": "qualification/bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3/rr-r16",
       "metadata": "PROVENANCE.json",
-      "closure": "docs/reefer-review/RR-R16-CLOSURE.md"
+      "closure": "docs/reefer-review/RR-R16-CLOSURE.md",
+      "metadataBlob": "bd0ecb60318fdbaaccde5257d4e0c106c453614b",
+      "manifestBlob": "066b21bcb676bdb079ab6164f9c7993a0f9e944f",
+      "manifestEntries": 27,
+      "metadataSourceKey": "final_source_sha"
     }
   ],
   "security": {

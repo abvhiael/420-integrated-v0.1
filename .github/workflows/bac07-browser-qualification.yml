@@ -1,36 +1,64 @@
-name: BAC-07 focused memory qualification
+name: BAC-07 retain original evidence only
 on:
   push:
     branches: [qualification/bac-07-browser]
     paths: ['.github/workflows/bac07-browser-qualification.yml']
 permissions:
-  contents: read
+  actions: read
+  contents: write
+concurrency:
+  group: permanent-qualification-evidence
+  cancel-in-progress: false
 jobs:
-  memory:
+  archive:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-          sparse-checkout: packages/baccarat
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify qualified runtime and measure retained heap
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Download original artifacts and verify exact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git ls-tree -r HEAD -- packages/baccarat
-          test "$(git rev-parse HEAD:packages/baccarat/table-controller.mjs)" = 8abc72b66f78c79680d181f771196f1d06f80571
-          test "$(git rev-parse HEAD:packages/baccarat/engine.mjs)" = 93947e6850929259a588b766d98678a4e9dd42e3
-          test "$(git rev-parse HEAD:packages/baccarat/shoe.mjs)" = 39ead8de91a3e1b2be0600e645767ab0b1e8698e
-          test "$(git rev-parse HEAD:packages/baccarat/chips.mjs)" = 4d63af862fbf40962c5636c01b42b7ab4764ff28
-          mkdir -p "$RUNNER_TEMP/bac07-memory"
-          node --expose-gc packages/baccarat/local-memory.test.mjs | tee "$RUNNER_TEMP/bac07-memory/memory.json"
-          cd "$RUNNER_TEMP/bac07-memory"
-          sha256sum memory.json > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: bac07-memory-evidence
-          path: ${{ runner.temp }}/bac07-memory/
+          dir=qualification/db914437a5d6a7c01351fa6ffb86dc640ecf6fc2/bac07-original
+          test ! -e "$dir"
+          mkdir -p "$dir"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18426237068/zip" > "$dir/browser.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18426504279/zip" > "$dir/memory.zip"
+          cd "$dir"
+          printf '%s\n' '6a9652e06919d4c72284d2bef2e53f822f3e77da622bfd54d71dd8272655e1d5  browser.zip' '86d3c198720f568fb89edca6990bca97d3c0eb4ee2fab2aaf460e71af6d8a83d  memory.zip' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import zipfile, hashlib, pathlib
+          for name in ('browser','memory'):
+              with zipfile.ZipFile(name+'.zip') as z:
+                  lines=z.read('SHA256SUMS').decode().splitlines()
+                  for line in lines:
+                      digest,path=line.split(maxsplit=1)
+                      assert hashlib.sha256(z.read(path.removeprefix('./'))).hexdigest()==digest, path
+                  print(name,len(lines),'members verified')
+                  out=pathlib.Path(name);out.mkdir()
+                  for member in z.namelist():
+                      if '/' not in member:
+                          (out/member).write_bytes(z.read(member))
+          PY
+          printf '%s\n' '{"candidate":"db914437a5d6a7c01351fa6ffb86dc640ecf6fc2","browserRun":53202111030,"memoryRun":53203346466,"browserArtifact":18426237068,"memoryArtifact":18426504279,"browserMembers":24,"memoryMembers":1}' > receipt.json
+      - name: Commit originals and independently read back archive
+        run: |
+          set -euo pipefail
+          dir=qualification/db914437a5d6a7c01351fa6ffb86dc640ecf6fc2/bac07-original
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dir"
+          git commit -m 'BAC-07: retain original browser and memory evidence [skip ci]'
+          sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$sha"
+          git worktree add --detach "$RUNNER_TEMP/bac07-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/bac07-readback/$dir"
+          sha256sum -c SHA256SUMS
+          printf 'Verified archive commit %s\n' "$sha"

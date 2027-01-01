@@ -21,7 +21,8 @@ import (
 const Schema="puffbuddies-confidential-owner-v1"
 const Application="puffbuddies"
 var names=[]string{"420Wallet","420Identity","420Notifications"}
-var credPattern=regexp.MustCompile(`^[!-~]{32,4096}$`)
+var printablePattern=regexp.MustCompile(`^[!-~]+$`)
+func validCredential(s string)bool{return len(s)>=32&&len(s)<=4096&&printablePattern.MatchString(s)}
 var noncePattern=regexp.MustCompile(`^[0-9a-f]{48}$`)
 var jsonKeyPattern=regexp.MustCompile(`^[a-z0-9_]{1,96}$`)
 var opaquePattern=regexp.MustCompile(`^[A-Za-z0-9._:-]{1,192}$`)
@@ -49,7 +50,7 @@ func New(c Config)(*Handler,error){
   if c.Revisions[name]==0{return nil,errors.New("approved owner revision required")}
   h.config.Revisions[name]=c.Revisions[name]
   for _,entry:=range []struct{key string;target map[string][32]byte}{{c.ReadCredentials[name],h.read},{c.ControlCredentials[name],h.control}}{
-   if !credPattern.MatchString(entry.key){return nil,errors.New("independent owner credentials required")}
+   if !validCredential(entry.key){return nil,errors.New("independent owner credentials required")}
    d:=sha256.Sum256([]byte(entry.key));if seen[d]{return nil,errors.New("owner credential reuse denied")}
    seen[d]=true;entry.target[name]=d
   }
@@ -125,7 +126,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  service:=parts[2];expected,ok:=credentials[service]
  auth:=r.Header.Get("Authorization");token:=strings.TrimPrefix(auth,"Bearer ")
  actual:=sha256.Sum256([]byte(token))
- if !ok||token==auth||!credPattern.MatchString(token)||subtle.ConstantTimeCompare(actual[:],expected[:])!=1{deny(w,403);return}
+ if !ok||token==auth||!validCredential(token)||subtle.ConstantTimeCompare(actual[:],expected[:])!=1{deny(w,403);return}
  raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,16384))
  if e!=nil{deny(w,400);return}
  if parts[1]=="control"{h.controlRoute(w,r,service,parts[3],raw);return}
@@ -138,7 +139,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  switch service{
  case "420Wallet":
   var in struct{Token string `json:"token"`}
-  if q.Operation!="session-introspection"||decode(q.Request,&in)!=nil||!regexp.MustCompile(`^[!-~]{1,4096}$`).MatchString(in.Token){deny(w,400);return}
+  if q.Operation!="session-introspection"||decode(q.Request,&in)!=nil||(len(in.Token)<1||len(in.Token)>4096||!printablePattern.MatchString(in.Token)){deny(w,400);return}
   session,err:=h.config.Wallet.Introspect(r.Context(),in.Token)
   if err!=nil{deny(w,503);return}
   d:=sha256.Sum256([]byte(in.Token))

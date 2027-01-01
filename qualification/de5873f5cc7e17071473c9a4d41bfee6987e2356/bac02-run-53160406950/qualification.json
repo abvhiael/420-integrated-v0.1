@@ -1,0 +1,154 @@
+{
+  "milestone": "BAC-02",
+  "qualified_head": "de5873f5cc7e17071473c9a4d41bfee6987e2356",
+  "run_id": 53160406950,
+  "run_conclusion": "success",
+  "scope_job": 164619456080,
+  "artwork_job": 164619522628,
+  "source_assets": 172,
+  "runtime_assets": 177,
+  "locked_publication_bytes": 12973001,
+  "browser_results": [
+    {
+      "browser": "chromium",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "verifiedSha256": 177
+    },
+    {
+      "browser": "firefox",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "verifiedSha256": 177
+    },
+    {
+      "browser": "webkit",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "images": 177,
+          "feltChoices": 5,
+          "avatars": 25,
+          "backs": 8,
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "verifiedSha256": 177
+    }
+  ],
+  "artifact": {
+    "id": 18410152720,
+    "size": 24449,
+    "expected_sha256": "sha256:cb57768429056bb2661cf0e8483a6a9a096aafb15258c0371d8f652a9a0640d7",
+    "downloaded_sha256": "cb57768429056bb2661cf0e8483a6a9a096aafb15258c0371d8f652a9a0640d7",
+    "zip_integrity": "passed",
+    "members": [
+      "bac02-chromium.json",
+      "bac02/assets/games/baccarat/asset-manifest.json",
+      "bac02-webkit.json",
+      "bac02-firefox.json"
+    ],
+    "original_zip_in_repository": false,
+    "original_zip": "Downloaded and independently checked; provided in session as bac02-artwork-qualification.zip. Connector returns binary as file reference; Git blob creation accepts inline data only."
+  },
+  "scope": "Standalone publisher and preview; shared production build hook and deployment not qualified",
+  "integration": "Not merged; current pull request path triggers unrelated workflows prohibited by owner compute policy.",
+  "previous_attempt": {
+    "run": 53160137709,
+    "conclusion": "browser install unsupported Ubuntu 26.04; locked publication passed"
+  }
+}

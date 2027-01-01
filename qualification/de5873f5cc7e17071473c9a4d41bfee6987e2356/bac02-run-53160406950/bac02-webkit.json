@@ -1,0 +1,40 @@
+{
+  "browser": "webkit",
+  "results": [
+    {
+      "viewport": [
+        1920,
+        900
+      ],
+      "images": 177,
+      "feltChoices": 5,
+      "avatars": 25,
+      "backs": 8,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "images": 177,
+      "feltChoices": 5,
+      "avatars": 25,
+      "backs": 8,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "images": 177,
+      "feltChoices": 5,
+      "avatars": 25,
+      "backs": 8,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "verifiedSha256": 177
+}

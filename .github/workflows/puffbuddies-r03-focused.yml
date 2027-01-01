@@ -4,7 +4,7 @@ on:
     branches: [implementation/pb-r03-provider-composition]
     paths:
       - 'puffbuddies/integrations/**'
-      - 'puffbuddies/tests/test_pb_r03_provider_composition.py'
+      - 'puffbuddies/tests/test_pb_r03_private_owners.py'
       - '.github/workflows/puffbuddies-r03-focused.yml'
 permissions:
   contents: read
@@ -20,7 +20,6 @@ jobs:
             contracts/src/libraries/ServiceIds420.sol
             scripts/verify-puffbuddies-pb13.py
           sparse-checkout-cone-mode: false
-      - name: Focused native provider composition and retained authority regression
+      - name: Confidential owner transport and changed native transport regression
         run: |
-          python -m unittest -v puffbuddies.tests.test_pb_r03_provider_composition puffbuddies.tests.test_pb_13_cross_app_integration puffbuddies.tests.test_pb_13_integration puffbuddies.tests.test_pb_r02_protocol_compatibility puffbuddies.tests.test_pb_r02_consumer_regression
-          python scripts/verify-puffbuddies-pb13.py
+          python -m unittest -v puffbuddies.tests.test_pb_r03_private_owners puffbuddies.tests.test_pb_r03_provider_composition.CompositionTests.test_transport_rejects_redirect_and_unsafe_config

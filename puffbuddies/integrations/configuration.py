@@ -6,6 +6,7 @@ from .chain_reader import ChainConfiguration, ChainReader, ContractPin, ServiceP
 from .public_providers import PublicProviders
 from .composition import PrivateOwnerPorts, ProviderComposition
 import time
+from .private_providers import configured_ports
 
 
 def _shape(value, keys):
@@ -19,7 +20,8 @@ def _pin(row):
 
 
 def compose(config: dict, *, private: PrivateOwnerPorts | None = None,
-            clock=time.time, allow_test_loopback=False):
+            clock=time.time, allow_test_loopback=False, private_bindings=None,
+            private_credentials=None, verifier_version=None, proof_scheme=None):
     """Build actual native transports from trusted operator configuration.
 
     The default is TLS only; test loopback is an explicit caller-only option,
@@ -54,13 +56,26 @@ def compose(config: dict, *, private: PrivateOwnerPorts | None = None,
         name:NativeTransport(ProviderOrigin(origin,allow_test_loopback))
         for name,origin in origins.items()
     },approved_metrics=metrics,clock=clock)
+    if private_bindings is not None:
+        if private is not None or private_credentials is None:
+            raise ValueError("one explicit private provider composition required")
+        private=configured_ports(private_bindings,private_credentials,chain_id=chain.config.chain_id,
+            revisions={name:pin.revision for name,pin in bindings.items()},
+            verifier_version=verifier_version,proof_scheme=proof_scheme,clock=clock,
+            allow_test_loopback=allow_test_loopback)
+    elif private_credentials is not None:
+        raise ValueError("private credentials require explicit owner bindings")
     return ProviderComposition(chain,public,private or PrivateOwnerPorts(),clock)
 
 
-def load_configuration(path: str | Path, *, private=None, clock=time.time):
+def load_configuration(path: str | Path, *, private=None, clock=time.time,
+                       private_bindings=None, private_credentials=None,
+                       verifier_version=None, proof_scheme=None):
     # Server-only configuration. No file path from a browser or request body.
     with Path(path).open("rb") as f:
         raw=f.read(65537)
     if len(raw)>65536:
         raise ValueError("provider configuration too large")
-    return compose(strict_object(raw),private=private,clock=clock)
+    return compose(strict_object(raw),private=private,clock=clock,
+        private_bindings=private_bindings,private_credentials=private_credentials,
+        verifier_version=verifier_version,proof_scheme=proof_scheme)

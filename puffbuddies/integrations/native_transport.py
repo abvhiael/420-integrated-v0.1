@@ -57,10 +57,19 @@ def strict_object(raw: bytes) -> dict:
 
 
 class NativeTransport:
-    def __init__(self, origin: ProviderOrigin, *, timeout=4, max_bytes=1 << 20):
+    def __init__(self, origin: ProviderOrigin, *, timeout=4, max_bytes=1 << 20,
+                 private_path=None, service_credential=None):
         if not 0 < timeout <= 10 or not 1 <= max_bytes <= 2 << 20:
             raise ValueError("bounded transport policy required")
         self.origin, self.timeout, self.max_bytes = origin, timeout, max_bytes
+        if (private_path is None) != (service_credential is None):
+            raise ValueError("private provider path and credential required together")
+        if private_path is not None and (not isinstance(private_path, str)
+                or not re.fullmatch(r"/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", private_path)
+                or not isinstance(service_credential, str)
+                or not re.fullmatch(r"[!-~]{32,4096}", service_credential)):
+            raise ValueError("invalid private provider binding")
+        self._private_path, self._service_credential = private_path, service_credential
 
     def request(self, method: str, path: str, payload: dict | None = None) -> dict:
         # Only adapter-generated relative paths are accepted. No redirect or environment proxy.
@@ -69,6 +78,8 @@ class NativeTransport:
                 or any(ord(c) < 33 or ord(c) > 126 for c in path)
                 or (method == "GET" and payload is not None)):
             raise ProviderUnavailable("invalid provider operation")
+        if self._private_path is not None and (method != "POST" or path != self._private_path):
+            raise ProviderUnavailable("credential bound to private provider operation")
         u = urlsplit(self.origin.url)
         conn = (HTTPSConnection(u.hostname, u.port or 443, timeout=self.timeout,
                                 context=ssl.create_default_context())
@@ -82,6 +93,8 @@ class NativeTransport:
                 raise ProviderUnavailable("request size exceeded")
             headers = {"Accept": "application/json", "Accept-Encoding": "identity",
                        "Cache-Control": "no-store", "Connection": "close"}
+            if self._service_credential is not None:
+                headers["Authorization"] = "Bearer " + self._service_credential
             if body is not None:
                 headers["Content-Type"] = "application/json"
             conn.request(method, path, body=body, headers=headers)

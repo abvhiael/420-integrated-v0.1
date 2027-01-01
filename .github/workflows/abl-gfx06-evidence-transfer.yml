@@ -27,6 +27,8 @@ jobs:
           repo=os.environ["GITHUB_REPOSITORY"]
           def api(endpoint, payload=None):
               args=["gh","api","repos/"+repo+"/"+endpoint]
+              if endpoint.endswith("/logs"):
+                  args += ["--allow-escape-sequences"]  # Capture original log bytes; never print them to terminal.
               if payload is not None:
                   args += ["--method","POST","--input","-"]
               return subprocess.check_output(args,input=None if payload is None else json.dumps(payload).encode())

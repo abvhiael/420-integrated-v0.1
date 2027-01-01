@@ -36,7 +36,9 @@ from puffbuddies.domain.safety import block_pair, submit_report, persist_case, R
 from puffbuddies.domain.messaging_eligibility import MessagingEligibilityPair, require_ordinary_messaging
 from puffbuddies.domain.messenger_integration import prepare_conversation_request, MessengerAccountBinding
 from puffbuddies.domain.verification_reputation import VerificationKind, load_indicator, verification_presentation
-from puffbuddies.domain.premium_entitlements import PremiumFeature, load_entitlement, entitlement_features
+from puffbuddies.domain.premium_entitlements import PremiumFeature, PremiumDenied, load_entitlement, entitlement_features
+from puffbuddies.domain.subscriptions import catalogue, active_tier
+from puffbuddies.integrations.native_transport import ProviderUnavailable
 from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revocation
 from puffbuddies.domain.profile_details import parse_cannabis, cannabis_self, use_for, allowed_for, FIELD_MAP
 from puffbuddies.storage.private_objects import PrivateObjects
@@ -831,7 +833,15 @@ class DomainGateway:
             items=self.ports.premium_reconcile(p,tuple(items))
         allowed=entitlement_features(items,profile_id=p,lifecycle=self._state(p),
                       now_epoch=int(self.clock()),current_policy_version=self.premium_policy)
+        now = int(self.clock())
+        try:
+            price = getattr(self.providers, "subscription_price", lambda: None)()
+            offers = catalogue(price, now)
+        except (ProviderUnavailable, PremiumDenied):
+            price = None
+            offers = catalogue(None, now)
         return 200,{"features":sorted(x.value for x in allowed),
                     "featureInventory":sorted(x.value for x in PremiumFeature),
-                    "offers":[], "checkoutAvailable":False,
-                    "checkoutReason":"NO_APPROVED_OFFERS"}
+                    "activeTier":active_tier(allowed).value,
+                    "offers":offers, "checkoutAvailable":False,
+                    "checkoutReason":"PAY_OWNER_UNAVAILABLE" if price is not None else "PRICE_UNAVAILABLE"}

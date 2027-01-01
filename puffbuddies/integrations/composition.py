@@ -56,6 +56,7 @@ class ProviderComposition:
     public: PublicProviders
     private: PrivateOwnerPorts = field(default_factory=PrivateOwnerPorts)
     clock: Callable = time.time
+    subscription_oracle: object | None = None
 
     def __post_init__(self):
         if self.public.chain is not self.chain:
@@ -107,6 +108,11 @@ class ProviderComposition:
         if not recipient or self.private.notifications is None:
             raise ProviderUnavailable("approved recipient-scoped Notifications owner unavailable")
         return RecipientNotifications(self,recipient)
+
+    def subscription_price(self):
+        if self.subscription_oracle is None:
+            return None
+        return self.subscription_oracle.read()
 
     def payment_reader_for(self, payment_ref):
         """Scope the canonical Pay read to an already authorized invoice/payment."""

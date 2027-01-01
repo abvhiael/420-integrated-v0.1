@@ -198,15 +198,17 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.ok("/lifecycle",token,"POST",{"action":"REACTIVATE"})["state"],"ACTIVE")
         return p,data
 
-    def test_unapproved_premium_checkout_is_explicitly_disabled(self):
+    def test_subscription_catalogue_and_unconfigured_checkout(self):
         self.start_process()
         self.assertEqual(self.request("/premium/entitlements",token=None)[0],401)
         p,_=self.onboard("alice-token","Alice")
         premium=self.ok("/premium/entitlements")
         self.assertEqual(premium["features"],[])
-        self.assertEqual(premium["offers"],[])
+        self.assertEqual([(row["tier"],row["usdCents"]) for row in premium["offers"]],[("FREE",0),("PLUS",399),("PREMIUM",599)])
+        self.assertEqual([row["nativeUnits"] for row in premium["offers"]],["0",None,None])
+        self.assertEqual(premium["activeTier"],"FREE")
         self.assertIs(premium["checkoutAvailable"],False)
-        self.assertEqual(premium["checkoutReason"],"NO_APPROVED_OFFERS")
+        self.assertEqual(premium["checkoutReason"],"PRICE_UNAVAILABLE")
         self.assertEqual(set(premium["featureInventory"]),{"ADVANCED_FILTERS","LIKED_YOU","INCOGNITO","PROFILE_CUSTOMIZATION","UNDO_REWIND","COSMETIC"})
         self.fixture.decisions[p]="INELIGIBLE"
         self.assertEqual(self.request("/premium/entitlements")[0],403)

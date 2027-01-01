@@ -177,7 +177,7 @@ async function showPreview(profileId,audience,rootId){
 function resetPresentation(){
   clearPrivateView();++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
   $("discovery-preferences-form")?.reset();
-  for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
+  for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
 }
@@ -213,7 +213,7 @@ async function guarded(action,outputId){
   catch(error){
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
+      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -455,7 +455,23 @@ $("refresh-premium").addEventListener("click",()=>guarded(async()=>{
   const root=$("premium-list");root.replaceChildren();
   for(const feature of clientState.premium){const span=document.createElement("span");span.className="chip";span.textContent=safeText(feature);root.append(span)}
   if(!root.children.length)root.textContent="No active premium features.";
+  const offers=$("subscription-offers");offers.replaceChildren();
+  for(const offer of data.offers||[]){
+    if(!["FREE","PLUS","PREMIUM"].includes(offer.tier)||!Number.isSafeInteger(offer.usdCents)||offer.usdCents<0)continue;
+    const card=document.createElement("article"),name=document.createElement("h3"),price=document.createElement("p"),features=document.createElement("p");
+    name.textContent="PuffBuddies "+({FREE:"Free",PLUS:"Plus",PREMIUM:"Premium"})[offer.tier];
+    const usd=(offer.usdCents/100).toFixed(2);
+    let native="Unavailable";
+    if(typeof offer.nativeUnits==="string"&&/^(0|[1-9][0-9]{0,77})$/.test(offer.nativeUnits)){
+      const units=BigInt(offer.nativeUnits),scale=10n**18n;
+      const fraction=(units%scale).toString().padStart(18,"0").replace(/0+$/,"");
+      native=(units/scale).toString()+(fraction?"."+fraction:"")+" $420";
+    }
+    price.textContent="$"+usd+" USD / "+native+(offer.tier==="FREE"?"":" per month (estimate)");
+    features.textContent=(offer.features||[]).map(safeText).join(" · ")||"All core features and safety controls";
+    card.append(name,price,features);offers.append(card);
+  }
   $("premium-checkout-status").textContent=data.checkoutAvailable===true
-    ? "Approved offers may be available; no purchase is initiated by this screen."
-    : "Checkout is unavailable until approved offers are published. Core safety and consent controls remain free.";
+    ? "Review the current 420Pay quote before approving payment."
+    : "Checkout is unavailable until current pricing and 420Pay are verified. Core safety and consent controls remain free.";
 },"premium-list"));

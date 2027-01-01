@@ -1,0 +1,38 @@
+2027-01-01T17:44:46.5451829Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T17:44:46.5480349Z 5d35fa25ce3e51514b51888ca93a49526a75be1e
+2027-01-01T17:45:00.1630742Z test_profile_media_preferences_and_visibility (puffbuddies.tests.test_pb_r07_profiles.ProfileJourney.test_profile_media_preferences_and_visibility) ... ok
+2027-01-01T17:45:00.1637524Z test_complete_profile_gates_activation_and_reactivation (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_complete_profile_gates_activation_and_reactivation) ... ok
+2027-01-01T17:45:00.1639954Z test_create_requires_current_eligibility_and_profile_incomplete_lifecycle (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_create_requires_current_eligibility_and_profile_incomplete_lifecycle) ... ok
+2027-01-01T17:45:00.1642092Z test_defaults_are_in_app_only_and_sensitive_presentation_is_narrower (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_defaults_are_in_app_only_and_sensitive_presentation_is_narrower) ... ok
+2027-01-01T17:45:00.1644239Z test_delete_request_revokes_all_derived_authority (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_delete_request_revokes_all_derived_authority) ... ok
+2027-01-01T17:45:00.1647068Z test_discoverable_projection_obeys_server_authorization_and_current_lifecycle (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_discoverable_projection_obeys_server_authorization_and_current_lifecycle) ... ok
+2027-01-01T17:45:00.1649098Z test_missing_or_stale_visibility_policy_fails_closed (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_missing_or_stale_visibility_policy_fails_closed) ... ok
+2027-01-01T17:45:00.1650859Z test_only_owner_can_edit_or_change_visibility (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_only_owner_can_edit_or_change_visibility) ... ok
+2027-01-01T17:45:00.1652817Z test_persistence_round_trip_and_optimistic_concurrency (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_persistence_round_trip_and_optimistic_concurrency) ... ok
+2027-01-01T17:45:00.1654922Z test_profile_edit_invalidates_derived_discovery_matching_visibility_cache_index_analytics (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_profile_edit_invalidates_derived_discovery_matching_visibility_cache_index_analytics) ... ok
+2027-01-01T17:45:00.1656633Z PB-R07 actual HTTPS/PostgreSQL profile preferences, private media, visibility, restart and deletion PASS
+2027-01-01T17:45:00.1658992Z test_profile_fields_media_and_mode_are_bounded (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_profile_fields_media_and_mode_are_bounded) ... ok
+2027-01-01T17:45:00.1660673Z test_public_explicit_never_allowed_for_pb3_profile_fields (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_public_explicit_never_allowed_for_pb3_profile_fields) ... ok
+2027-01-01T17:45:00.1663021Z test_suspended_banned_or_deletion_profile_cannot_be_edited (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_suspended_banned_or_deletion_profile_cannot_be_edited) ... ok
+2027-01-01T17:45:00.1664749Z test_visibility_change_invalidates_messaging_and_bumps_visibility_version (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_visibility_change_invalidates_messaging_and_bumps_visibility_version) ... ok
+2027-01-01T17:45:00.1667679Z test_visibility_records_use_existing_private_visibility_table (puffbuddies.tests.test_pb_3_profiles.PB3ProfilesTests.test_visibility_records_use_existing_private_visibility_table) ... ok
+2027-01-01T17:45:00.1669929Z Ran 15 tests in 4.741s
+2027-01-01T17:45:00.1670619Z OK
+2027-01-01T17:45:00.4689247Z PB-11 web static checks: PASS
+2027-01-01T17:45:00.6191424Z ok 1 - private photo, preview and visibility use same-origin authorized requests
+2027-01-01T17:45:00.6214419Z ok 2 - profile editor includes complete management controls and no identity or exact location fields
+2027-01-01T17:45:00.6989028Z ok 3 - authority generation invalidates all derived client state
+2027-01-01T17:45:00.7020567Z ok 4 - stale authority generation fails closed
+2027-01-01T17:45:00.7029973Z ok 5 - sign out clears token and derived state
+2027-01-01T17:45:00.7034336Z ok 6 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T17:45:00.7039918Z ok 7 - API denial does not become successful client authority
+2027-01-01T17:45:00.7044947Z ok 8 - profile media handoff is bounded to supported image types and size
+2027-01-01T17:45:00.7049788Z ok 9 - core web MVP and baseline safety controls are always present
+2027-01-01T17:45:00.7054686Z ok 10 - web surface includes basic accessibility and responsive requirements
+2027-01-01T17:45:00.7059560Z ok 11 - runtime configuration never claims live deployment
+2027-01-01T17:45:00.7063622Z ok 12 - browser source contains no persistent-authority storage primitive
+2027-01-01T17:45:00.7067627Z ok 13 - API action surface delegates protected decisions to server endpoints
+2027-01-01T17:45:00.7330554Z # tests 13
+2027-01-01T17:45:00.7337757Z # pass 13
+2027-01-01T17:45:00.7338107Z # fail 0
+2027-01-01T17:45:01.0177520Z PB-11 static build: PASS

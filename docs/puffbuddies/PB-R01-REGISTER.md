@@ -11,9 +11,9 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | D05 | High | Confirmed | Native Android static labels | mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt | PB-R15 |
 | D06 | High | Confirmed | Native build emits manifest, no installable binary | mobile/scripts/build.mjs | PB-R15/R16 |
 | D07 | High | Confirmed | Manual profile ID for safety; contextual UX incomplete | web/index.html; web/app.js | PB-R12/R14 |
-| D08 | High | Confirmed | Discovery limited to basic text cards; profile load does not populate form | web/app.js; web/index.html | PB-R07/R08/R14 |
+| D08 | High | Profile loading/editing and authorized preview resolved upon PB-R07 integration; discovery presentation remains open | Discovery ranking, geography, pagination and responsive UX remain PB-R08/R14 | PB-R07-PROFILES-MEDIA.md; web/app.js | PB-R08/R14 |
 | D09 | High | Unverified current compatibility | Historical dependency interfaces; current contract/provider binding not established | integrations/ecosystem.py; PB-13 specification | PB-R02/R03 |
-| D10 | High | Unverified operational path | Private media storage/authorized delivery lifecycle not proven | web/api-client.js; PB-17 roadmap | PB-R07/R17 |
+| D10 | High | Local repository media storage and authorized delivery lifecycle qualified upon PB-R07 integration | Recovery-fenced private PostgreSQL object storage, access and deletion pass; production provisioning and operational validation remain open | PB-R07-PROFILES-MEDIA.md; storage/private_objects.py | PB-R17/R18 |
 | D11 | High | Unverified operational path | Messenger, notifications and moderation end-to-end operation not proven | PB-6/7/8 specifications; web/app.js | PB-R10/R11/R12 |
 | D12 | Medium | Confirmed UI limit | Premium availability display; approved checkout and settlement journey not proven | web/app.js; PB-10 specification | PB-R13 |
 | D13 | High | Confirmed evidence gap | Web tree differs from PB-16; historical job retrieval 404; no current browser/device evidence | Git tree comparison; PB-15/16 records | PB-R19 |
@@ -42,7 +42,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | 20 focused tests, source compilation, independent HTTPS service and web schema checks PASS; COMPLETE upon verified integration; see PB-R04-EXECUTABLE-BACKEND.md |
 | PB-R05 | Canonical state persists across restart with transactional invariants and migration/recovery qualification. | 13 distinct tests PASS across initial and corrective PostgreSQL 16 runs; COMPLETE upon verified integration; see PB-R05-POSTGRES-PERSISTENCE.md |
 | PB-R06 | Eligible adult can enter normally without copying a token; expiry/revocation and fail-closed decisions verified. | 35 repository tests PASS; COMPLETE upon verified integration; see PB-R06-AUTHENTICATION.md |
-| PB-R07 | User can create, view, edit and manage authorized photos and preferences; privacy and lifecycle preserved. | OPEN |
+| PB-R07 | User can create, view, edit and manage authorized photos and preferences; privacy and lifecycle preserved. | 28 repository tests PASS; COMPLETE upon verified integration; see PB-R07-PROFILES-MEDIA.md |
 | PB-R08 | Authorized compatible profiles returned and presented; privacy-preserving geography and exclusions verified. | OPEN |
 | PB-R09 | Two independent accounts can match only through reciprocal consent and terminate access. | OPEN |
 | PB-R10 | Matched accounts can communicate through canonical Messenger; revocation and dependency failure honoured. | OPEN |
@@ -70,3 +70,5 @@ PB-R04 disposition: D02 executable application composition resolved upon verifie
 PB-R05 disposition: D01 repository persistence deficiency resolved upon verified integration. D15 local durable revocation, deletion, restart and exact-current/stale database restoration slice qualified; production fence provisioning, external owner deletion and operational backup/restore remain established PB-R12/R17/R18 requirements. Advance to PB-R06.
 
 PB-R06 disposition: D03 manual browser token entry and repository sign-in/onboarding path resolved upon verified integration. Actual issuer enrollment, approved jurisdiction deployment, physical passkey-device compatibility and live runtime bindings remain explicit release gates. Advance to PB-R07 — Profiles, preferences and private media.
+
+PB-R07 disposition: D08 profile load/edit and authorized preview resolved; discovery and responsive presentation remain PB-R08/R14. D10 private object storage and authorized media lifecycle locally qualified; production storage provisioning and operational backup/hosting remain PB-R17/R18. Advance to PB-R08 — Discovery, proximity and privacy.

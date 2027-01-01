@@ -1,0 +1,94 @@
+{
+  "milestone": "BAC-01",
+  "head": "2f427d6f592696c5a5d0cd0e0b020c11fde476f6",
+  "base": "3763ebe22987600f0a38200c28a1aba007d6da86",
+  "pr": 1967,
+  "qualification": "FAILED",
+  "run": 53081789490,
+  "job": 164373022133,
+  "source": "GitHub decoded job log",
+  "anchorDiagnostics": [
+    "2027-01-01T03:26:48.1941974Z INFO    -  Doc file 'BONG-GOGGLES-CLASSICS-ROADMAP.md' contains a link 'games/classics/FH-08-PRODUCTION.md#post-publication-correction--persistent-hand-visibility-and-trick-pacing', but the doc 'games/classics/FH-08-PRODUCTION.md' does not contain an anchor '#post-publication-correction--persistent-hand-visibility-and-trick-pacing'.",
+    "2027-01-01T03:26:48.1944615Z INFO    -  Doc file 'BONG-GOGGLES-CLASSICS-ROADMAP.md' contains a link 'BONG-GOGGLES-TESTNET-ROADMAP.md#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout', but the doc 'BONG-GOGGLES-TESTNET-ROADMAP.md' does not contain an anchor '#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout'.",
+    "2027-01-01T03:26:48.1947088Z INFO    -  Doc file 'BONG-GOGGLES-ROADMAP.md' contains a link 'games/classics/FH-08-PRODUCTION.md#post-publication-correction--persistent-hand-visibility-and-trick-pacing', but the doc 'games/classics/FH-08-PRODUCTION.md' does not contain an anchor '#post-publication-correction--persistent-hand-visibility-and-trick-pacing'.",
+    "2027-01-01T03:26:48.1949509Z INFO    -  Doc file 'BONG-GOGGLES-ROADMAP.md' contains a link 'BONG-GOGGLES-TESTNET-ROADMAP.md#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout', but the doc 'BONG-GOGGLES-TESTNET-ROADMAP.md' does not contain an anchor '#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout'.",
+    "2027-01-01T03:26:48.1952208Z INFO    -  Doc file 'STEP-5-TESTNET-LAUNCH.md' contains a link 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md#gov-pre-08--genesis-integration-pre-testnet-work-and-testnet-handoff', but the doc 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md' does not contain an anchor '#gov-pre-08--genesis-integration-pre-testnet-work-and-testnet-handoff'.",
+    "2027-01-01T03:26:48.1972585Z INFO    -  Doc file 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md' contains a link 'GOV-PRE-08-QUALIFICATION.md#gov-pre-08-pre-testnet-step-1--complete-local-contract-deployment-qualified', but the doc 'audit/GOV-PRE-08-QUALIFICATION.md' does not contain an anchor '#gov-pre-08-pre-testnet-step-1--complete-local-contract-deployment-qualified'.",
+    "2027-01-01T03:26:48.1975829Z INFO    -  Doc file 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md' contains a link 'GOV-PRE-08-QUALIFICATION.md#gov-pre-08-pre-testnet-step-2--funded-local-v4-shaped-genesis-and-reconciliation-qualified', but the doc 'audit/GOV-PRE-08-QUALIFICATION.md' does not contain an anchor '#gov-pre-08-pre-testnet-step-2--funded-local-v4-shaped-genesis-and-reconciliation-qualified'.",
+    "2027-01-01T03:26:48.1980153Z INFO    -  Doc file 'audit/420GOVERNANCE-TESTNET-WORK-ROADMAP.md' contains a link '420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md#gov-pre-resource-collateral--resource-provider-economic-policy', but the doc 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md' does not contain an anchor '#gov-pre-resource-collateral--resource-provider-economic-policy'.",
+    "2027-01-01T03:26:48.1985709Z INFO    -  Doc file 'audit/420RESOURCE-AUDIT-REMEDIATION-ROADMAP.md' contains a link '420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md#gov-pre-resource-collateral--resource-provider-economic-policy', but the doc 'audit/420GOVERNANCE-AUDIT-REMEDIATION-ROADMAP.md' does not contain an anchor '#gov-pre-resource-collateral--resource-provider-economic-policy'.",
+    "2027-01-01T03:26:48.2007815Z INFO    -  Doc file 'bnb/BNB-PHASE6-ROADMAP.md' contains a link 'BNB-TESTNET-WORK-ROADMAP.md#bnb-r17--qualification-and-operational-release-reconciliation-2026-12-19', but the doc 'bnb/BNB-TESTNET-WORK-ROADMAP.md' does not contain an anchor '#bnb-r17--qualification-and-operational-release-reconciliation-2026-12-19'.",
+    "2027-01-01T03:26:48.2010343Z INFO    -  Doc file 'bnb/BNB-TESTNET-WORK-ROADMAP.md' contains a link 'BNB-R15-COMMUNICATION-BOUNDARY.md#r159--integrated-acceptance-register', but the doc 'bnb/BNB-R15-COMMUNICATION-BOUNDARY.md' does not contain an anchor '#r159--integrated-acceptance-register'.",
+    "2027-01-01T03:26:48.2036913Z INFO    -  Doc file 'games/classics/RUM-11-LOCAL-PRODUCTION.md' contains a link '../../BONG-GOGGLES-TESTNET-ROADMAP.md#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout', but the doc 'BONG-GOGGLES-TESTNET-ROADMAP.md' does not contain an anchor '#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout'.",
+    "2027-01-01T03:26:48.2039357Z INFO    -  Doc file 'games/classics/RUM-12-MULTIPLAYER-RELEASE.md' contains a link '../../BONG-GOGGLES-TESTNET-ROADMAP.md#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout', but the doc 'BONG-GOGGLES-TESTNET-ROADMAP.md' does not contain an anchor '#bg-tn-rum-12--rummy-deferred-release-and-programme-closeout'.",
+    "2027-01-01T03:26:48.2062966Z INFO    -  Doc file 'smoke-signals/SMOKESIGNALS-ACCEPTANCE-REGISTER.md' contains a link 'SMOKESIGNALS-TESTNET-ROADMAP.md#ss-19--deferred-ss-07-operational-media-acceptance', but the doc 'smoke-signals/SMOKESIGNALS-TESTNET-ROADMAP.md' does not contain an anchor '#ss-19--deferred-ss-07-operational-media-acceptance'.",
+    "2027-01-01T03:26:48.2065345Z INFO    -  Doc file 'smoke-signals/SMOKESIGNALS-ROADMAP.md' contains a link 'SMOKESIGNALS-TESTNET-ROADMAP.md#ss-19--deferred-ss-07-operational-media-acceptance', but the doc 'smoke-signals/SMOKESIGNALS-TESTNET-ROADMAP.md' does not contain an anchor '#ss-19--deferred-ss-07-operational-media-acceptance'.",
+    "2027-01-01T03:26:48.2068240Z INFO    -  Doc file 'smoke-signals/SMOKESIGNALS-ROADMAP.md' contains a link 'SMOKESIGNALS-ACCEPTANCE-REGISTER.md#ss-12--closed-upon-authorized-merge-creator-studio-and-commercial-monetization-2026-12-22', but the doc 'smoke-signals/SMOKESIGNALS-ACCEPTANCE-REGISTER.md' does not contain an anchor '#ss-12--closed-upon-authorized-merge-creator-studio-and-commercial-monetization-2026-12-22'.",
+    "2027-01-01T03:26:48.2072551Z INFO    -  Doc file 'smoke-signals/SMOKESIGNALS-ROADMAP.md' contains a link 'SMOKESIGNALS-ACCEPTANCE-REGISTER.md#ss-13--closed-upon-authorized-merge-communities-and-ecosystem-social-integration-2026-12-22', but the doc 'smoke-signals/SMOKESIGNALS-ACCEPTANCE-REGISTER.md' does not contain an anchor '#ss-13--closed-upon-authorized-merge-communities-and-ecosystem-social-integration-2026-12-22'.",
+    "2027-01-01T03:26:48.2091652Z INFO    -  Doc file 'smoke-signals/SS-07-RICH-PUBLISHING.md' contains a link 'SMOKESIGNALS-TESTNET-ROADMAP.md#ss-19--deferred-ss-07-operational-media-acceptance', but the doc 'smoke-signals/SMOKESIGNALS-TESTNET-ROADMAP.md' does not contain an anchor '#ss-19--deferred-ss-07-operational-media-acceptance'."
+  ],
+  "baselineComparison": "Every reported link was checked against original main and already existed; no BAC file warning was reported.",
+  "unrelatedRuns": [
+    {
+      "id": 53081789170,
+      "name": "BC-2.3 Labyrinth Cribbage Private Computer Opponents",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789094,
+      "name": "BC-1.1 Cribbage Rules Specification",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789090,
+      "name": "BC-1.3 Cribbage Computer Opponents",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789084,
+      "name": "BC-1.2 Cribbage Deterministic Rules Engine",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789126,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789168,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789257,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789206,
+      "name": "BC-1.7 Cribbage Integrity Accessibility and E2E Qualification",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53081789098,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 53081789115,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "notes": "Diagnostic evidence only; no successful full documentation qualification or milestone closure."
+}

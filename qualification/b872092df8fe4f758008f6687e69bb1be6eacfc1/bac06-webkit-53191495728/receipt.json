@@ -1,0 +1,54 @@
+{
+  "milestone": "BAC-06",
+  "candidate": "b872092df8fe4f758008f6687e69bb1be6eacfc1",
+  "qualificationHead": "e899c898750325cde0ee1e84113f82c8abb9664b",
+  "run": 53191495728,
+  "job": 164717705462,
+  "conclusion": "success",
+  "results": [
+    {
+      "browser": "webkit",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "previousPassingEvidence": "561a8e46cf27e2366386c8118a6d4a6ed5f0062e",
+  "correction": "Only browser harness chat wait and literal-text assertion changed; gameplay source unchanged.",
+  "artifact": {
+    "id": 18422363301,
+    "bytes": 8914293,
+    "sha256": "c075619663aeb1e475df1b5c355ccd2e36ad58979931cfa6c54de90d5f7114d2",
+    "integrity": "passed",
+    "memberChecksumsVerified": 9,
+    "binary": "Downloaded and independently verified; ZIP not committed to Git."
+  },
+  "runtimePins": {
+    "packages/baccarat/publish-table.mjs": "ad6cb8a061caeb63f9b98cfe883332deeed9501e",
+    "packages/baccarat/table-controller.mjs": "a62c2f306e1a341deecbd142426bc96b916d66ce",
+    "packages/baccarat/ui/index.html": "b40e28ecc297ae3ab5512e7aa5fd059300498a6d",
+    "packages/baccarat/ui/table.css": "c5002c89baf212047dd5e70034014f301d169a70",
+    "packages/baccarat/ui/table.mjs": "27fadb7d0842e8d0e2e3835f2bc5c295a71d450d",
+    "packages/baccarat/test-table-browser.py": "0ba5afa2fa405be09f0f6d7f8dd9f02d924a5e78"
+  }
+}

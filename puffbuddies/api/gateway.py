@@ -154,6 +154,9 @@ class DomainGateway:
             self._write_state(p,state)
         # A failed/pending applicant may only proceed after a new authoritative
         # conclusion. No existing suspension, restriction or deletion is lifted.
+        if state==LifecycleState.ELIGIBILITY_FAILED and record.state==EligibilityState.ELIGIBLE:
+            state=lifecycle_transition(state,LifecycleState.ELIGIBILITY_PENDING,Authority.ENTRY)
+            self._write_state(p,state)
         if state==LifecycleState.ELIGIBILITY_PENDING and record.state==EligibilityState.INELIGIBLE:
             state=lifecycle_transition(state,LifecycleState.ELIGIBILITY_FAILED,Authority.ENTRY)
             self._write_state(p,state)

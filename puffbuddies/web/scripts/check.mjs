@@ -4,7 +4,7 @@ import path from "node:path";
 const root=path.resolve(import.meta.dirname,"..");
 const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 const errors=[];
-const required=["index.html","styles.css","app.js","api-client.js","state.js","runtime-config.json","package.json"];
+const required=["index.html","styles.css","app.js","api-client.js","state.js","wallet-login.js","runtime-config.json","package.json"];
 for(const f of required) if(!fs.existsSync(path.join(root,f))) errors.push(`missing ${f}`);
 
 const html=read("index.html");
@@ -21,7 +21,8 @@ for(const pattern of [
   if(pattern.test(html)) errors.push(`forbidden public client field: ${pattern}`);
 }
 
-const js=[read("app.js"),read("api-client.js"),read("state.js")].join("\n");
+if(html.includes('id="session-token"')) errors.push("manual token entry prohibited");
+const js=[read("app.js"),read("api-client.js"),read("state.js"),read("wallet-login.js")].join("\n");
 for(const forbidden of ["localStorage","sessionStorage","indexedDB","document.cookie"]){
   if(js.includes(forbidden)) errors.push(`persistent browser authority forbidden: ${forbidden}`);
 }

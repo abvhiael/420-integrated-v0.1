@@ -28,6 +28,7 @@ LIFECYCLE_TRANSITIONS = frozenset({
     Transition(LifecycleState.UNREGISTERED,LifecycleState.ELIGIBILITY_PENDING,Authority.ENTRY),
     Transition(LifecycleState.ELIGIBILITY_PENDING,LifecycleState.PROFILE_INCOMPLETE,Authority.ENTRY),
     Transition(LifecycleState.ELIGIBILITY_PENDING,LifecycleState.ELIGIBILITY_FAILED,Authority.ENTRY),
+    Transition(LifecycleState.ELIGIBILITY_FAILED,LifecycleState.ELIGIBILITY_PENDING,Authority.ENTRY),
     Transition(LifecycleState.PROFILE_INCOMPLETE,LifecycleState.ACTIVE,Authority.PROFILE_POLICY),
     Transition(LifecycleState.ACTIVE,LifecycleState.DEACTIVATED,Authority.USER),
     Transition(LifecycleState.DEACTIVATED,LifecycleState.ACTIVE,Authority.PROFILE_POLICY),

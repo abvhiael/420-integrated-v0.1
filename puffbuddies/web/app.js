@@ -1,9 +1,34 @@
 import {clientState} from "./state.js";
 import {createApiClient,ApiError} from "./api-client.js";
+import {WalletLogin} from "./wallet-login.js";
 
 const $=(id)=>document.getElementById(id);
 let runtime;
 let api;
+let login;
+let authEpoch=0;
+let suppressResume=false;
+function resetPresentation(){
+  ++authEpoch; clientState.clearSession();
+  for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
+  $("profile-form")?.reset();
+  $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
+}
+function entryState(data){
+  clientState.applyAuthorityGeneration(generationOf(data));
+  clientState.eligibility=data;
+  $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=data.state!=="ELIGIBLE");
+  setOutput("entry-output",data.state==="ELIGIBLE"?"Adult eligibility verified. You can create or update your profile.":"Adult eligibility is not established. Complete verification with the approved Identity authority and recheck.");
+}
+async function enter(){
+  if(suppressResume)return;
+  const epoch=authEpoch;
+  const session=await api.session();if(epoch!==authEpoch)return;
+  clientState.status="SIGNED_IN";clientState.applyAuthorityGeneration(generationOf(session));
+  if(session.state==="DELETION_COMPLETE"){setOutput("entry-output","Account deletion complete.");return;}
+  const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
+}
+
 
 const safeText=(value)=>String(value??"");
 const setOutput=(id,message,error=false)=>{
@@ -16,8 +41,9 @@ const generationOf=(data)=>Number.isSafeInteger(data?.authorityGeneration)?data.
 async function guarded(action,outputId){
   try{return await action();}
   catch(error){
-    if(error instanceof ApiError && (error.status===401||error.status===403||error.status===409||error.status===410)){
-      clientState.clearDerived();
+    if(error instanceof ApiError && error.status===401)resetPresentation();
+    else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
+      clientState.clearDerived();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -97,21 +123,26 @@ async function loadMatches(){
 async function boot(){
   runtime=await fetch("./runtime-config.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(new Error("runtime config unavailable")));
   if(runtime.deploymentStatus!=="repository-qualified-not-deployed") throw new Error("unexpected deployment status");
-  api=createApiClient({apiBase:runtime.apiBase,tokenProvider:()=>clientState.sessionToken});
+  api=createApiClient({apiBase:runtime.apiBase,epochProvider:()=>authEpoch});
+  login=new WalletLogin({apiBase:runtime.apiBase,onInvalidate:resetPresentation});
+  resetPresentation();
+  await guarded(enter,"entry-output");
+  window.addEventListener("focus",()=>guarded(enter,"entry-output"));
+  setInterval(()=>{if(clientState.status==="SIGNED_IN")guarded(enter,"entry-output")},30000);
   setOutput("runtime-status","Repository-qualified client loaded. No live deployment is claimed.");
 }
 boot().catch(e=>setOutput("runtime-status",e.message,true));
 
-$("connect-session").addEventListener("click",()=>{clientState.setSessionToken($("session-token").value);$("session-token").value="";setOutput("entry-output","Session held in memory. Revalidation required for protected actions.")});
-$("clear-session").addEventListener("click",()=>{clientState.clearSession();$("session-token").value="";setOutput("entry-output","Signed out; derived client state cleared.")});
+$("connect-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");resetPresentation();suppressResume=true;await login.signIn();suppressResume=false;await enter()},"entry-output"));
+$("clear-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(false);setOutput("entry-output","Signed out of this browser.")},"entry-output"));
+$("clear-all-sessions").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(true);setOutput("entry-output","Signed out of all current PuffBuddies sessions.")},"entry-output"));
 
 $("check-session").addEventListener("click",()=>guarded(async()=>{
   const data=await api.session();clientState.applyAuthorityGeneration(generationOf(data));setOutput("entry-output",safeText(data.status||"Session current."));
 },"entry-output"));
 
 $("check-eligibility").addEventListener("click",()=>guarded(async()=>{
-  const data=await api.eligibility();clientState.applyAuthorityGeneration(generationOf(data));clientState.eligibility=data;
-  setOutput("entry-output",safeText(data.state||"Eligibility checked."));
+  const data=await api.eligibility();entryState(data);
 },"entry-output"));
 
 $("load-profile").addEventListener("click",()=>guarded(async()=>{

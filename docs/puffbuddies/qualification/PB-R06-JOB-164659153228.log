@@ -1,0 +1,49 @@
+2027-01-01T17:28:00.5661097Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T17:28:00.5681259Z 28ddddf7a06918f1d3c1594cf9d5ebbaff2c19a6
+2027-01-01T17:28:00.5875542Z ##[group]Run actions/setup-go@v5
+2027-01-01T17:28:29.6464217Z     browser_auth_test.go:50: PB-R06 actual TLS Wallet signing, independent signed Identity admission, browser cookie, account recovery, rotation and cross-client revocation PASS
+2027-01-01T17:28:29.6465167Z --- PASS: TestPBR06ActualBrowserAuthJourney (1.63s)
+2027-01-01T17:28:29.6475412Z ok  	github.com/420integrated/420-integrated/puffbuddies/ownerhttp	1.632s
+2027-01-01T17:28:29.6747597Z [36;1mgo build -o /tmp/puffbuddies-owners ./cmd/puffbuddies-owners[0m
+2027-01-01T17:28:30.0647308Z --- PASS: TestPBActualOwnerComposition (0.16s)
+2027-01-01T17:28:30.0723974Z --- PASS: TestPBActualIssuerRevocationAndRecipientOwnership (0.01s)
+2027-01-01T17:28:30.0737864Z --- PASS: TestPBActualOwnerStrictRequest (0.00s)
+2027-01-01T17:28:30.0742725Z ok  	github.com/420integrated/420-integrated/puffbuddies/ownerhttp	0.173s
+2027-01-01T17:28:31.0768605Z test_audit_metadata_excludes_body_token_and_subject (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_audit_metadata_excludes_body_token_and_subject) ... ok
+2027-01-01T17:28:31.0770215Z test_duplicate_json_keys_and_oversized_bodies_fail_before_gateway (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_duplicate_json_keys_and_oversized_bodies_fail_before_gateway) ... ok
+2027-01-01T17:28:31.0771471Z test_https_host_origin_and_cross_site_fail_closed (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_https_host_origin_and_cross_site_fail_closed) ... ok
+2027-01-01T17:28:31.0772494Z test_media_boundary_and_size_are_enforced (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_media_boundary_and_size_are_enforced) ... ok
+2027-01-01T17:28:31.0773691Z test_missing_revoked_expired_and_dependency_failed_session_deny (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_missing_revoked_expired_and_dependency_failed_session_deny) ... ok
+2027-01-01T17:28:31.0774969Z test_mutations_require_json_and_idempotency_and_replay_is_rejected (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_mutations_require_json_and_idempotency_and_replay_is_rejected) ... ok
+2027-01-01T17:28:31.0776408Z test_rate_limit_and_dependency_failures_do_not_broaden_access (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_rate_limit_and_dependency_failures_do_not_broaden_access) ... ok
+2027-01-01T17:28:31.0777629Z test_read_request_is_hardened_and_generation_bound (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_read_request_is_hardened_and_generation_bound) ... ok
+2027-01-01T17:28:31.0778650Z test_stale_gateway_generation_is_rejected (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_stale_gateway_generation_is_rejected) ... ok
+2027-01-01T17:28:31.0779609Z test_unknown_routes_and_methods_do_not_dispatch (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_unknown_routes_and_methods_do_not_dispatch) ... ok
+2027-01-01T17:28:31.0780920Z test_wsgi_adapter_uses_effective_scheme_and_does_not_trust_forwarded_proto (puffbuddies.tests.test_pb_14_backend_api_hardening.PB14TransportTests.test_wsgi_adapter_uses_effective_scheme_and_does_not_trust_forwarded_proto) ... ok
+2027-01-01T17:28:31.0782113Z test_client_request_id_is_not_audit_authority (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_client_request_id_is_not_audit_authority) ... ok
+2027-01-01T17:28:31.2286455Z test_no_dangerous_dynamic_execution_or_shell_primitives (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_no_dangerous_dynamic_execution_or_shell_primitives) ... ok
+2027-01-01T17:28:31.2287943Z test_no_puffbuddies_contract_surface_exists (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_no_puffbuddies_contract_surface_exists) ... ok
+2027-01-01T17:28:31.2289129Z test_privacy_aggregate_and_wallet_membership_fail_closed (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_privacy_aggregate_and_wallet_membership_fail_closed) ... ok
+2027-01-01T17:28:31.2290516Z test_runtime_configs_do_not_claim_live_release (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_runtime_configs_do_not_claim_live_release) ... ok
+2027-01-01T17:28:31.2716873Z test_runtime_source_has_no_secret_or_public_graph_assignments (puffbuddies.tests.test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_runtime_source_has_no_secret_or_public_graph_assignments) ... ok
+2027-01-01T17:28:31.2718811Z Ran 17 tests in 0.195s
+2027-01-01T17:28:31.2719262Z OK
+2027-01-01T17:28:31.7337240Z PB-11 web static checks: PASS
+2027-01-01T17:28:31.8819962Z ok 1 - wallet login signs only canonical application message; no token entry
+2027-01-01T17:28:31.8822968Z ok 2 - wrong chain and altered challenge never reach signing
+2027-01-01T17:28:31.8826375Z ok 3 - browser API uses cookie session without Authorization and drops stale response
+2027-01-01T17:28:31.9462102Z ok 4 - authority generation invalidates all derived client state
+2027-01-01T17:28:31.9464625Z ok 5 - stale authority generation fails closed
+2027-01-01T17:28:31.9467575Z ok 6 - sign out clears token and derived state
+2027-01-01T17:28:31.9469730Z ok 7 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T17:28:31.9472033Z ok 8 - API denial does not become successful client authority
+2027-01-01T17:28:31.9473939Z ok 9 - profile media handoff is bounded to supported image types and size
+2027-01-01T17:28:31.9475924Z ok 10 - core web MVP and baseline safety controls are always present
+2027-01-01T17:28:31.9477965Z ok 11 - web surface includes basic accessibility and responsive requirements
+2027-01-01T17:28:31.9480531Z ok 12 - runtime configuration never claims live deployment
+2027-01-01T17:28:31.9483392Z ok 13 - browser source contains no persistent-authority storage primitive
+2027-01-01T17:28:31.9486949Z ok 14 - API action surface delegates protected decisions to server endpoints
+2027-01-01T17:28:31.9579362Z # tests 14
+2027-01-01T17:28:31.9580022Z # pass 14
+2027-01-01T17:28:31.9580422Z # fail 0
+2027-01-01T17:28:32.0520676Z PB-11 static build: PASS

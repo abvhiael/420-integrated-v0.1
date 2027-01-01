@@ -175,6 +175,10 @@ func (h *Handler) controlRoute(w http.ResponseWriter,r *http.Request,service,ope
   var in struct{Token string `json:"token"`}
   if decode(raw,&in)!=nil||len(in.Token)!=64{deny(w,400);return}
   h.config.Wallet.Revoke(in.Token)
+ case "420Wallet/revoke-all":
+  var in struct{Token string `json:"token"`}
+  if decode(raw,&in)!=nil||len(in.Token)!=64{deny(w,400);return}
+  if !h.config.Wallet.RevokeAll(in.Token){deny(w,403);return}
  case "420Identity/admit":
   var in account.PBSignedEligibility
   if decode(raw,&in)!=nil{deny(w,400);return}

@@ -44,12 +44,13 @@ type PBWalletOwner struct {
  contract ContractSignatureVerifier
  clock func() time.Time
  pending map[string]pbChallenge
+ inflight map[string]pbChallenge
  grants map[[32]byte]pbGrant
 }
 func NewPBWalletOwner(chain int64, key []byte, contract ContractSignatureVerifier, clock func() time.Time) (*PBWalletOwner,error) {
  if chain<=0 || len(key)!=32 || clock==nil {return nil,ErrInvalid}
  return &PBWalletOwner{chain:chain,key:append([]byte(nil),key...),contract:contract,clock:clock,
- pending:make(map[string]pbChallenge),grants:make(map[[32]byte]pbGrant)},nil
+ pending:make(map[string]pbChallenge),inflight:make(map[string]pbChallenge),grants:make(map[[32]byte]pbGrant)},nil
 }
 func pbRandom() (string,error) {
  var b [32]byte
@@ -58,6 +59,7 @@ func pbRandom() (string,error) {
 }
 func (w *PBWalletOwner) prune(now int64) {
  for k,v:=range w.pending {if v.challenge.Expires<=now {delete(w.pending,k)}}
+ for k,v:=range w.inflight {if v.challenge.Expires<=now {delete(w.inflight,k)}}
  for k,v:=range w.grants {if v.session.Expires<=now {delete(w.grants,k)}}
 }
 func (w *PBWalletOwner) Begin(address,kind string) (PBWalletChallenge,error) {
@@ -69,7 +71,7 @@ func (w *PBWalletOwner) Begin(address,kind string) (PBWalletChallenge,error) {
  v.Message=fmt.Sprintf("420Wallet PuffBuddies Session Grant\nVersion: 1\nOrigin: https://puffbuddies.420integrated.org\nApplication: puffbuddies\nChain ID: %d\nWallet: %s\nWallet Kind: %s\nNonce: %s\nExpires (Unix): %d\nPurpose: authenticate to PuffBuddies only; no transaction, spending, identity, age, consent or profile authority.",w.chain,a,kind,id,v.Expires)
  w.mu.Lock();defer w.mu.Unlock()
  w.prune(now)
- if len(w.pending)>=4096{return PBWalletChallenge{},ErrUnavailable}
+ if len(w.pending)+len(w.inflight)>=4096{return PBWalletChallenge{},ErrUnavailable}
  w.pending[id]=pbChallenge{challenge:v,address:a,kind:kind}
  return v,nil
 }
@@ -83,8 +85,9 @@ func (w *PBWalletOwner) verify(ctx context.Context, p pbChallenge, sig string) (
 // than 15 minutes and is in memory only: restart revokes it, not restores it.
 func (w *PBWalletOwner) Complete(ctx context.Context,id,sig string) (string,error) {
  now:=w.clock().Unix()
- w.mu.Lock();w.prune(now);p,ok:=w.pending[id];delete(w.pending,id);w.mu.Unlock()
+ w.mu.Lock();w.prune(now);p,ok:=w.pending[id];delete(w.pending,id);if ok{w.inflight[id]=p};w.mu.Unlock()
  if !ok{return "",ErrAuthentication}
+ defer func(){w.mu.Lock();delete(w.inflight,id);w.mu.Unlock()}()
  valid,e:=w.verify(ctx,p,sig)
  if e!=nil || !valid || w.clock().Unix()>=p.challenge.Expires{return "",ErrAuthentication}
  token,e:=pbRandom();if e!=nil{return "",e}
@@ -96,6 +99,7 @@ func (w *PBWalletOwner) Complete(ctx context.Context,id,sig string) (string,erro
  now=w.clock().Unix()
  w.mu.Lock();defer w.mu.Unlock()
  w.prune(now)
+ if _,ok:=w.inflight[id];!ok{return "",ErrAuthentication}
  if len(w.grants)>=4096{return "",ErrUnavailable}
  w.grants[digest]=pbGrant{session:PBWalletSession{SessionRef:"session:"+ref,SubjectRef:subject,Expires:now+900,Generation:1},proof:p,signature:sig}
  return token,nil
@@ -119,4 +123,17 @@ func (w *PBWalletOwner) Introspect(ctx context.Context,token string) (*PBWalletS
 func (w *PBWalletOwner) Revoke(token string) {
  digest:=sha256.Sum256([]byte(token))
  w.mu.Lock();delete(w.grants,digest);w.mu.Unlock()
+}
+
+// RevokeAll invalidates only the authenticated wallet's PuffBuddies grants and
+// outstanding proof attempts. No other application or wallet is affected.
+func (w *PBWalletOwner) RevokeAll(token string) bool {
+ digest:=sha256.Sum256([]byte(token))
+ w.mu.Lock();defer w.mu.Unlock()
+ w.prune(w.clock().Unix())
+ g,ok:=w.grants[digest];if !ok{return false}
+ for k,v:=range w.grants{if v.session.SubjectRef==g.session.SubjectRef{delete(w.grants,k)}}
+ for k,v:=range w.pending{if v.address==g.proof.address{delete(w.pending,k)}}
+ for k,v:=range w.inflight{if v.address==g.proof.address{delete(w.inflight,k)}}
+ return true
 }

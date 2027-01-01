@@ -1,6 +1,6 @@
 # PB-R13 — 420Pay and premium entitlement integration
 
-Status: approved subscription catalogue and local checkout/lifecycle/Wallet qualification PASS; production PostgreSQL partition qualification running. Actual deployed payment-owner execution and native/USD feed activation remain open. PB-R13 is not closed.
+Status: approved subscription catalogue and local checkout/lifecycle/Wallet qualification PASS; actual PostgreSQL 16 partition and executable runtime qualification PASS. Actual deployed payment-owner execution and native/USD feed activation remain open. PB-R13 is not closed.
 
 ## Approved catalogue
 
@@ -38,8 +38,8 @@ Retained [original PB-R13 policy run 53202122968](https://github.com/abvhiael/42
 
 New [focused run 53210970679](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53210970679) on 20997e0fb2f452ea06d028f7d5f096ee06188228: seven Python tests, two web tests and one actual Go TLS Wallet-owner test PASS, web JS syntax PASS. The actual Python HTTPS runtime exercised the canonical adapter against explicitly controlled chain/merchant/Wallet fixture endpoints; it did not perform a real blockchain purchase. [Receipt](qualification/PB-R13-SUBSCRIPTIONS-RECEIPT.json), [Wallet log](qualification/PB-R13-SUBSCRIPTIONS-JOB-164779481127.log), [subscription log](qualification/PB-R13-SUBSCRIPTIONS-JOB-164779481518.log). All three archives independently read back byte-for-byte.
 
-[PostgreSQL run 53211351448](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53211351448) on 25e79e6e84eb9437efe5fbcafba62172b31f0968: running, not yet evidence of PASS.
+[PostgreSQL run 53211351448](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53211351448) on 25e79e6e84eb9437efe5fbcafba62172b31f0968: PASS (one actual PostgreSQL-backed HTTPS lifecycle test). [Receipt](qualification/PB-R13-SUBSCRIPTIONS-POSTGRES-RECEIPT.json), [job log](qualification/PB-R13-SUBSCRIPTIONS-JOB-164780707557.log). Independently read back byte-for-byte.
 
-PB-R13.02 approved and implemented. PB-R13.03–.08 repository path implemented and focused local qualification passed; actual approved live economic authorities and settlement proof remain outstanding. PB-R13.09 local integrated block/eligibility protection and existing policy passed. PB-R13.10 complete local controlled lifecycle and real Wallet owner passed; PostgreSQL qualification and actual canonical network payment proof remain open.
+PB-R13.02 approved and implemented. PB-R13.03–.08 repository path implemented and focused local qualification passed; actual approved live economic authorities and settlement proof remain outstanding. PB-R13.09 local integrated block/eligibility protection and existing policy passed. PB-R13.10 complete local controlled lifecycle and real Wallet owner passed; Actual canonical network payment proof remains open. Fresh PostgreSQL schema and actual persistent subscription journey PASS; migration from an existing deployed database is not represented as executed.
 
-CI: dedicated push-only exact-branch runs; no PR opened with temporary workflows present; previous passing policy evidence reused. No Render, Neon, unrelated app, browser or ResourceProtocol qualification launched. First trigger retired after archive verification; second remains until its result is captured.
+CI: dedicated push-only exact-branch runs; no PR opened with temporary workflows present; previous passing policy evidence reused. No Render, Neon, unrelated app, browser or ResourceProtocol qualification launched. Both temporary qualification triggers retired after capture; evidence-only commits use skip-ci.

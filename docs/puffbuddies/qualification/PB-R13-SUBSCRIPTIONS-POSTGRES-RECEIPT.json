@@ -1,0 +1,11 @@
+{
+  "milestone": "PB-R13",
+  "run_id": 53211351448,
+  "job_id": 164780707557,
+  "candidate": "25e79e6e84eb9437efe5fbcafba62172b31f0968",
+  "conclusion": "success",
+  "tests": 1,
+  "scope": "actual PostgreSQL 16, fresh migration 005, executable TLS runtime with controlled chain and merchant fixtures, durable recovery and refund",
+  "log": "PB-R13-SUBSCRIPTIONS-JOB-164780707557.log",
+  "live_settlement": false
+}

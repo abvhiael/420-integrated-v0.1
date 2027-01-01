@@ -1,0 +1,67 @@
+{
+  "milestone": "GFX-06",
+  "status": "merged-and-independently-verified; formal closure authorized",
+  "pullRequest": 1963,
+  "qualifiedArtworkHead": "2048c35a9561bd6437c8447a01230905aeb46633",
+  "integrationHead": "9103dd6a9638ca9483fe70778c019e88c59ca7ce",
+  "mergeCommit": "127c82c2a8042b022c8d03ba674799117f642997",
+  "mainVerifiedAt": "127c82c2a8042b022c8d03ba674799117f642997",
+  "mergeTree": "a697eff41471ac6184123814f5699c1b73193897",
+  "candidateTree": "a697eff41471ac6184123814f5699c1b73193897",
+  "readback": {
+    "exactTreeMatch": true,
+    "canonicalChangedPaths": 7,
+    "allChangedPathsMatchedByTree": true,
+    "pngFilesMatched": 220,
+    "pngFilesExpected": 220,
+    "physicalInventory": 1020,
+    "supportingRegistry": 220,
+    "runtimeApproved": 0,
+    "archiveManifestFilesRehashed": 12,
+    "archiveManifestMatches": 12,
+    "affectedHistoricalLinksResolved": 15
+  },
+  "archive": {
+    "commit": "1f3391f56cee53ccdcf2de95e44333987da6aeb3",
+    "originalDiagnosticHead": "ce5ae963568dccaf734bfea3461ed161d4872d49",
+    "qualifiedArtworkArchive": "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork",
+    "successfulOriginalZipSha256": "f8d10ba501c2595f0dff6a8b2953ddbb785deb6d0c7d1e5b953d62fbe47b2331"
+  },
+  "qualification": {
+    "artworkRun": 53065917024,
+    "artworkConclusion": "success",
+    "finalHeadQualification": "Exact inherited artwork bytes and registry/inventory identities independently matched, plus affected historical documentation link checks. No second artwork run solely for evidence transfer or trigger retirement.",
+    "globalDocumentation": {
+      "priorCorrectedRun": 53065917187,
+      "conclusion": "failure",
+      "scope": "16 unrelated existing FF-ROADMAP warnings; no ABL warnings remained",
+      "finalRun": 53066912295,
+      "statusAtMerge": "in_progress",
+      "globalPassClaimed": false
+    },
+    "unrelatedAutomaticallyTriggeredRuns": [
+      53066912276,
+      53066912303
+    ],
+    "unrelatedPassClaimed": false
+  },
+  "temporaryTriggers": {
+    "artworkRetired": true,
+    "transferRetired": true,
+    "transferRetirementCommit": "7d348dd4e36da4b4c19cb348b7169f6d683acdc9"
+  },
+  "predecessor": {
+    "GFX05ConstituentsClosed": 14,
+    "expressive": 504,
+    "neutral": 72,
+    "total": 576,
+    "finalConstituentMerge": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe"
+  },
+  "limitations": [
+    "Native artwork only; approximate static-art anchor and scale proxies; no actual gameplay scene calibration or runtime approval.",
+    "Original source colour/alpha and framing exceptions retained; no artwork resampling.",
+    "Archive branch protection not independently confirmed; immutable commit-addressed evidence and SHA-256 readback retained.",
+    "Canonical status reconciliation is bookkeeping after verified merge, not a new implementation qualification."
+  ],
+  "nextMilestone": "GFX-07 — Vehicle master artwork"
+}

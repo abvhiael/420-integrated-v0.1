@@ -1,0 +1,823 @@
+{
+  "version": "1.0.0",
+  "bankerMatrix": [
+    {
+      "banker": 0,
+      "playerThird": 0,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 1,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 2,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 3,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 8,
+      "draw": true
+    },
+    {
+      "banker": 0,
+      "playerThird": 9,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 0,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 1,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 2,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 3,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 8,
+      "draw": true
+    },
+    {
+      "banker": 1,
+      "playerThird": 9,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 0,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 1,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 2,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 3,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 8,
+      "draw": true
+    },
+    {
+      "banker": 2,
+      "playerThird": 9,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 0,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 1,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 2,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 3,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 3,
+      "playerThird": 8,
+      "draw": false
+    },
+    {
+      "banker": 3,
+      "playerThird": 9,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 0,
+      "draw": false
+    },
+    {
+      "banker": 4,
+      "playerThird": 1,
+      "draw": false
+    },
+    {
+      "banker": 4,
+      "playerThird": 2,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 3,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 4,
+      "playerThird": 8,
+      "draw": false
+    },
+    {
+      "banker": 4,
+      "playerThird": 9,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 0,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 1,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 2,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 3,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 4,
+      "draw": true
+    },
+    {
+      "banker": 5,
+      "playerThird": 5,
+      "draw": true
+    },
+    {
+      "banker": 5,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 5,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 5,
+      "playerThird": 8,
+      "draw": false
+    },
+    {
+      "banker": 5,
+      "playerThird": 9,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 0,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 1,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 2,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 3,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 4,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 5,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 6,
+      "draw": true
+    },
+    {
+      "banker": 6,
+      "playerThird": 7,
+      "draw": true
+    },
+    {
+      "banker": 6,
+      "playerThird": 8,
+      "draw": false
+    },
+    {
+      "banker": 6,
+      "playerThird": 9,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 0,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 1,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 2,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 3,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 4,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 5,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 6,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 7,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 8,
+      "draw": false
+    },
+    {
+      "banker": 7,
+      "playerThird": 9,
+      "draw": false
+    }
+  ],
+  "rounds": [
+    {
+      "shoe": [
+        "7",
+        "K",
+        "2",
+        "7"
+      ],
+      "player": [
+        7,
+        2
+      ],
+      "banker": [
+        0,
+        7
+      ],
+      "outcome": "PLAYER",
+      "natural": true
+    },
+    {
+      "shoe": [
+        "7",
+        "K",
+        "3",
+        "9"
+      ],
+      "player": [
+        7,
+        3
+      ],
+      "banker": [
+        0,
+        9
+      ],
+      "outcome": "BANKER",
+      "natural": true
+    },
+    {
+      "shoe": [
+        "7",
+        "6",
+        "2",
+        "3"
+      ],
+      "player": [
+        7,
+        2
+      ],
+      "banker": [
+        6,
+        3
+      ],
+      "outcome": "TIE",
+      "natural": true
+    },
+    {
+      "shoe": [
+        "4",
+        "3",
+        "2",
+        "2",
+        "9"
+      ],
+      "player": [
+        4,
+        2
+      ],
+      "banker": [
+        3,
+        2,
+        9
+      ],
+      "outcome": "PLAYER",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "2",
+        "A",
+        "2",
+        "2",
+        "8"
+      ],
+      "player": [
+        2,
+        2,
+        8
+      ],
+      "banker": [
+        1,
+        2
+      ],
+      "outcome": "BANKER",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "2",
+        "2",
+        "3",
+        "2",
+        "6",
+        "4"
+      ],
+      "player": [
+        2,
+        3,
+        6
+      ],
+      "banker": [
+        2,
+        2,
+        4
+      ],
+      "outcome": "BANKER",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "3",
+        "3",
+        "2",
+        "3",
+        "7",
+        "2"
+      ],
+      "player": [
+        3,
+        2,
+        7
+      ],
+      "banker": [
+        3,
+        3,
+        2
+      ],
+      "outcome": "BANKER",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "3",
+        "3",
+        "2",
+        "3",
+        "5"
+      ],
+      "player": [
+        3,
+        2,
+        5
+      ],
+      "banker": [
+        3,
+        3
+      ],
+      "outcome": "BANKER",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "3",
+        "4",
+        "4",
+        "3"
+      ],
+      "player": [
+        3,
+        4
+      ],
+      "banker": [
+        4,
+        3
+      ],
+      "outcome": "TIE",
+      "natural": false
+    },
+    {
+      "shoe": [
+        "A",
+        "K",
+        "A",
+        "Q",
+        "10",
+        "J"
+      ],
+      "player": [
+        1,
+        1,
+        0
+      ],
+      "banker": [
+        0,
+        0,
+        0
+      ],
+      "outcome": "PLAYER",
+      "natural": false
+    }
+  ],
+  "settlements": [
+    {
+      "selection": "PLAYER",
+      "outcome": "PLAYER",
+      "stakeMinor": 100,
+      "creditMinor": 200
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "PLAYER",
+      "stakeMinor": 500,
+      "creditMinor": 1000
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "PLAYER",
+      "stakeMinor": 10000,
+      "creditMinor": 20000
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "PLAYER",
+      "stakeMinor": 50000,
+      "creditMinor": 100000
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "BANKER",
+      "stakeMinor": 100,
+      "creditMinor": 0
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "BANKER",
+      "stakeMinor": 500,
+      "creditMinor": 0
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "BANKER",
+      "stakeMinor": 10000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "BANKER",
+      "stakeMinor": 50000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "TIE",
+      "stakeMinor": 100,
+      "creditMinor": 100
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "TIE",
+      "stakeMinor": 500,
+      "creditMinor": 500
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "TIE",
+      "stakeMinor": 10000,
+      "creditMinor": 10000
+    },
+    {
+      "selection": "PLAYER",
+      "outcome": "TIE",
+      "stakeMinor": 50000,
+      "creditMinor": 50000
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "PLAYER",
+      "stakeMinor": 100,
+      "creditMinor": 0
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "PLAYER",
+      "stakeMinor": 500,
+      "creditMinor": 0
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "PLAYER",
+      "stakeMinor": 10000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "PLAYER",
+      "stakeMinor": 50000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "BANKER",
+      "stakeMinor": 100,
+      "creditMinor": 195
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "BANKER",
+      "stakeMinor": 500,
+      "creditMinor": 975
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "BANKER",
+      "stakeMinor": 10000,
+      "creditMinor": 19500
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "BANKER",
+      "stakeMinor": 50000,
+      "creditMinor": 97500
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "TIE",
+      "stakeMinor": 100,
+      "creditMinor": 100
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "TIE",
+      "stakeMinor": 500,
+      "creditMinor": 500
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "TIE",
+      "stakeMinor": 10000,
+      "creditMinor": 10000
+    },
+    {
+      "selection": "BANKER",
+      "outcome": "TIE",
+      "stakeMinor": 50000,
+      "creditMinor": 50000
+    },
+    {
+      "selection": "TIE",
+      "outcome": "PLAYER",
+      "stakeMinor": 100,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "PLAYER",
+      "stakeMinor": 500,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "PLAYER",
+      "stakeMinor": 10000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "PLAYER",
+      "stakeMinor": 50000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "BANKER",
+      "stakeMinor": 100,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "BANKER",
+      "stakeMinor": 500,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "BANKER",
+      "stakeMinor": 10000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "BANKER",
+      "stakeMinor": 50000,
+      "creditMinor": 0
+    },
+    {
+      "selection": "TIE",
+      "outcome": "TIE",
+      "stakeMinor": 100,
+      "creditMinor": 900
+    },
+    {
+      "selection": "TIE",
+      "outcome": "TIE",
+      "stakeMinor": 500,
+      "creditMinor": 4500
+    },
+    {
+      "selection": "TIE",
+      "outcome": "TIE",
+      "stakeMinor": 10000,
+      "creditMinor": 90000
+    },
+    {
+      "selection": "TIE",
+      "outcome": "TIE",
+      "stakeMinor": 50000,
+      "creditMinor": 450000
+    }
+  ]
+}

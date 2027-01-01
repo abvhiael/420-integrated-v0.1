@@ -4,6 +4,7 @@ from email.parser import BytesParser
 from email import policy as mail_policy
 from hashlib import sha256
 import io
+import base64
 import re
 import secrets
 import time
@@ -20,7 +21,7 @@ from puffbuddies.domain.profiles import (
     PROFILE_TEXT_LIMITS, PROFILE_PRESENTATION_KEYS, ProfileVisibility, create_profile, edit_profile,
     load_profile, persist_profile, persist_visibility, default_profile_visibility,
     change_profile_visibility, activate_or_reactivate_profile, deactivate_profile,
-    request_profile_deletion, visible_profile_fields, encode_profile,
+    request_profile_deletion, visible_profile_fields, encode_profile, profile_complete, EDITABLE_LIFECYCLES,
 )
 from puffbuddies.domain.state_machines import Authority, lifecycle_transition
 from puffbuddies.domain.discovery import (
@@ -37,6 +38,8 @@ from puffbuddies.domain.messenger_integration import prepare_conversation_reques
 from puffbuddies.domain.verification_reputation import VerificationKind, load_indicator, verification_presentation
 from puffbuddies.domain.premium_entitlements import PremiumFeature, load_entitlement, entitlement_features
 from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revocation
+from puffbuddies.domain.profile_details import parse_cannabis, cannabis_self, use_for, allowed_for, FIELD_MAP
+from puffbuddies.storage.private_objects import PrivateObjects
 
 REF=re.compile(r"^pb-[0-9a-f]{48}$")
 OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,160}$")
@@ -83,9 +86,11 @@ class DomainGateway:
             raise ValueError("invalid approved coarse area catalogue")
         self.ports=ports or HandoffPorts()
         self.clock=clock
+        self.objects=PrivateObjects(store)
         self.handlers={
             "session":self.session,"eligibility":self.eligibility,"profile_get":self.profile_get,
             "profile_put":self.profile_put,"profile_media":self.profile_media,
+            "profile_preview":self.profile_preview,"media_read":self.media_read,"media_manage":self.media_manage,
             "discovery":self.discovery,"relationship_action":self.relationship_action,
             "matches":self.matches,"messenger_entry":self.messenger_entry,
             "notifications":self.notifications,"notification_device_post":self.device_post,
@@ -199,7 +204,7 @@ class DomainGateway:
             # New presentation fields default to private; explicit user
             # visibility is required before exposing a field to others.
             audience=override if override is not None else old.get(k,VisibilityAudience.PRIVATE_SELF)
-            if k in {"pronouns","relationship_intent","media_refs"}:
+            if override is not None and k in {"pronouns","relationship_intent","media_refs"}:
                 audience=VisibilityAudience.PRIVATE_SELF
             item=ProfileVisibility(profile.profile_id,k,audience,profile.visibility_version)
             key=f"{profile.profile_id}:{k}"
@@ -208,10 +213,17 @@ class DomainGateway:
 
     def _present_self(self,profile):
         if profile is None:return None
-        return {"profileId":str(profile.profile_id),"displayName":profile.fields.get("display_name",""),
-                "about":profile.fields.get("bio",""),"prompt":profile.fields.get("prompt_1",""),
+        p=profile.profile_id
+        prefs,_=load_discovery_preferences(self.store,p)
+        row=self.store.get("cannabis",str(p))
+        return {"profileId":str(p),**{k:profile.fields.get(v,"") for k,v in FIELD_MAP.items()},
                 "intent":profile.mode.value,"state":profile.lifecycle.value,
-                "mediaRefs":list(profile.media_refs)}
+                "complete":profile_complete(profile),"mediaRefs":list(profile.media_refs),
+                "coarseArea":self._location(p) or "",
+                "distanceBand":next((k for k,v in DISTANCES.items() if prefs and v==prefs.max_distance_band),"LOCAL"),
+                "discoveryModes":sorted(m.value for m in prefs.modes) if prefs else [profile.mode.value],
+                "cannabis":cannabis_self(row.values if row else None),
+                "visibility":{x.field_key:x.audience.value for x in self._policies(profile) if x.version==profile.visibility_version}}
 
     def session(self,p,payload):
         if payload is not None:raise ApiDenied("body denied")
@@ -228,36 +240,100 @@ class DomainGateway:
 
     def profile_put(self,p,payload):
         data=shape(shape(payload,("profile",))["profile"],("displayName","intent"),
-                   ("about","prompt","coarseArea","distanceBand"))
+                   tuple(k for k in FIELD_MAP if k!="displayName")+("coarseArea","distanceBand","discoveryModes","cannabis"))
         rec=self._elig(p)
         if rec.state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
         mode=IntentMode(data["intent"])
-        fields={"display_name":text(data["displayName"],80,nonempty=True),
-                "bio":text(data.get("about",""),500),"prompt_1":text(data.get("prompt",""),300)}
         profile,version=self._profile(p,False)
         if profile is None:
             profile=create_profile(p,mode=mode,eligibility=rec.state,lifecycle=self._state(p))
+        fields=profile.fields
+        for k,v in FIELD_MAP.items():
+            if k in data:fields[v]=text(data[k],PROFILE_TEXT_LIMITS[v],nonempty=k=="displayName")
         previous=self._policies(profile)
         out=edit_profile(profile,actor_profile_id=p,display_fields=fields,mode=mode,
                          current_generation=self.store.marker(str(p)).generation)
         persist_profile(self.store,out.profile,expected_version=version)
         self.store.advance(out.marker)
         self._set_policies(out.profile,previous)
-        area=data.get("coarseArea","")
-        if area:
-            if not isinstance(area,str) or area not in self.cells:raise ApiDenied("unapproved coarse area")
-            # Only an approved coarse cell is retained, never an exact address.
+        if "coarseArea" in data:
+            area=data["coarseArea"]
+            if not isinstance(area,str) or (area and area not in self.cells):raise ApiDenied("unapproved coarse area")
             old=self.store.get("location",str(p))
-            self.store.put_current("location",str(p),{"profile_id":str(p),"encrypted_location_ref":None,
-                  "coarse_discovery_cell":area,"version":1 if old is None else old.version+1})
-        elif "coarseArea" in data:
-            old=self.store.get("location",str(p))
-            if old:self.store.delete("location",str(p),expected_version=old.version)
+            if area:
+                self.store.put_current("location",str(p),{"profile_id":str(p),"encrypted_location_ref":None,
+                    "coarse_discovery_cell":area,"version":1 if old is None else old.version+1})
+            elif old:self.store.delete("location",str(p),expected_version=old.version)
         prefs,pv=load_discovery_preferences(self.store,p)
-        band=DISTANCES[data.get("distanceBand","LOCAL")] if data.get("distanceBand","LOCAL") in DISTANCES else None
+        band=DISTANCES.get(data["distanceBand"]) if "distanceBand" in data else (prefs.max_distance_band if prefs else DISTANCES["LOCAL"])
         if band is None:raise ApiDenied("invalid distance band")
-        persist_discovery_preferences(self.store,DiscoveryPreferencesRecord(p,frozenset({mode}),band,
-                     None,1 if prefs is None else prefs.version+1),expected_version=pv)
+        modes=data.get("discoveryModes")
+        if modes is not None:
+            if not isinstance(modes,list) or not 1<=len(modes)<=3 or len(set(modes))!=len(modes):raise ApiDenied("invalid discovery modes")
+            modes=frozenset(IntentMode(x) for x in modes)
+        else:modes=prefs.modes if prefs and profile.mode==mode else frozenset({mode})
+        old=self.store.get("cannabis",str(p))
+        details=parse_cannabis(data["cannabis"]) if "cannabis" in data else cannabis_self(old.values if old else None)
+        if "cannabis" in data:
+            self.store.put_current("cannabis",str(p),{"profile_id":str(p),**details,"visibility_version":out.profile.visibility_version})
+        persist_discovery_preferences(self.store,DiscoveryPreferencesRecord(p,modes,band,
+                     allowed_for(details),1 if prefs is None else prefs.version+1),expected_version=pv)
+        return 200,{"profile":self._present_self(out.profile)}
+
+    def _media_fields(self,p,q):
+        if p==q:
+            if self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+            profile,_=self._profile(p)
+            if profile.lifecycle not in EDITABLE_LIFECYCLES:raise ApiDenied("profile unavailable")
+            return profile,{"media_refs":profile.media_refs,**profile.fields,"mode":profile.mode.value}
+        pair,_=load_pair(self.store,p,q)
+        if pair.state==RelationshipState.MATCHED:
+            mp,_,_,_,_,profile=self._matched(p,q)
+            return profile,visible_profile_fields(profile,self._policies(profile),mp.right.context)
+        ctx,pair,_=self._context(p,q)
+        intent,_=load_intent(self.store,p,q)
+        if pair.state==RelationshipState.BLOCKED or (intent is not None and intent.consent_epoch==pair.consent_epoch):raise ApiDenied("profile unavailable")
+        results=discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1)
+        if not results:raise ApiDenied("profile unavailable")
+        return ctx.right.profile,results[0].presentation
+
+    def profile_preview(self,p,payload):
+        data=shape(payload,(),("profileId","audience"))
+        q=target(data["profileId"]) if "profileId" in data else p
+        profile,fields=self._media_fields(p,q)
+        if q==p:
+            audience=data.get("audience","DISCOVERABLE")
+            if audience not in ("DISCOVERABLE","MATCHED","PRIVATE_SELF"):raise ApiDenied("invalid preview audience")
+            if audience!="PRIVATE_SELF":
+                allowed={"DISCOVERABLE"} if audience=="DISCOVERABLE" else {"DISCOVERABLE","MATCHED"}
+                keys={x.field_key for x in self._policies(profile) if x.version==profile.visibility_version and x.audience.value in allowed}
+                fields={k:v for k,v in fields.items() if k in keys}
+        elif "audience" in data:raise ApiDenied("foreign preview audience denied")
+        return 200,{"profileId":str(q),"fields":dict(fields)}
+
+    def media_read(self,p,payload):
+        data=shape(payload,("profileId","mediaRef"))
+        q=target(data["profileId"])
+        profile,fields=self._media_fields(p,q)
+        ref=data["mediaRef"]
+        if not isinstance(ref,str) or ref not in fields.get("media_refs",()) or ref not in profile.media_refs:raise ApiDenied("media unavailable")
+        raw=self.objects.read(q,ref)
+        return 200,{"mediaRef":ref,"mime":"image/jpeg","data":base64.b64encode(raw).decode("ascii")}
+
+    def media_manage(self,p,payload):
+        data=shape(payload,("mediaRefs",))
+        if self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        profile,v=self._profile(p)
+        refs=data["mediaRefs"]
+        if not isinstance(refs,list) or any(not isinstance(x,str) for x in refs) or len(refs)>6 or len(set(refs))!=len(refs) or not set(refs)<=set(profile.media_refs):
+            raise ApiDenied("invalid media ordering")
+        # Validate all retained objects before changing canonical references.
+        for ref in refs:self.objects.read(p,ref)
+        if profile.lifecycle==LifecycleState.ACTIVE and not refs:
+            raise ApiDenied("deactivate before removing the final photo")
+        out=edit_profile(profile,actor_profile_id=p,media_refs=refs,current_generation=self.store.marker(str(p)).generation)
+        for ref in set(profile.media_refs)-set(refs):self.objects.delete(p,ref)
+        persist_profile(self.store,out.profile,expected_version=v);self.store.advance(out.marker)
         return 200,{"profile":self._present_self(out.profile)}
 
     def profile_media(self,p,payload):
@@ -288,6 +364,7 @@ class DomainGateway:
                 im.load()
                 clean=ImageOps.exif_transpose(im).convert("RGB")
                 clean.thumbnail((2048,2048))
+                clean.info.clear()
                 buf=io.BytesIO()
                 clean.save(buf,"JPEG",quality=85)
                 encoded=buf.getvalue()
@@ -295,7 +372,7 @@ class DomainGateway:
             raise ApiDenied("image decoding denied") from None
         if len(encoded)>5*1024*1024:raise ApiDenied("encoded image too large")
         ref="media-"+secrets.token_hex(24)
-        self.store.db.execute("INSERT INTO private_media VALUES(?,?,?,?)",(ref,str(p),"image/jpeg",encoded))
+        self.objects.create(p,ref,encoded)
         out=edit_profile(profile,actor_profile_id=p,media_refs=(*profile.media_refs,ref),
                          current_generation=self.store.marker(str(p)).generation)
         persist_profile(self.store,out.profile,expected_version=version);self.store.advance(out.marker)
@@ -319,7 +396,8 @@ class DomainGateway:
         bound=bind_current_eligibility(ctx,record,profile_id=p,current_policy_version=self.policy,
                                       now_epoch=int(self.clock()))
         bound=bind_pair_relationship(bound,pair)
-        return DiscoverySubject(bound,profile,prefs,CannabisUse.PREFER_NOT_TO_SAY,
+        row=self.store.get("cannabis",str(p))
+        return DiscoverySubject(bound,profile,prefs,use_for(cannabis_self(row.values if row else None)),
                                 DerivedAuthorityToken(str(p),marker.generation),marker)
 
     def _context(self,a,b,*,actor_current=None):
@@ -494,16 +572,25 @@ class DomainGateway:
         return 200,{"message":action+" recorded."}
 
     def visibility(self,p,payload):
-        val=shape(payload,("visibility",))["visibility"]
-        if val not in ("DISCOVERABLE","HIDDEN"):raise ApiDenied("invalid visibility")
-        if val!="HIDDEN" and self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        data=shape(payload,("visibility",),("field",))
+        val=data["visibility"]
+        field=data.get("field")
+        if val not in ("DISCOVERABLE","HIDDEN","PRIVATE_SELF","MATCHED") or (field is not None and field not in PROFILE_PRESENTATION_KEYS):raise ApiDenied("invalid visibility")
+        if val not in ("HIDDEN","PRIVATE_SELF") and self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
         profile,v=self._profile(p)
-        audience=VisibilityAudience.DISCOVERABLE if val=="DISCOVERABLE" else VisibilityAudience.PRIVATE_SELF
-        updated,_,marker,_=change_profile_visibility(profile,actor_profile_id=p,field_key="display_name",
+        audience=VisibilityAudience.PRIVATE_SELF if val=="HIDDEN" else VisibilityAudience(val)
+        if field is None and val not in ("DISCOVERABLE","HIDDEN"):raise ApiDenied("field required")
+        updated,policy,marker,_=change_profile_visibility(profile,actor_profile_id=p,field_key=field or "display_name",
                         audience=audience,current_generation=self.store.marker(str(p)).generation)
-        self._set_policies(updated,override=audience)
+        previous=self._policies(profile)
+        if field is None:self._set_policies(updated,override=audience)
+        else:
+            self._set_policies(updated,previous)
+            key=f"{p}:{field}"
+            row=self.store.get("visibility",key)
+            persist_visibility(self.store,policy,expected_version=row.version if row else None)
         persist_profile(self.store,updated,expected_version=v);self.store.advance(marker)
-        return 200,{"visibility":val}
+        return 200,{"visibility":val,"profile":self._present_self(updated)}
 
     def lifecycle(self,p,payload):
         action=shape(payload,("action",))["action"]

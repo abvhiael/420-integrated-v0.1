@@ -21,3 +21,5 @@ section{padding:1.3rem 0;border-top:1px solid GrayText}
 footer{border-top:1px solid GrayText;margin-top:2rem}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-logo{justify-self:center;width:min(78vw,320px)}}
 @media(max-width:640px){.topbar{align-items:stretch}.session-row{display:grid;width:100%}.session-row label{width:100%}}
+
+.profile-compatibility{margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:12px}.profile-photo-list{display:flex;flex-wrap:wrap;gap:1rem}.profile-photo-list article{max-width:180px}.profile-photo-list img,#profile-preview img,#peer-preview img{width:160px;height:160px;object-fit:cover;border-radius:10px;margin:.3rem}.profile-photo-list button{margin:.2rem}#profile-visibility-summary{overflow-wrap:anywhere;font-size:.85rem}

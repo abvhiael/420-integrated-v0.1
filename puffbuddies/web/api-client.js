@@ -59,6 +59,10 @@ export function createApiClient({apiBase,tokenProvider,epochProvider=()=>0,fetch
       return data;
     },
     saveProfile:(profile)=>request("/profile",{method:"PUT",body:{profile}}),
+    preview:(profileId,audience)=>request("/profile/preview",{method:"POST",body:{...(profileId?{profileId}:{}),...(audience?{audience}:{})}}),
+    readMedia:(profileId,mediaRef)=>request("/profile/media/read",{method:"POST",body:{profileId,mediaRef}}),
+    manageMedia:(mediaRefs)=>request("/profile/media",{method:"PUT",body:{mediaRefs}}),
+    fieldVisibility:(field,visibility)=>request("/profile/visibility",{method:"PUT",body:{field,visibility}}),
     discovery:()=>request("/discovery"),
     relationshipAction:(profileId,action)=>request("/relationships/action",{method:"POST",body:{profileId,action}}),
     matches:()=>request("/matches"),

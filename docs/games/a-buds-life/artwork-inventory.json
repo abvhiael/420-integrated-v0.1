@@ -78639,17 +78639,19 @@
       },
       {
         "planId": "supporting-character-assets",
-        "target": 96,
-        "unit": "proposed supporting-character assets",
+        "target": 220,
+        "unit": "owner-approved supporting and family PNG assets",
         "owningMilestones": [
           "GFX-06"
         ],
         "categoryIds": [
           "supporting-character"
         ],
-        "status": "proposed",
+        "status": "registered-source-candidates-pending-exact-source-qualification",
         "registeredPhysicalAssets": 0,
-        "notes": "Proposed in D04; final count and individual identities pending."
+        "notes": "Exact source paths and Git blobs recorded in GFX-06 supplemental registry. Do not add physical qualified entries or alter totals until full PNG metadata and qualification evidence are available.",
+        "observedSourceCandidates": 220,
+        "registryRef": "docs/games/a-buds-life/supporting-character-registry.json"
       },
       {
         "planId": "vehicle-identities",
@@ -80832,5 +80834,11 @@
       "https://github.com/abvhiael/420-integrated-v0.1/blob/2cf621880c64c066e3c8fed0c1e15b5a86929656/qualification/abl-gfx01/final/corrective-1794cb93-readback.json",
       "https://github.com/abvhiael/420-integrated-v0.1/blob/5c41a15bb9ad60abd1e45f95dfe807293c7a99c5/qualification/abl-gfx01/final/merge-1861.json"
     ]
+  },
+  "supportingCharacterRegistry": {
+    "path": "docs/games/a-buds-life/supporting-character-registry.json",
+    "sourceCommit": "03f51e12adaf858b00ebba3428922abf0b638268",
+    "observedCandidateCount": 220,
+    "status": "pending-full-technical-qualification"
   }
 }

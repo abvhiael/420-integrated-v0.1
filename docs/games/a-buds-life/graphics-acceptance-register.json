@@ -1872,7 +1872,7 @@
       "milestoneId": "GFX-06",
       "title": "Supporting characters and world inhabitants",
       "sequence": 6,
-      "status": "planned-blocked-by-predecessor",
+      "status": "in-progress-closeout-pending",
       "predecessor": "GFX-05",
       "additionalDependencies": [
         "GFX-03",
@@ -1880,9 +1880,13 @@
         "GFX-05"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Proposed 96 supporting-character assets; families, friends, shopkeepers, background inhabitants, recurring supporting figures, pets and appropriate age variants. Approve exact inventory first.",
+      "requiredDeliverables": "220 exact supporting and family PNG candidates: 68 extended-character poses, 48 child variants, 24 partners, 12 elders, 56 occupational community members and 12 pets. Flat owner-approved directories.",
       "specificAcceptance": "Distinct identities and source references, coherent species, poses and anchors; no inferred player relationships; age-appropriate scenes and storytelling support.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/supporting-character-registry.json",
+        "docs/games/a-buds-life/artwork-inventory.json",
+        "docs/games/a-buds-life/environmental-storytelling-registry.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
@@ -1893,10 +1897,12 @@
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "docs/games/a-buds-life/supporting-character-registry.json"
+          ],
+          "approvalRef": "Owner-approved expanded roster and filenames.",
+          "notes": "220 paths and Git blobs enumerated; full decode and canonical physical inventory metadata pending."
         },
         {
           "gateId": "GATE-03",
@@ -1963,7 +1969,10 @@
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
+      "openIssues": [
+        "Aggregate GFX-05 record remains open despite all 14 submilestone receipts being closed; reconcile parent acceptance from retained evidence.",
+        "Exact-source technical qualification and visual review of current GitHub revisions, including native-size and alpha exceptions; permanent archive and merge closure pending."
+      ],
       "deferredRequirementRefs": [
         "DEF-06"
       ]

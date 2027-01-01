@@ -1732,6 +1732,8 @@ Broad repository inventories are not required after every ordinary PuffBuddies s
 
 Repository-side implementation, integration, qualification, and security/privacy audit work is complete through **PB-16**.
 
+Historical completion remains scoped to the original records. Current pre-testnet implementation reconciliation is governed by [PB-R01–PB-R20](PUFFBUDDIES-PRE-TESTNET-RECONCILIATION-ROADMAP.md), with [baseline inventory](PB-R01-BASELINE.md) and [deficiency and acceptance register](PB-R01-REGISTER.md). PB-R20 precedes entry to PB-17; current operational readiness is not established.
+
 All unfinished live-environment and release work for **PB-17 through PB-20** is now owned by:
 
 `docs/puffbuddies/PUFFBUDDIES-TESTNET-ROADMAP.md`

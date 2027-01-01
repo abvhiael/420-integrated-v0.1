@@ -1,6 +1,6 @@
 # Baccarat acceptance register
 
-Scope: BAC-01 specification, BAC-02 isolated artwork publication, BAC-03 deterministic engine and BAC-04 authority-owned shoe; no live deployment. Evidence: [rules](BAC-01-RULES.md), [profile](baccarat/v1/profile.json), [fixtures](baccarat/v1/fixtures.json), [roadmap](BAC-ROADMAP.md).
+Scope: BAC-01 through BAC-07 local gameplay and persistence; no live deployment. Evidence: [rules](BAC-01-RULES.md), [profile](baccarat/v1/profile.json), [fixtures](baccarat/v1/fixtures.json), [roadmap](BAC-ROADMAP.md).
 
 | Criterion | Acceptance evidence | Status |
 | --- | --- | --- |
@@ -82,3 +82,17 @@ The isolated table route is produced by `node packages/baccarat/publish-table.mj
 | BAC-06.16 | Planned route metadata and Return to Games link | Passed at route boundary; production catalogue stays planned |
 
 The exact-source Node controller test passed 120 rounds and the isolated publisher verified 177 approved assets. Chromium and Firefox passed all six combinations in [run 53191115240](https://github.com/abvhiael/420-integrated-v0.1/tree/561a8e46cf27e2366386c8118a6d4a6ed5f0062e/qualification/b90bdade0eb065f9a146febf7f485c8bde2d3ea8/bac06-run-53191115240); WebKit initially failed its immediate chat assertion, and a harness-only wait/literal-text correction passed all three WebKit combinations in [run 53191495728](https://github.com/abvhiael/420-integrated-v0.1/tree/51a7dfa9b23e1b2e71ca993d361517668fbd064f/qualification/b872092df8fe4f758008f6687e69bb1be6eacfc1/bac06-webkit-53191495728). Runtime source and dependencies were unchanged between runs. Both original ZIPs were independently verified by SHA-256 and all 28 member checksums (19 + 9); durable logs, reports and checksum manifests are retained on the evidence branch. Screenshot binaries remain in the original downloadable Actions artifacts, subject to retention. No unrelated suites or redundant Chromium/Firefox runs were initiated. Integration closure requires the verified merge and applicable documentation qualification.
+
+## BAC-07 — Local gameplay and persistence
+
+The isolated wallet-free route requires no authentication, backend connection, wallet or external account. A versioned browser storage record persists shoe and chip ledger atomically; draft edits persist, locked interrupted rounds recover through deterministic settlement, and settled results cannot be applied twice. Browser storage is not an authenticated authority. Optional Little Critters guests are atmospheric, receive only the public settled outcome and do not predict subsequent rounds. Confirmed new game clears the local shoe, balance and history while retaining preferences. No live multiplayer or shared catalogue activation is asserted.
+
+| Criterion | Evidence | Status |
+| --- | --- | --- |
+| BAC-07.01–03 | Explicit stake-free practice, local session and automated Catastrophe Jack dealer | Passed |
+| BAC-07.04–06 | Optional computer guests, descriptive dialogue and continuous progression | Passed |
+| BAC-07.07–10 | Avatar, card back, table colour and persistent preferences | Passed |
+| BAC-07.11–14 | Atomic balance/shoe persistence, refresh, interrupted-round settlement, reset and new game | Passed |
+| BAC-07.15 | 250-round persistent endurance, 120-round controller regression and three 250-round retained-heap cycles | Passed at controller boundary |
+
+[Browser and Node run 53202111030](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53202111030): five passing Node tests, 177 published artwork assets, nine passing Chromium/Firefox/WebKit viewport combinations. [Focused memory run 53203346466](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53203346466): maximum snapshot 858,702 bytes, peak retained heap growth 3,264,600 bytes, maximum post-reset heap growth 1,498,856 bytes; all acceptance budgets passed. No indefinite browser storage or renderer heap guarantee is asserted. Original archives permanently retained, including all 18 screenshots; independent local ZIP/member verification and repository blob identity/readback passed (25 member hashes and two ZIP hashes). [Evidence archive](https://github.com/abvhiael/420-integrated-v0.1/tree/155f583f6b92552489ecdce34cfb14c0b826b313/qualification/db914437a5d6a7c01351fa6ffb86dc640ecf6fc2/bac07-original). The isolated qualification trigger has been retired. Closure effective upon applicable documentation qualification and verified integration. No redundant browser or unrelated application qualification initiated.

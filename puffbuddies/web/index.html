@@ -64,13 +64,21 @@
         </label>
         <label>About<textarea name="about" maxlength="500"></textarea></label>
         <label>Prompt<textarea name="prompt" maxlength="300"></textarea></label>
-        <label>Coarse area<input name="coarseArea" maxlength="32" aria-describedby="location-help"></label>
+        <label>Prompt 2<textarea name="prompt2" maxlength="300"></textarea></label>
+<label>Prompt 3<textarea name="prompt3" maxlength="300"></textarea></label>
+<label>Pronouns<input name="pronouns" maxlength="80"></label>
+<label>Relationship intentions<input name="relationshipIntent" maxlength="160"></label>
+<label>Lifestyle<textarea name="lifestyle" maxlength="300"></textarea></label>
+<label>Interests<textarea name="interests" maxlength="300"></textarea></label>
+<label>Discoverymodes<select name="discoveryModes" multiple size="5"><option value="DATING">Dating</option><option value="BUDDY">Buddy</option><option value="BOTH">Both</option></select></label>
+<label>Coarse area<input name="coarseArea" maxlength="32" aria-describedby="location-help"></label>
         <label>Discovery distance
           <select name="distanceBand"><option>LOCAL</option><option>REGIONAL</option><option>WIDE</option></select>
         </label>
       </div>
       <small id="location-help">Use an approved coarse area code, not a street address or GPS coordinates. Leave blank to disable location-based discovery.</small>
-      <div class="media-row">
+      <fieldset class="profile-compatibility"><legend>Private cannabis compatibility</legend><p>Optional self-description. Preferences are private; never consent or a medical or legal assessment. Multiple selections use Ctrl/Command. Leave unspecified preferences empty.</p><div class="grid two"><label>Use status<select name="use_status" ><option value="NON_USER">Non user</option><option value="OCCASIONAL_USER">Occasional user</option><option value="REGULAR_USER">Regular user</option><option value="FREQUENT_USER">Frequent user</option><option value="PREFER_NOT_TO_SAY" selected>Prefer not to say</option></select></label><label>Methods<select name="methods" multiple size="5"><option value="SMOKE">Smoke</option><option value="VAPE">Vape</option><option value="EDIBLE">Edible</option><option value="BEVERAGE">Beverage</option><option value="CONCENTRATE">Concentrate</option><option value="TOPICAL">Topical</option><option value="CAPSULE_OR_OIL">Capsule or oil</option><option value="OTHER">Other</option><option value="NONE">None</option><option value="PREFER_NOT_TO_SAY">Prefer not to say</option></select></label><label>Contexts<select name="contexts" multiple size="5"><option value="SOLO">Solo</option><option value="SOCIAL">Social</option><option value="PARTNER_ONLY">Partner only</option><option value="EVENTS">Events</option><option value="HOME_ONLY">Home only</option><option value="OUTDOORS">Outdoors</option><option value="FLEXIBLE">Flexible</option><option value="PREFER_NOT_TO_SAY">Prefer not to say</option></select></label><label>Boundaries<select name="boundaries" multiple size="5"><option value="SMOKE_FREE_HOME">Smoke free home</option><option value="NO_INDOOR_SMOKING">No indoor smoking</option><option value="OUTDOOR_ONLY">Outdoor only</option><option value="NO_USE_AROUND_CHILDREN">No use around children</option><option value="NO_USE_AROUND_PETS">No use around pets</option><option value="NO_USE_BEFORE_DRIVING">No use before driving</option><option value="SCENT_SENSITIVE">Scent sensitive</option><option value="FLEXIBLE">Flexible</option><option value="CUSTOM_PRIVATE_BOUNDARY">Custom private boundary</option></select></label><label>Partner compatibility<select name="partner_compatibility" multiple size="5"><option value="OK_WITH_NON_USER">Ok with non user</option><option value="OK_WITH_OCCASIONAL_USE">Ok with occasional use</option><option value="OK_WITH_REGULAR_USE">Ok with regular use</option><option value="OK_WITH_FREQUENT_USE">Ok with frequent use</option><option value="PREFER_SIMILAR_USE">Prefer similar use</option><option value="PREFER_NO_USE">Prefer no use</option><option value="NO_PREFERENCE">No preference</option></select></label></div></fieldset>
+<div class="media-row">
         <label>Profile photo
           <input id="profile-media" type="file" accept="image/jpeg,image/png,image/webp">
         </label>
@@ -81,7 +89,11 @@
         <button type="submit">Save profile</button>
       </div>
     </form>
-    <div id="verification-badges" class="chips" aria-live="polite"></div>
+    <div id="profile-photo-list" class="profile-photo-list" aria-live="polite"></div>
+<div class="toolbar"><button id="activate-profile" type="button">Activate complete profile</button><button id="preview-profile" type="button">Preview profile</button><label>Preview as<select id="preview-audience"><option>DISCOVERABLE</option><option>MATCHED</option><option>PRIVATE_SELF</option></select></label></div>
+<form id="field-visibility-form" class="toolbar"><label>Field<select name="field"><option value="display_name">Display name</option><option value="bio">Bio</option><option value="prompt_1">Prompt 1</option><option value="prompt_2">Prompt 2</option><option value="prompt_3">Prompt 3</option><option value="pronouns">Pronouns</option><option value="relationship_intent">Relationship intent</option><option value="lifestyle">Lifestyle</option><option value="interests">Interests</option><option value="mode">Mode</option><option value="media_refs">Media refs</option></select></label><label>Audience<select name="visibility"><option>PRIVATE_SELF</option><option>DISCOVERABLE</option><option>MATCHED</option></select></label><button type="submit">Save field visibility</button></form>
+<div id="profile-visibility-summary"></div><div id="profile-preview" aria-live="polite"></div>
+<div id="verification-badges" class="chips" aria-live="polite"></div>
     <div id="profile-output" class="panel" aria-live="polite"></div>
   </section>
 
@@ -89,7 +101,7 @@
     <h2 id="discovery-title">Discovery</h2>
     <p>Hard exclusions—eligibility, lifecycle, block, safety, visibility and preferences—must be applied before cards reach this client.</p>
     <button id="refresh-discovery" type="button">Refresh discovery</button>
-    <div id="discovery-cards" class="grid cards" aria-live="polite"></div>
+    <div id="peer-preview" aria-live="polite"></div><div id="discovery-cards" class="grid cards" aria-live="polite"></div>
   </section>
 
   <section id="matches" aria-labelledby="matches-title">

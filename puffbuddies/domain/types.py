@@ -59,6 +59,7 @@ class CannabisUse(str, Enum):
     NONE = "NONE"
     OCCASIONAL = "OCCASIONAL"
     REGULAR = "REGULAR"
+    FREQUENT = "FREQUENT"
     PREFER_NOT_TO_SAY = "PREFER_NOT_TO_SAY"
 
 @dataclass(frozen=True)

@@ -8,8 +8,67 @@ let api;
 let login;
 let authEpoch=0;
 let suppressResume=false;
+const profileFields=["displayName","about","prompt","prompt2","prompt3","pronouns","relationshipIntent","lifestyle","interests"];
+const cannabisFields=["use_status","methods","contexts","boundaries","partner_compatibility"];
+function clearProfileMedia(){for(const id of ["profile-photo-list","profile-preview","peer-preview","profile-visibility-summary"])$(id)?.replaceChildren()}
+function readProfileForm(form){
+ const data=new FormData(form),out={};
+ for(const k of [...profileFields,"intent","coarseArea","distanceBand"])out[k]=String(data.get(k)??"");
+ out.discoveryModes=data.getAll("discoveryModes");if(!out.discoveryModes.length)out.discoveryModes=[out.intent];
+ out.cannabis={use_status:String(data.get("use_status")||"PREFER_NOT_TO_SAY")};
+ for(const k of cannabisFields.slice(1))out.cannabis[k]=data.getAll(k);
+ return out;
+}
+function setProfileForm(profile){
+ const form=$("profile-form");
+ for(const k of [...profileFields,"intent","coarseArea","distanceBand","discoveryModes"]){
+  const input=form.elements.namedItem(k);if(!input)continue;
+  if(input.multiple){for(const opt of input.options)opt.selected=(profile[k]||[]).includes(opt.value)}
+  else input.value=profile[k]??"";
+ }
+ for(const k of cannabisFields){
+  const input=form.elements.namedItem(k),value=profile.cannabis?.[k];
+  if(input.multiple){for(const opt of input.options)opt.selected=(value||[]).includes(opt.value)}
+  else input.value=value||"PREFER_NOT_TO_SAY";
+ }
+}
+async function photoElement(profileId,ref){
+ const data=await api.readMedia(profileId,ref);clientState.applyAuthorityGeneration(generationOf(data));
+ if(data.mime!=="image/jpeg"||typeof data.data!=="string"||data.data.length>7000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(data.data))throw Error("Invalid photo response");
+ const img=document.createElement("img");img.alt="Authorized profile photograph";img.src="data:image/jpeg;base64,"+data.data;return img;
+}
+async function displayProfile(profile,{populate=true}={}){
+ const epoch=authEpoch;clientState.profile=profile;clearProfileMedia();
+ if(!profile)return;
+ if(populate)setProfileForm(profile);
+ $("activate-profile").disabled=!profile.complete||!["PROFILE_INCOMPLETE","DEACTIVATED"].includes(profile.state);
+ $("profile-visibility-summary").textContent=Object.entries(profile.visibility||{}).map(([k,v])=>k.replaceAll("_"," ")+": "+v).join(" · ");
+ const refs=profile.mediaRefs||[],root=$("profile-photo-list");
+ for(const [i,ref] of refs.entries()){
+  const card=document.createElement("article");const img=await photoElement(profile.profileId,ref);if(epoch!==authEpoch)return;
+  card.append(img);
+  for(const [label,action] of [["Earlier",()=>{const a=[...refs];[a[i-1],a[i]]=[a[i],a[i-1]];return a}],["Later",()=>{const a=[...refs];[a[i],a[i+1]]=[a[i+1],a[i]];return a}],["Remove",()=>refs.filter(x=>x!==ref)]]){
+   const button=document.createElement("button");button.type="button";button.textContent=label;
+   button.disabled=(label==="Earlier"&&i===0)||(label==="Later"&&i===refs.length-1)||(label==="Remove"&&refs.length===1&&profile.state==="ACTIVE");
+   button.addEventListener("click",()=>guarded(async()=>{const out=await api.manageMedia(action());clientState.applyAuthorityGeneration(generationOf(out));await displayProfile(out.profile);},"profile-output"));card.append(button);
+  }
+  root.append(card);
+ }
+}
+async function showPreview(profileId,audience,rootId){
+ const epoch=authEpoch,root=$(rootId);root.replaceChildren();
+ const out=await api.preview(profileId,audience);clientState.applyAuthorityGeneration(generationOf(out));
+ if(epoch!==authEpoch)return;
+ const fields=out.fields||{};for(const [key,value] of Object.entries(fields)){
+  if(key==="media_refs")continue;
+  const el=document.createElement("p");el.textContent=key.replaceAll("_"," ")+": "+String(value);root.append(el);
+ }
+ for(const ref of fields.media_refs||[]){const img=await photoElement(out.profileId,ref);if(epoch!==authEpoch)return;root.append(img)}
+ if(!root.children.length)root.textContent="No fields are visible to this audience.";
+}
+
 function resetPresentation(){
-  ++authEpoch; clientState.clearSession();
+  ++authEpoch; clientState.clearSession();clearProfileMedia();
   for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
@@ -17,6 +76,7 @@ function resetPresentation(){
 function entryState(data){
   clientState.applyAuthorityGeneration(generationOf(data));
   clientState.eligibility=data;
+  if(data.state!=="ELIGIBLE")clearProfileMedia();
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=data.state!=="ELIGIBLE");
   setOutput("entry-output",data.state==="ELIGIBLE"?"Adult eligibility verified. You can create or update your profile.":"Adult eligibility is not established. Complete verification with the approved Identity authority and recheck.");
 }
@@ -43,7 +103,7 @@ async function guarded(action,outputId){
   catch(error){
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clientState.clearDerived();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
+      clientState.clearDerived();clearProfileMedia();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -57,6 +117,7 @@ function renderCards(id,items,kind){
     const h=document.createElement("h3");h.textContent=safeText(item.displayName||item.label||"Profile");
     card.append(h);
     if(item.summary){const p=document.createElement("p");p.textContent=safeText(item.summary);card.append(p)}
+    const preview=document.createElement("button");preview.type="button";preview.textContent="View profile";preview.addEventListener("click",()=>guarded(()=>showPreview(item.profileId,undefined,"peer-preview"),"profile-output"));card.append(preview);
     if(kind==="discovery"){
       for(const action of ["LIKE","PASS"]){
         const b=document.createElement("button");b.type="button";b.textContent=action==="LIKE"?"Like":"Pass";
@@ -87,6 +148,7 @@ async function safety(profileId,action,details){
   const data=await guarded(()=>api.safetyAction(profileId,action,details),"safety-output");
   if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
+  $("peer-preview").replaceChildren();
   setOutput("safety-output",safeText(data.message||`${action} accepted.`));
 }
 
@@ -146,24 +208,27 @@ $("check-eligibility").addEventListener("click",()=>guarded(async()=>{
 },"entry-output"));
 
 $("load-profile").addEventListener("click",()=>guarded(async()=>{
-  const data=await api.profile();clientState.applyAuthorityGeneration(generationOf(data));clientState.profile=data.profile||null;
+  const data=await api.profile();clientState.applyAuthorityGeneration(generationOf(data));await displayProfile(data.profile||null);
   setOutput("profile-output",clientState.profile?"Profile loaded.":"No profile returned.");
   await loadVerification();
 },"profile-output"));
 
 $("profile-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
-  const data=Object.fromEntries(new FormData(ev.currentTarget));
+  const data=readProfileForm(ev.currentTarget);
   const out=await api.saveProfile(data);clientState.applyAuthorityGeneration(generationOf(out));
-  setOutput("profile-output","Profile saved after server authorization.");
+  await displayProfile(out.profile);setOutput("profile-output","Profile saved after server authorization.");
 },"profile-output")});
 
 $("upload-media").addEventListener("click",()=>guarded(async()=>{
   const file=$("profile-media").files?.[0];
   if(!file) throw new Error("Choose a JPEG, PNG or WebP profile photo first.");
   const data=await api.uploadMedia(file);clientState.applyAuthorityGeneration(generationOf(data));
-  $("profile-media").value="";setOutput("profile-output","Profile photo uploaded after server authorization.");
+  $("profile-media").value="";const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile photo uploaded after server authorization.");
 },"profile-output"));
 
+$("activate-profile").addEventListener("click",()=>guarded(async()=>{const out=await api.lifecycle("REACTIVATE");clientState.applyAuthorityGeneration(generationOf(out));const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile activated.");},"profile-output"));
+$("preview-profile").addEventListener("click",()=>guarded(()=>showPreview(undefined,$("preview-audience").value,"profile-preview"),"profile-output"));
+$("field-visibility-form").addEventListener("submit",ev=>{ev.preventDefault();guarded(async()=>{const f=new FormData(ev.currentTarget);const out=await api.fieldVisibility(f.get("field"),f.get("visibility"));clientState.applyAuthorityGeneration(generationOf(out));await displayProfile(out.profile);},"profile-output")});
 $("refresh-discovery").addEventListener("click",loadDiscovery);
 $("refresh-matches").addEventListener("click",loadMatches);
 

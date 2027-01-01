@@ -34,6 +34,8 @@ PROFILE_TEXT_LIMITS = {
     "prompt_3": 300,
     "pronouns": 80,
     "relationship_intent": 160,
+    "lifestyle": 300,
+    "interests": 300,
 }
 PROFILE_FIELDS = frozenset(PROFILE_TEXT_LIMITS)
 PROFILE_PRESENTATION_KEYS = frozenset(set(PROFILE_FIELDS) | {"mode", "media_refs"})

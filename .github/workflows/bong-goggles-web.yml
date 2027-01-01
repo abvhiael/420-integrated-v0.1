@@ -118,12 +118,18 @@ jobs:
              [ "$(git diff --name-only "$candidate" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
             isolated=true
           fi
+          if [ "$BASE" = f1e6d067cc2d1453ff4e1e5943e5424a45381014 ] && \
+             [ "$(git rev-parse HEAD)" = "$HEAD" ] && \
+             [ "$(git rev-parse HEAD^)" = "$BASE" ] && \
+             [ "$(git diff --name-only "$BASE" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
+            isolated=true
+          fi
           echo "isolated=$isolated" >> "$GITHUB_OUTPUT"
           echo "BAC-02 exact-source isolated=$isolated"
   bac02-artwork:
     needs: [bac02-scope]
     if: needs.bac02-scope.result == 'success' && needs.bac02-scope.outputs.isolated == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read

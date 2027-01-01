@@ -1,0 +1,2624 @@
+{
+  "schemaVersion": 1,
+  "sourceCount": 172,
+  "runtimeCount": 177,
+  "sources": [
+    {
+      "path": "avatars/avatar-01-catastrophe-jack.png",
+      "sha256": "5edddab964005e428b9abcb82b23caafe0252551b1ed2b1be8c07077d9b21d0d",
+      "blob": "ccf71be77b8b615414892fc7691e0f564b55ea5e",
+      "bytes": 25432,
+      "width": 111,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-02-racket-raccoon.png",
+      "sha256": "f11a62fb940529751ef942adb8d227f9a376649c2ea8127f917ee2077699447b",
+      "blob": "ff9f673f9526e775b167935ca8a6fa2d68a1b72a",
+      "bytes": 25599,
+      "width": 111,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-03-skunky-brewster.png",
+      "sha256": "9f78f4ab4abde2fe3551ee4bc27c8c62d9043e591222747740deef698838e134",
+      "blob": "12f1707b28de2504ba0665b744c982e2ffa9268e",
+      "bytes": 24270,
+      "width": 110,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-04-prickly-pete.png",
+      "sha256": "1a8253893c03fcda85ca52f48022e9236f7815b6225ca4352f3b2cb983c837a8",
+      "blob": "43f20930b313ee7370cb03d96a38da44057907cd",
+      "bytes": 25252,
+      "width": 111,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-05-possum-malone.png",
+      "sha256": "45c96d83edbcb8040cf5e2ab10ec829ab64a4869296fc9936de5a2c175992f3d",
+      "blob": "fbd893a667b3b8dea66ca64c1ad13989ae094b1a",
+      "bytes": 25166,
+      "width": 111,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-06-fox-mulderp.png",
+      "sha256": "51d31a6c2e5ddce7696a496df3817ff77eee17eb045b562b34c020158d202580",
+      "blob": "14f263181f20432a39f6a679ec4d32c68b504df9",
+      "bytes": 24886,
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-07-marigold-marten.png",
+      "sha256": "15cdf9c798899d21707444a757374f71cf4469961413ded8a81869ecfbc096d0",
+      "blob": "409911c03bc620d4235e3b57585d506b009e26fa",
+      "bytes": 25677,
+      "width": 111,
+      "height": 110
+    },
+    {
+      "path": "avatars/avatar-08-molasses-mortimer.png",
+      "sha256": "241b24a770b17eb3f5283c8aee7de68a613bdba750760f7c433d12f1049bea6c",
+      "blob": "12db3e7bb162edd06d528ed1d84f5f2271e92586",
+      "bytes": 25417,
+      "width": 110,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-09-benny-beaver.png",
+      "sha256": "0ae964200f2c0d22ff70aeae1b7c85c436767d2bcc65ba2ce15b339c8cef03cd",
+      "blob": "23cac26d9dcd23c6765e13e7d45b9b08e5c8fd89",
+      "bytes": 24324,
+      "width": 110,
+      "height": 110
+    },
+    {
+      "path": "avatars/avatar-10-buddy-badger.png",
+      "sha256": "9010907602e6ab7451bfd1f9c945d90601c41043b73548fe62697a3013be1f22",
+      "blob": "759ad8765f0e029169ee63936f3e3a667115099e",
+      "bytes": 24899,
+      "width": 109,
+      "height": 111
+    },
+    {
+      "path": "avatars/avatar-11-ophelia-opossum.png",
+      "sha256": "53482a276b87c2f121f1cf1f3fd4af6ff0136ec55fae3d7dc2f86d46b10cc4b1",
+      "blob": "cadd89983f80c2db5f6845084fac55112dcae883",
+      "bytes": 26123,
+      "width": 113,
+      "height": 113
+    },
+    {
+      "path": "avatars/avatar-12-raven-rick.png",
+      "sha256": "da58c105b79178eb9c1416a7d93b18faaa7f9397ed28f84b64726a0727cc20f0",
+      "blob": "d3af7930619a0ad3c8fe13faab2c249fc1d237d6",
+      "bytes": 24800,
+      "width": 112,
+      "height": 113
+    },
+    {
+      "path": "avatars/avatar-13-owley-oates.png",
+      "sha256": "27d6bd2be5cbd2c930787dd8f17f818c5e971cb374a7df4d68781230543707d4",
+      "blob": "c97dc9d2d0428f7b501bc63b99ca3158dc1bf90d",
+      "bytes": 26734,
+      "width": 110,
+      "height": 113
+    },
+    {
+      "path": "avatars/avatar-14-goggles-hare.png",
+      "sha256": "c22e357003924462b8345b8ddb92eeb974e4be37c8ce20f4062abc1f0c9e1daf",
+      "blob": "ad48eb76f8d3b163aac252795788245c6a65c880",
+      "bytes": 25240,
+      "width": 110,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-15-buck-cedar.png",
+      "sha256": "923d36df90ae05e873ea20b1c271b6f94f742e24d6dfab13544f02dc8bf12b70",
+      "blob": "c0b1cac94166117533c2c0a139ec0c3cf029030c",
+      "bytes": 25290,
+      "width": 111,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-16-bruin-bear.png",
+      "sha256": "a0d0bbda4ea2cc0401ddf2ef4aef5c1687dab919e737f3199594fad90f30e95d",
+      "blob": "284aa05421e6c0e66b2a0d9dcd6fb93647844b55",
+      "bytes": 26114,
+      "width": 113,
+      "height": 114
+    },
+    {
+      "path": "avatars/avatar-17-grayfang-wolf.png",
+      "sha256": "407b23197ccf44b250dcdddbac98b4363233f39872e3099c164893df11c3868b",
+      "blob": "ca442f85c18fa2e400786c103be115f91c1563b4",
+      "bytes": 26333,
+      "width": 112,
+      "height": 113
+    },
+    {
+      "path": "avatars/avatar-18-frog-bogart.png",
+      "sha256": "aaae325b7c89c541bd2ba8df9d0ad7102481865c378aa43b183794277d46fba7",
+      "blob": "ded5f293541ca488944957c176edb6767f2e749d",
+      "bytes": 25747,
+      "width": 110,
+      "height": 113
+    },
+    {
+      "path": "avatars/avatar-19-viper-vinny.png",
+      "sha256": "cd4634aceee2d5dfbb61aecbf3f51ddd6e009c781119e19eadacd7f3e2ead900",
+      "blob": "469311bdf8554ef2c350345ea9a05ef82df19cee",
+      "bytes": 25756,
+      "width": 112,
+      "height": 114
+    },
+    {
+      "path": "avatars/avatar-20-greengo.png",
+      "sha256": "8c440fd559e0cfa934c6247a1e036d817e01166cad0235f12399bf82c66ccfa5",
+      "blob": "e3d5d1943f52a12b74ddee3907e80a60a3df070b",
+      "bytes": 23632,
+      "width": 110,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-21-bulldog-butch.png",
+      "sha256": "8827237f491a4df55b3f902d3e16b0f4de03dc86033dd765f5d5ee027a80e18a",
+      "blob": "a9603e214d6a9bbfde1b1cc826c60176705a495f",
+      "bytes": 27243,
+      "width": 113,
+      "height": 115
+    },
+    {
+      "path": "avatars/avatar-22-goat-gordie.png",
+      "sha256": "9ed9ba601f59d6f2232f359b834b2473ee3d9fe5257c99d88c12d087f45919ba",
+      "blob": "a30f67323f3ea6569411f5909c2f6cb28630aeee",
+      "bytes": 26646,
+      "width": 108,
+      "height": 116
+    },
+    {
+      "path": "avatars/avatar-23-porkchop-pete.png",
+      "sha256": "2507db5a163910edb4d7197d0c7c4fc7fc8a425898110a50c24a60cea6f557c4",
+      "blob": "ca5e7425663426e719f2cc2b04014437e81289a9",
+      "bytes": 26758,
+      "width": 112,
+      "height": 115
+    },
+    {
+      "path": "avatars/avatar-24-sly-marten.png",
+      "sha256": "d4a1748159ec3b13fd6467abbe54f1aeb23eeddf14cc4bc11a80cd294ba2a023",
+      "blob": "340fc8bd2193f2e0b7fed1e63017fe945b21a0ff",
+      "bytes": 26094,
+      "width": 111,
+      "height": 115
+    },
+    {
+      "path": "avatars/avatar-25-mystery-guest.png",
+      "sha256": "c2e0bdd8a12af40555c9d534d74b1cf57b9480be712d4b228249687b6b646682",
+      "blob": "bc3965cee96cd0ebfbb302298110b26bdf0bd151",
+      "bytes": 20340,
+      "width": 104,
+      "height": 108
+    },
+    {
+      "path": "baccarat-logo.png",
+      "sha256": "13cec26750d777db82cf5abec5a854ae7c18aaacf2810d1f0edddd5044117810",
+      "blob": "54766467b7a43db35dda922fe1e1e9eb513dee09",
+      "bytes": 3183135,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "baccarat-wallpaper.png",
+      "sha256": "416a38f3f019f93f90052170591565389e45201d643ea9383b1fecf0f6de411c",
+      "blob": "73e12110d76aceeb5b9f72b4da3f01faa8d0dec3",
+      "bytes": 3535208,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "buttons/button-banker.png",
+      "sha256": "ed0215bbf4a8862ac76031d7357799094f6de7544145e4009e9b8ef93e11556b",
+      "blob": "eab1067b0f40e214158d54ec4b240ee9f37a7023",
+      "bytes": 18923,
+      "width": 177,
+      "height": 67
+    },
+    {
+      "path": "buttons/button-bet-stepper.png",
+      "sha256": "b01aacb5bcc42362f47698cd20b2f38f5178f492dcee49d25c4b8aaf785ed64d",
+      "blob": "9835dbdfbb80cbeac40ce3ee8ba5525053219772",
+      "bytes": 9348,
+      "width": 102,
+      "height": 54
+    },
+    {
+      "path": "buttons/button-clear-bets.png",
+      "sha256": "7dc8abfb83e8d5916a77e8dfc9ffe8037e4860571ba4c3875a7c025180c6964e",
+      "blob": "db38baa168814b756c6c699f9c062bd7d2a265b7",
+      "bytes": 17709,
+      "width": 152,
+      "height": 62
+    },
+    {
+      "path": "buttons/button-confirm-selection.png",
+      "sha256": "0f605e1714a27ba8c25a38077d5d841d44ec0f7334e8a8a9debd76056efc7651",
+      "blob": "ed6fe88b5629594f3393552a5f7474c287c6352e",
+      "bytes": 22869,
+      "width": 201,
+      "height": 64
+    },
+    {
+      "path": "buttons/button-deal.png",
+      "sha256": "802630c6dd037aa33fa14e7b9df2271fb56d00b08d9175ff2a02381552ccde22",
+      "blob": "6df44047a8688fd9f8a6eb097576c2d738c37dff",
+      "bytes": 17022,
+      "width": 157,
+      "height": 63
+    },
+    {
+      "path": "buttons/button-game-info.png",
+      "sha256": "9405b0169bb711a0c41c0ee7598c9c24b038838d72cbc1204f2082e886171934",
+      "blob": "8ede284b1ef01313900607a0929c0e1ec1d7231b",
+      "bytes": 13053,
+      "width": 140,
+      "height": 57
+    },
+    {
+      "path": "buttons/button-invite-friends.png",
+      "sha256": "9f63626ec067360fcd001307ef4d5ed2a37f139eba1e1143f3f709c19bca8845",
+      "blob": "9258d70c90d7477fc587e6ba4382ced2fc7a06c4",
+      "bytes": 11403,
+      "width": 140,
+      "height": 52
+    },
+    {
+      "path": "buttons/button-max-bet.png",
+      "sha256": "06141887735a8aadcb5bea5bc1a5464871043108fc187bd926ef9e94b49cca39",
+      "blob": "40c1ca3f76e3c1d6d457a2b102f7f65401525325",
+      "bytes": 9484,
+      "width": 101,
+      "height": 55
+    },
+    {
+      "path": "buttons/button-player.png",
+      "sha256": "aab1c44186ff2ead370fc9b5213239084c4a1b8850ea201361cbb017a7538cdf",
+      "blob": "cadb074ba5d455b0343e3a73c7492584cc030a77",
+      "bytes": 22033,
+      "width": 189,
+      "height": 67
+    },
+    {
+      "path": "buttons/button-rebet.png",
+      "sha256": "277fcbac1203b30d16e13d361ead50cb83b00709d70b0a676560da9156b82529",
+      "blob": "7c7a87cd4e6e275c9af56388e24b0f0a837f04d2",
+      "bytes": 10331,
+      "width": 106,
+      "height": 56
+    },
+    {
+      "path": "buttons/button-repeat-bet.png",
+      "sha256": "8618f36a040de9c8e8830c4e07b55a58af1d766f5c9277985ba2a9b40694d7b1",
+      "blob": "664f956a6b925b3a638e585f65c0ef7bd881bb29",
+      "bytes": 11592,
+      "width": 124,
+      "height": 55
+    },
+    {
+      "path": "buttons/button-return-to-games.png",
+      "sha256": "4d370d6febd86f0bfeef451305dfe1d159152abfe5ec369be2fafc8e3cf4a832",
+      "blob": "32c9112ac7850db80557698f146844ba0cb1a959",
+      "bytes": 16344,
+      "width": 180,
+      "height": 56
+    },
+    {
+      "path": "buttons/button-rules.png",
+      "sha256": "b730202395be3d11373c6e0372d4ffb889d8a90523cabeff3b848d3c822bb1fa",
+      "blob": "052f70a91e6a93e9b22150c039ea46dbf412790d",
+      "bytes": 10176,
+      "width": 93,
+      "height": 70
+    },
+    {
+      "path": "buttons/button-settings.png",
+      "sha256": "b079a288ca4ae3506091e11c131e20f0a100b8ce7512c70d103906b9e79241d2",
+      "blob": "10cdcaa07e55d92b60bdcd9116f4d0595e03e4ef",
+      "bytes": 12786,
+      "width": 136,
+      "height": 59
+    },
+    {
+      "path": "buttons/button-statistics.png",
+      "sha256": "24d20ef93d0ca5878368313b208ba80f37c1e8eb5c956bb39c1120a125d1f53c",
+      "blob": "78b024d0b7b0391b3bbfc07585d746667c346dd1",
+      "bytes": 9390,
+      "width": 109,
+      "height": 54
+    },
+    {
+      "path": "buttons/button-table-lobby.png",
+      "sha256": "fc64288c120b60e584c17e543485b63b859bb2514cec2b122a5f8116435df98c",
+      "blob": "5da95dc752f89eda457e7e30cbb72670d3ff9975",
+      "bytes": 13644,
+      "width": 146,
+      "height": 56
+    },
+    {
+      "path": "buttons/button-tables.png",
+      "sha256": "a38fdfc9d2552511f8ca95cb97f0bd4df4717d7bd8eb9191d919959a3f755585",
+      "blob": "92c8dcb085ebdaf80a351b858af41ed5c203ee9a",
+      "bytes": 10194,
+      "width": 111,
+      "height": 53
+    },
+    {
+      "path": "buttons/button-tie.png",
+      "sha256": "151703f197f87f906505ac00266ed7ffc7162fa0b5e08b2731a829f0a21e7953",
+      "blob": "85a164352735176a85bd2087764af12b2083e0b4",
+      "bytes": 16618,
+      "width": 154,
+      "height": 67
+    },
+    {
+      "path": "buttons/button-tournaments.png",
+      "sha256": "8902a0d675b5d784bc24aeada7bbe4e4ae15de4dac032f2b7ba9e79541b2bbc9",
+      "blob": "061dc96ac1822278c78aa18d4c496bba1b2a90cb",
+      "bytes": 11692,
+      "width": 135,
+      "height": 54
+    },
+    {
+      "path": "buttons/button-undo.png",
+      "sha256": "a2d9110b40cd930cf78af9693f2ee1b1c9cc0c929e3b6c887769870e8a224a48",
+      "blob": "2abd35839637bd52315ecf323ba620647667080d",
+      "bytes": 9089,
+      "width": 97,
+      "height": 55
+    },
+    {
+      "path": "cards/card-back-anarchy.png",
+      "sha256": "7e9bb78673b34965b7cb9c35a02c0003e6444ec3df3ab75ec4779c7ea7ee7a43",
+      "blob": "d17d190e5313a722fc2597cfd43b7d9e264a86df",
+      "bytes": 98015,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-black-cat.png",
+      "sha256": "a9e97844924942c0977a7242dcb49de9a1ae74f5c3e896a18e540e9155c44a0c",
+      "blob": "09848c1ac98b8a5d38949b737b1d11823cb61d7a",
+      "bytes": 95165,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-black-gold.png",
+      "sha256": "70cde7e99a278a897526bbfb1741771342329dcad7c41f3f42aba85c235da2be",
+      "blob": "6166766445b4b79ce2e931f5bded4c0ed2a669fb",
+      "bytes": 102008,
+      "width": 182,
+      "height": 231
+    },
+    {
+      "path": "cards/card-back-blue.png",
+      "sha256": "6fa36564822a1075c4a529d2ba7a494b3df9d0d9772c14cb03d859000bb94b90",
+      "blob": "87803451eee366a034489efb911743ebdd8cd5ed",
+      "bytes": 104413,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-checkerboard.png",
+      "sha256": "6904d16dda898326cbeced366f47c6649fca01a0c71b7f6260b8118d63de69e9",
+      "blob": "a5a02772f00171d6e31be984200d050c480ed474",
+      "bytes": 94661,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-green.png",
+      "sha256": "5fe35cedcbdc227bc29b03c137b8a47040b17725206bb7168f643a5d77906efc",
+      "blob": "c0f4da6b5f06b4648e9b784be1a5a2634b478782",
+      "bytes": 101045,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-purple.png",
+      "sha256": "87b9f28ca427eefe387dd07b5273b8168fd9871a64a0b73f2bd46d32ec0934be",
+      "blob": "b2824fcd5de41bcec125ad7e6ce3e83f3ad98b2d",
+      "bytes": 105349,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-back-red.png",
+      "sha256": "c535485ec69b437ce9aa11a22671707a7f5710f59414e61322c1218bc77b29bb",
+      "blob": "9d08351e287a387f3aa43522b9148bf62f0fc53c",
+      "bytes": 99298,
+      "width": 182,
+      "height": 238
+    },
+    {
+      "path": "cards/card-clubs-10.png",
+      "sha256": "c24472ed680989975f84ba0a2ccaa94a4926b7029aab7ab3efdb0202518e7c09",
+      "blob": "5e7e8523315d45a2e10db1746a36f2e60264f0a6",
+      "bytes": 34959,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-2.png",
+      "sha256": "7e66d8914065ab0b802a1e04acba8aa4f043a343c9ca4085d64715f1c20228d4",
+      "blob": "24b55f2078a8a0ef53f9fb7c3825d5fdee31d35e",
+      "bytes": 32563,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-3.png",
+      "sha256": "2d445ccf9e7672fc6d74be1cc0510392eb2daa74332f2aeeba54619bbb780c80",
+      "blob": "cd2280d197239998a030af31e87152efc306a63e",
+      "bytes": 34663,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-4.png",
+      "sha256": "8e28c62a43ac5de5c106cb955f5e3c97801483cbc637a8f41c0d9fed46797f11",
+      "blob": "6836e8ceace87b474672375f02b0cb73c02435e3",
+      "bytes": 33600,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-5.png",
+      "sha256": "130129324fae4d160c9f114686a7cb86fc40e112742bec20c83f3ceca26e1358",
+      "blob": "047b68033a22c863e577822754f89e8a3cdff99e",
+      "bytes": 33696,
+      "width": 120,
+      "height": 191
+    },
+    {
+      "path": "cards/card-clubs-6.png",
+      "sha256": "4bc1649b6fe4e7fada7704018c054342e90c489b7926606298150c2007a1c6f3",
+      "blob": "d77331cdd109905ecad8c726333176456831ca4b",
+      "bytes": 34777,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-7.png",
+      "sha256": "cc834e0f264c619f694f8ad648aee7df72b29257cee3c024affc46b0c56b47a0",
+      "blob": "04bd8e0b230adf7f702036e8c602951a1e26950b",
+      "bytes": 32413,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-8.png",
+      "sha256": "5e16e24b5a7896ac0f49f3249aff4273889cf2f1bf21c03a586fa9c422173766",
+      "blob": "b33213f9725a5df7ff7814b3c4d787c80d755e1c",
+      "bytes": 34250,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-9.png",
+      "sha256": "cd7d98fdbccd5ff5498ad3b266c0dea47e9f765f8f2200e1b613f8fbe0949dce",
+      "blob": "b4ab64a421339511625f5b5b6fa97775c51d09ab",
+      "bytes": 33702,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-a.png",
+      "sha256": "86c1e12ed7bfd992b697410ecdc8a36eefb50a0adc8203166b3c0c55a6b7bfca",
+      "blob": "868a913b6a44b328b4cbaa7b8f14813ea2a0cce2",
+      "bytes": 34184,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-j.png",
+      "sha256": "9ec859a05af1088ab295eba544142603331c986af21aca957880a9a4818db3e8",
+      "blob": "be228dba69707d9c8f86848c50d245808b621eba",
+      "bytes": 49379,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-k.png",
+      "sha256": "0d8fc159b5602643ef214366ce006b0da2c1442dd34707b3254da6439fa53ca6",
+      "blob": "8ca477dea72987777a330b1152f90afcf59a7eda",
+      "bytes": 51491,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-q.png",
+      "sha256": "62ed778ae93e06703fb249042aa200b70d15e3568399dff444f7ee945c2c0a74",
+      "blob": "7caf30c8f0abe809f5eb15f2d660697e5fcebc21",
+      "bytes": 52082,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-10.png",
+      "sha256": "c4011a66331569b338d93b983d72c483e7b8ab3418e3cf9888592da5359f48e1",
+      "blob": "3bb7008b1ee90cf96ebc3cf8beee20d6738b2139",
+      "bytes": 34452,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-2.png",
+      "sha256": "0bf42a4a87146666546d6acf380bc9d416cca6565e73f77ae60a27091264011c",
+      "blob": "84cc593d80e6cd8370d365ba5ad7298133577224",
+      "bytes": 33505,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-3.png",
+      "sha256": "a3e244cc85b067eb9d337f6b11df319f4e6d4984a183b173c6dbf1a08224b7dd",
+      "blob": "90a8e279959ead9b54ca8568f9690e15bf775fa8",
+      "bytes": 34129,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-4.png",
+      "sha256": "f1f7b63671fcb2594bd78461a1ccfe76492852436651b2f6c09df875347928d0",
+      "blob": "ca246119191ba812ef59cf2e8635ad3e5ab13638",
+      "bytes": 33443,
+      "width": 120,
+      "height": 191
+    },
+    {
+      "path": "cards/card-diamonds-5.png",
+      "sha256": "e3b4aeedd54711270465ebcd6616bda10b88b806f9c9a773633c17cbcf6d53d2",
+      "blob": "74343928e17bafd3d39dd803456277dd7bbd48a9",
+      "bytes": 33280,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-6.png",
+      "sha256": "cdd9c7a7d27bcc129d5cf1c983bb9189a72f547df4a0ad2813189fd8a36f6cfc",
+      "blob": "fd96106bc44040a36dc6709301429109f18d9417",
+      "bytes": 33347,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-7.png",
+      "sha256": "a2ab0a8b24bc4c8649114889e76808e3688a6d631abe4dd1dc6f0cfeb9e10b87",
+      "blob": "139bc1cc48a0607e676fdb5d44cd62bcddd19b0b",
+      "bytes": 32218,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-8.png",
+      "sha256": "476b54419c958325443bce099cd55783c00086f2256bd2174d4f287175293d2a",
+      "blob": "af8b105ffad1723159c2efd8d08f23b911dac7e9",
+      "bytes": 34201,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-9.png",
+      "sha256": "214d13e9039bb21dd2c40105225d1f34b6facc946402bae377b0ec373562f4aa",
+      "blob": "0ac8ed94ac6c863930ab2f13bdeea454b0d73050",
+      "bytes": 35176,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-a.png",
+      "sha256": "292884785ba20ef15814832ed1eee39285d326707c1c47b83f92dd0f6d3b3360",
+      "blob": "3423d9dcd0557927cc7783be53836ba1075a7039",
+      "bytes": 34248,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-j.png",
+      "sha256": "cbae8665439f1c57aef69aa13a1fb313ea1102336d4ccee4b26a962429ccd4f7",
+      "blob": "81a09e64634d61c937507eee3a28f913dc9ea93b",
+      "bytes": 49771,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-k.png",
+      "sha256": "6cd71018c72214ce181921146281e6837ce26a3559093e03d7d48ec7f11bd291",
+      "blob": "45ba984c70b04e1672c8bc6c1339811c8013fe8f",
+      "bytes": 51358,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-q.png",
+      "sha256": "094f3e16f18587bf5ace651ca559acc2361e26f6e287acf6507e23e827026441",
+      "blob": "9fe3d8a331c592aa1d70a371f299438fe6cc78f8",
+      "bytes": 52213,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-10.png",
+      "sha256": "341536e166cfa9665232464072cff86367d89861b0d0e5b26823fa9840319a26",
+      "blob": "6076d779af32e4fcad16135323daa122c595da05",
+      "bytes": 35179,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-2.png",
+      "sha256": "5fc80a475bbecba72390c39c056ac9401288499245c20ba90c114efb6c170807",
+      "blob": "b4cc55a47b18130aac3b12541a2c70750fec2de3",
+      "bytes": 33196,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-3.png",
+      "sha256": "d9124f1aa96bf2965c427813dab2b48cf3b9197f96ec413588678fb0d8c693e5",
+      "blob": "9462678661278b76a6b703fe085b7409e056e546",
+      "bytes": 34210,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-4.png",
+      "sha256": "651aae9326c90075cc1dd59d8e02b9c9a9572340f97e510ebb281277b2b8d596",
+      "blob": "1a6d63c918e243756b43aee08ef33e24e3856c6d",
+      "bytes": 33148,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-5.png",
+      "sha256": "4ce6111fcf482def9243a0ef1d47ad4d89f3979f213714309ce724c21c6a5e66",
+      "blob": "a24c0045dda2665391a4eaf634a6a1f736ac8813",
+      "bytes": 33492,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-6.png",
+      "sha256": "2689e30fd9bf88d69303d4224d7a28100aaa1abbb8129c88daab1203eacea26f",
+      "blob": "2c5d81fd52644275dbf72b506ac78c2376c8dd20",
+      "bytes": 34302,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-7.png",
+      "sha256": "ac281414a8508b6e8c1334df2bfe119e42f170ee187b068d60eb323dd9c8c3ff",
+      "blob": "7b6288ae28219c36b79f10728684062f0afe34e1",
+      "bytes": 34068,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-8.png",
+      "sha256": "81a48d8df7a61b57b1ee183105c61a889c0f2472892237877ff6b2f82be21214",
+      "blob": "7a16ffd2f87f5baea95b38d8a548d34d323f6d77",
+      "bytes": 34353,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-9.png",
+      "sha256": "9ba82f778e999f2e057e39650bc7cd939ae17477450cf54a371b4d53357c0bb2",
+      "blob": "30d68cd62c8416c5abba04491f5b7df6dde21eb0",
+      "bytes": 33805,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-a.png",
+      "sha256": "3dee948de30f0f5810c74c8fa78ca40a732b0a05617e2597cffa36eca80a68a7",
+      "blob": "1078f61e0659ec9332df098f538de0429976b8df",
+      "bytes": 33458,
+      "width": 119,
+      "height": 191
+    },
+    {
+      "path": "cards/card-hearts-j.png",
+      "sha256": "5c7984688d33c45a80758d1388515bea02c74cd214df65b43955ed4ccb65f8c0",
+      "blob": "8f6572c94751cdf043ad3074a697c28b586e776e",
+      "bytes": 49544,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-k.png",
+      "sha256": "da397c971827ad9533ad241f3a4a4777c38dcb4f403b2a64abbb0103a58e6320",
+      "blob": "4f8ed59a603cc63436676dcdd4a84298c6b87f91",
+      "bytes": 52484,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-q.png",
+      "sha256": "e8b23c8dd83819b8d65fa27493ff6ec31bc8ed12f3911fb91bc8097720c85ceb",
+      "blob": "a333e1e938f3c90c3b87365c148bf5cc1e533a66",
+      "bytes": 52193,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-10.png",
+      "sha256": "2d07a818b791114a51a56690c0595a8c5410b676e5b7f38ad1f11a58cd63afbf",
+      "blob": "f31db8563c686633ed7fce89a6a062999301b6c7",
+      "bytes": 35408,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-2.png",
+      "sha256": "1d3dc9a210386369c96618c088717fe7f4f8365aa2c74eca58c844b754a53c88",
+      "blob": "a510fdf57c196419509901b6e02d24d4a8db7ede",
+      "bytes": 34196,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-3.png",
+      "sha256": "358e834169c38a645ba91c9aaea69e32aa616ec6225a4dad4a7c9efb96af89b9",
+      "blob": "822d2c1a3dfc4789fcc470d3dc46be906d9dd96e",
+      "bytes": 34149,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-4.png",
+      "sha256": "d126b61f6b65d590cf0398bb5f7e62109bd4413f6a12305e3c9bab155110b989",
+      "blob": "239bb9567612677f201fefe39b13b2ffe08157a9",
+      "bytes": 33870,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-5.png",
+      "sha256": "34da5fba33fb336af3d39964e0904eef365bb79e1d606f5e051ba40796543c23",
+      "blob": "02d253310372ef883cc10d990812a87790750390",
+      "bytes": 32744,
+      "width": 120,
+      "height": 191
+    },
+    {
+      "path": "cards/card-spades-6.png",
+      "sha256": "3edb6375ec8129dd7bd8db1374b61f328ab9ae8294c838ea1028b4272bb3abb2",
+      "blob": "adad951742f6f936446c4a9a4af30cd6210c3cd3",
+      "bytes": 34060,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-7.png",
+      "sha256": "60a6e6f80e2e4c18f990bf3dce8b5619b4a61f85569dceddd470e80d670375d4",
+      "blob": "a6a4212cadd2eeda2a08f9a896e6b0ff94781c07",
+      "bytes": 32995,
+      "width": 120,
+      "height": 191
+    },
+    {
+      "path": "cards/card-spades-8.png",
+      "sha256": "9669bfd9eff9ebb5feebc305f55526bccdba57bc7fbf3b661c6bb4b852e07ec7",
+      "blob": "18efe6f62c71e06a589e9d335909683d4c254a86",
+      "bytes": 33750,
+      "width": 119,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-9.png",
+      "sha256": "795d782466d13e8750c79e312cc1e87befa07a58d9409014d25370443377520a",
+      "blob": "eb3710e15569992382083a24db16bc8ef12adea5",
+      "bytes": 34322,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-a.png",
+      "sha256": "20cad2108c65327e586a9d8b12ca30dbfdb325421af95756d82b9ab17eda408e",
+      "blob": "e91ba3ea3eaa38fba249121af3779a9fb396684e",
+      "bytes": 32999,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-j.png",
+      "sha256": "10187d432916058bae5ee5719cf13c7c58a3e82e858fbe4b43d1e703eb8e2995",
+      "blob": "1f6fd6ce038822b021a4ef7a56c3321aa97e7f70",
+      "bytes": 53585,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-k.png",
+      "sha256": "bbb893c9e2de6247fb5fe7cbde38767af8bbe7476f26ff263dea2ce9fbc2b0be",
+      "blob": "7e6dd8bea54aea3cdb54a3d052b94d2c79ff0e40",
+      "bytes": 52331,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-q.png",
+      "sha256": "1ad318cf78152c912cf4ba52d37edff28a90045ace71ba544bd55839694a53e7",
+      "blob": "e1c7c87b15893e319716f2509773a6cd498f5ef7",
+      "bytes": 50741,
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "chips/chip-1.png",
+      "sha256": "f09675dca9a54ce36cf455ca3d05974d640fcabcf2292e0800de3a489364b81f",
+      "blob": "0e5dc94e2079d07dbf8c68ea3972b1fca10d746f",
+      "bytes": 16140,
+      "width": 92,
+      "height": 91
+    },
+    {
+      "path": "chips/chip-10.png",
+      "sha256": "c2091176ffe28e397d7b02d69b361d2f0b554a6a55490c6592061369402de4a0",
+      "blob": "e5ac784ebc85c969d53a715c3bb50f3a1a4f872e",
+      "bytes": 16474,
+      "width": 94,
+      "height": 91
+    },
+    {
+      "path": "chips/chip-100.png",
+      "sha256": "09a7feee91202154bb047b9372e68d9f50955b4f535ad04079120df8904995ae",
+      "blob": "23ba2902fc53071f024b73bbd9061da7ad2c5ecf",
+      "bytes": 19459,
+      "width": 118,
+      "height": 94
+    },
+    {
+      "path": "chips/chip-25.png",
+      "sha256": "160dd65696a3b9f11a7a43c67128e0f42d9b0cadefd462664120cfaf1cfa52ac",
+      "blob": "81e28886e7d3d9186bb4543752485a34206d884f",
+      "bytes": 18999,
+      "width": 101,
+      "height": 94
+    },
+    {
+      "path": "chips/chip-5.png",
+      "sha256": "0d0b102fd0c07d35f020ab2b324bbe9e2479cb0f46fab647763073e48b2327ed",
+      "blob": "c746ed573c57094505960574fb828a5d3db5267e",
+      "bytes": 16390,
+      "width": 93,
+      "height": 91
+    },
+    {
+      "path": "chips/chip-50.png",
+      "sha256": "64c6778faa935203358cee6be513a7a8a01a65ba97d9c937d5d5f00e7709cc97",
+      "blob": "4c258a562a64d3ddd420336e67f14f1d2dd370d9",
+      "bytes": 19262,
+      "width": 102,
+      "height": 95
+    },
+    {
+      "path": "chips/chip-500.png",
+      "sha256": "287b3ce54d1eb7d9fb44ed30d2d1f754856de020ee920bafa7602d5085599c53",
+      "blob": "fb154527d7cc502479d29f9e8c3012c85c398813",
+      "bytes": 21608,
+      "width": 116,
+      "height": 94
+    },
+    {
+      "path": "decor/decor-anarchy-graffiti.png",
+      "sha256": "15d81b159b0f4d9d29a46024063b13a24e747faa2d0feaa44f77fb32199d43b3",
+      "blob": "a073a4b3f78238ac0bb12480d28b716f72d15403",
+      "bytes": 14165,
+      "width": 95,
+      "height": 112
+    },
+    {
+      "path": "decor/decor-ashtray.png",
+      "sha256": "df91dd9721bfc3d72aa266f3ec4623100e8613d7fe674cc8d08cb9ca28660b33",
+      "blob": "ea2c94ac7ca84bd5dff9f40b5659103647ffedef",
+      "bytes": 25279,
+      "width": 137,
+      "height": 90
+    },
+    {
+      "path": "decor/decor-bottle-cannabis.png",
+      "sha256": "6be2a1a445c9b1ade04e7c8892cd4ab24cd4ef79850f85102541f8c002ce70b2",
+      "blob": "d5956372ea65511cdb1d99dc01e9e178d3f44e23",
+      "bytes": 21619,
+      "width": 69,
+      "height": 177
+    },
+    {
+      "path": "decor/decor-cannabis-leaf.png",
+      "sha256": "008696d23f070643a8773ae2cacc8111b512ab2552622898627094631416dce3",
+      "blob": "f8a159c1b9e8e118c4909dd06e1800158162e8e7",
+      "bytes": 24436,
+      "width": 111,
+      "height": 129
+    },
+    {
+      "path": "decor/decor-card-stack.png",
+      "sha256": "99f8c66aaa14149b6323bfb98d50cd74fefcf8d6543ba5749c21a21701ebf050",
+      "blob": "c8cbf428456ec467121cc693050907fa0e03301b",
+      "bytes": 28664,
+      "width": 139,
+      "height": 100
+    },
+    {
+      "path": "decor/decor-curtain-swags.png",
+      "sha256": "1bd8fa2bd536d43b41c89eb99d0e45de49ba0a4c51422e23b976ddde88a338b7",
+      "blob": "bb56695cb201cd388ce01eb648af42eee2a69115",
+      "bytes": 65854,
+      "width": 344,
+      "height": 88
+    },
+    {
+      "path": "decor/decor-dice.png",
+      "sha256": "b89240a6ac3013bda08f01729953d7a0362ef26d48d352a150f8658262496b71",
+      "blob": "557b8e8227620f9dfffa219e41f9e55b56388e93",
+      "bytes": 11896,
+      "width": 85,
+      "height": 76
+    },
+    {
+      "path": "decor/decor-jar-bud.png",
+      "sha256": "f0c873b1d566b81418be27f6d0478e6b3ea1ce3045ddb06f18c61fc640c1d637",
+      "blob": "afad4eb81131aa233a0afe717d2c397898808b49",
+      "bytes": 23302,
+      "width": 100,
+      "height": 110
+    },
+    {
+      "path": "decor/decor-lighter.png",
+      "sha256": "5232570ac558748595869e745c6970b187f9c49fccaef9420bdcdc23eee566b5",
+      "blob": "22f89901c5b1e5e33d2a33e59dcdb554a4ed302a",
+      "bytes": 14893,
+      "width": 75,
+      "height": 113
+    },
+    {
+      "path": "decor/decor-nameplate-wood.png",
+      "sha256": "55e1ddb24c134338ae45a924766762a6ae2a1af7d897917d3f9fc1f1a5d5c949",
+      "blob": "a8a2cc4b4c2bf4ebf24a01564b9bc65b8e16ed74",
+      "bytes": 45600,
+      "width": 219,
+      "height": 95
+    },
+    {
+      "path": "decor/decor-neon-cat-sign.png",
+      "sha256": "4db36f3ba28925fe111a0d5f5eafca14dbe2d9b0f27a2627551ace852c28d50b",
+      "blob": "8702f5e3aac423ae2d84b833ecedc50e1bd86142",
+      "bytes": 41721,
+      "width": 148,
+      "height": 148
+    },
+    {
+      "path": "decor/decor-punto-banco-sign.png",
+      "sha256": "06a81c93fa730a7a20b56d2ff6e89e29d350a0da8a61eb3e1c700cc03804ac1f",
+      "blob": "e7643dbc94ee57685fd3417f9fb3163a5605c4d8",
+      "bytes": 64978,
+      "width": 226,
+      "height": 135
+    },
+    {
+      "path": "decor/decor-rose.png",
+      "sha256": "cbc22c928a40af8a61df87decaee3b22177bc3d6151164cf07f3d30bbf983245",
+      "blob": "e69a44eb61680ce68ae29b4cda8b78f91244a0fb",
+      "bytes": 41715,
+      "width": 182,
+      "height": 127
+    },
+    {
+      "path": "decor/decor-service-bell.png",
+      "sha256": "b9b26f96df2b3cbf8552dd455f30ac556e1211d68a35dd5a0312ddbc20757c54",
+      "blob": "bf13d8e1c3855bce35540f49434d86626781d9a1",
+      "bytes": 15193,
+      "width": 91,
+      "height": 96
+    },
+    {
+      "path": "decor/decor-table-lamp-red.png",
+      "sha256": "5e62be741d6db9d07c28484cb3b0ee1ef5bce86fe82ae06dfd38f47be237ce39",
+      "blob": "b2a426827d98b285c44dae7c99898e429f4f5caf",
+      "bytes": 54324,
+      "width": 172,
+      "height": 198
+    },
+    {
+      "path": "decor/decor-wall-lamp.png",
+      "sha256": "d43820568c4f469f3d01413c5aaea635978a09243f0d51952de2f2a9fc9fb527",
+      "blob": "e1eee800f6f4dc35afc4df917170d3109e79abee",
+      "bytes": 19575,
+      "width": 84,
+      "height": 149
+    },
+    {
+      "path": "decor/decor-whiskey-glass.png",
+      "sha256": "a2f7f173e41755c8ca194931f20cca5b83261431ebd71f17671d27d2960e7f38",
+      "blob": "6169e9a43bbc74b1516cf356d5a675ac1c7f3821",
+      "bytes": 20017,
+      "width": 99,
+      "height": 102
+    },
+    {
+      "path": "history/history-grid.png",
+      "sha256": "d401ceef99656aa62489a5f54a98dce1bd4451cdac64c481131bd749bdcaca41",
+      "blob": "4e87a7f3cbd59c462f6402df775e84a0320ae7f5",
+      "bytes": 19132,
+      "width": 291,
+      "height": 69
+    },
+    {
+      "path": "history/history-marker-banker.png",
+      "sha256": "71cfeef324f47958f504722842a219884cb47110b0a1cca00fd997db590a1744",
+      "blob": "bbd97bfeed5900c61402b9a4343883a420715ac2",
+      "bytes": 11227,
+      "width": 80,
+      "height": 79
+    },
+    {
+      "path": "history/history-marker-player.png",
+      "sha256": "2051341ebfffa6cbcc829d2dca6d7ab96fa74717859df051c13239f61fc0a187",
+      "blob": "909c4e20ec84acbcfa23b4c15b699b080efc3a40",
+      "bytes": 11292,
+      "width": 79,
+      "height": 79
+    },
+    {
+      "path": "history/history-marker-tie.png",
+      "sha256": "bec9d4f3be70c02e7c6c9efa3eeef53cdc1943b0244fcbdddc1d0c8f09dd7273",
+      "blob": "b506b2200496babb253a713f21d5ebc4df70e989",
+      "bytes": 10810,
+      "width": 80,
+      "height": 79
+    },
+    {
+      "path": "history/history-ring-blue.png",
+      "sha256": "4eef95c584b0cb90d22fde0b9fcde5380a5ceb940d847ba071a9f06b1da3ebc6",
+      "blob": "619d8b03b59c4917a550b59db4d7d4c15927621b",
+      "bytes": 4859,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "path": "history/history-ring-green.png",
+      "sha256": "519ed0aef29c6883b7e2338155471af42cd16e5ee09f7a547829652ecf8e7b07",
+      "blob": "abd29684cce24cb9df8082a74d3ee022e35531d7",
+      "bytes": 4764,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "path": "history/history-ring-red.png",
+      "sha256": "f247b962b0e7504956d2cda17a23539b799ef6bf8c78934b9bbe66615cac69b5",
+      "blob": "3a5b25fbe337f74b41a0a37d7973f2c432be5118",
+      "bytes": 4900,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "path": "history/history-ring-yellow.png",
+      "sha256": "60d5ba6d21109b0638fe69db390735c337535d0459d0dd5d8c8804ad0953df89",
+      "blob": "191cc737edec20a15729f6356fe7f9c1e648ca8e",
+      "bytes": 5148,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "path": "icons/icon-cannabis-round.png",
+      "sha256": "bc1d32c7a6a3407128c3541f32b8c50fbd681fafedc1c42bce98676e312d3a57",
+      "blob": "2df8e54a2548e9a955ce9b9de7f6d02df95aad9a",
+      "bytes": 1482,
+      "width": 53,
+      "height": 51
+    },
+    {
+      "path": "icons/icon-chat-round.png",
+      "sha256": "07d6dccee0fc7d1c8005e527edbe37dbed3cdee772c1c54825c87b91e36cb19a",
+      "blob": "9a68d9b2e0e61fdd5ef8a8349f9b4703b799f6a6",
+      "bytes": 7794,
+      "width": 70,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-chat-square.png",
+      "sha256": "7cc2099fe6f0d0ee711b62c3560b979f213045db10c69a22f4ef61a8aeecbeab",
+      "blob": "eea90728775dd21a9986cd38626cc8c3514b1448",
+      "bytes": 6269,
+      "width": 64,
+      "height": 57
+    },
+    {
+      "path": "icons/icon-club.png",
+      "sha256": "59c00e306575970618885b44df575b1289fa368e0e88821d2a6b1c6ebc6164a8",
+      "blob": "845072e3940acf08e7c0f8971c70a0afbea34059",
+      "bytes": 4942,
+      "width": 53,
+      "height": 59
+    },
+    {
+      "path": "icons/icon-diamond.png",
+      "sha256": "5cf5e6980461d902428c48b299e8b7a4f13b97e31a9bbaddf171bcbbc6381539",
+      "blob": "01d726be1dc9138187fac7ddf335c88289cafe86",
+      "bytes": 3963,
+      "width": 46,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-fullscreen-round.png",
+      "sha256": "9516af60099f7cb10721800a0fd48f5dd6239d19a357ff319113899ec00c8d39",
+      "blob": "f3b61fb42ff8f3ca02b927ec198e2db7b8d6bd26",
+      "bytes": 7546,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-heart.png",
+      "sha256": "e30e862737405b7affa65bdf250bbe4a725680bbb69a6710896f73b55792d30a",
+      "blob": "531b5edc09041dbeb0126194a264168a3f0ad3b8",
+      "bytes": 4424,
+      "width": 52,
+      "height": 57
+    },
+    {
+      "path": "icons/icon-help-round.png",
+      "sha256": "b6085141d84d8881b9dba64b545685972fb2c987b01794c7998e1899a45ddf26",
+      "blob": "86d7907d26b898af03c93cf878d53bcdef918ce8",
+      "bytes": 7612,
+      "width": 69,
+      "height": 67
+    },
+    {
+      "path": "icons/icon-help-square.png",
+      "sha256": "cee9f1f7c7f6a631cd5b2ea92894cdf8a57841ef25b402867b42adb3a867a028",
+      "blob": "f6eb11ae44bd9a49d5f884485ef1ca860702bfb3",
+      "bytes": 6206,
+      "width": 63,
+      "height": 56
+    },
+    {
+      "path": "icons/icon-info-round.png",
+      "sha256": "6d73a1814a9e9912bbbae73e072bd6f8457b8e20072128d4182ccd2a9a9f7ce4",
+      "blob": "344e24efea9a002510f91ce0df6959452e958dcc",
+      "bytes": 7724,
+      "width": 69,
+      "height": 67
+    },
+    {
+      "path": "icons/icon-mail-round.png",
+      "sha256": "6376d93e952afbcfe335d178ecfe75d00643ea8836c423527654146b6f3b5127",
+      "blob": "f239dd46fe140f7601c39b5f5b3197495d1fe838",
+      "bytes": 7408,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-mail-square.png",
+      "sha256": "37f816e051945ed1a798ac763ac873001a4f6c636d0193b07263ec6e0f4b4bad",
+      "blob": "735bf34fd55c58e655d52e894f9aa9bdfea74d0c",
+      "bytes": 6163,
+      "width": 65,
+      "height": 55
+    },
+    {
+      "path": "icons/icon-players-round.png",
+      "sha256": "e078fd04923fe1f56da281ce5403e846db738d39b2d0d451a354e047c82af8ac",
+      "blob": "6903aa4d2f43cc429974ec22e5ccd081a1bf135c",
+      "bytes": 8000,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-settings-round.png",
+      "sha256": "7927a6652ef85a43e4135ceaea47e6828e8296dd515c4162008a3b63d3ba6709",
+      "blob": "bac3fa09d96fb39c2168013586764eb8c2955830",
+      "bytes": 8476,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-sound-off-round.png",
+      "sha256": "dc71b4c94029e4d627fc7d8a3525777a504e527904407e5e2682c4af2fef463e",
+      "blob": "d2ff9a5e382137a3e4678d2bf04dc4a7727beb83",
+      "bytes": 8122,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-sound-off-square.png",
+      "sha256": "82d0eb7cf294438b5c82d09a77db27087056dab28470a45ba494e95bbf214dda",
+      "blob": "dbc807d0bf2ab15f558d42f7bdedf2b3bec7aa52",
+      "bytes": 5458,
+      "width": 58,
+      "height": 55
+    },
+    {
+      "path": "icons/icon-sound-on-round.png",
+      "sha256": "3b6266280a745a773351434cbca0194c93753281d54d965fe7f7889db1d017d3",
+      "blob": "6e522746a65879fb85c4e8a1db55a010aee74568",
+      "bytes": 8041,
+      "width": 70,
+      "height": 66
+    },
+    {
+      "path": "icons/icon-sound-on-square.png",
+      "sha256": "a264624166d3f13d6b3f1a294e3b64acdb67739adfb1c552be3c7b1e7e88e51e",
+      "blob": "b2a108d9f17130f7ab8eb05de31dd36e913327cb",
+      "bytes": 5438,
+      "width": 58,
+      "height": 55
+    },
+    {
+      "path": "icons/icon-spade.png",
+      "sha256": "0153f5956e5288b7dc3757475366f4c2d2c02a84d7626acc3986620d804ce54a",
+      "blob": "2f436dbf06bd65e48acf7839c94a8d4362c9d814",
+      "bytes": 4894,
+      "width": 56,
+      "height": 62
+    },
+    {
+      "path": "icons/icon-stats-round.png",
+      "sha256": "68870e5c37b74d7f7d78ba36cf6639e1339fe81cce72e2225395b8e480b3a035",
+      "blob": "81b0a838dd6f74ea24c9d9bbacfc717124e99f3e",
+      "bytes": 7402,
+      "width": 70,
+      "height": 67
+    },
+    {
+      "path": "icons/icon-trophy-round.png",
+      "sha256": "f5fbe0ee8ee206b2ee09be86fb1a345593d40aaa1efc7d199314cb274c12e008",
+      "blob": "fc0eacc977ec130ea90db5dccc1385f9201d54f6",
+      "bytes": 7438,
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "outcomes/outcome-banker-wins.png",
+      "sha256": "311e5c279c49091857d8a398b8cbdae589efb7634bf1287162b9121fc45b7ccd",
+      "blob": "73c1f74be502170a51652482b22e8018ecddc9e4",
+      "bytes": 84558,
+      "width": 339,
+      "height": 138
+    },
+    {
+      "path": "outcomes/outcome-natural-8.png",
+      "sha256": "c53521a415db5cf1a6866c0d5b47e8006ec5dd8ea6bdba227c726d9b39839f8e",
+      "blob": "d3d69b75b67ddb48b8665d9030ac269bcb2fffe7",
+      "bytes": 77131,
+      "width": 316,
+      "height": 137
+    },
+    {
+      "path": "outcomes/outcome-natural-9.png",
+      "sha256": "c9caf5d4eceab620c6682599c4bb213aea274e945cefcd57a825c9412a3d838b",
+      "blob": "e6d4de7944bb0adc410a7a2776bf6ffe27eac3a4",
+      "bytes": 76777,
+      "width": 316,
+      "height": 138
+    },
+    {
+      "path": "outcomes/outcome-player-wins.png",
+      "sha256": "16af8c75b604b1fd93c9794c19d7b6db7629b75202728c915d7df756f6a35aeb",
+      "blob": "ab588abff13fcbd58a0e0f7076c9b66972b2aa14",
+      "bytes": 87886,
+      "width": 349,
+      "height": 140
+    },
+    {
+      "path": "outcomes/outcome-tie.png",
+      "sha256": "c24ca274aaf68dddca1e78409feb3b4eea422ccab10fe685a7729e76a05d6f60",
+      "blob": "b05e259e2d6ac5aafd1850f0abd9ceeef12fbed2",
+      "bytes": 59189,
+      "width": 245,
+      "height": 138
+    },
+    {
+      "path": "panels/panel-felt-small-green.png",
+      "sha256": "17c5ce9e445a4c66141d4abef2329630a953820fe33f06ee19e46848ab9b2551",
+      "blob": "ecae01783ba661bd0acc009401cafaaaf62621ca",
+      "bytes": 12184,
+      "width": 106,
+      "height": 69
+    },
+    {
+      "path": "panels/panel-pill-purple.png",
+      "sha256": "de87f5e6b268537553d6c83563167462d97c03aab235454e2dafa7ec180091da",
+      "blob": "c08df13d5356c2fd523871a2acc1c9e70fea49e6",
+      "bytes": 14331,
+      "width": 103,
+      "height": 76
+    },
+    {
+      "path": "panels/panel-pill-red.png",
+      "sha256": "06e784293cd39dd4aa4006226cb3336b376405dc21efe4a223e0856ccd21d567",
+      "blob": "83767e7e7ece63b8f005fbffafd4b5504220fba5",
+      "bytes": 11681,
+      "width": 105,
+      "height": 62
+    },
+    {
+      "path": "panels/panel-plaque-brown.png",
+      "sha256": "477bff5dee52320704da50e437c6ae2f771cfcb8e3550d911bc1f941bd5eead1",
+      "blob": "40aa059dd5b2f88fb2aa7cc732ba4216e2446cbe",
+      "bytes": 29238,
+      "width": 235,
+      "height": 74
+    },
+    {
+      "path": "panels/panel-plaque-dark.png",
+      "sha256": "beacd42c8681300b93a39f948762239e5a5b7b7516a24ec80d7b2e3d8d683599",
+      "blob": "1c4e7673b8ecdbf75f7a2b65612aeaee95249738",
+      "bytes": 30092,
+      "width": 225,
+      "height": 73
+    },
+    {
+      "path": "panels/panel-sidebar-tall.png",
+      "sha256": "f35b2a5c5c156179d4df35dcd22591e2cc3f0a27d9172c3f77aa9ec05df34f0b",
+      "blob": "54128213f113ec260e16024c155894c81f83c79b",
+      "bytes": 29822,
+      "width": 102,
+      "height": 184
+    },
+    {
+      "path": "panels/panel-table-main.png",
+      "sha256": "41275e586ca653b98481e60afbb0c5d3d6928892c94cf400cbac59e066d41680",
+      "blob": "d5287034f46623aa68a5f161cc9a80187378387a",
+      "bytes": 102104,
+      "width": 285,
+      "height": 187
+    }
+  ],
+  "assets": [
+    {
+      "path": "avatars/avatar-01-catastrophe-jack.png",
+      "bytes": 29358,
+      "sha256": "564bfd9c9301990c8124277ec51296e7046b42feb1682ea02f9ca765b2425f52",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-02-racket-raccoon.png",
+      "bytes": 28914,
+      "sha256": "81b10361b435b37b956a6ad2038ce87a128a7101472c1162c02a1d01dbd1cc57",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-03-skunky-brewster.png",
+      "bytes": 28344,
+      "sha256": "76e1c3401fb398cde5bdf11458aa7640d2990ef61d2c1bab5317b8647565d4d1",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-04-prickly-pete.png",
+      "bytes": 29198,
+      "sha256": "79df9ce28887f01d14961333c38f521b540d44be7da4a8cd7a5b090122c778c0",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-05-possum-malone.png",
+      "bytes": 28968,
+      "sha256": "b040536dfebab9bc30240602b18f046dfcd33cdfd8cbf329d3c636ac49b34fa4",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-06-fox-mulderp.png",
+      "bytes": 28554,
+      "sha256": "59f3b45635c07dab84d48fc48a4d28585a7821bacf3781ac5b4c47d1eb83b31b",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-07-marigold-marten.png",
+      "bytes": 27756,
+      "sha256": "f7b58195af894a541562efcef7b326b890d635cb0fe6a7039408f34f8bd685c6",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-08-molasses-mortimer.png",
+      "bytes": 29348,
+      "sha256": "c657599f1588a5c0d2ce42fa3749cc82ead143a6ca2fa3d2f1cccd37798cdd1e",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-09-benny-beaver.png",
+      "bytes": 29158,
+      "sha256": "b5a229935728d638c72095f2a123f7af82f53bec07514086bb8a2f648e32044c",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-10-buddy-badger.png",
+      "bytes": 28273,
+      "sha256": "c17f7dbbe66e948d206351bbe257b68c059b79716c1e4a16a9c7c2aeeb1f1dff",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-11-ophelia-opossum.png",
+      "bytes": 28782,
+      "sha256": "52884600e5a8b3ca68e8e9be8fa85d152a2114b22a3dbacb097d60ad11c3cbb0",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-12-raven-rick.png",
+      "bytes": 26501,
+      "sha256": "5517646de3fbf786e2645def198cedde9298cdb79368a768aa00c35bc696d363",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-13-owley-oates.png",
+      "bytes": 28878,
+      "sha256": "37b68978bb0d1a4d37ad3459d0c39fa1070c5ca0ffec85919283a6236aae1fbf",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-14-goggles-hare.png",
+      "bytes": 28695,
+      "sha256": "131bb5d663ea78fc1ba60ee1f92b70dc8608e61e9d71c968f83248ff9976fdb6",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-15-buck-cedar.png",
+      "bytes": 28694,
+      "sha256": "7bace99ae8de2fb35a742a8e5c6c2b8ad78a766cafe13b6b9f4675a0fdd875b0",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-16-bruin-bear.png",
+      "bytes": 28537,
+      "sha256": "631daefd7d9799f4ba518b90c8385ff5766183964b0374bd992ae282b27ff54b",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-17-grayfang-wolf.png",
+      "bytes": 28929,
+      "sha256": "6af180d3470ebd6991e50ba9538692023a66f63020d1e235f27d028f56e939b4",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-18-frog-bogart.png",
+      "bytes": 28494,
+      "sha256": "99b037838ad876482ecd59e9f48e8e72656cca8bc75104957f0585562a0b52a1",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-19-viper-vinny.png",
+      "bytes": 28280,
+      "sha256": "444a1f1153104077f8df2720a8f7d39994fdc1f9313b103556fcb862f51c0020",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-20-greengo.png",
+      "bytes": 27263,
+      "sha256": "3c231cd768ae41f2fe08a3fa2389fbc6e04822437e495106ec697cc76aa6e3e8",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-21-bulldog-butch.png",
+      "bytes": 28870,
+      "sha256": "a31b4c665b4d5bb6ed171958dc8092e57f88c329ddb29ff899e72a299fcacb5e",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-22-goat-gordie.png",
+      "bytes": 26066,
+      "sha256": "73956fb649847d7623969c9c9a56395ec016d032fe9722707950f27dd9b49895",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-23-porkchop-pete.png",
+      "bytes": 28846,
+      "sha256": "d8247b16cf77f7b79080d5c202b6036a387a8db86f88ca21b296539d2678e0d6",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-24-sly-marten.png",
+      "bytes": 28502,
+      "sha256": "2f4e633155f15cad9ac1b59b68a36d4475e744661904b99b9275c5a0d3f35021",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "avatars/avatar-25-mystery-guest.png",
+      "bytes": 21203,
+      "sha256": "1ac724de699360aee147c021774ae294343a73c77a784805063fbb00d576405e",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "baccarat-logo.png",
+      "bytes": 3183135,
+      "sha256": "13cec26750d777db82cf5abec5a854ae7c18aaacf2810d1f0edddd5044117810",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "baccarat-wallpaper.png",
+      "bytes": 3535208,
+      "sha256": "416a38f3f019f93f90052170591565389e45201d643ea9383b1fecf0f6de411c",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "buttons/button-banker.png",
+      "bytes": 21736,
+      "sha256": "4b68d0357fac72158b38ca6a45746113cf717345c2c9e47f89e2df6c69afbb33",
+      "width": 169,
+      "height": 59
+    },
+    {
+      "path": "buttons/button-bet-stepper.png",
+      "bytes": 9234,
+      "sha256": "1b7a0bf018481e3fa1608a25d148185a41c9c857de0bf85538e712fec8309d7b",
+      "width": 94,
+      "height": 46
+    },
+    {
+      "path": "buttons/button-clear-bets.png",
+      "bytes": 18231,
+      "sha256": "4ca7c562aa9caffcd4df4202545026d4b7a7e4c77727cd9500dd58ca24e63927",
+      "width": 144,
+      "height": 54
+    },
+    {
+      "path": "buttons/button-confirm-selection.png",
+      "bytes": 24628,
+      "sha256": "c1f95a9fd7db7120826b728468a4999e61e0d7add825c111ef4c7078a90fc39c",
+      "width": 193,
+      "height": 56
+    },
+    {
+      "path": "buttons/button-deal.png",
+      "bytes": 19098,
+      "sha256": "f5b67540719a756e1d2a948b2c9c658c5f19f342e356d57c5437c4ac6385dbff",
+      "width": 149,
+      "height": 55
+    },
+    {
+      "path": "buttons/button-game-info.png",
+      "bytes": 13385,
+      "sha256": "2c5696cb69bcf89b245b2dc20508ed42813ec4e654dfafa4e0f3491abab546e8",
+      "width": 132,
+      "height": 49
+    },
+    {
+      "path": "buttons/button-invite-friends.png",
+      "bytes": 11142,
+      "sha256": "3a6697786c13deb7364b673f1e5d341b6ce220e52f5eda1a9b8db2d25f38f23b",
+      "width": 132,
+      "height": 44
+    },
+    {
+      "path": "buttons/button-max-bet.png",
+      "bytes": 8635,
+      "sha256": "ab808803c85eb7487bf6e073fd094c134fdd4fc1e73e70cb63060dd0bbcdcdf4",
+      "width": 93,
+      "height": 47
+    },
+    {
+      "path": "buttons/button-player.png",
+      "bytes": 26044,
+      "sha256": "c4dd949433fb0ad4d3c786d7b3efee8a790859dc8f1b1be609503f23aabe8416",
+      "width": 181,
+      "height": 59
+    },
+    {
+      "path": "buttons/button-rebet.png",
+      "bytes": 10594,
+      "sha256": "471fffddd3fb1f9e44cc7065d902ed8162d55a7d0fc2ac607310a345a1683f47",
+      "width": 98,
+      "height": 48
+    },
+    {
+      "path": "buttons/button-repeat-bet.png",
+      "bytes": 11214,
+      "sha256": "c5e17dc7b8d6311948fc902006164f5503441b8b3367f7453aa10c99bf03bd97",
+      "width": 116,
+      "height": 47
+    },
+    {
+      "path": "buttons/button-return-to-games.png",
+      "bytes": 16366,
+      "sha256": "cf2ad8ade3954dd16fbfc64f9f387ebdcf48865313b50993ea44bbb103112692",
+      "width": 172,
+      "height": 48
+    },
+    {
+      "path": "buttons/button-rules.png",
+      "bytes": 10768,
+      "sha256": "fbbc97aee96a98d62f787a88475a14eed5eeeb117557e4dd562cbe799d142267",
+      "width": 85,
+      "height": 62
+    },
+    {
+      "path": "buttons/button-settings.png",
+      "bytes": 13456,
+      "sha256": "5b01c310d3837fb34aaf5826bb7135b3adc4f4b9c1bfb6f2f8d59748dda2d493",
+      "width": 128,
+      "height": 51
+    },
+    {
+      "path": "buttons/button-statistics.png",
+      "bytes": 9219,
+      "sha256": "187d758d7324cd40c5b4d65bbb8ece0476f1d065abeb3441a207e256deaa59b5",
+      "width": 101,
+      "height": 46
+    },
+    {
+      "path": "buttons/button-table-lobby.png",
+      "bytes": 13898,
+      "sha256": "6653d28f63f696240349c2ac18a44dedf39143b8a08f78a5d1a88c836887af4e",
+      "width": 138,
+      "height": 48
+    },
+    {
+      "path": "buttons/button-tables.png",
+      "bytes": 9872,
+      "sha256": "7dd954615fbefa04c501e479f278522d0d3c2bb323ea848616266e820b177411",
+      "width": 103,
+      "height": 45
+    },
+    {
+      "path": "buttons/button-tie.png",
+      "bytes": 18614,
+      "sha256": "cfdac0d80e50b6655153aa43f3b2a26ee07f817f56ef0a1cfe7b8b261b5d1ce2",
+      "width": 146,
+      "height": 59
+    },
+    {
+      "path": "buttons/button-tournaments.png",
+      "bytes": 11706,
+      "sha256": "497e6004196b4b23dc20d38fe40a2d4acb7342e8f1bafa08b00e52854d13c75f",
+      "width": 127,
+      "height": 46
+    },
+    {
+      "path": "buttons/button-undo.png",
+      "bytes": 8974,
+      "sha256": "59686d079f525732dd3cb4c1c4315e71acbb5d8ee9c021ce946956b3729f9602",
+      "width": 89,
+      "height": 47
+    },
+    {
+      "path": "cards/card-back-anarchy.png",
+      "bytes": 69660,
+      "sha256": "7d16e184482ebd5bceb389c727fda064672f94098bf8fb12c0ce243d6687c5e3",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-black-cat.png",
+      "bytes": 65115,
+      "sha256": "2f109a176810d0ee5eca8b891b9a927623e6ddaf0b441e42712789298c59e11b",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-black-gold.png",
+      "bytes": 66867,
+      "sha256": "98351c4972016b256a49ef4b23daa5c79a42476b6da60eae9f35bcde58a281b6",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-blue.png",
+      "bytes": 72303,
+      "sha256": "ef429c2a52e1e11f19d3bd5908566e63de0519912bcf7bcb9c0c11c2be215811",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-checkerboard.png",
+      "bytes": 68388,
+      "sha256": "fbd5254fc2d5eb4e246cf3a7c812c6fcf809e3b5958ab1eb0afecefae278cadd",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-green.png",
+      "bytes": 70488,
+      "sha256": "dd842ea57edc9dad012857a742e2818c722e49a43df9d0c81c354b587d8613ec",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-purple.png",
+      "bytes": 71909,
+      "sha256": "880a22ff940b99c1b239ed32319ce57b7ccbf0f84275c742fd2765acc2069c73",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-back-red.png",
+      "bytes": 69104,
+      "sha256": "9dac208815d4cd4b5a92df1715d755f3bd6b9d90b8d5423e8886ce64184dcf24",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-10.png",
+      "bytes": 50188,
+      "sha256": "00a71c8254801103d83af6e3383dcd10b01036704b8f10f2999141ba803ab244",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-2.png",
+      "bytes": 45839,
+      "sha256": "bf5ade9966d8981a912e0b78bab650947c33d9209f1c762f025448c1ea536afc",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-3.png",
+      "bytes": 48225,
+      "sha256": "7be7bc767dc18c458a5af5ecef9378647343866b6b27e90e2c6e6ccb385c8854",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-4.png",
+      "bytes": 48068,
+      "sha256": "2abf03434eecd5886004808fcde5f8bcfc79594377e7b50e403d9bf67e48c358",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-5.png",
+      "bytes": 47974,
+      "sha256": "42a084e6836c63e714fc3d8156070b517e6640ee38592179694dafdceae148bd",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-6.png",
+      "bytes": 48173,
+      "sha256": "21df07d753845768f747128f04629d0e2cc704b00c4fe2d49be0cd7b399e2df0",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-7.png",
+      "bytes": 45548,
+      "sha256": "7196b7a108c19106227f05faff8f80ea17fce558ded7c22a4dff8f53d6f5f648",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-8.png",
+      "bytes": 48099,
+      "sha256": "007f719865dad0b9bddf954e0c96bee7c112cd2fca51703e6221e31253ac625b",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-9.png",
+      "bytes": 47174,
+      "sha256": "a2520c34fbda7883da59a4237c00814326a213e2f5b01744f5198b8897c7b078",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-a.png",
+      "bytes": 47273,
+      "sha256": "fe13a7e782a30a9b7698b41a038b203707081e664f9fa9119b712870cfb29605",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-j.png",
+      "bytes": 63787,
+      "sha256": "2263e4e86f379807f17a536667769e65266dfd8e561b250a95bb2566bee2168f",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-k.png",
+      "bytes": 66085,
+      "sha256": "ca8642f762ed2c7f1d7a4cbcbef5202fae57c041d770d4469831ce53cb68eace",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-clubs-q.png",
+      "bytes": 66773,
+      "sha256": "6b1a0c346f3286aea8aeba097f248d0082d24f95300ea2aa32455c3aa7957695",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-10.png",
+      "bytes": 50157,
+      "sha256": "a0282135176ecb4c1d91be495d8072012d865fa3015f80ebc577cd82f2b0751d",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-2.png",
+      "bytes": 47097,
+      "sha256": "50e58917574779ab400d47118a0c690042962347ad1626191ad7d592168f38cd",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-3.png",
+      "bytes": 47850,
+      "sha256": "af88e9d6cdad596e66c52ca3a509c6d059b2dda62f501606e6abd613904c7833",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-4.png",
+      "bytes": 47757,
+      "sha256": "1ecad303419276ffab2924086a2f8adc6dd4ebbf14d58c084b96cb391a25ef76",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-5.png",
+      "bytes": 46872,
+      "sha256": "71a7319400bd8b82e25402611631c62c4452e43702e48c6736eed7857e87b2df",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-6.png",
+      "bytes": 47754,
+      "sha256": "d64bbac0dad73b677568d3bd541879680def3cb40a9a2a03b815da62806f71fe",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-7.png",
+      "bytes": 46574,
+      "sha256": "c293b74fb5ce35ce325e44a5cd45fb912d57898f39f0635c85b9e4d5f2557552",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-8.png",
+      "bytes": 48324,
+      "sha256": "61e2297828d28c26462ba09f461c90d2924324960cd35221e50edfc8c90bdcf1",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-9.png",
+      "bytes": 48795,
+      "sha256": "b257a6f294a2c51adfa291f28b3d3acdb99ded59a752b8f831e31002d6acc8aa",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-a.png",
+      "bytes": 47924,
+      "sha256": "2467d13faa64b43dae98e2b9d01e35af51e50a347db225647916e47b2267be7a",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-j.png",
+      "bytes": 63536,
+      "sha256": "58e4ffaa6ae2a0f5e5101047827066d06097f2f809d68e35b8bc429098d33748",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-k.png",
+      "bytes": 65023,
+      "sha256": "a3a6454085d9c60640f9c31672512379715da2244f541d03acf40d22a93e47dc",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-diamonds-q.png",
+      "bytes": 66492,
+      "sha256": "6bd11dc3565dde4eed0cab880018ca9e68eceda7749501097702dc4860138a90",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-10.png",
+      "bytes": 51461,
+      "sha256": "d8d1b1c6e807a4050e6dad2b672ddaa1f8d4c10a8f6c461b186e158147d894ac",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-2.png",
+      "bytes": 47270,
+      "sha256": "ff37c0d528ee6b236b4c7cfa5f9f8c44c9997cfe37fed5530123335d2345e73a",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-3.png",
+      "bytes": 49762,
+      "sha256": "6df927b47d79b07f49371ab1e24e2df0a422c2fff06eab4661df09237ce3beca",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-4.png",
+      "bytes": 48343,
+      "sha256": "e581760da1173a1395bc6e47f1357d36821362cb8ad0b933f924324f2417f407",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-5.png",
+      "bytes": 47949,
+      "sha256": "91c3901656d17c450d3f4e71f689f2eb5cac14a6a1e069acf38abf8dc9bd8eaf",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-6.png",
+      "bytes": 49669,
+      "sha256": "67e41fff1e5299bea7776c5684b0b3eed7b04f7e0425410aca6653aaed7b92b9",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-7.png",
+      "bytes": 49588,
+      "sha256": "3b3aba54dfefa6ca0e7834d1b9b461b0a429a686a10ed5d3d48dd646a4171f51",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-8.png",
+      "bytes": 49373,
+      "sha256": "d2613f5230e1dc28e3d8a0a013d0bb59c428f608c09ddde154943155e046cb04",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-9.png",
+      "bytes": 49046,
+      "sha256": "410700dbd4a38bf6cf95a57bb2123c26851dd218de5101fcfff0534b2a4a8a84",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-a.png",
+      "bytes": 48361,
+      "sha256": "ed812fc2e8c7f83dd64074d37a166668a662d28e44f1dd0e424329d278679c58",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-j.png",
+      "bytes": 63555,
+      "sha256": "4c9c4f33f0a1d55c0443437050b6e956fecae161b134475d863b2b42bdad07ef",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-k.png",
+      "bytes": 67154,
+      "sha256": "7449417f87e84a310fe75d1c38ebdb78a68c2140a95501abf1044594407f289f",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-hearts-q.png",
+      "bytes": 67384,
+      "sha256": "dd3909fc6fbded78d54a244778fab7382313fce0704c288da01e8421089dfcbb",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-10.png",
+      "bytes": 51600,
+      "sha256": "96eac0d767d9145dfce57589afa80215b8621dffadd4183c091eab3ebe2a7600",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-2.png",
+      "bytes": 48416,
+      "sha256": "61ab609fec568afbe43ddd402c1bf9068a8f166bfdb4cf9ead77ae8b5ef18ac0",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-3.png",
+      "bytes": 48114,
+      "sha256": "754b3c4cbe7e8106a8a49820c19cee5679e02f7a2642aa7d5710a09a5636bdeb",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-4.png",
+      "bytes": 47889,
+      "sha256": "80de3f609f269d62990085ec6c5f1fe7a3024252558e39ea0b0ca1f32324a426",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-5.png",
+      "bytes": 48005,
+      "sha256": "f9d34e35d6f13d1219e5078fe1c9662d5bef2ddea64ea8e6fb5b089776b3d9d6",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-6.png",
+      "bytes": 48684,
+      "sha256": "ca58c83163783911ff9921a9edaa3aa97d7ac1e97d3623fb134f68d822fa1499",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-7.png",
+      "bytes": 47823,
+      "sha256": "55b3f75f54fc72ba41109f07b46513a9f2ad2bbd8b6641de3ae77b3be77306c8",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-8.png",
+      "bytes": 47645,
+      "sha256": "b6040ba0ac283195cfdf33983bee766f3aadcd3777c7b0c2f27c09783bf8474a",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-9.png",
+      "bytes": 48119,
+      "sha256": "53b3e2d2eae69260c7bcbd96ff1cf88712c57367f8d3dcbedd0eee306d2595af",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-a.png",
+      "bytes": 46637,
+      "sha256": "897874ca64e49affee31174d83d07fdae695c34e9a1b41ab39a802c135b70424",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-j.png",
+      "bytes": 67830,
+      "sha256": "e48301721ded435c859c682644a00225193c9ab28092b91430ee7cd29715f2f8",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-k.png",
+      "bytes": 66388,
+      "sha256": "6aa3bb1af3f7d475161a988f71c2a103bb5155017dfec9a38ccf2c85447a3491",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "cards/card-spades-q.png",
+      "bytes": 67161,
+      "sha256": "39d67473647591aeb1cc754eeb9a9cd39558fef1c2b101a6ed6835be50768ec9",
+      "width": 120,
+      "height": 192
+    },
+    {
+      "path": "chips/chip-1.png",
+      "bytes": 16163,
+      "sha256": "6d38a5ea2ee4c255cba240a4a127c1270d7517d28d9ce61aab7b563adf6275be",
+      "width": 84,
+      "height": 83
+    },
+    {
+      "path": "chips/chip-10.png",
+      "bytes": 17246,
+      "sha256": "a70569466fe131a6911aeebccb1d2afa5fc58e4345a6d274a12d825d7dbbab2a",
+      "width": 86,
+      "height": 83
+    },
+    {
+      "path": "chips/chip-100.png",
+      "bytes": 17754,
+      "sha256": "9879afa10866ec18e9b06d53a1e46f9d5296f4c1911649b34893bcac6c15dc4d",
+      "width": 110,
+      "height": 86
+    },
+    {
+      "path": "chips/chip-25.png",
+      "bytes": 19358,
+      "sha256": "252db1f08ec00f1bfc19e14dd2071795ffe1b718f90735cacc06a4fabf8515ba",
+      "width": 93,
+      "height": 86
+    },
+    {
+      "path": "chips/chip-5.png",
+      "bytes": 16777,
+      "sha256": "4fc31f4f87c2103cde9bc64e255289e73e57df7daddffb6eff9aee314f517df6",
+      "width": 85,
+      "height": 83
+    },
+    {
+      "path": "chips/chip-50.png",
+      "bytes": 19753,
+      "sha256": "21034ce2faed67e56951d1927cda1b2aaf41d7bf1dec1e72c4d2c7108e187526",
+      "width": 94,
+      "height": 87
+    },
+    {
+      "path": "chips/chip-500.png",
+      "bytes": 22515,
+      "sha256": "56414d52b45881955bc5f254f66045948ecd11f33c021613a7c831c661d51444",
+      "width": 108,
+      "height": 86
+    },
+    {
+      "path": "decor/decor-anarchy-graffiti.png",
+      "bytes": 17194,
+      "sha256": "f3098d2f1cacaab29aad4fd804d2b0498e08278ffcad21243a6bdd11582f8ca1",
+      "width": 87,
+      "height": 104
+    },
+    {
+      "path": "decor/decor-ashtray.png",
+      "bytes": 25861,
+      "sha256": "358018a470e95182badbb12c0c8f28223f71f143062b6a8616a7a8f187734a05",
+      "width": 129,
+      "height": 82
+    },
+    {
+      "path": "decor/decor-bottle-cannabis.png",
+      "bytes": 23868,
+      "sha256": "566298913b948bb72701810061409a14cf05e7a74449af86e4299d337b05c7ba",
+      "width": 61,
+      "height": 169
+    },
+    {
+      "path": "decor/decor-cannabis-leaf.png",
+      "bytes": 25296,
+      "sha256": "9259ae9309716f3251f88cfb3e7d614a84494f53be4e97ca765d43882a16ec9a",
+      "width": 103,
+      "height": 121
+    },
+    {
+      "path": "decor/decor-card-stack.png",
+      "bytes": 27751,
+      "sha256": "15d9f5692b4e9ce929f4aaadd9ed7c5c35fa3819dad009be697c5c1a5a948b10",
+      "width": 131,
+      "height": 92
+    },
+    {
+      "path": "decor/decor-curtain-swags.png",
+      "bytes": 69820,
+      "sha256": "fb1fd61cc0e92eb5caea1d8992f0c42947ccb3bf36906cd66a0f095adc8a909d",
+      "width": 336,
+      "height": 80
+    },
+    {
+      "path": "decor/decor-dice.png",
+      "bytes": 12391,
+      "sha256": "8b1b6b5e838386c69a32d4100f9e356b9cdbff5624fe114e939aebe1c7b732ff",
+      "width": 77,
+      "height": 68
+    },
+    {
+      "path": "decor/decor-jar-bud.png",
+      "bytes": 21580,
+      "sha256": "175e0ed95c614778ab17e65e15c5145867219dfcd8c7a65e03626590791f6c37",
+      "width": 84,
+      "height": 99
+    },
+    {
+      "path": "decor/decor-lighter.png",
+      "bytes": 15589,
+      "sha256": "9b33acec6fe302a1e750c06e391a2cebc1e0effd1e2172bae58212caf2185fe2",
+      "width": 67,
+      "height": 105
+    },
+    {
+      "path": "decor/decor-nameplate-wood.png",
+      "bytes": 48754,
+      "sha256": "4740c0a735bb6092a7500b5b3df320f88bf497ffda8fa5e105221fcef7dfc4e8",
+      "width": 211,
+      "height": 87
+    },
+    {
+      "path": "decor/decor-neon-cat-sign.png",
+      "bytes": 43820,
+      "sha256": "1469b5244d0296191db5a9f622c3b275d2cab5fd706849d9fd4e0aa5a9a2ec7c",
+      "width": 140,
+      "height": 140
+    },
+    {
+      "path": "decor/decor-punto-banco-sign.png",
+      "bytes": 67674,
+      "sha256": "a8748d0b2b68044fd74f68a8e27a253b8c7050936f856912f7eed641ea33775b",
+      "width": 218,
+      "height": 127
+    },
+    {
+      "path": "decor/decor-rose.png",
+      "bytes": 43921,
+      "sha256": "c199a37e885b86f7c5f0f19b5a9cc79d35cf617a72a04e8a518f661975cc2ca4",
+      "width": 174,
+      "height": 119
+    },
+    {
+      "path": "decor/decor-service-bell.png",
+      "bytes": 15405,
+      "sha256": "bf7f8398e450830480256853dcd151470c2027fc4e87972a30cee66b078b196f",
+      "width": 83,
+      "height": 88
+    },
+    {
+      "path": "decor/decor-table-lamp-red.png",
+      "bytes": 60472,
+      "sha256": "b898dc4c8cfed0e0670454450181f7527e03d7256f38c29b4babc328e3030c7c",
+      "width": 164,
+      "height": 190
+    },
+    {
+      "path": "decor/decor-wall-lamp.png",
+      "bytes": 21108,
+      "sha256": "1d648683603b4522661c093bff3ba9c61bf2e5db08a0c8bcb922160d481b8cb7",
+      "width": 76,
+      "height": 141
+    },
+    {
+      "path": "decor/decor-whiskey-glass.png",
+      "bytes": 19406,
+      "sha256": "d626191b019c60c6c98c1579df9b66e8fc228881067d2cf4080420b78670c0d3",
+      "width": 82,
+      "height": 91
+    },
+    {
+      "path": "history/history-grid.png",
+      "bytes": 22299,
+      "sha256": "81b5a2803d9ea2d0e79c900fbe30c444654810df76ee9b78aa48d120dcb4428a",
+      "width": 283,
+      "height": 61
+    },
+    {
+      "path": "history/history-marker-banker.png",
+      "bytes": 11660,
+      "sha256": "916613e61f43e6a97d6066ad7addddba3113fd4a8ac2b47c3234b2cee7b353ca",
+      "width": 72,
+      "height": 71
+    },
+    {
+      "path": "history/history-marker-player.png",
+      "bytes": 11702,
+      "sha256": "09a886f63c59d4834b7c44346d3b54882b0fcef6701364e866d5ef4ca84eca5e",
+      "width": 71,
+      "height": 71
+    },
+    {
+      "path": "history/history-marker-tie.png",
+      "bytes": 11174,
+      "sha256": "27498007e805b580aa41b4514170d838a12f4642aabed4d52223461b41a79b95",
+      "width": 72,
+      "height": 71
+    },
+    {
+      "path": "history/history-ring-blue.png",
+      "bytes": 4642,
+      "sha256": "6fdb3aa0070722282e5ba787dfa90ec0291a21d2094a7a2da86bf04cfb1070a5",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "path": "history/history-ring-green.png",
+      "bytes": 4440,
+      "sha256": "8c53443f7e41f45fdcd80267b575f4fd95ff000cdcb481baa469cc1de3564db4",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "path": "history/history-ring-red.png",
+      "bytes": 4362,
+      "sha256": "d1a2ef6584cfe9c75012ae1a7054b4908b779e0550447ac4ac1eeb5e90595a16",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "path": "history/history-ring-yellow.png",
+      "bytes": 4600,
+      "sha256": "00232fe08d803de1aa6694fa84852ddc924bd188afe9fd54ceecd8ef2ef3f66e",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "path": "icons/icon-cannabis-round.png",
+      "bytes": 2168,
+      "sha256": "75ad0d31211c39647969ce69f4ab91a2387eede782dd4fcfcb9d70a796482b87",
+      "width": 61,
+      "height": 59
+    },
+    {
+      "path": "icons/icon-chat-round.png",
+      "bytes": 7725,
+      "sha256": "1ccdc2ac9b53ff56fcfa601ef511e737ec79de3182839a8187c7f4bc62d863b3",
+      "width": 62,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-chat-square.png",
+      "bytes": 6169,
+      "sha256": "6a40aa9f6762aa35811d38a34008cc81c1c52b75d8d886ebca5d5da7b7393538",
+      "width": 56,
+      "height": 49
+    },
+    {
+      "path": "icons/icon-club.png",
+      "bytes": 4100,
+      "sha256": "e4941ebb4b4a8769c6c5e7fccb804f988c8f599e13044d511a7c109bfeee6df7",
+      "width": 45,
+      "height": 51
+    },
+    {
+      "path": "icons/icon-diamond.png",
+      "bytes": 3396,
+      "sha256": "58d3544ef7595eed6be2295b84fde8289321fffad9c618580171682bbef6bbfc",
+      "width": 38,
+      "height": 50
+    },
+    {
+      "path": "icons/icon-fullscreen-round.png",
+      "bytes": 7162,
+      "sha256": "5495cc5e5415564911163db46a59bdf343a97ba698be78a2ef6d82c369cc6ff1",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-heart.png",
+      "bytes": 2635,
+      "sha256": "9ef87a32a08ff24f661afe98dc2da5810214aeb72c6eba1e806bd9cc66886af4",
+      "width": 44,
+      "height": 49
+    },
+    {
+      "path": "icons/icon-help-round.png",
+      "bytes": 7197,
+      "sha256": "0cecf422476939f9cd7edec818039bc83c8a608fd6271549c7e85fcc1bdec63d",
+      "width": 61,
+      "height": 59
+    },
+    {
+      "path": "icons/icon-help-square.png",
+      "bytes": 5773,
+      "sha256": "9ec0c94cc95b4fe010e365757bf120ccf62eec222e71eeab9c3fe4cfc3c88449",
+      "width": 55,
+      "height": 48
+    },
+    {
+      "path": "icons/icon-info-round.png",
+      "bytes": 7245,
+      "sha256": "f2d7384bb737693a5bfa851ee4d119e6acdf505cab2c5e649baa1872f83252cb",
+      "width": 61,
+      "height": 59
+    },
+    {
+      "path": "icons/icon-mail-round.png",
+      "bytes": 7502,
+      "sha256": "ac375a79bcc7f3e9b04daea37708154f878702cc3e09a3577ca84c684049973b",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-mail-square.png",
+      "bytes": 5926,
+      "sha256": "cac79054e847a64389624bfdb949ce4041348a500881720e2123bf23f8965dbb",
+      "width": 57,
+      "height": 47
+    },
+    {
+      "path": "icons/icon-players-round.png",
+      "bytes": 7812,
+      "sha256": "20ff3a71a4cffadc58f2aa036b5c338b9f0ba0e4d891b692fa585f727aa14d25",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-settings-round.png",
+      "bytes": 7665,
+      "sha256": "a1db160d949293c293b6c38c06309301252b0aa48d7779ae7b3ac57946c1ae18",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-sound-off-round.png",
+      "bytes": 7547,
+      "sha256": "56df3b2782eba52d247f20dec996983fcf17800cbb04406fbde9ac91710820ea",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-sound-off-square.png",
+      "bytes": 5085,
+      "sha256": "3e9afbc8fb332fb4e046c0b182f37274c981d926f4fd0c88b82777297245f705",
+      "width": 50,
+      "height": 47
+    },
+    {
+      "path": "icons/icon-sound-on-round.png",
+      "bytes": 7657,
+      "sha256": "0598eb9b39d3f235c94d34e1c23cc5dbf5f8cc7d5fba764e85d87f8fd0eed28c",
+      "width": 62,
+      "height": 58
+    },
+    {
+      "path": "icons/icon-sound-on-square.png",
+      "bytes": 5076,
+      "sha256": "efc227b5f5aae34f59fe5bc482a547a11e9d05ee3964344257718dcf628fa8da",
+      "width": 50,
+      "height": 47
+    },
+    {
+      "path": "icons/icon-spade.png",
+      "bytes": 4326,
+      "sha256": "f35f2fd725e2732cf4aea6c730f96ef2644aae1a12bfffbfc8cfaa37ce384880",
+      "width": 48,
+      "height": 54
+    },
+    {
+      "path": "icons/icon-stats-round.png",
+      "bytes": 7499,
+      "sha256": "5aa94eefa1d619f90407f072dd88dd7a8053376c488a5457457b5e342d6b2cc8",
+      "width": 62,
+      "height": 59
+    },
+    {
+      "path": "icons/icon-trophy-round.png",
+      "bytes": 7272,
+      "sha256": "f29ec4152570116623e1babbf385f62f58a46d2c19c5347df7aad8d4587d483b",
+      "width": 61,
+      "height": 58
+    },
+    {
+      "path": "outcomes/outcome-banker-wins.png",
+      "bytes": 93189,
+      "sha256": "1bf12438a150d0cb8253452014936a2750f3f0a06c2fe2c856ae4df2b675fe5e",
+      "width": 331,
+      "height": 130
+    },
+    {
+      "path": "outcomes/outcome-natural-8.png",
+      "bytes": 81029,
+      "sha256": "a604e265a0129c0fdc40b1d727e32b770e7edfcc712ac2eee5422e85b3fadb72",
+      "width": 308,
+      "height": 129
+    },
+    {
+      "path": "outcomes/outcome-natural-9.png",
+      "bytes": 81180,
+      "sha256": "9e69d5ccef9a81b4e29078a7af56c83da0ec306bc0e446dadbbe34ac0c19c094",
+      "width": 308,
+      "height": 130
+    },
+    {
+      "path": "outcomes/outcome-player-wins.png",
+      "bytes": 97332,
+      "sha256": "7c1958870fdbe4bd3797b02e202b2e8dcf9060219d3429bd8a246ba1a731fb56",
+      "width": 341,
+      "height": 132
+    },
+    {
+      "path": "outcomes/outcome-tie.png",
+      "bytes": 64933,
+      "sha256": "14a154fc0d089aa6b60f041d56e5e28edf0510c87cffd1268fdc29d71157f1c3",
+      "width": 237,
+      "height": 130
+    },
+    {
+      "path": "panels/panel-felt-small-green.png",
+      "bytes": 12507,
+      "sha256": "4dcf7bf639e518a5cd3ff390df5de589b3541ccc37efa0873cd387a9cc4d47f5",
+      "width": 98,
+      "height": 61
+    },
+    {
+      "path": "panels/panel-pill-purple.png",
+      "bytes": 14673,
+      "sha256": "881bbf5f3879e93de8887c064360b3216b9a190fc2ae4992bdb42a5bd1ef48dc",
+      "width": 95,
+      "height": 68
+    },
+    {
+      "path": "panels/panel-pill-red.png",
+      "bytes": 12379,
+      "sha256": "826d4fd9c4ed82766335b6609bafa455e109a756e0f94066fdba0fd56325b5ad",
+      "width": 97,
+      "height": 54
+    },
+    {
+      "path": "panels/panel-plaque-brown.png",
+      "bytes": 29082,
+      "sha256": "0e1ffb998692c8e9c5532f29971ea0f3f59c907ef162eb54364ee42354670a8a",
+      "width": 227,
+      "height": 66
+    },
+    {
+      "path": "panels/panel-plaque-dark.png",
+      "bytes": 30534,
+      "sha256": "627b4ad49af77ee773ecbed5ec65fb286fb421b9a44962a978ac50cd62096b95",
+      "width": 217,
+      "height": 65
+    },
+    {
+      "path": "panels/panel-sidebar-tall.png",
+      "bytes": 30160,
+      "sha256": "7aecc1a40ce51042e15003dc4d5be65cb1855c34472ed4f09df9ab0e8ca1b548",
+      "width": 94,
+      "height": 176
+    },
+    {
+      "path": "panels/panel-table-main.png",
+      "bytes": 98512,
+      "sha256": "17b2b5ea8bafa01c5c16f98822952aec4c820c2d2aa873d00d9ad7c2547ceae2",
+      "width": 277,
+      "height": 179
+    },
+    {
+      "path": "tables/felt-black.png",
+      "bytes": 81869,
+      "sha256": "2ebb9fb1729b1516b05280663fa29b0dd70fe9e593d85be47aa84ef4c3297cc2",
+      "width": 277,
+      "height": 179
+    },
+    {
+      "path": "tables/felt-blue.png",
+      "bytes": 92409,
+      "sha256": "acfdcd5722b6c1bdab2cfe70b4d587c78d58785a1353073796259e6f787a41e7",
+      "width": 277,
+      "height": 179
+    },
+    {
+      "path": "tables/felt-green.png",
+      "bytes": 98512,
+      "sha256": "17b2b5ea8bafa01c5c16f98822952aec4c820c2d2aa873d00d9ad7c2547ceae2",
+      "width": 277,
+      "height": 179
+    },
+    {
+      "path": "tables/felt-purple.png",
+      "bytes": 90824,
+      "sha256": "c6c9176b1e2a6e07abc20b4b7472ef940c49176768b8c3c33f9b31100790d325",
+      "width": 277,
+      "height": 179
+    },
+    {
+      "path": "tables/felt-red.png",
+      "bytes": 88596,
+      "sha256": "52f5756987c39ee1dbd70f14ac6e0b75c9474ecfdb5edf120c124d63d33ad8e8",
+      "width": 277,
+      "height": 179
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "base": "b2f12612f29ba6eaf0be386ae6d6139a34c29aba",
+  "qualified": "de5873f5cc7e17071473c9a4d41bfee6987e2356",
+  "changed_paths": [
+    "bong-goggles/web/assets/games/baccarat/a",
+    "bong-goggles/web/assets/games/baccarat/avatars/a",
+    "bong-goggles/web/assets/games/baccarat/buttons/a",
+    "bong-goggles/web/assets/games/baccarat/buttons/button-bet-minus.png",
+    "bong-goggles/web/assets/games/baccarat/buttons/button-bet-stepper.png",
+    "bong-goggles/web/assets/games/baccarat/cards/a",
+    "bong-goggles/web/assets/games/baccarat/chips/a",
+    "bong-goggles/web/assets/games/baccarat/decor/a",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-anarchy-graffiti.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-ashtray.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-cannabis-leaf.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-card-stack.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-curtain-swags.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-jar-bud.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-lighter.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-nameplate-wood.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-neon-cat-sign.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-punto-banco-sign.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-rose.png",
+    "bong-goggles/web/assets/games/baccarat/decor/decor-whiskey-glass.png",
+    "bong-goggles/web/assets/games/baccarat/history/a",
+    "bong-goggles/web/assets/games/baccarat/icons/a",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-cannabis-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-chat-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-chat-square.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-club.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-diamond.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-fullscreen-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-heart.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-help-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-help-square.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-info-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-mail-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-mail-square.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-players-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-settings-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-sound-off-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-sound-off-square.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-sound-on-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-sound-on-square.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-spade.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-stats-round.png",
+    "bong-goggles/web/assets/games/baccarat/icons/icon-trophy-round.png",
+    "bong-goggles/web/assets/games/baccarat/outcomes/a",
+    "bong-goggles/web/assets/games/baccarat/panels/a",
+    "bong-goggles/web/assets/games/baccarat/panels/panel-pill-purple.png",
+    "bong-goggles/web/assets/games/baccarat/panels/panel-pill-red.png",
+    "bong-goggles/web/assets/games/baccarat/panels/panel-plaque-brown.png",
+    "bong-goggles/web/assets/games/baccarat/panels/panel-plaque-dark.png",
+    "bong-goggles/web/core/baccarat-art.js",
+    "bong-goggles/web/core/baccarat-art.json",
+    "bong-goggles/web/core/baccarat-artwork-preview.css",
+    "bong-goggles/web/core/baccarat-artwork-preview.html",
+    "bong-goggles/web/core/baccarat-artwork-preview.js",
+    "bong-goggles/web/scripts/baccarat-art-publish.mjs",
+    "bong-goggles/web/test/baccarat-art-browser.py",
+    "docs/games/classics/BAC-02-ARTWORK.md",
+    "docs/games/classics/BAC-ACCEPTANCE.md",
+    "docs/games/classics/BAC-ROADMAP.md"
+  ],
+  "main_drift_count": 32,
+  "workflow_count": 1145,
+  "triggered": [
+    {
+      "path": ".github/workflows/auth-8-wallet-independent-social.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "qualify-social"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-4-chess-ui.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-5-chess-multiplayer.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-6-chess-history.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-3-7-chess-adversarial.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "chess-web",
+        "chess-postgresql"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-4-2-word-salad.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "word-salad-postgresql"
+      ]
+    },
+    {
+      "path": ".github/workflows/bc-4-4-2-browser.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        "tb01-scope",
+        "dependency-scope",
+        "responsive-browser",
+        "live-authenticated"
+      ]
+    },
+    {
+      "path": ".github/workflows/bg-backgammon-qualification.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "hz-r02-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "sb17-scope",
+        "scope-integration",
+        "integration",
+        "scope-art",
+        "art",
+        "scope-rules",
+        "rules",
+        "scope-ai",
+        "ai",
+        "scope-frontend",
+        "frontend",
+        "scope-backend",
+        "backend",
+        "qualification-summary"
+      ]
+    },
+    {
+      "path": ".github/workflows/bong-goggles-web.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        "tb01-scope",
+        "ca08-scope",
+        "ca07-scope",
+        "verify-bong-goggles-web"
+      ]
+    },
+    {
+      "path": ".github/workflows/bonggoggles-memory-qualification.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "memory"
+      ]
+    },
+    {
+      "path": ".github/workflows/ce5-crazy-eights-multiplayer.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authenticated-browser"
+      ]
+    },
+    {
+      "path": ".github/workflows/ce6-crazy-eights-release.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authenticated-browser"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-4-2-checkers-players.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "players"
+      ]
+    },
+    {
+      "path": ".github/workflows/ck-4-3-checkers-accessibility.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "dependency-scope",
+        "players"
+      ]
+    },
+    {
+      "path": ".github/workflows/dm-dominoes-multiplayer-qualification.yml",
+      "events": [
+        "pull_request"
+      ],
+      "jobs": [
+        "rum08-scope",
+        "rum07-scope",
+        "tb07-scope",
+        "tb01-scope",
+        "sb17-scope",
+        "authoritative",
+        "frontend",
+        "authenticated-browser"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "events": [
+        "push"
+      ],
+      "jobs": [
+        "hz-r09-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        "hz-r02-scope",
+        "grow-r10-scope",
+        "grow-r07-scope",
+        "grow-r06-scope",
+        "grow-r05-scope",
+        "grow-r04-scope",
+        "grow-r03-scope",
+        "grow-r02-scope",
+        "grow-r01-scope",
+        "hsm-r16-scope",
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    }
+  ]
+}

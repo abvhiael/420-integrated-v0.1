@@ -1,0 +1,14 @@
+{
+  "qualified": "de5873f5cc7e17071473c9a4d41bfee6987e2356",
+  "run": 53160406950,
+  "artifact": 18410152720,
+  "sha256": "cb57768429056bb2661cf0e8483a6a9a096aafb15258c0371d8f652a9a0640d7",
+  "gitBlobs": {
+    "original.zip": "d50927500c65a0e67a90d27137fd1b94afa3d552",
+    "MEMBER-SHA256SUMS": "ec3adc37693254e127cab6a46f1580c9dad0563f",
+    "artifact-manifest.json": "47b16e797e31381ae4dc7b729c7e5656824c609a"
+  },
+  "preflight": 53163228410,
+  "preflightJob": 164628381730,
+  "retentionRecovery": "CI verified exact ZIP and created Git blobs; ref update returned HTTP 403. Authorized connector reused the exact blobs, with no credential escalation."
+}

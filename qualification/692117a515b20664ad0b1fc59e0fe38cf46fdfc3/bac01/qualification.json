@@ -1,0 +1,18 @@
+{
+  "milestone": "BAC-01",
+  "head": "692117a515b20664ad0b1fc59e0fe38cf46fdfc3",
+  "base": "3763ebe22987600f0a38200c28a1aba007d6da86",
+  "observedMain": "55c2cbb483f5a526fba9189197832dd2348f2402",
+  "pr": 1967,
+  "qualification": "PASSED",
+  "run": 53084086164,
+  "job": 164380328280,
+  "artifacts": [],
+  "documentationStages": 41,
+  "specificationChecks": 127,
+  "specificationBlobs": {
+    "profile": "2a498974de0888fab1feebf58a04ead85574dbde",
+    "fixtures": "cd8aba5a96859a3e9f9afef37ea9a63a428517a1"
+  },
+  "note": "All 420Docs stages and subsequent workflow steps passed. Nine automatically triggered BNB workflows passed, governance skipped; incidental run receipts retained, not additional Baccarat gates. Main advancement previously inspected: 16 unrelated PuffBuddies paths, no overlap."
+}

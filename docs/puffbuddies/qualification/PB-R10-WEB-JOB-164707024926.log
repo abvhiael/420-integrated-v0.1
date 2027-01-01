@@ -1,0 +1,22 @@
+2027-01-01T19:30:12.2938214Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T19:30:12.2958710Z a0c03f5b2e61a6a7d7d5bdbb5b8a70ca27531d67
+2027-01-01T19:30:12.9096287Z PB-11 web static checks: PASS
+2027-01-01T19:30:12.9836106Z ok 1 - encrypted text and bounded attachment round trip
+2027-01-01T19:30:12.9855249Z ok 2 - proof and Wallet intent bind exact scope, operation and approved target
+2027-01-01T19:30:12.9861909Z ok 3 - Messenger operations stay same origin and do not carry an app bearer in the browser
+2027-01-01T19:30:12.9957449Z ok 4 - authority generation invalidates all derived client state
+2027-01-01T19:30:12.9967110Z ok 5 - stale authority generation fails closed
+2027-01-01T19:30:12.9975538Z ok 6 - sign out clears token and derived state
+2027-01-01T19:30:12.9984047Z ok 7 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T19:30:12.9991404Z ok 8 - API denial does not become successful client authority
+2027-01-01T19:30:13.0009828Z ok 9 - profile media handoff is bounded to supported image types and size
+2027-01-01T19:30:13.0022061Z ok 10 - core web MVP and baseline safety controls are always present
+2027-01-01T19:30:13.0030756Z ok 11 - web surface includes basic accessibility and responsive requirements
+2027-01-01T19:30:13.0038228Z ok 12 - runtime configuration never claims live deployment
+2027-01-01T19:30:13.0044916Z ok 13 - browser source contains no persistent-authority storage primitive
+2027-01-01T19:30:13.0052583Z ok 14 - API action surface delegates protected decisions to server endpoints
+2027-01-01T19:30:13.0071163Z # tests 14
+2027-01-01T19:30:13.0072958Z # pass 14
+2027-01-01T19:30:13.0073905Z # fail 0
+2027-01-01T19:30:13.0075662Z # skipped 0
+2027-01-01T19:30:13.1042358Z PB-11 static build: PASS

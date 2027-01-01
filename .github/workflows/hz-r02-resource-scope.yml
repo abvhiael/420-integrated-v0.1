@@ -3,12 +3,16 @@ on:
   workflow_call:
     outputs:
       isolated:
-        value: ${{ jobs.scope.outputs.isolated }}
+        value: ${{ jobs.bac02.outputs.isolated || jobs.scope.outputs.isolated }}
 permissions:
   contents: read
   actions: read
 jobs:
+  bac02:
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) }}
+    uses: ./.github/workflows/bac02-closeout-scope.yml
   scope:
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     outputs:

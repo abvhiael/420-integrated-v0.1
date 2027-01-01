@@ -4,11 +4,15 @@ on:
     outputs:
       isolated:
         description: Exact qualified TB-01 sources and permanent evidence verified
-        value: ${{ jobs.verify.outputs.isolated }}
+        value: ${{ jobs.bac02.outputs.isolated || jobs.verify.outputs.isolated }}
 permissions:
   contents: read
 jobs:
+  bac02:
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) }}
+    uses: ./.github/workflows/bac02-closeout-scope.yml
   verify:
+    if: ${{ !((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     outputs:

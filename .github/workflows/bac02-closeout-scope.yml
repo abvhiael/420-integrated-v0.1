@@ -33,7 +33,7 @@ jobs:
           ANCHOR = 'b2f12612f29ba6eaf0be386ae6d6139a34c29aba'
           QUALIFIED = 'de5873f5cc7e17071473c9a4d41bfee6987e2356'
           ARCHIVE = '10009e39cf83d7433ae7f326d96bdc372ad1d83f'
-          PIN = '__BAC02_PIN__'
+          PIN = '70abb41bf9227dd62b00fb09b497c764cb200f41'
           SELF = '.github/workflows/bac02-closeout-scope.yml'
           ART = 'bong-goggles/web/assets/games/baccarat'
           DIR = '.github/workflows/'

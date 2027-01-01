@@ -12,7 +12,7 @@ function qualify(S,E,profile){
  eq(S.SIZE,profile.deck.count);eq(S.CUT,profile.deck.cutRemaining);eq(S.standardDeck("test").length,52);eq(S.eightDeck("test").length,416);eq(new Set(S.eightDeck("test").map(E.cardId)).size,416);
  for(const r of E.RANKS){eq(S.burnAdditional(r),profile.deck.burn.additionalCountByRank[r]);const deck=[...S.eightDeck("burn:shoe:1")],i=deck.findIndex(c=>c.rank===r);[deck[0],deck[i]]=[deck[i],deck[0]];const s=S.createOrderedFixture("burn",deck);eq(s.burnCount,1+profile.deck.burn.additionalCountByRank[r]);eq(s.cursor,s.burnCount);eq(S.publicShoe(s).burnCard.rank,r);checkInventory(s);}
  let samples=[4294967295,4294967294,5],draws=0;eq(S.uniformIndex(3,()=>samples[draws++]),2);eq(draws,2);reject(()=>S.uniformIndex(0,()=>1),"INVALID_ENTROPY");reject(()=>S.uniformIndex(3,()=>-1),"INVALID_ENTROPY");reject(()=>S.uniformIndex(3,()=>4294967295),"ENTROPY_REJECTION_LIMIT");
- // Verify all 6 permutations for a 3-element Fisher-Yates by enumerating choices indirectly via exact index decisions.
+ // Check both valid index boundaries for every Fisher-Yates draw size.
  let pairCount=0;for(let n=2;n<=416;n++){eq(S.uniformIndex(n,()=>0),0);eq(S.uniformIndex(n,()=>n-1),n-1);pairCount+=2;}
  const a=S.createSeededFixture("replay",123),b=S.createSeededFixture("replay",123),c=S.createSeededFixture("replay",124);eq(a,b);yes(E.canonical(a.order)!==E.canonical(c.order),"seed variation");checkInventory(a);recover(a);reject(()=>S.createSeededFixture("replay",-1),"INVALID_FIXTURE_SEED");reject(()=>S.restoreShoe("{"),"INVALID_SHOE_SNAPSHOT");
  const actual=typeof globalThis.crypto?.getRandomValues==="function";if(actual){const r=S.createShoe("secure");checkInventory(r);yes(E.canonical(r.order)!==E.canonical(S.eightDeck("secure:shoe:1")),"secure permutation");}
@@ -38,6 +38,7 @@ function qualify(S,E,profile){
      }
      if(generation===1){const old=s,seq=s.firstRound+s.completed.length;s=S.beginFixtureRound(s,seed+500);autoReplacements++;shoes++;eq(s.generation,old.generation+1);eq(s.firstRound,seq);eq(s.completed.length,0);eq(s.active.roundId,"table"+seed+":round:"+seq);yes(s.shoeId!==old.shoeId);checkInventory(s);s=finish(resolve(s));}
    }
+   if(seed===0&&actual){const old=s;const replacement=S.beginRound(s);eq(replacement.generation,old.generation+1);eq(replacement.firstRound,old.firstRound+old.completed.length);checkInventory(replacement);recover(replacement);}
  }
  // Recovery and confidentiality at every phase, including void with consumed cards.
  let s=fixture("private",["2","2","3","2","6","4"]);s=S.beginFixtureRound(s,7);
@@ -47,8 +48,11 @@ function qualify(S,E,profile){
  eq(Object.keys(pub.round).sort(),["roundId","phase","revision","player","banker","result"].sort());for(const c of [...pub.round.player,...pub.round.banker,pub.burnCard])eq(Object.keys(c).sort(),["rank","suit"]);
  const serial=JSON.stringify(pub);for(const key of ["order","stock","discarded","events","copy","shoeId","seed","cursor"])yes(!serial.includes('"'+key+'"'),"public field "+key);
  const tamper=()=>JSON.parse(S.serializeShoe(s));let t=tamper();t.cursor++;reject(()=>S.validateShoe(t),"INVALID_SHOE_CURSOR");t=tamper();t.order[415]=t.order[414];reject(()=>S.validateShoe(t),"INVALID_SHOE_ORDER");t=tamper();[t.order[t.burnCount],t.order[t.burnCount+1]]=[t.order[t.burnCount+1],t.order[t.burnCount]];reject(()=>S.validateShoe(t),"INVALID_SHOE_DEAL");t=tamper();t.cut="REPLACE";reject(()=>S.validateShoe(t),"INVALID_SHOE_CURSOR");t=tamper();t.unexpected=true;reject(()=>S.validateShoe(t),"INVALID_SHOE_STATE");t=tamper();t.active.player[0].rank="9";reject(()=>S.validateShoe(t),"INVALID_STATE");
+ const hidden=tamper();[hidden.order[414],hidden.order[415]]=[hidden.order[415],hidden.order[414]];eq(S.publicShoe(S.validateShoe(hidden)),pub,"future permutation invisible");
  const before=s.cursor;s=S.voidRound(s,s.active.roundId,s.active.revision,"interrupted");voids++;eq(s.active,null);eq(s.cursor,before);eq(s.completed.at(-1).phase,"VOID");checkInventory(s);recover(s);
  s=S.beginFixtureRound(s,2);s=resolve(s);s=S.confirmSettlement(s,s.active.roundId,s.active.revision);reject(()=>S.voidRound(s,s.active.roundId,s.active.revision,"late"),"INVALID_PHASE");s=recover(s);s=S.completeRound(s,s.active.roundId,s.active.revision);checkInventory(s);
+ // Repeated pre-deal voids consume no cards and remain recoverable.
+ let empty=S.createSeededFixture("void-history",3);const emptyCursor=empty.cursor;for(let i=0;i<417;i++){empty=S.beginFixtureRound(empty,3);empty=S.voidRound(empty,empty.active.roundId,empty.active.revision,"cancelled before deal");}eq(empty.cursor,emptyCursor);eq(empty.completed.length,417);recover(empty);checkInventory(empty);
  return {assertions,rounds,restores,shoes,cutCrossings,finalRounds,autoReplacements,voids,uniformIndexBoundaryChecks:pairCount,secureEntropyTested:actual};
 }
 test('BAC-04 complete shoe lifecycle, conservation, cut, recovery and confidentiality',()=>{const p=JSON.parse(readFileSync(new URL('../../docs/games/classics/baccarat/v1/profile.json',import.meta.url),'utf8'));const result=qualify(S,E,p);if(!result.secureEntropyTested)throw Error('secure entropy not qualified');console.log(JSON.stringify(result));});

@@ -34,7 +34,7 @@ function makeShoe(E){
    check(keys(s,["version","tableId","generation","shoeId","firstRound","order","burnCount","cursor","completed","active","cut"])&&s.version===VERSION,"INVALID_SHOE_STATE");
    check(tableOK(s.tableId)&&integer(s.generation,1)&&integer(s.firstRound,1)&&s.shoeId===shoeId(s.tableId,s.generation),"INVALID_SHOE_CONTEXT");
    validateOrder(s.order,s.shoeId);const burnCount=1+burnAdditional(s.order[0].rank);
-   check(s.burnCount===burnCount&&integer(s.cursor,burnCount,SIZE)&&dense(s.completed)&&s.completed.length<=SIZE,"INVALID_SHOE_STATE");
+   check(s.burnCount===burnCount&&integer(s.cursor,burnCount,SIZE)&&dense(s.completed),"INVALID_SHOE_STATE");
    let cursor=burnCount,cut="BEFORE",seq=s.firstRound;
    const verify=(r,done)=>{
      check(integer(seq,1)&&cut!=="REPLACE"&&SIZE-cursor>=MIN,"ROUND_AFTER_CUT");
@@ -82,7 +82,7 @@ function makeShoe(E){
  function completeRound(s,id,rev){s=context(s,id,rev);check(s.active.phase==="SETTLED","INVALID_COMPLETE_PHASE");return transition(s,"COMPLETE",{});}
  function voidRound(s,id,rev,reason){s=context(s,id,rev);return transition(s,"VOID",{reason});}
  function serializeShoe(s){return JSON.stringify(validateShoe(s));}
- function restoreShoe(json){check(typeof json==="string"&&json.length<=4_000_000,"INVALID_SHOE_SNAPSHOT");let s;try{s=JSON.parse(json);}catch{fail("INVALID_SHOE_SNAPSHOT");}return validateShoe(s);}
+ function restoreShoe(json){check(typeof json==="string","INVALID_SHOE_SNAPSHOT");let s;try{s=JSON.parse(json);}catch{fail("INVALID_SHOE_SNAPSHOT");}return validateShoe(s);}
  // Private authority inventory; never use this for a public transport response.
  function inventory(s){s=validateShoe(s);const count=s.active?drawnInOrder(s.active).length:0;return freeze({burned:s.order.slice(0,s.burnCount),discarded:s.order.slice(s.burnCount,s.cursor-count),current:s.order.slice(s.cursor-count,s.cursor),stock:s.order.slice(s.cursor)});}
  // Explicit allowlist: no order, hidden burns, private copy/shoe identities,

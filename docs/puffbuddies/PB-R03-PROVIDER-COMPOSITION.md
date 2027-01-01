@@ -1,6 +1,6 @@
 # PB-R03 — Ecosystem provider composition
 
-Status: consumer implementation and focused repository qualification PASS; integration candidate; actual upstream owner bindings and canonical provider-process qualification OPEN. Baseline 3763ebe22987600f0a38200c28a1aba007d6da86.
+Status: consumer and actual local owner implementation qualification PASS. The upstream correction is documented in [PB-R03-UPSTREAM-OWNERS.md](PB-R03-UPSTREAM-OWNERS.md); supersedes the historical upstream-source blockers below. Live gates remain separate. Baseline 3763ebe22987600f0a38200c28a1aba007d6da86.
 
 ## Implemented consumer paths
 
@@ -50,3 +50,7 @@ The actual owners must implement the contract or supply a compatible authenticat
 - Network: config/protocol.json (blob a63f61aa519b370071d2a2e5bc2924c1885bbd9f) still has chain_id=null. Canonical deployment code/network pins, current shared Pay artifact correspondence and actual provider-process/live qualification remain unverified. No deployment or paid infrastructure change initiated.
 
 See [qualification receipt](qualification/PB-R03-QUALIFICATION-RECEIPT.json). The consumer slice may be integrated; D09 and PB-R03.01/.04/.10 upstream requirements remain OPEN. Do not mistake this receipt for formal milestone completion.
+
+## Upstream remediation disposition
+
+The earlier open owner-source requirements are resolved by the actual owner implementations in services/420id/puffbuddies_wallet.go, services/420id/puffbuddies_eligibility.go, notifications/subscriptions/puffbuddies_owner.go, puffbuddies/ownerhttp and cmd/puffbuddies-owners. Run 53088774589 verifies the real TLS owner composition with the unchanged Python consumer, cryptographic evidence, revocation/restart and executable command compilation. See [upstream implementation and exact-source qualification](PB-R03-UPSTREAM-OWNERS.md). Historical blockers above remain historical evidence only; real issuer enrollment, production consent authority provisioning, canonical chain configuration, current Pay artifact correspondence and live deployment/qualification remain explicit external release gates. Repository PB-R03 COMPLETE upon verified integration of the qualified owner slice.

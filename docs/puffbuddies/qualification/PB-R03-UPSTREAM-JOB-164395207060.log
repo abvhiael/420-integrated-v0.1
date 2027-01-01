@@ -1,0 +1,26 @@
+2027-01-01T04:31:51.7077949Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T04:31:51.7106761Z 30a4e33c0e1dec0bf1b284b0ac858272c12266b4
+2027-01-01T04:31:51.7467786Z ##[group]Run actions/setup-go@v5
+2027-01-01T04:32:13.7313565Z === RUN   TestPBActualOwnerComposition
+2027-01-01T04:32:13.9974009Z     handler_test.go:112: PASS: actual TLS Wallet grant, signed Identity assertion, and Notifications owner selection through Python composition; canonical RPC remains fixture
+2027-01-01T04:32:13.9995965Z --- PASS: TestPBActualOwnerComposition (0.27s)
+2027-01-01T04:32:13.9996675Z === RUN   TestPBActualIssuerRevocationAndRecipientOwnership
+2027-01-01T04:32:14.0114584Z --- PASS: TestPBActualIssuerRevocationAndRecipientOwnership (0.01s)
+2027-01-01T04:32:14.0115397Z === RUN   TestPBActualOwnerStrictRequest
+2027-01-01T04:32:14.0135569Z --- PASS: TestPBActualOwnerStrictRequest (0.00s)
+2027-01-01T04:32:14.0136279Z PASS
+2027-01-01T04:32:14.0147749Z ok  	github.com/420integrated/420-integrated/puffbuddies/ownerhttp	0.288s
+2027-01-01T04:32:15.0700676Z === RUN   TestEOAWalletSignatureCryptography
+2027-01-01T04:32:15.1006651Z --- PASS: TestEOAWalletSignatureCryptography (0.03s)
+2027-01-01T04:32:15.1007351Z === RUN   TestEIP1271FinalizedChainVerifier
+2027-01-01T04:32:15.1170269Z --- PASS: TestEIP1271FinalizedChainVerifier (0.02s)
+2027-01-01T04:32:15.1170700Z PASS
+2027-01-01T04:32:15.1182644Z ok  	github.com/420integrated/420-integrated/services/420id	0.052s
+2027-01-01T04:32:15.5468059Z === RUN   TestAUTH13PinnedCatalogueAndAppSeparation
+2027-01-01T04:32:15.5576108Z --- PASS: TestAUTH13PinnedCatalogueAndAppSeparation (0.01s)
+2027-01-01T04:32:15.5576776Z === RUN   TestPBApprovedAccountOnly
+2027-01-01T04:32:15.5584612Z --- PASS: TestPBApprovedAccountOnly (0.00s)
+2027-01-01T04:32:15.5591454Z PASS
+2027-01-01T04:32:15.5592177Z ok  	github.com/420integrated/420-integrated/services/420id/app-gateway	0.015s
+2027-01-01T04:32:15.5711037Z ##[group]Run go build -o /tmp/puffbuddies-owners ./cmd/puffbuddies-owners
+2027-01-01T04:32:15.5711888Z go build -o /tmp/puffbuddies-owners ./cmd/puffbuddies-owners

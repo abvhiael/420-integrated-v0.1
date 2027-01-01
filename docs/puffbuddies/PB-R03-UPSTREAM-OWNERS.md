@@ -1,6 +1,6 @@
 # PB-R03 — Upstream owner implementation
 
-Status: implementation candidate; qualification pending.
+Status: exact-source actual owner TLS composition, retained wallet/catalogue regression and executable build PASS; repository milestone complete upon verified integration. Live gates are separate.
 
 This corrective step adds actual private owner-side handlers, not another
 consumer fixture. The existing PB-R03 Python consumer contract is unchanged.
@@ -119,3 +119,16 @@ RPC fixture. The executable service command is compiled. The source
 catalogue and canonical wallet cryptographic regressions are also checked.
 No actual real-world issuer credentials, production ingress, paid compute,
 deployed canonical chain or live provider results are asserted.
+
+## Qualification receipt
+
+Corrected source 30a4e33c0e1dec0bf1b284b0ac858272c12266b4, workflow run 53088774589, job 164395207060: seven Go tests passed, including actual Python composition over TLS against the three real owner implementations, genuine EOA and Ed25519 signatures, recipient ownership, durable revocation/restart, strict requests, retained EOA/EIP-1271 tests and pinned account-only catalogue. The owner service command built successfully. Only the unassigned canonical chain RPC and qualification issuer keys represent local test configuration, not live authority. The original consumer results (33 distinct tests, 34 executions) remain applicable; no Python runtime source changed.
+
+Two failed corrective attempts are retained: job 164393457016 (malformed handler source transformation; no tests executed) and job 164394008671 (Go regexp repetition limit at package initialization; no tests executed). Both defects corrected before passing qualification. The final source changes only handler.go relative to the preceding candidate. The temporary branch-only trigger is retired in the evidence/integration commit; no global workflows modified.
+
+- [Passing actual owner qualification](qualification/PB-R03-UPSTREAM-JOB-164395207060.log)
+- [First corrective diagnostic](qualification/PB-R03-UPSTREAM-JOB-164393457016.log)
+- [Second corrective diagnostic](qualification/PB-R03-UPSTREAM-JOB-164394008671.log)
+- [Upstream qualification receipt](qualification/PB-R03-UPSTREAM-RECEIPT.json)
+
+Repository PB-R03 exit is satisfied by actual executable consumer and owner implementations, verified local composition where available and explicit unavailable live gates. No live deployment is claimed. At deployment, independently approve actual issuer and recipient-consent registration keys, establish private enrollment/ingress and canonical network/Registry pins; PB-R06, PB-R11, PB-R17 and PB-R19 own their respective user journey, delivery, hosting and integrated live qualification. Current shared Pay artifact correspondence remains an explicit D09 dependency. No production identities, credentials, chain IDs or expenditure invented.

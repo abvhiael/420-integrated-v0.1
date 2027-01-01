@@ -26,7 +26,19 @@ export class PuffBuddiesMobileShell {
         case "LIKE":case "PASS":return this.apply(await api.relationshipAction(args.profileId,name));
         case "REFRESH_MATCHES":return this.apply(await api.matches());
         case "OPEN_MESSAGING":return this.apply(await api.messengerEntry(args.profileId));
-        case "REFRESH_NOTIFICATIONS":return this.apply(await api.notifications());
+        case "REFRESH_NOTIFICATIONS":{
+          const data=this.apply(await api.notifications());
+          this.state.notifications=(data.items||[]).filter(x=>x.authoritative===false&&/^[0-9a-f]{64}$/.test(x.notificationId)&&typeof x.read==="boolean");
+          return {...data,items:this.state.notifications.slice()};
+        }
+        case "LOAD_NOTIFICATION_PREFERENCES":return this.apply(await api.notificationPreferences());
+        case "SAVE_NOTIFICATION_PREFERENCES":this.state.notifications=[];return this.apply(await api.saveNotificationPreferences(args.preferences));
+        case "OPEN_NOTIFICATION":{
+          const data=this.apply(await api.openNotification(args.notificationId));
+          this.state.notifications=[];
+          if(data.authoritative!==false||!["matches","settings","entry","safety"].includes(data.route))throw new MobileApiError("Invalid notification navigation",502);
+          return data;
+        }
         case "BLOCK":case "REPORT":case "UNMATCH":return this.apply(await api.safetyAction(args.profileId,name,args.details||{}));
         case "VISIBILITY":return this.apply(await api.visibility(args.visibility));
         case "DEACTIVATE":case "REACTIVATE":case "DELETE_REQUEST":return this.apply(await api.lifecycle(name));
@@ -35,7 +47,7 @@ export class PuffBuddiesMobileShell {
         default:throw new Error("unsupported mobile action");
       }
     }catch(error){
-      if(error instanceof MobileApiError && [401,403,409,410].includes(error.status))this.state.clearDerived();
+      if(error instanceof MobileApiError)this.state.clearDerived();
       throw error;
     }
   }

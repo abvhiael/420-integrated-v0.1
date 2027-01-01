@@ -43,6 +43,7 @@ from puffbuddies.storage.private_objects import PrivateObjects
 from puffbuddies.domain.discovery_paging import AreaPolicy, Continuations, Position
 from puffbuddies.integrations.messenger_bridge import DEVICE,PAIR
 from threading import BoundedSemaphore
+from puffbuddies.domain import notice_delivery as notices
 
 REF=re.compile(r"^pb-[0-9a-f]{48}$")
 OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,160}$")
@@ -81,7 +82,7 @@ class HandoffPorts:
 
 class DomainGateway:
     def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
-                 ports=None,clock=time.time,area_links=(),messenger=None):
+                 ports=None,clock=time.time,area_links=(),messenger=None,notice_owner=None):
         self.store,self.providers=store,providers
         self.policy,self.premium_policy=eligibility_policy,premium_policy
         self.cells=frozenset(area_cells)
@@ -90,6 +91,8 @@ class DomainGateway:
         self.ports=ports or HandoffPorts()
         self.clock=clock
         self.messenger=messenger
+        self.notice_owner=notice_owner
+        if notice_owner is not None:self.store.notification_enabled=True
         self.messenger_slots=BoundedSemaphore(4)
         self.objects=PrivateObjects(store)
         self.areas=AreaPolicy(self.cells,area_links)
@@ -102,7 +105,8 @@ class DomainGateway:
             "discovery_preferences_get":self.discovery_preferences_get,"discovery_preferences_put":self.discovery_preferences_put,"relationship_action":self.relationship_action,
             "matches":self.matches,"messenger_entry":self.messenger_entry,
             "messenger_context":self.messenger_context,"messenger_exchange":None,
-            "notifications":self.notifications,"notification_device_post":self.device_post,
+            "notifications":self.notifications,"notification_preferences_get":self.notification_preferences_get,
+            "notification_preferences_put":self.notification_preferences_put,"notification_open":self.notification_open,"notification_device_post":self.device_post,
             "notification_device_delete":self.device_delete,"safety_action":self.safety_action,
             "visibility":self.visibility,"lifecycle":self.lifecycle,
             "deletion_status":self.deletion_status,"verification":self.verification,"premium":self.premium,
@@ -139,8 +143,10 @@ class DomainGateway:
 
     def _write_state(self,p,state):
         r=self.store.get("lifecycle",str(p))
-        self.store.put_current("lifecycle",str(p),{"profile_id":str(p),"state":state.value,
-                                                 "version":1 if r is None else r.values["version"]+1})
+        version=1 if r is None else r.values["version"]+1
+        self.store.put_current("lifecycle",str(p),{"profile_id":str(p),"state":state.value,"version":version})
+        if self.notice_owner is not None and state not in notices.TERMINAL:
+            notices.stage(self.store,p,"account_update",state.value+":"+str(version),int(self.clock()))
 
     def _advance(self,p,reason):
         self.store.advance(next_revocation(str(p),self.store.marker(str(p)).generation,reason))
@@ -164,6 +170,8 @@ class DomainGateway:
         if (current.state,current.policy_version,current.expires_at_epoch,current.source_version)!=(
             record.state,record.policy_version,record.expires_at_epoch,record.source_version):
             self._advance(p,"ELIGIBILITY_CHANGED")
+            if self.notice_owner is not None and current.state!=record.state:
+                notices.stage(self.store,p,"eligibility_update",record.state.value+":"+str(self.store.marker(str(p)).generation),checked)
         state=self._state(p)
         if state==LifecycleState.UNREGISTERED:
             state=lifecycle_transition(state,LifecycleState.ELIGIBILITY_PENDING,Authority.ENTRY)
@@ -558,6 +566,9 @@ class DomainGateway:
             persist_pair(self.store,result.pair,expected_version=pv)
             for m in result.markers:self.store.advance(m)
             matched=True
+            if self.notice_owner is not None:
+                for recipient,peer in ((p,q),(q,p)):
+                    notices.stage(self.store,recipient,"matched","mutual-consent",int(self.clock()),peer=peer,epoch=pair.consent_epoch)
         return 200,{"message":"Match formed." if matched else action+" recorded.","matched":matched,
                     "duplicate":False,"consentEpoch":pair.consent_epoch}
 
@@ -636,6 +647,8 @@ class DomainGateway:
                 p=ProfileId(self.store.subject(session))
                 if self._messenger_scope(p,data,operation)[0]!=scope or int(self.clock())>=session.expires_at_epoch:
                     raise ApiDenied("Messenger authority changed")
+                if self.notice_owner is not None and operation=="send" and result.get("status")=="accepted" and re.fullmatch(r"0x[0-9a-f]{64}",str(result.get("canonical_id",""))):
+                    notices.stage(self.store,ProfileId(scope["peer"]),"message_available",result["canonical_id"],int(self.clock()),peer=p,epoch=data["consentEpoch"])
                 return GatewayResult(200,result,self.store.marker(str(p)).generation)
         except (PermissionError,ValueError,TypeError):
             raise ApiDenied("Messenger operation denied") from None
@@ -678,7 +691,18 @@ class DomainGateway:
         if not isinstance(ref,str) or not OPAQUE.fullmatch(ref):raise DependencyUnavailable("invalid Messenger entry reference")
         return 200,{"allowed":True,"entryRef":ref}
 
+    def notification_preferences_get(self,p,payload):
+        return 200,{"preferences":notices.preferences(self.store,p)}
+
+    def notification_preferences_put(self,p,payload):
+        return 200,{"preferences":notices.save_preferences(self.store,p,shape(payload,("preferences",))["preferences"])}
+
+    def notification_open(self,p,payload):
+        if self.notice_owner is None:raise DependencyUnavailable("Notifications owner unavailable")
+        return 200,notices.open_notice(self,p,payload)
+
     def notifications(self,p,payload):
+        if self.notice_owner is not None:return 200,notices.project(self,p)
         self._ordinary(p)
         if self.ports.notification_feed is None:raise DependencyUnavailable("Notifications feed unavailable")
         rows=self.ports.notification_feed(p)
@@ -728,6 +752,7 @@ class DomainGateway:
             outcome=(block_pair if action=="BLOCK" else unmatch)(pair,**args)
             persist_pair(self.store,outcome.pair,expected_version=pv)
             for marker in outcome.markers:self.store.advance(marker)
+            if self.notice_owner is not None:notices.suppress_pair(self.store,p,q)
         elif action=="REPORT":
             d=shape(data.get("details",{}),(),("note","category"))
             note=text(d.get("note",""),600)

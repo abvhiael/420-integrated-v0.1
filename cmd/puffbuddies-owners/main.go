@@ -40,7 +40,7 @@ func main(){
  notifications,e:=subscriptions.NewPBSubscriptionOwner(required("PB_OWNER_NOTIFICATIONS_ISSUER"),ed25519.PublicKey(notifKey),required("PB_OWNER_NOTIFICATIONS_STATE_DIR"),time.Now)
  if e!=nil{log.Fatal("Notifications owner state/configuration unavailable")};defer notifications.Close()
  cfg:=ownerhttp.Config{ChainID:chain,Revisions:map[string]uint32{},ReadCredentials:map[string]string{},ControlCredentials:map[string]string{},
- Wallet:wallet,Identity:identity,Notifications:notifications,Clock:time.Now}
+ Wallet:wallet,Identity:identity,Notifications:notifications,Clock:time.Now,NotificationEventCredential:os.Getenv("PB_OWNER_NOTIFICATIONS_EVENT_KEY")}
  for name,prefix:=range map[string]string{"420Wallet":"WALLET","420Identity":"IDENTITY","420Notifications":"NOTIFICATIONS"}{
   env:="PB_OWNER_"+prefix+"_"
   cfg.Revisions[name]=uint32(positive(env+"REVISION",32));cfg.ReadCredentials[name]=required(env+"READ_KEY");cfg.ControlCredentials[name]=required(env+"CONTROL_KEY")

@@ -1,0 +1,41 @@
+2027-01-01T20:09:48.2557021Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T20:09:48.2594575Z 4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad
+2027-01-01T20:10:15.6557391Z --- PASS: TestSubscriptionRequiresExplicitOptIn (0.00s)
+2027-01-01T20:10:15.6558772Z --- PASS: TestSubscriptionRequiresFilterAndChannel (0.00s)
+2027-01-01T20:10:15.6559954Z --- PASS: TestPromotionalConsentIsIndependent (0.00s)
+2027-01-01T20:10:15.6561859Z --- PASS: TestMuteSuppressesAllDeliveryWithoutDestroyingSubscription (0.00s)
+2027-01-01T20:10:15.6563893Z --- PASS: TestNormalizeMakesFiltersAndChannelsDeterministic (0.00s)
+2027-01-01T20:10:15.6565484Z --- PASS: TestStoreLifecycleIsReversible (0.00s)
+2027-01-01T20:10:15.6567068Z --- PASS: TestStoreDoesNotExposeMutableInternalSlices (0.00s)
+2027-01-01T20:10:15.6568680Z --- PASS: TestStoreRejectsDuplicateAndMissingUpdates (0.00s)
+2027-01-01T20:10:15.6569276Z PASS
+2027-01-01T20:10:23.2860639Z --- PASS: TestPBActualIssuerRevocationAndRecipientOwnership (0.05s)
+2027-01-01T20:10:23.2883886Z --- PASS: TestPBActualOwnerStrictRequest (0.00s)
+2027-01-01T20:10:23.2884684Z PASS
+2027-01-01T20:10:41.1879172Z test_current_match_and_selected_operational_subscription_handoff (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_current_match_and_selected_operational_subscription_handoff) ... ok
+2027-01-01T20:10:41.1882612Z test_destination_and_subscription_are_handoff_only_not_puffbuddies_state (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_destination_and_subscription_are_handoff_only_not_puffbuddies_state) ... ok
+2027-01-01T20:10:41.1886397Z test_handoff_payload_is_minimum_disclosure (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_handoff_payload_is_minimum_disclosure) ... ok
+2027-01-01T20:10:41.1888897Z test_kind_topic_mismatch_rejected (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_kind_topic_mismatch_rejected) ... ok
+2027-01-01T20:10:41.1891497Z test_message_notification_requires_current_pb6_handoff (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_message_notification_requires_current_pb6_handoff) ... ok
+2027-01-01T20:10:41.1894821Z test_multiple_channels_use_notifications_provider_mapping (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_multiple_channels_use_notifications_provider_mapping) ... ok
+2027-01-01T20:10:41.1899373Z test_muted_inactive_or_no_operational_consent_suppresses_delivery (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_muted_inactive_or_no_operational_consent_suppresses_delivery) ... ok
+2027-01-01T20:10:41.1902095Z test_notification_dependency_outage_fails_closed (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_notification_dependency_outage_fails_closed) ... ok
+2027-01-01T20:10:41.1904603Z test_promotional_consent_does_not_grant_operational_delivery (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_promotional_consent_does_not_grant_operational_delivery) ... ok
+2027-01-01T20:10:41.1906872Z test_recipient_must_be_current_pair_member (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_recipient_must_be_current_pair_member) ... ok
+2027-01-01T20:10:41.1909294Z test_subscription_filters_and_severity_are_notifications_owned (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_subscription_filters_and_severity_are_notifications_owned) ... ok
+2027-01-01T20:10:41.1912144Z test_unmatched_or_stale_pair_denies_notification_intent (puffbuddies.tests.test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_unmatched_or_stale_pair_denies_notification_intent) ... ok
+2027-01-01T20:10:41.1915287Z test_notifications_preference_can_suppress_without_rewriting_match_or_messenger_authority (puffbuddies.tests.test_pb_7_integration.PB7CrossAppIntegrationTests.test_notifications_preference_can_suppress_without_rewriting_match_or_messenger_authority) ... ok
+2027-01-01T20:10:41.1918511Z test_pb6_authorized_message_can_create_non_authoritative_pb7_handoff (puffbuddies.tests.test_pb_7_integration.PB7CrossAppIntegrationTests.test_pb6_authorized_message_can_create_non_authoritative_pb7_handoff) ... ok
+2027-01-01T20:10:41.1922114Z test_unmatch_revokes_notification_despite_prior_pb6_authorization (puffbuddies.tests.test_pb_7_integration.PB7CrossAppIntegrationTests.test_unmatch_revokes_notification_despite_prior_pb6_authorization) ... ok
+2027-01-01T20:10:41.1925220Z Ran 15 tests in 0.002s
+2027-01-01T20:10:41.1925796Z OK
+2027-01-01T20:10:42.8585721Z test_schema_concurrency_and_rollback (puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_schema_concurrency_and_rollback) ... ok
+2027-01-01T20:10:43.1624166Z test_canonical_persistence_and_deletion (puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_canonical_persistence_and_deletion) ... ok
+2027-01-01T20:10:43.3075098Z test_database_configuration_and_migration_integrity (puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_database_configuration_and_migration_integrity) ... ok
+2027-01-01T20:10:43.3078876Z Ran 3 tests in 0.694s
+2027-01-01T20:10:43.3079495Z OK
+2027-01-01T20:11:00.3409361Z test_actual_notification_delivery (puffbuddies.tests.test_pb_r11_notifications.NotificationJourney.test_actual_notification_delivery) ... ok
+2027-01-01T20:11:00.3421165Z Ran 1 test in 16.675s
+2027-01-01T20:11:00.3421688Z OK
+2027-01-01T20:11:00.3438592Z PB-R10 actual Messenger owner TLS, real canonical EVM contracts, PostgreSQL, encrypted two-account delivery, attachment, recovery, consent revocation and outage PASS
+2027-01-01T20:11:00.3440556Z PB-R11 actual canonical Notifications owner TLS, EVM Messenger events, PostgreSQL outbox, deduplication, unread navigation, preferences, account/safety, revocation, recovery and outage PASS

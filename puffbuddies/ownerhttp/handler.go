@@ -34,10 +34,13 @@ type Config struct {
  Identity *account.PBIdentityOwner
  Notifications *subscriptions.PBSubscriptionOwner
  Clock func() time.Time
+ NotificationEventCredential string
 }
 type Handler struct {
  config Config
  read,control map[string][32]byte
+ eventKey [32]byte
+ eventsEnabled bool
 }
 func New(c Config)(*Handler,error){
  if c.ChainID<=0||c.Wallet==nil||c.Identity==nil||c.Notifications==nil||c.Clock==nil||
@@ -54,6 +57,11 @@ func New(c Config)(*Handler,error){
    d:=sha256.Sum256([]byte(entry.key));if seen[d]{return nil,errors.New("owner credential reuse denied")}
    seen[d]=true;entry.target[name]=d
   }
+ }
+ if c.NotificationEventCredential!=""{
+  if !validCredential(c.NotificationEventCredential){return nil,errors.New("invalid event credential")}
+  d:=sha256.Sum256([]byte(c.NotificationEventCredential));if seen[d]{return nil,errors.New("event credential reuse denied")}
+  h.eventKey=d;h.eventsEnabled=true;h.config.NotificationEventCredential=""
  }
  return h,nil
 }
@@ -118,6 +126,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  r.Header.Get("Content-Encoding")!=""||len(r.Header.Values("Authorization"))!=1{
   deny(w,403);return
  }
+ if r.URL.Path=="/events/420Notifications"{h.eventsRoute(w,r);return}
  parts:=strings.Split(r.URL.Path,"/")
  var credentials map[string][32]byte
  if len(parts)==3&&parts[0]==""&&parts[1]=="private"{credentials=h.read
@@ -190,4 +199,30 @@ func (h *Handler) controlRoute(w http.ResponseWriter,r *http.Request,service,ope
  default:deny(w,404);return
  }
  reply(w,200,map[string]bool{"accepted":true})
+}
+
+func(h *Handler) eventsRoute(w http.ResponseWriter,r *http.Request){
+ auth:=r.Header.Get("Authorization");token:=strings.TrimPrefix(auth,"Bearer ");d:=sha256.Sum256([]byte(token))
+ if !h.eventsEnabled||token==auth||!validCredential(token)||subtle.ConstantTimeCompare(d[:],h.eventKey[:])!=1{deny(w,403);return}
+ raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,16384));if e!=nil{deny(w,400);return}
+ var q struct{Operation string `json:"operation"`;Recipient string `json:"recipient_ref"`;Event string `json:"event_id"`;Kind string `json:"kind"`;Created int64 `json:"created"`;Expires int64 `json:"expires"`}
+ if decode(raw,&q)!=nil{deny(w,400);return}
+ switch q.Operation{
+ case "deliver":
+  status,e:=h.config.Notifications.AdmitNotice(q.Recipient,q.Event,q.Kind,q.Created,q.Expires)
+  if e!=nil{deny(w,503);return};reply(w,200,map[string]string{"event_id":q.Event,"status":status})
+ case "feed":
+  if q.Event!=""||q.Kind!=""||q.Created!=0||q.Expires!=0{deny(w,400);return}
+  rows,e:=h.config.Notifications.NoticeFeed(q.Recipient);if e!=nil{deny(w,503);return}
+  reply(w,200,map[string]any{"recipient_ref":q.Recipient,"items":rows})
+ case "cancel":
+  if q.Kind!=""||q.Created!=0||q.Expires!=0{deny(w,400);return}
+  if e:=h.config.Notifications.CancelNotice(q.Recipient,q.Event);e!=nil{deny(w,403);return}
+  reply(w,200,map[string]any{"event_id":q.Event,"cancelled":true})
+ case "read":
+  if q.Kind!=""||q.Created!=0||q.Expires!=0{deny(w,400);return}
+  ok,e:=h.config.Notifications.ReadNotice(q.Recipient,q.Event);if e!=nil{deny(w,503);return}
+  reply(w,200,map[string]any{"event_id":q.Event,"read":ok})
+ default:deny(w,400)
+ }
 }

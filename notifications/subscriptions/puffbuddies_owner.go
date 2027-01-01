@@ -52,6 +52,8 @@ type PBSubscriptionOwner struct {
  file *ownerstate.File
  rows map[string]PBSignedConsent
  store *Store
+ events *ownerstate.File
+ notices map[string]PBNotice
  failed bool
 }
 
@@ -75,8 +77,8 @@ func (o *PBSubscriptionOwner) valid(v PBSignedConsent)bool{
  if g.Issuer!=o.issuer||!pbRef.MatchString(g.Recipient)||!pbRef.MatchString(g.SubscriptionID)||len(g.SubscriptionID)>160||
  g.Revision==0||g.Issued<0||g.Expires<=g.Issued||g.Expires-g.Issued>86400*30||x.PromotionalConsent||
  len(x.Sources)!=1||x.Sources[0]!="puffbuddies"||
- !pbAllowed(x.Topics,map[string]bool{"relationships":true,"messages":true})||
- !pbAllowed(x.Events,map[string]bool{"matched":true,"message_available":true})||
+ !pbAllowed(x.Topics,map[string]bool{"relationships":true,"messages":true,"account":true,"safety":true})||
+ !pbAllowed(x.Events,map[string]bool{"matched":true,"message_available":true,"account_update":true,"eligibility_update":true,"safety_update":true})||
  len(x.Destinations)!=len(x.Channels){return false}
  for _,ch:=range x.Channels{if !pbDestination.MatchString(x.Destinations[ch]){return false}}
  // Revocation preserves a signed tombstone but never authorizes a delivery.
@@ -99,9 +101,13 @@ func NewPBSubscriptionOwner(issuer string,key ed25519.PublicKey,dir string,clock
  o:=&PBSubscriptionOwner{issuer:issuer,key:append(ed25519.PublicKey(nil),key...),clock:clock,file:f,rows:map[string]PBSignedConsent{}}
  if e=f.Read(&o.rows);e!=nil||o.rows==nil{f.Close();return nil,errors.New("Notifications owner state unavailable")}
  o.store,e=o.rebuild(o.rows);if e!=nil{f.Close();return nil,e}
+ ef,e:=ownerstate.Open(dir,"notification-events.json");if e!=nil{f.Close();return nil,e}
+ o.events=ef;o.notices=map[string]PBNotice{}
+ if e=ef.Read(&o.notices);e!=nil||o.notices==nil||len(o.notices)>10000{ef.Close();f.Close();return nil,errors.New("Notifications event state unavailable")}
+ for k,n:=range o.notices{if k!=n.EventID||!validNotice(n){ef.Close();f.Close();return nil,errors.New("invalid notification event state")}}
  return o,nil
 }
-func (o *PBSubscriptionOwner) Close()error{o.mu.Lock();defer o.mu.Unlock();o.failed=true;return o.file.Close()}
+func (o *PBSubscriptionOwner) Close()error{o.mu.Lock();defer o.mu.Unlock();o.failed=true;e:=o.events.Close();other:=o.file.Close();if e!=nil{return e};return other}
 func (o *PBSubscriptionOwner) Admit(v PBSignedConsent)error{
  o.mu.Lock();defer o.mu.Unlock()
  if o.failed{return errors.New("Notifications owner unavailable")}

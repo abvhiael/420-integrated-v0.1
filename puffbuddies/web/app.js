@@ -102,7 +102,7 @@ function resetPresentation(){
 }
 function entryState(data){
   const prior=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(data));
-  if(prior!==clientState.authorityGeneration){clearDiscoveryView();clearMatchView();}
+  if(prior!==clientState.authorityGeneration){clearDiscoveryView();clearMatchView();clearNotices();}
   clientState.eligibility=data;
   if(data.state!=="ELIGIBLE"){clearProfileMedia();clearDiscoveryView();clearMatchView();}
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=data.state!=="ELIGIBLE");
@@ -113,7 +113,7 @@ async function enter(){
   const epoch=authEpoch;
   const session=await api.session();if(epoch!==authEpoch)return;
   clientState.status="SIGNED_IN";const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
-  if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();}
+  if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();}
   if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){setOutput("entry-output","Account deletion complete.");return;}
   const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
 }
@@ -263,7 +263,7 @@ async function boot(){
   resetPresentation();
   await guarded(enter,"entry-output");
   window.addEventListener("focus",()=>guarded(enter,"entry-output"));
-  setInterval(()=>{if(clientState.status==="SIGNED_IN")guarded(enter,"entry-output")},30000);
+  setInterval(()=>{if(clientState.status==="SIGNED_IN"&&!document.hidden)guarded(async()=>{await enter();await refreshNotices()},"notification-list")},30000);
   setOutput("runtime-status","Repository-qualified client loaded. No live deployment is claimed.");
 }
 boot().catch(e=>setOutput("runtime-status",e.message,true));
@@ -311,17 +311,49 @@ $("discovery-preferences-form").addEventListener("submit",ev=>{ev.preventDefault
 },"discovery-status")});
 $("refresh-matches").addEventListener("click",loadMatches);
 
-$("refresh-notifications").addEventListener("click",()=>guarded(async()=>{
-  const data=await api.notifications();clientState.cacheNotifications(data.items||[],generationOf(data));
-  setOutput("notification-list",clientState.notifications.map(x=>safeText(x.label||x.kind)).join("\n")||"No current notifications.");
+let notificationRequest=0;
+function clearNotices(){notificationRequest++;clientState.notifications=[];$("notification-list")?.replaceChildren();if($("notification-unread"))$("notification-unread").textContent="";}
+async function refreshNotices(){
+  const epoch=authEpoch,serial=++notificationRequest;
+  const data=await api.notifications();
+  if(epoch!==authEpoch||serial!==notificationRequest)return;
+  clientState.cacheNotifications(data.items||[],generationOf(data));
+  const root=$("notification-list");root.replaceChildren();
+  const allowed=new Set(["MATCHED","MESSAGE_AVAILABLE","ACCOUNT_UPDATE","ELIGIBILITY_UPDATE","SAFETY_UPDATE"]);
+  for(const item of clientState.notifications){
+    if(!allowed.has(item.kind)||item.authoritative!==false||!/^[0-9a-f]{64}$/.test(item.notificationId)||typeof item.read!=="boolean")continue;
+    const b=document.createElement("button");b.type="button";b.textContent=(item.read?"":"Unread — ")+item.label;
+    b.addEventListener("click",()=>guarded(async()=>{
+      const prior=authEpoch;
+      const result=await api.openNotification(item.notificationId);
+      if(prior!==authEpoch||result.authoritative!==false||!["matches","settings","entry","safety"].includes(result.route))return;
+      clientState.applyAuthorityGeneration(generationOf(result));
+      clearNotices();
+      document.getElementById(result.route)?.scrollIntoView({block:"start"});
+      await refreshNotices();
+    },"notification-list"));root.append(b);
+  }
+  $("notification-unread").textContent=String(data.unread??0)+" unread";
+  if(!root.children.length)root.textContent="No current notifications.";
+}
+$("refresh-notifications").addEventListener("click",()=>guarded(refreshNotices,"notification-list"));
+$("load-notification-preferences").addEventListener("click",()=>guarded(async()=>{
+  const data=await api.notificationPreferences();
+  clientState.applyAuthorityGeneration(generationOf(data));
+  for(const k of ["matches","messages","account","safety"])$("notification-preferences").elements.namedItem(k).checked=data.preferences[k]===true;
 },"notification-list"));
+$("notification-preferences").addEventListener("submit",ev=>{
+  ev.preventDefault();const values={};for(const k of ["matches","messages","account","safety"])values[k]=ev.currentTarget.elements.namedItem(k).checked;
+  guarded(async()=>{await api.saveNotificationPreferences(values);clearNotices();await refreshNotices()},"notification-list");
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearNotices();else if(clientState.status==="SIGNED_IN")guarded(refreshNotices,"notification-list")});
 
 $("safety-form").addEventListener("submit",(ev)=>{ev.preventDefault();const f=new FormData(ev.currentTarget);
   safety(f.get("profileId"),f.get("action"),{note:f.get("details")||""});
 });
 $("visibility-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const f=new FormData(ev.currentTarget);const data=await api.visibility(f.get("visibility"));
-  clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();clearMatchView();setOutput("settings-output","Visibility updated.");
+  clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();clearMatchView();clearNotices();setOutput("settings-output","Visibility updated.");
 },"settings-output")});
 $("lifecycle-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const f=new FormData(ev.currentTarget);const data=await api.lifecycle(f.get("action"));

@@ -1,0 +1,92 @@
+{
+  "schema": "puffbuddies-pb-r11-qualification-v1",
+  "status": "REPOSITORY_NOTIFICATION_QUALIFICATION_PASS",
+  "baseline": "c3cebb901b50859172c7f734a0233ad22146cf4c",
+  "initial_source": "4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad",
+  "qualified_source": "af5a91d90e24e0b586af537e5021217a04b10d33",
+  "evidence": [
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164721595124.log",
+      "job": 164721595124,
+      "run": 53192727685,
+      "source": "4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad",
+      "git_blob_sha": "963f8ea5e8c498b362019221683a633652ab2fe6",
+      "conclusion": "success",
+      "summary": "13 browser and 13 mobile tests; static checks and builds"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164721595492.log",
+      "job": 164721595492,
+      "run": 53192727685,
+      "source": "4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad",
+      "git_blob_sha": "3e7943b76247350c4c675e888e2296423ef8e722",
+      "conclusion": "success",
+      "summary": "10 Go, 15 notification domain, 3 PostgreSQL and 1 actual integrated test"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164721595485.log",
+      "job": 164721595485,
+      "run": 53192727685,
+      "source": "4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad",
+      "git_blob_sha": "e7ce393074f093bfd151c72add8351cdcdc86c0f",
+      "conclusion": "failure",
+      "summary": "Android Java/Kotlin JVM target mismatch; corrected"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164721595471.log",
+      "job": 164721595471,
+      "run": 53192727685,
+      "source": "4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad",
+      "git_blob_sha": "0d3b1bca3f0932ba3a7e3b678761b2e70b2ba437",
+      "conclusion": "success",
+      "summary": "Unsigned iOS simulator build"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164723149640.log",
+      "job": 164723149640,
+      "run": 53193218394,
+      "source": "af5a91d90e24e0b586af537e5021217a04b10d33",
+      "git_blob_sha": "f78de1fae794f236b36da410e9bfa1350b6caefa",
+      "conclusion": "success",
+      "summary": "Corrective Android Kotlin compile"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R11-JOB-164723149994.log",
+      "job": 164723149994,
+      "run": 53193218394,
+      "source": "af5a91d90e24e0b586af537e5021217a04b10d33",
+      "git_blob_sha": "e2ecf6f026fa431ec3215e226b60929339e7a301",
+      "conclusion": "success",
+      "summary": "Corrective actual integrated delivery and stale eligibility reconciliation"
+    }
+  ],
+  "tests": {
+    "go": 10,
+    "python_domain": 15,
+    "postgresql": 3,
+    "actual_integrated": 1,
+    "web": 13,
+    "mobile": 13,
+    "total": 55,
+    "passed": 55,
+    "remaining_failures": 0
+  },
+  "compilation": {
+    "android": "PASS",
+    "ios": "PASS"
+  },
+  "limitations": [
+    "Actual local canonical owner, Messenger contracts, PostgreSQL and signed fixture subscription; not production enrollment or deployment.",
+    "Foreground native clients; APNs/FCM background provider and real-device distribution unverified.",
+    "Case persistence notification hook qualified; full moderation operations PB-R12.",
+    "Additive migration 003 must be explicitly applied at deployment; no live DB mutation."
+  ],
+  "ci": {
+    "automatic_runs": 2,
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "passing_test_suite_restarts": 0,
+    "additional_live_infrastructure_spend": 0
+  },
+  "disposition": "COMPLETE upon verified repository integration; next PB-R12"
+}

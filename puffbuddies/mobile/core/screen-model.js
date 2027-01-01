@@ -5,7 +5,7 @@ export function mobileScreens(){
     {id:"profile",actions:["LOAD_PROFILE","SAVE_PROFILE","UPLOAD_MEDIA"]},
     {id:"discovery",actions:["REFRESH_DISCOVERY","LIKE","PASS"]},
     {id:"matches",actions:["REFRESH_MATCHES","OPEN_MESSAGING","UNMATCH"]},
-    {id:"notifications",actions:["REFRESH_NOTIFICATIONS"]},
+    {id:"notifications",actions:["REFRESH_NOTIFICATIONS","LOAD_NOTIFICATION_PREFERENCES","SAVE_NOTIFICATION_PREFERENCES","OPEN_NOTIFICATION"]},
     {id:"safety",actions:["BLOCK","REPORT","UNMATCH"]},
     {id:"settings",actions:["VISIBILITY","DEACTIVATE","REACTIVATE","DELETE_REQUEST","CHECK_DELETION"]},
     {id:"premium",actions:["REFRESH_PREMIUM"]},

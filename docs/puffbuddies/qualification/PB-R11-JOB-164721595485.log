@@ -1,0 +1,4 @@
+2027-01-01T20:08:33.8462906Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T20:08:33.8492089Z 4a9dc6a9bed5d5bfd301b5c8e6af18803ae06dad
+2027-01-01T20:10:10.6582226Z > Inconsistent JVM-target compatibility detected for tasks 'compileDebugJavaWithJavac' (1.8) and 'compileDebugKotlin' (17).
+2027-01-01T20:10:10.6716399Z BUILD FAILED in 1m 12s

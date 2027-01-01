@@ -239,7 +239,10 @@ def decode_case(values:Mapping[str,object],*,case_id:str)->SafetyCase:
     except (ValueError,TypeError) as exc: raise SafetyDenied("invalid safety case") from exc
 
 def persist_case(repository,case:SafetyCase,*,expected_version:int|None):
-    return repository.put("safety",case.case_id,encode_case(case),expected_version=expected_version)
+    row=repository.put("safety",case.case_id,encode_case(case),expected_version=expected_version)
+    hook=getattr(repository,"notice_case",None)
+    if hook is not None:hook(case,row)
+    return row
 
 def load_case(repository,case_id:str):
     row=repository.get("safety",case_id)

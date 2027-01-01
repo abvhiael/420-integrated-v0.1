@@ -11,6 +11,7 @@ from enum import Enum
 from typing import Iterable, Mapping, Protocol
 
 from puffbuddies.domain.types import LifecycleState, ProfileId
+from puffbuddies.domain.protocol_compatibility import payment_status_name, valid_refund_accounting
 
 
 PAY_SERVICE_ID = "420/service/pay/v1"
@@ -28,6 +29,13 @@ class PayStatus(str, Enum):
     NONE="NONE"; SUBMITTED="SUBMITTED"; INCLUDED="INCLUDED"; CERTIFIED="CERTIFIED"
     FINALIZED="FINALIZED"; SETTLED="SETTLED"; REFUNDED="REFUNDED"
     PARTIALLY_REFUNDED="PARTIALLY_REFUNDED"; FAILED="FAILED"
+
+    @classmethod
+    def from_contract_status(cls, value: int) -> "PayStatus":
+        try:
+            return cls(payment_status_name(value))
+        except ValueError as exc:
+            raise PremiumDenied("unknown canonical 420Pay status") from exc
 
 
 class PremiumFeature(str, Enum):
@@ -80,6 +88,7 @@ class PaymentSettlementSnapshot:
     status: PayStatus
     source_version: str
     observed_at_epoch: int
+    tip_amount: int = 0
 
     def __post_init__(self):
         for name,value in (
@@ -89,10 +98,10 @@ class PaymentSettlementSnapshot:
         ):
             if not value or len(value)>192 or any(ch.isspace() for ch in value):
                 raise PremiumDenied(f"bounded {name} required")
-        if self.settlement_amount<0 or self.refunded_amount<0 or self.observed_at_epoch<0:
-            raise PremiumDenied("nonnegative payment values required")
-        if self.refunded_amount>self.settlement_amount:
-            raise PremiumDenied("refund cannot exceed settlement")
+        if self.observed_at_epoch < 0 or not isinstance(self.status, PayStatus):
+            raise PremiumDenied("valid payment observation and canonical status required")
+        if not valid_refund_accounting(self.settlement_amount, self.tip_amount, self.refunded_amount):
+            raise PremiumDenied("invalid canonical settlement, tip or refund accounting")
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Mapping
 
+from puffbuddies.domain.protocol_compatibility import positive_uint, registry_release_matches
+
 
 class IntegrationDenied(PermissionError):
     pass
@@ -227,6 +229,7 @@ def admit_registry_snapshot(
     expected_chain_id: int,
     now_epoch: int,
     max_age_seconds: int = 300,
+    approved_revision: int | None = None,
 ) -> RegistryServiceSnapshot:
     contract = contract_for(snapshot.dependency)
     if contract.service_id is None:
@@ -235,13 +238,31 @@ def admit_registry_snapshot(
         raise IntegrationDenied("Registry service identity mismatch")
     if not snapshot.active or snapshot.deprecated:
         raise IntegrationDenied("inactive/deprecated service")
-    if snapshot.chain_id != expected_chain_id:
+    if not positive_uint(expected_chain_id, 256) or not positive_uint(snapshot.chain_id, 256) or snapshot.chain_id != expected_chain_id:
         raise IntegrationDenied("wrong-chain service snapshot")
+    if not positive_uint(snapshot.version, 32):
+        raise IntegrationDenied("invalid Registry publication revision")
+    if approved_revision is not None and not registry_release_matches(
+        observed_chain=snapshot.chain_id, expected_chain=expected_chain_id,
+        observed_revision=snapshot.version, approved_revision=approved_revision,
+    ):
+        raise IntegrationDenied("unapproved Registry publication revision")
     if now_epoch < snapshot.observed_at_epoch:
         raise IntegrationDenied("future Registry observation")
     if now_epoch - snapshot.observed_at_epoch > max_age_seconds:
         raise IntegrationDenied("stale Registry service snapshot")
     return snapshot
+
+
+def admit_versioned_registry_snapshot(
+    snapshot: RegistryServiceSnapshot, *, expected_chain_id: int,
+    approved_revision: int, now_epoch: int, max_age_seconds: int = 300,
+) -> RegistryServiceSnapshot:
+    """Provider composition must supply an independently approved release revision."""
+    if not positive_uint(approved_revision, 32):
+        raise IntegrationDenied("approved Registry publication revision required")
+    return admit_registry_snapshot(snapshot, expected_chain_id=expected_chain_id,
+        approved_revision=approved_revision, now_epoch=now_epoch, max_age_seconds=max_age_seconds)
 
 
 def validate_appstore_projection(registry: RegistryServiceSnapshot, listing: AppStoreProjection) -> AppStoreProjection:

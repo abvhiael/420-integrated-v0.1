@@ -10,6 +10,7 @@ from typing import Protocol
 
 from .age_verification import VerificationDecision
 from .identity import IDENTITY_AUTHORITY
+from .protocol_compatibility import verifier_release_matches
 from .types import EligibilityProjection, EligibilityState, ProfileId
 
 PROOF_AUDIENCE = "PuffBuddies"
@@ -74,6 +75,8 @@ def consume_verified_eligibility_proof(
     *,
     now_epoch: int,
     max_proof_age: int = 300,
+    approved_verifier_version: str | None = None,
+    approved_proof_scheme: str | None = None,
 ) -> EligibilityProjection:
     validate_proof_challenge(challenge)
     if max_proof_age < 0:
@@ -94,6 +97,11 @@ def consume_verified_eligibility_proof(
         raise EligibilityProofDenied("proof verifier version required")
     if not proof.proof_scheme:
         raise EligibilityProofDenied("proof scheme identifier required")
+    if approved_verifier_version is not None or approved_proof_scheme is not None:
+        if not verifier_release_matches(observed_version=proof.verifier_version,
+            observed_scheme=proof.proof_scheme, approved_version=approved_verifier_version,
+            approved_scheme=approved_proof_scheme):
+            raise EligibilityProofDenied("unapproved private eligibility verifier release")
     if proof.verified_at_epoch < challenge.requested_at_epoch:
         raise EligibilityProofDenied("proof predates challenge")
     if proof.verified_at_epoch > now_epoch:
@@ -118,3 +126,17 @@ def consume_verified_eligibility_proof(
         else EligibilityState.INELIGIBLE
     )
     return EligibilityProjection(state, proof.verifier_version, proof.expires_at_epoch)
+
+
+def consume_approved_eligibility_proof(
+    challenge: EligibilityProofChallenge, proof: VerifiedEligibilityProof, *, now_epoch: int,
+    approved_verifier_version: str, approved_proof_scheme: str, max_proof_age: int = 300,
+) -> EligibilityProjection:
+    """Configured provider path: both private verifier version and scheme are mandatory."""
+    if not verifier_release_matches(observed_version=proof.verifier_version,
+        observed_scheme=proof.proof_scheme, approved_version=approved_verifier_version,
+        approved_scheme=approved_proof_scheme):
+        raise EligibilityProofDenied("unapproved private eligibility verifier release")
+    return consume_verified_eligibility_proof(challenge, proof, now_epoch=now_epoch,
+        max_proof_age=max_proof_age, approved_verifier_version=approved_verifier_version,
+        approved_proof_scheme=approved_proof_scheme)

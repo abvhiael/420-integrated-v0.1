@@ -82,6 +82,8 @@ _ROUTE_LIST = (
            body_limit=JSON_LIMIT, content_types=("application/json",)),
     _route("notification_device_delete", "DELETE", "/notifications/device", mutating=True,
            body_limit=JSON_LIMIT, content_types=("application/json",)),
+    _route("reviews", "POST", "/safety/reviews", mutating=True,
+           body_limit=JSON_LIMIT, content_types=("application/json",)),
     _route("safety_action", "POST", "/safety/action", mutating=True,
            body_limit=JSON_LIMIT, content_types=("application/json",)),
     _route("visibility", "PUT", "/profile/visibility", mutating=True,

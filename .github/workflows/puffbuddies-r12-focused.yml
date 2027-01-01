@@ -1,0 +1,38 @@
+name: PuffBuddies PB-R12 safety and lifecycle
+on:
+  push:
+    branches: [implementation/pb-r12-safety]
+    paths: ['puffbuddies/**', '.github/workflows/puffbuddies-r12-focused.yml']
+permissions:
+  contents: read
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-qualification
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r puffbuddies/requirements.txt
+      - name: PostgreSQL 16 migration, case processing and deletion over HTTPS
+        env:
+          PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
+        run: |
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
+          python -m unittest -v puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_schema_concurrency_and_rollback puffbuddies.tests.test_pb_r12_reviews.Reviews.test_workflow

@@ -51,6 +51,13 @@ class RuntimeStore:
           fingerprint TEXT NOT NULL, expires INTEGER NOT NULL, PRIMARY KEY(session,key));
         CREATE TABLE IF NOT EXISTS rate(session TEXT NOT NULL,route TEXT NOT NULL,
           bucket INTEGER NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(session,route,bucket));
+CREATE TABLE IF NOT EXISTS pb_reviews(
+  id text PRIMARY KEY, case_id text NOT NULL, actor text NOT NULL,
+  operation text NOT NULL, stamp bigint NOT NULL, reason text NOT NULL,
+  CHECK(length(reason)<=600)
+);
+CREATE INDEX IF NOT EXISTS pb_case_history ON pb_reviews(case_id, stamp);
+CREATE INDEX IF NOT EXISTS pb_report_rate ON pb_reviews(actor, operation, stamp);
         CREATE TABLE IF NOT EXISTS audit(request TEXT PRIMARY KEY, route TEXT NOT NULL,status INTEGER NOT NULL, stamp INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS private_media(ref TEXT PRIMARY KEY, profile TEXT NOT NULL, mime TEXT NOT NULL, data BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS private_evidence(ref TEXT PRIMARY KEY, profile TEXT NOT NULL, data TEXT NOT NULL);
@@ -208,6 +215,15 @@ class RuntimeStore:
             self.db.execute("DELETE FROM replay WHERE expires<=?",(now,))
             self.db.execute("DELETE FROM rate WHERE bucket<?",(now//60-1,))
             self.db.execute("DELETE FROM audit WHERE stamp<?",(now-7*86400,))
+            # Remove closed evidence and its private decision journal together.
+            for (key,) in self.db.execute(
+                "SELECT DISTINCT case_id FROM pb_reviews WHERE operation IN ('DISMISS','UPHOLD','REVERSE') AND stamp<? LIMIT 100",
+                (now-90*86400,)).fetchall():
+                case=self.get("safety",key)
+                if case and case.values["status"]=="CLOSED":
+                    self.db.execute("DELETE FROM private_evidence WHERE ref=?",(case.values["evidence_ref"],))
+                    self.delete("safety",key,expected_version=case.version)
+                    self.db.execute("DELETE FROM pb_reviews WHERE case_id=?",(key,))
             for row in self.notice_rows(limit=10000):
                 if row.values["expires"]<=now:self.delete("notification_event",row.key,expected_version=row.version)
             # Expiry is evaluated again on every protected operation. The worker

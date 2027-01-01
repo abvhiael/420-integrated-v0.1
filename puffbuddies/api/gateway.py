@@ -80,6 +80,8 @@ class HandoffPorts:
     notification_device: object=None
     premium_reconcile: object=None
 
+from puffbuddies.api import reviews
+
 class DomainGateway:
     def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
                  ports=None,clock=time.time,area_links=(),messenger=None,notice_owner=None):
@@ -107,7 +109,7 @@ class DomainGateway:
             "messenger_context":self.messenger_context,"messenger_exchange":None,
             "notifications":self.notifications,"notification_preferences_get":self.notification_preferences_get,
             "notification_preferences_put":self.notification_preferences_put,"notification_open":self.notification_open,"notification_device_post":self.device_post,
-            "notification_device_delete":self.device_delete,"safety_action":self.safety_action,
+            "notification_device_delete":self.device_delete,"safety_action":self.safety_action,"reviews":self.reviews,
             "visibility":self.visibility,"lifecycle":self.lifecycle,
             "deletion_status":self.deletion_status,"verification":self.verification,"premium":self.premium,
         }
@@ -328,7 +330,7 @@ class DomainGateway:
                 keys={x.field_key for x in self._policies(profile) if x.version==profile.visibility_version and x.audience.value in allowed}
                 fields={k:v for k,v in fields.items() if k in keys}
         elif "audience" in data:raise ApiDenied("foreign preview audience denied")
-        return 200,{"profileId":str(q),"fields":dict(fields)}
+        return 200,{"profileId":str(q),"fields":dict(fields),"indicators":reviews.badges(self,q)}
 
     def media_read(self,p,payload):
         data=shape(payload,("profileId","mediaRef"))
@@ -729,6 +731,9 @@ class DomainGateway:
     def device_post(self,p,payload):return self._device(p,payload,"POST")
     def device_delete(self,p,payload):return self._device(p,payload,"DELETE")
 
+    def reviews(self,p,payload):
+        return 200,reviews.handle(self,p,payload)
+
     def safety_action(self,p,payload):
         data=shape(payload,("profileId","action"),("details","consentEpoch"))
         q=target(data["profileId"])
@@ -754,16 +759,19 @@ class DomainGateway:
             for marker in outcome.markers:self.store.advance(marker)
             if self.notice_owner is not None:notices.suppress_pair(self.store,p,q)
         elif action=="REPORT":
-            d=shape(data.get("details",{}),(),("note","category"))
+            d=shape(data.get("details",{}),(),("note","category","messageId","consentEpoch"))
             note=text(d.get("note",""),600)
             category=ReportClass(d.get("category","OTHER"))
+            context=reviews.context(d,pair)
             ref="report-"+secrets.token_hex(24)
             # Evidence is private and purpose-limited, never returned in any API.
             case=submit_report(case_id="case-"+secrets.token_hex(24),reporter_profile_id=p,subject_profile_id=q,
                 report_class=category,evidence_digest=sha256(note.encode()).hexdigest(),evidence_ref=ref,
                 policy_basis="PB-safety-v1",retention_reason="user-safety-report")
             self.store.db.execute("INSERT INTO private_evidence VALUES(?,?,?)",(ref,str(p),note))
+            reviews.record_report(self,p,case,context)
             persist_case(self.store,case,expected_version=None)
+            return 200,{"message":"Report filed.","caseId":case.case_id}
         else:raise ApiDenied("invalid safety action")
         return 200,{"message":action+" recorded."}
 
@@ -810,7 +818,9 @@ class DomainGateway:
         self._elig(p)
         items=[r for k in VerificationKind for r,_ in (load_indicator(self.store,p,k),) if r is not None]
         presentation=verification_presentation(items,profile_id=p,audience=VisibilityAudience.PRIVATE_SELF,now_epoch=int(self.clock()))
-        return 200,{"indicators":list(presentation.indicators)}
+        return 200,{"indicators":list(presentation.indicators),
+                    "controls":[{"kind":x.kind.value,"visible":x.user_visible} for x in items
+                        if reviews.v.effective_state(x,now_epoch=int(self.clock()))==reviews.v.VerificationState.VERIFIED]}
 
     def premium(self,p,payload):
         self._ordinary(p)

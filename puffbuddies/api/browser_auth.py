@@ -165,7 +165,13 @@ class AuthEdge:
             issued=cookies.get(SESSION)
             if issued:
                 current=self.providers.authenticate(issued,now_epoch=now)
-                if current is not None:self.wallet.revoke(issued,all_clients=name=="sign-out-all")
+                if current is not None:
+                    from puffbuddies.api.reviews import wallet_proof
+                    self.wallet.revoke(issued,all_clients=name=="sign-out-all")
+                    with self.store.transaction():
+                        profile=self.store.subject(current,allow_deleted=True)
+                        if not self.store.marker(profile).deletion_complete:
+                            wallet_proof(self.store,profile,now)
             return self._reply(start,200,{"signedOut":True},(cookie(SESSION,"",0),cookie(CHALLENGE,"",0)))
         except (Denied,ValueError,TypeError,KeyError):
             return self._reply(start,403,{"error":"request_denied"})
@@ -176,5 +182,9 @@ class AuthEdge:
             p=self.store.subject(session,allow_deleted=True)
             m=self.store.marker(p)
             state=self.store.get("lifecycle",p)
+            if not m.deletion_complete and (not state or state.values["state"] not in ("DELETE_REQUESTED","DELETION_IN_PROGRESS")):
+                from puffbuddies.api.reviews import wallet_proof
+                wallet_proof(self.store,p,int(self.clock()),session.expires_at_epoch)
+                m=self.store.marker(p)
             return {"profileId":p,"expiresAt":session.expires_at_epoch,"authorityGeneration":m.generation,
                     "state":"DELETION_COMPLETE" if m.deletion_complete else state.values["state"] if state else "UNREGISTERED"}

@@ -28,7 +28,7 @@ from dataclasses import replace
 
 LOCK_ID=420050420
 MIGRATION_DIR=Path(__file__).resolve().parent.parent/"persistence"/"postgres"
-MIGRATIONS=("001_initial.sql","002_indexes.sql","003_notifications.sql")
+MIGRATIONS=("001_initial.sql","002_indexes.sql","003_notifications.sql","004_reviews.sql")
 HEX=re.compile(r"^[0-9a-f]{64}$")
 
 class RecoveryDenied(RuntimeError):

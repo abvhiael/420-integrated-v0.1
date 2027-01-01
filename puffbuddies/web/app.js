@@ -11,6 +11,9 @@ let suppressResume=false;
 let discoveryCursor=null;
 let discoveryRequest=0;
 let discoveryBusy=false;
+let matchRequest=0;
+let relationshipBusy=false;
+function clearMatchView(){matchRequest++;clientState.matches=[];$("match-list")?.replaceChildren();}
 function clearDiscoveryView(){
   discoveryRequest++;discoveryCursor=null;discoveryBusy=false;
   clientState.discovery=[];
@@ -90,16 +93,17 @@ async function showPreview(profileId,audience,rootId){
 }
 
 function resetPresentation(){
-  ++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();
+  ++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
   $("discovery-preferences-form")?.reset();
   for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
 }
 function entryState(data){
-  clientState.applyAuthorityGeneration(generationOf(data));
+  const prior=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(data));
+  if(prior!==clientState.authorityGeneration){clearDiscoveryView();clearMatchView();}
   clientState.eligibility=data;
-  if(data.state!=="ELIGIBLE"){clearProfileMedia();clearDiscoveryView();}
+  if(data.state!=="ELIGIBLE"){clearProfileMedia();clearDiscoveryView();clearMatchView();}
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=data.state!=="ELIGIBLE");
   setOutput("entry-output",data.state==="ELIGIBLE"?"Adult eligibility verified. You can create or update your profile.":"Adult eligibility is not established. Complete verification with the approved Identity authority and recheck.");
 }
@@ -108,7 +112,7 @@ async function enter(){
   const epoch=authEpoch;
   const session=await api.session();if(epoch!==authEpoch)return;
   clientState.status="SIGNED_IN";const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
-  if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE")clearDiscoveryView();
+  if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();}
   if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){setOutput("entry-output","Account deletion complete.");return;}
   const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
 }
@@ -127,7 +131,7 @@ async function guarded(action,outputId){
   catch(error){
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clientState.clearDerived();clearProfileMedia();clearDiscoveryView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
+      clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -146,39 +150,62 @@ function renderCards(id,items,kind){
       for(const [key,val] of Object.entries(item.presentation||{})){if(typeof val!=="string"||!val)continue;const detail=document.createElement("p");detail.textContent=(key==="mode"?{DATING:"Dating",BUDDY:"Friendship",BOTH:"Dating and friendship"}[val]||val:val);card.append(detail)}
       for(const action of ["LIKE","PASS"]){
         const b=document.createElement("button");b.type="button";b.textContent=action==="LIKE"?"Like":"Pass";
-        b.addEventListener("click",()=>relationship(item.profileId,action));
+        b.addEventListener("click",()=>relationship(item.profileId,action,item.consentEpoch));
         card.append(b);
       }
     }
     if(kind==="match"){
       const msg=document.createElement("button");msg.type="button";msg.textContent="Open messaging";
-      msg.addEventListener("click",()=>openMessenger(item.profileId));card.append(msg);
+      msg.addEventListener("click",()=>openMessenger(item.profileId,item.consentEpoch));card.append(msg);
       const unmatch=document.createElement("button");unmatch.type="button";unmatch.textContent="Unmatch";
-      unmatch.addEventListener("click",()=>safety(item.profileId,"UNMATCH",{}));card.append(unmatch);
+      unmatch.addEventListener("click",()=>safety(item.profileId,"UNMATCH",{},item.consentEpoch));card.append(unmatch);
+    }
+    if(kind==="match"||kind==="discovery"){
+      const block=document.createElement("button");block.type="button";block.textContent="Block";
+      block.addEventListener("click",()=>safety(item.profileId,"BLOCK",{}));card.append(block);
+      const report=document.createElement("button");report.type="button";report.textContent="Report";
+      report.addEventListener("click",()=>{
+        const form=$("safety-form");
+        form.elements.namedItem("profileId").value=item.profileId;
+        form.elements.namedItem("action").value="REPORT";
+        form.scrollIntoView({block:"center"});
+      });card.append(report);
     }
     root.append(card);
   }
   if(!root.children.length){const p=document.createElement("p");p.textContent="No current results.";root.append(p)}
 }
 
-async function relationship(profileId,action){
-  const data=await guarded(()=>api.relationshipAction(profileId,action),"entry-output");
-  if(!data)return;
-  clientState.applyAuthorityGeneration(generationOf(data));
-  setOutput("entry-output",safeText(data.message||`${action} recorded.`));
-  clearDiscoveryView();await loadDiscovery();
+async function relationship(profileId,action,consentEpoch){
+  if(relationshipBusy)return;
+  const epoch=authEpoch;relationshipBusy=true;
+  $("discovery-cards")?.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{
+    const data=await guarded(()=>api.relationshipAction(profileId,action,consentEpoch),"entry-output");
+    if(!data||epoch!==authEpoch)return;
+    clientState.applyAuthorityGeneration(generationOf(data));
+    setOutput("entry-output",safeText(data.message||action+" recorded."));
+    clearDiscoveryView();clearMatchView();
+    if(data.matched)await loadMatches();
+    await loadDiscovery();
+  }finally{if(epoch===authEpoch){relationshipBusy=false;$("discovery-cards")?.querySelectorAll("button").forEach(b=>b.disabled=false)}}
 }
 
-async function safety(profileId,action,details){
-  const data=await guarded(()=>api.safetyAction(profileId,action,details),"safety-output");
+async function safety(profileId,action,details,consentEpoch){
+  if(action==="UNMATCH"&&!Number.isSafeInteger(consentEpoch)){
+    const current=clientState.matches.find(x=>x.profileId===profileId);
+    if(!current){setOutput("safety-output","Refresh matches before unmatching; block and report remain available.",true);return;}
+    consentEpoch=current.consentEpoch;
+  }
+  const data=await guarded(()=>api.safetyAction(profileId,action,details,consentEpoch),"safety-output");
   if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
-  clearDiscoveryView();
-  setOutput("safety-output",safeText(data.message||`${action} accepted.`));
+  clearDiscoveryView();clearMatchView();
+  setOutput("safety-output",safeText(data.message||action+" accepted."));
 }
 
-async function openMessenger(profileId){
-  const data=await guarded(()=>api.messengerEntry(profileId),"entry-output");
+async function openMessenger(profileId,consentEpoch){
+  const data=await guarded(()=>api.messengerEntry(profileId,consentEpoch),"entry-output");
   if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   if(data.allowed!==true || typeof data.entryRef!=="string") {
@@ -217,7 +244,9 @@ async function loadDiscovery({next=false}={}){
   }
 }
 async function loadMatches(){
-  const data=await guarded(()=>api.matches(),"entry-output");if(!data)return;
+  const epoch=authEpoch,request=++matchRequest;
+  $("match-list").replaceChildren();
+  const data=await guarded(()=>api.matches(),"entry-output");if(!data||epoch!==authEpoch||request!==matchRequest)return;
   clientState.cacheMatches(data.items||[],generationOf(data));
   renderCards("match-list",clientState.matches,"match");
 }
@@ -288,7 +317,7 @@ $("safety-form").addEventListener("submit",(ev)=>{ev.preventDefault();const f=ne
 });
 $("visibility-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const f=new FormData(ev.currentTarget);const data=await api.visibility(f.get("visibility"));
-  clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();setOutput("settings-output","Visibility updated.");
+  clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();clearMatchView();setOutput("settings-output","Visibility updated.");
 },"settings-output")});
 $("lifecycle-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const f=new FormData(ev.currentTarget);const data=await api.lifecycle(f.get("action"));

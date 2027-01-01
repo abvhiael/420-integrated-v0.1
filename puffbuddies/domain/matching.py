@@ -112,6 +112,14 @@ def canonical_pair(left: ProfileId, right: ProfileId, *, state=RelationshipState
     return PairRelationship(ProfileId(a),ProfileId(b),state,consent_epoch)
 
 
+def require_consent_epoch(pair: PairRelationship, presented: int | None) -> None:
+    """Legacy initial-epoch clients remain compatible; subsequent epochs require explicit fresh consent."""
+    if presented is None:
+        presented=1
+    if type(presented) is not int or presented!=pair.consent_epoch:
+        raise MatchingDenied("stale consent epoch")
+
+
 def _subject_for(ctx: MatchingContext, profile_id: ProfileId) -> DiscoverySubject:
     if ctx.left.profile.profile_id == profile_id:
         return ctx.left
@@ -174,8 +182,8 @@ def record_like(
         state=pair.state,consent_epoch=pair.consent_epoch)
     if expected!=pair:
         raise MatchingDenied("pair does not match participants")
-    if pair.state==RelationshipState.BLOCKED:
-        raise MatchingDenied("blocked pair cannot receive likes")
+    if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED}:
+        raise MatchingDenied("current pair cannot receive likes")
     intent=DirectedIntent(actor_profile_id,target.profile.profile_id,RelationshipState.LIKED,pair.consent_epoch)
     marker=next_revocation(str(actor_profile_id),actor_current_generation,"RELATIONSHIP_CHANGED")
     return intent,marker,invalidation_for(marker,CanonicalChange.RELATIONSHIP)
@@ -188,8 +196,9 @@ def record_pass(
     pair: PairRelationship,
     actor_current_generation: int,
 ) -> tuple[DirectedIntent, RevocationMarker, Invalidation]:
+    _require_current_like_target(ctx,actor_profile_id)
     actor=_subject_for(ctx,actor_profile_id)
-    if not authorize_relationship_action(actor.authorization.context):
+    if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED} or not authorize_relationship_action(actor.authorization.context):
         raise MatchingDenied("actor lacks current relationship authority")
     require_derived_usable(DerivedSurface.MATCHING,actor.token,actor.marker)
     target=_other(ctx,actor_profile_id)

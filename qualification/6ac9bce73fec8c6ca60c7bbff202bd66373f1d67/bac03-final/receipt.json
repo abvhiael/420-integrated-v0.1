@@ -1,0 +1,35 @@
+{
+  "milestone": "BAC-03",
+  "qualifiedHead": "6ac9bce73fec8c6ca60c7bbff202bd66373f1d67",
+  "implementationHead": "4dcfb060277939a1ac65493b6e58d85eb1d1ca38",
+  "pr": 1974,
+  "qualification": "PASS",
+  "node": {
+    "version": "22.16.0",
+    "command": "node --test packages/baccarat/engine.test.mjs",
+    "assertions": 63121,
+    "rounds": 10000,
+    "parityCases": 190,
+    "originalFixtures": 10,
+    "sourcePins": {
+      "packages/baccarat/engine.mjs": "93947e6850929259a588b766d98678a4e9dd42e3",
+      "packages/baccarat/engine.test.mjs": "d02db376a8f4cd4743cc982e6d7cb4ece714514a",
+      "packages/baccarat/testdata/round-vectors.json": "42bd639a7834aab635ef603bc53abc48559d2508",
+      "docs/games/classics/baccarat/v1/profile.json": "2a498974de0888fab1feebf58a04ead85574dbde",
+      "docs/games/classics/baccarat/v1/fixtures.json": "cd8aba5a96859a3e9f9afef37ea9a63a428517a1"
+    },
+    "verifiedSHA256": [
+      "86ece1c3b0da44a89a5739d808677e222f7473505fc7dd7a8eeaf5e567533446",
+      "77c4b8ccda5d307ad3029554b310d8118f9ebeb410da8701cc5c8111c13fad51",
+      "4d3d8aff642de6166b5251b1c2d57e15fb66ef00ca805fd4ba58a85dd7679ced",
+      "60a22323113450056fc1286eff7dd80ca409bc33c19e84f4d8c1bd9aa5f78465",
+      "7ded12758625b15940502c13c91ff20a575504441aab838ea97e168ca4dc3c91"
+    ]
+  },
+  "docs": {
+    "run": 53175172059,
+    "job": 164666045250,
+    "conclusion": "success"
+  },
+  "scope": "Engine only, no backend runtime parity or gameplay deployment. Node verification supersedes prior receipt's module-entry limitation."
+}

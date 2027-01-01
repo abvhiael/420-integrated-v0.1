@@ -1,0 +1,17 @@
+TAP version 13
+# {"assertions":63121,"rounds":10000,"initialTotalPairs":100,"bankerMatrixCases":80,"originalRoundFixtures":10,"parityCases":190,"outcomes":{"PLAYER":4429,"BANKER":4555,"TIE":1016,"natural":3600,"four":4000,"five":2940,"six":3060}}
+# Subtest: BAC-03 canonical rules, exhaustive outcomes, phase validation and replay
+ok 1 - BAC-03 canonical rules, exhaustive outcomes, phase validation and replay
+  ---
+  duration_ms: 1461.8475
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1613.192022

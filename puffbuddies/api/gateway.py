@@ -105,7 +105,9 @@ class DomainGateway:
             # Dependency failure or invalid mutation rolls back local canonical writes.
             # Rate/replay reservation is separate and remains consumed on failure.
             with self.store.transaction():
-                p=ProfileId(self.store.subject(session))
+                p=ProfileId(self.store.subject(session,allow_deleted=route_id in {"session","deletion_status"}))
+                if self._state(p) in {LifecycleState.DELETE_REQUESTED,LifecycleState.DELETION_IN_PROGRESS,LifecycleState.DELETION_COMPLETE} and route_id not in {"session","deletion_status"}:
+                    raise ApiDenied("deletion state denies participation")
                 status,data=self.handlers[route_id](p,payload)
                 if int(self.clock())>=session.expires_at_epoch:
                     raise ApiDenied("session expired")
@@ -115,6 +117,7 @@ class DomainGateway:
             raise ApiDenied("application request denied") from None
 
     def _state(self,p):
+        if self.store.marker(str(p)).deletion_complete:return LifecycleState.DELETION_COMPLETE
         row=self.store.get("lifecycle",str(p))
         return LifecycleState.UNREGISTERED if row is None else LifecycleState(row.values["state"])
 

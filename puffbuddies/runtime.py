@@ -39,6 +39,10 @@ class RuntimeConfig:
     premium_policy: str
     area_cells: tuple[str,...]
     worker_interval: int=60
+    database_url: str | None=field(default=None,repr=False)
+    database_fence_dir: str | None=None
+    local_postgres_qualification: bool=False
+    local_sqlite_qualification: bool=False
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -65,6 +69,15 @@ class RuntimeConfig:
             raise ValueError("bounded worker interval required")
         if len(set(self.area_cells))!=len(self.area_cells):
             raise ValueError("duplicate area cell")
+        if self.local_postgres_qualification or self.local_sqlite_qualification:
+            if not ip.is_loopback:raise ValueError("local qualification bind required")
+        if self.local_sqlite_qualification:
+            if self.database_url is not None or self.local_postgres_qualification:
+                raise ValueError("conflicting database modes")
+        elif not self.database_url or not self.database_fence_dir or not Path(self.database_fence_dir).is_absolute():
+            raise ValueError("PostgreSQL and independent recovery fence required")
+        if self.database_fence_dir and Path(self.database_fence_dir).resolve()==Path(self.directory).resolve():
+            raise ValueError("independent recovery fence directory required")
 
     @classmethod
     def from_env(cls,env):
@@ -88,7 +101,10 @@ class RuntimeConfig:
         return cls(cfg["bind"],cfg["port"],frozenset(cfg["allowed_hosts"]),cfg["state_directory"],
                    cfg["tls_certificate"],cfg["tls_key"],cfg["provider_config"],cfg["private_bindings"],
                    {n:need(ENV[n]+"_READ_KEY") for n in SERVICES},cfg["eligibility_policy"],
-                   cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"])
+                   cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
+                   env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
+                   env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1")
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -102,7 +118,14 @@ class Runtime:
     def __init__(self,config,*,providers=None,store=None,ports=None,clock=time.time,require_https=True):
         self.config,self.clock=config,clock
         self.providers=providers if providers is not None else config.providers(clock=clock)
-        self.store=store if store is not None else RuntimeStore(config.directory)
+        if store is not None:
+            self.store=store
+        elif config.local_sqlite_qualification:
+            self.store=RuntimeStore(config.directory)
+        else:
+            from puffbuddies.storage.postgres import PostgresStore
+            self.store=PostgresStore(config.database_url,config.database_fence_dir,
+                                      allow_local=config.local_postgres_qualification)
         self.gateway=DomainGateway(self.store,self.providers,eligibility_policy=config.eligibility_policy,
             premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock)
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,

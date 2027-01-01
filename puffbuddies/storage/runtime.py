@@ -108,7 +108,7 @@ class RuntimeStore:
         return tuple(StoredRecord(table,k,v,json.loads(raw)) for k,v,raw in self.db.execute(
             "SELECT key,version,value FROM records WHERE tab=? AND key>? ORDER BY key LIMIT ?",(table,after,limit)))
 
-    def subject(self,session):
+    def subject(self,session,*,allow_deleted=False):
         ref=sha256(("puffbuddies/session-subject/v1:"+session.subject_ref).encode()).hexdigest()
         row=self.db.execute("SELECT profile,generation,upstream_generation,deleted FROM subjects WHERE subject=?",(ref,)).fetchone()
         if row is None:
@@ -118,6 +118,8 @@ class RuntimeStore:
             self.db.execute("INSERT INTO subjects VALUES(?,?,?,?,?,0)",(ref,profile,max(1,session.authority_generation),session.authority_generation,"SESSION_BOUND"))
             return profile
         profile,gen,upstream,deleted=row
+        if deleted and allow_deleted and session.authority_generation>=upstream:
+            return profile
         if deleted or session.authority_generation<upstream:
             raise PermissionError("revoked subject")
         if session.authority_generation>upstream:
@@ -153,7 +155,7 @@ class RuntimeStore:
         with self.transaction():
             self.db.execute("DELETE FROM rate WHERE bucket<?",(now_epoch//60-1,))
             b=now_epoch//60
-            self.db.execute("INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(session,route,bucket) DO UPDATE SET count=count+1",(session,route_id,b))
+            self.db.execute("INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(session,route,bucket) DO UPDATE SET count=rate.count+1",(session,route_id,b))
             n=self.db.execute("SELECT count FROM rate WHERE session=? AND route=? AND bucket=?",(session,route_id,b)).fetchone()[0]
             return n<=30
 

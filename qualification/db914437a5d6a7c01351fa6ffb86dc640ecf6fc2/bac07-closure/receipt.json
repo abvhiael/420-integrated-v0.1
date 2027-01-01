@@ -1,0 +1,50 @@
+{
+  "milestone": "BAC-07",
+  "status": "closed",
+  "next": "BAC-08 — Multiplayer backend",
+  "candidate": "db914437a5d6a7c01351fa6ffb86dc640ecf6fc2",
+  "qualifiedPullRequestHead": "9f92689d6b3947edc1c3811e158832c7ec701dbc",
+  "pullRequest": 1985,
+  "mergeCommit": "8889175dedb7bc5c0bf7b125196e33d322df7af7",
+  "mainReadback": "8889175dedb7bc5c0bf7b125196e33d322df7af7",
+  "integrationVerification": {
+    "allNineChangedFilesBlobIdentical": true,
+    "interveningMainChangesNonoverlapping": true
+  },
+  "qualification": {
+    "browserAndNode": {
+      "run": 53202111030,
+      "conclusion": "success",
+      "nodeTests": 5,
+      "artwork": 177,
+      "browserViewportCombinations": 9
+    },
+    "memory": {
+      "run": 53203346466,
+      "conclusion": "success",
+      "rounds": 750,
+      "maxSnapshotBytes": 858702,
+      "peakRetainedHeapGrowthBytes": 3264600,
+      "postResetHeapGrowthBytes": 1498856,
+      "scope": "controller retained heap, not browser renderer or indefinite storage"
+    },
+    "docs": {
+      "run": 53203800355,
+      "conclusion": "success"
+    }
+  },
+  "evidence": {
+    "archiveCommit": "155f583f6b92552489ecdce34cfb14c0b826b313",
+    "originalZipHashesVerified": 2,
+    "memberHashesVerified": 25,
+    "screenshotsRetained": 18,
+    "retirementCommit": "ecfb6e19ba82704a0d1383e14b7edd9a0c74e998"
+  },
+  "ci": {
+    "newQualificationRuns": 0,
+    "mergePushRunsObserved": 0,
+    "unrelatedCloudflareChecks": "four pre-existing failed PR checks, not retriggered; merge API accepted without override",
+    "branchProtectionRead": "403; standard merge endpoint accepted"
+  },
+  "scope": "Isolated wallet-free local route; no live deployment or multiplayer claim."
+}

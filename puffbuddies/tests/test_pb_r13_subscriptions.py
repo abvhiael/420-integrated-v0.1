@@ -71,4 +71,91 @@ class SubscriptionTests(unittest.TestCase):
             with self.assertRaises(ProviderUnavailable):oracle.read()
 
 
+
+class BillingLifecycleTests(unittest.TestCase):
+    def test_full_lifecycle_and_new_invoice_each_term(self):
+        import tempfile
+        from puffbuddies.storage.runtime import RuntimeStore
+        from puffbuddies.domain.types import ProfileId
+        from puffbuddies.domain.premium_entitlements import (PaymentAccountBinding, PaymentSettlementSnapshot,
+            PayStatus, EntitlementState, load_entitlement)
+        from puffbuddies.domain.subscription_billing import SubscriptionBilling, InvoiceObservation, NATIVE_ASSET, INVOICE_SECONDS
+        clock=[NOW]
+        class Authority:
+            merchant="merchant"
+            rows={}
+            calls=[]
+            def ready(self):return True
+            def issue(self,ref,units,expiry):
+                self.calls.append(ref)
+                self.rows.setdefault(ref,(units,expiry,None,0))
+            def read(self,ref):
+                if ref not in self.rows:return InvoiceObservation(clock[0],None,None,False,None)
+                amount,expiry,status,refund=self.rows[ref]
+                p=None if status is None else PaymentSettlementSnapshot("payment-"+ref,ref,"payer",self.merchant,NATIVE_ASSET,amount,refund,status,"7",clock[0])
+                return InvoiceObservation(clock[0],amount,expiry,p is not None,p)
+            def payer(self,session,profile):return PaymentAccountBinding(profile,"payer")
+            def hosted_checkout(self,ref):return ref
+        auth=Authority()
+        with tempfile.TemporaryDirectory() as path:
+            store=RuntimeStore(path)
+            try:
+                profile=ProfileId("profile")
+                def new_billing():return SubscriptionBilling(store,auth,lambda:PriceObservation(1,2,clock[0]),b"k"*32,"policy",lambda:clock[0])
+                b=new_billing()
+                def select(t):
+                    with store.transaction():return b.select(profile,None,t)
+                def checkout():
+                    with store.transaction():return b.checkout(profile,None)
+                def status():
+                    with store.transaction():return b.view(b.reconcile(profile,None))
+                select(Tier.PLUS)
+                first=checkout()["checkoutUrl"]
+                self.assertEqual(checkout()["checkoutUrl"],first)
+                self.assertEqual(auth.calls,[first])
+                amount,expiry,_,_=auth.rows[first]
+                auth.rows[first]=(amount,expiry,PayStatus.FAILED,0)
+                self.assertEqual(status()["activeTier"],"FREE")
+                self.assertIsNotNone(status()["pending"])
+                auth.rows[first]=(amount,expiry,PayStatus.SETTLED,0)
+                self.assertEqual(status()["activeTier"],"PLUS")
+                self.assertEqual(select(Tier.PREMIUM)["nextTier"],"PREMIUM")
+                self.assertEqual(status()["activeTier"],"PLUS")
+                clock[0]+=TERM_SECONDS
+                self.assertEqual(status()["activeTier"],"FREE")
+                select(Tier.PREMIUM)
+                second=checkout()["checkoutUrl"]
+                self.assertNotEqual(first,second)
+                amount,expiry,_,_=auth.rows[second]
+                auth.rows[second]=(amount,expiry,PayStatus.SETTLED,0)
+                self.assertEqual(status()["activeTier"],"PREMIUM")
+                self.assertEqual(select(Tier.PLUS)["nextTier"],"PLUS")
+                self.assertEqual(select(Tier.FREE)["activeTier"],"PREMIUM")
+                clock[0]+=TERM_SECONDS
+                self.assertEqual(status()["activeTier"],"FREE")
+                self.assertEqual(status()["nextTier"],"FREE")
+                select(Tier.PLUS)
+                third=checkout()["checkoutUrl"]
+                self.assertNotIn(third,(first,second))
+                amount,expiry,_,_=auth.rows[third]
+                clock[0]+=INVOICE_SECONDS
+                self.assertIsNone(status()["pending"])
+                select(Tier.PLUS)
+                fourth=checkout()["checkoutUrl"]
+                self.assertNotEqual(fourth,third)
+                amount,expiry,_,_=auth.rows[fourth]
+                auth.rows[fourth]=(amount,expiry,PayStatus.SETTLED,0)
+                self.assertEqual(status()["activeTier"],"PLUS")
+                auth.rows[fourth]=(amount,expiry,PayStatus.REFUNDED,amount)
+                self.assertEqual(status()["activeTier"],"FREE")
+                with store.transaction():
+                    for feature in PLUS:
+                        item,_=load_entitlement(store,profile,feature)
+                        self.assertEqual(item.state,EntitlementState.REVOKED)
+                    state=store.get("subscription",str(profile)).values
+                    self.assertIsNone(state["active"])
+                    self.assertIsNone(state["pending"])
+                    self.assertNotIn(fourth,str(state))
+            finally:store.close()
+
 if __name__ == "__main__":unittest.main()

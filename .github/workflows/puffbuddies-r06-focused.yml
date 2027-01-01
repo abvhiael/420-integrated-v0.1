@@ -1,0 +1,59 @@
+name: PuffBuddies PB-R06 focused authentication journey
+on:
+  push:
+    branches: [implementation/pb-r06-authentication]
+    paths:
+      - 'puffbuddies/**'
+      - 'services/420id/puffbuddies_wallet.go'
+      - '.github/workflows/puffbuddies-r06-focused.yml'
+permissions:
+  contents: read
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-qualification
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install backend runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r puffbuddies/requirements.txt
+      - name: Actual Wallet and Identity owner TLS plus PostgreSQL browser journey
+        env:
+          PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
+        run: |
+          python -m compileall -q puffbuddies/api puffbuddies/runtime.py puffbuddies/tests/pb_r06_actual_browser.py
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
+          go test -count=1 -v ./puffbuddies/ownerhttp -run '^TestPBR06ActualBrowserAuthJourney$'
+      - name: Changed Wallet grant boundary
+        run: |
+          go test -count=1 -v ./puffbuddies/ownerhttp -run '^TestPBActual(OwnerComposition|IssuerRevocationAndRecipientOwnership|OwnerStrictRequest)$'
+          go build -o /tmp/puffbuddies-owners ./cmd/puffbuddies-owners
+      - name: Affected authentication transport and web checks
+        run: |
+          python -m unittest -v puffbuddies.tests.test_pb_14_backend_api_hardening puffbuddies.tests.test_pb_16_security_privacy_audit
+          cd puffbuddies/web
+          npm run qualify

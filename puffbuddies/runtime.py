@@ -43,6 +43,7 @@ class RuntimeConfig:
     database_fence_dir: str | None=None
     local_postgres_qualification: bool=False
     local_sqlite_qualification: bool=False
+    wallet_control_key: str | None=field(default=None,repr=False)
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -76,6 +77,11 @@ class RuntimeConfig:
                 raise ValueError("conflicting database modes")
         elif not self.database_url or not self.database_fence_dir or not Path(self.database_fence_dir).is_absolute():
             raise ValueError("PostgreSQL and independent recovery fence required")
+        if self.wallet_control_key is not None:
+            if not re.fullmatch(r"[!-~]{32,4096}",self.wallet_control_key) or self.wallet_control_key in creds:
+                raise ValueError("independent Wallet login control credential required")
+        elif not (self.local_sqlite_qualification or self.local_postgres_qualification):
+            raise ValueError("Wallet login control credential required")
         if self.database_fence_dir and Path(self.database_fence_dir).resolve()==Path(self.directory).resolve():
             raise ValueError("independent recovery fence directory required")
 
@@ -104,7 +110,7 @@ class RuntimeConfig:
                    cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
                    env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
                    env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
-                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1")
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"))
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -131,7 +137,9 @@ class Runtime:
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,
             rate_limiter=self.store,replay_guard=self.store,audit_sink=self.store,allowed_hosts=config.hosts,
             require_https=require_https)
-        self.api=create_wsgi_app(self.transport,clock=clock)
+        from puffbuddies.api.browser_auth import AuthEdge,WalletControl
+        wallet=WalletControl(self.providers,config.private_bindings["420Wallet"]["origin"],config.wallet_control_key,clock) if config.wallet_control_key else None
+        self.api=AuthEdge(create_wsgi_app(self.transport,clock=clock),self.store,self.providers,config.hosts,wallet,clock)
         self.require_https=require_https
         self.stop=threading.Event()
         self.worker=None

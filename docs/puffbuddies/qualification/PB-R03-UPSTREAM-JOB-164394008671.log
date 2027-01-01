@@ -1,0 +1,9 @@
+2027-01-01T04:29:32.6473712Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T04:29:32.6507624Z 1157a00eeecdf5b7198d86b7f8f7b45f10c2c15f
+2027-01-01T04:29:32.6795997Z ##[group]Run actions/setup-go@v5
+2027-01-01T04:29:54.9800878Z panic: regexp: Compile(`^[!-~]{32,4096}$`): error parsing regexp: invalid repeat count: `{32,4096}`
+2027-01-01T04:29:54.9804894Z 	/opt/hostedtoolcache/go/1.23.12/x64/src/regexp/regexp.go:313 +0xb4
+2027-01-01T04:29:54.9805962Z 	/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/ownerhttp/handler.go:24 +0x25
+2027-01-01T04:29:54.9806546Z FAIL	github.com/420integrated/420-integrated/puffbuddies/ownerhttp	0.006s
+2027-01-01T04:29:54.9815873Z FAIL
+2027-01-01T04:29:55.0293458Z ##[error]Process completed with exit code 1.

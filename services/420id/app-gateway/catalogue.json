@@ -62,6 +62,12 @@
       "name": "ShutterBud",
       "origin": "https://shutterbud.420integrated.org",
       "capability": "account-only"
+    },
+    {
+      "id": "puffbuddies",
+      "name": "PuffBuddies",
+      "origin": "https://puffbuddies.420integrated.org",
+      "capability": "account-only-no-signing-authority"
     }
   ]
 }

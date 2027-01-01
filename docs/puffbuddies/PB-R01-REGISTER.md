@@ -44,7 +44,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | PB-R06 | Eligible adult can enter normally without copying a token; expiry/revocation and fail-closed decisions verified. | 35 repository tests PASS; COMPLETE upon verified integration; see PB-R06-AUTHENTICATION.md |
 | PB-R07 | User can create, view, edit and manage authorized photos and preferences; privacy and lifecycle preserved. | 28 repository tests PASS; COMPLETE upon verified integration; see PB-R07-PROFILES-MEDIA.md |
 | PB-R08 | Authorized compatible profiles returned and presented; privacy-preserving geography and exclusions verified. | 45 repository tests PASS; COMPLETE upon verified integration; see PB-R08-DISCOVERY.md |
-| PB-R09 | Two independent accounts can match only through reciprocal consent and terminate access. | OPEN |
+| PB-R09 | Two independent accounts can match only through reciprocal consent and terminate access. | 53 repository tests PASS across retained and corrective qualification; COMPLETE upon verified integration; see PB-R09-CONSENT.md |
 | PB-R10 | Matched accounts can communicate through canonical Messenger; revocation and dependency failure honoured. | OPEN |
 | PB-R11 | Applicable events deliver current privacy-minimized notifications and respect preferences/revocation. | OPEN |
 | PB-R12 | Users can invoke safety and account exit; authorized moderators process cases with accountable access. | OPEN |
@@ -74,3 +74,5 @@ PB-R06 disposition: D03 manual browser token entry and repository sign-in/onboar
 PB-R07 disposition: D08 profile load/edit and authorized preview resolved; discovery and responsive presentation remain PB-R08/R14. D10 private object storage and authorized media lifecycle locally qualified; production storage provisioning and operational backup/hosting remain PB-R17/R18. Advance to PB-R08 — Discovery, proximity and privacy.
 
 PB-R08 disposition: D08 discovery repository implementation and qualification complete upon verified integration; responsive release UX and actual production area catalogue/hosting remain established deployment requirements. Advance to PB-R09 — Likes, passes, matching and consent.
+
+PB-R09 disposition: reciprocal consent, duplicate/concurrent actions, stale epoch rejection, unilateral unmatch, block precedence and PuffBuddies-side messaging authorization locally qualified. Contextual block/report controls corrected and qualified. D11 actual Messenger delivery/remote revocation remain PB-R10, and D07 broader safety workflow remains PB-R12/R14. Advance to PB-R10 — 420Messenger operational integration.

@@ -1,0 +1,67 @@
+2027-01-01T19:03:48.2255769Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T19:03:48.2277555Z b5c2a8909fdad2f72ea023269d46afc2601f9113
+2027-01-01T19:03:50.8487591Z test_admin_service_or_algorithm_principal_cannot_like (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_admin_service_or_algorithm_principal_cannot_like) ... ok
+2027-01-01T19:03:50.8489077Z test_directional_intents_and_pair_persist_privately (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_directional_intents_and_pair_persist_privately) ... ok
+2027-01-01T19:03:50.8490665Z test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch) ... ok
+2027-01-01T19:03:50.8492011Z test_match_rechecks_current_pair_authority (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_match_rechecks_current_pair_authority) ... ok
+2027-01-01T19:03:50.8493354Z test_one_sided_like_is_private_intent_not_match_or_message_consent (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_one_sided_like_is_private_intent_not_match_or_message_consent) ... ok
+2027-01-01T19:03:50.8494866Z test_optimistic_concurrency_prevents_stale_relationship_write (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_optimistic_concurrency_prevents_stale_relationship_write) ... ok
+2027-01-01T19:03:50.8496474Z test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields) ... ok
+2027-01-01T19:03:50.8497995Z test_pair_binding_enables_messaging_only_after_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_binding_enables_messaging_only_after_match) ... ok
+2027-01-01T19:03:50.8499437Z test_pass_prevents_match_until_actor_explicitly_changes_intent (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pass_prevents_match_until_actor_explicitly_changes_intent) ... ok
+2027-01-01T19:03:50.8500913Z test_reciprocal_current_likes_form_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_reciprocal_current_likes_form_match) ... ok
+2027-01-01T19:03:50.8502077Z test_stale_generation_cannot_like_or_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_generation_cannot_like_or_match) ... ok
+2027-01-01T19:03:50.8503289Z test_stale_pre_unmatch_likes_cannot_rematch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_pre_unmatch_likes_cannot_rematch) ... ok
+2027-01-01T19:03:50.8504603Z test_unmatch_is_unilateral_immediate_and_advances_epoch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_unmatch_is_unilateral_immediate_and_advances_epoch) ... ok
+2027-01-01T19:03:50.8506289Z test_current_block_defeats_old_reciprocal_likes (puffbuddies.tests.test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_current_block_defeats_old_reciprocal_likes) ... ok
+2027-01-01T19:03:50.8507764Z test_discovery_to_reciprocal_match_to_unmatch_lifecycle (puffbuddies.tests.test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_discovery_to_reciprocal_match_to_unmatch_lifecycle) ... ok
+2027-01-01T19:03:50.8509191Z test_fresh_epoch_requires_two_new_user_actions (puffbuddies.tests.test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_fresh_epoch_requires_two_new_user_actions) ... ok
+2027-01-01T19:03:50.8510823Z test_current_generations_and_current_authority_pass (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_current_generations_and_current_authority_pass) ... ok
+2027-01-01T19:03:50.8512491Z test_current_mutual_match_and_eligibility_allows_gate (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_current_mutual_match_and_eligibility_allows_gate) ... ok
+2027-01-01T19:03:50.8513871Z test_either_side_ineligible_fails_closed (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_either_side_ineligible_fails_closed) ... ok
+2027-01-01T19:03:50.8516816Z test_gate_contains_no_message_payload_transport_or_public_graph (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_gate_contains_no_message_payload_transport_or_public_graph) ... ok
+2027-01-01T19:03:50.8518406Z test_lifecycle_and_block_revocation_override_prior_match (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_lifecycle_and_block_revocation_override_prior_match) ... ok
+2027-01-01T19:03:50.8519708Z test_match_required_on_both_sides (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_match_required_on_both_sides) ... ok
+2027-01-01T19:03:50.8521271Z test_messenger_native_deny_is_additional_deny_never_grant (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_messenger_native_deny_is_additional_deny_never_grant) ... ok
+2027-01-01T19:03:50.8522790Z test_stale_match_cannot_be_resurrected_by_messaging_gate (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_stale_match_cannot_be_resurrected_by_messaging_gate) ... ok
+2027-01-01T19:03:50.8524246Z test_stale_messaging_generation_on_either_side_fails (puffbuddies.tests.test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_stale_messaging_generation_on_either_side_fails) ... ok
+2027-01-01T19:03:50.8525745Z test_accept_requires_pending_exact_participants_and_nonrequester (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_accept_requires_pending_exact_participants_and_nonrequester) ... ok
+2027-01-01T19:03:50.8527336Z test_close_handoff_is_best_effort_and_does_not_restore_authority (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_close_handoff_is_best_effort_and_does_not_restore_authority) ... ok
+2027-01-01T19:03:50.8528773Z test_conversation_participant_mismatch_denies (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_conversation_participant_mismatch_denies) ... ok
+2027-01-01T19:03:50.8530312Z test_messenger_authority_outage_fails_closed (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_messenger_authority_outage_fails_closed) ... ok
+2027-01-01T19:03:50.8531845Z test_messenger_native_block_is_additional_deny_not_puffbuddies_authority (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_messenger_native_block_is_additional_deny_not_puffbuddies_authority) ... ok
+2027-01-01T19:03:50.8533505Z test_no_message_payload_envelope_or_receipt_state_is_owned_here (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_no_message_payload_envelope_or_receipt_state_is_owned_here) ... ok
+2027-01-01T19:03:50.8535439Z test_profile_account_binding_is_transient_and_not_in_authorization_conclusion (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_profile_account_binding_is_transient_and_not_in_authorization_conclusion) ... ok
+2027-01-01T19:03:50.8537171Z test_request_handoff_contains_messenger_fields_not_puffbuddies_profile_ids (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_request_handoff_contains_messenger_fields_not_puffbuddies_profile_ids) ... ok
+2027-01-01T19:03:50.8538881Z test_request_requires_current_match_active_endpoints_and_no_messenger_block (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_request_requires_current_match_active_endpoints_and_no_messenger_block) ... ok
+2027-01-01T19:03:50.8540948Z test_send_requires_active_exact_conversation_and_current_native_block_state (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_send_requires_active_exact_conversation_and_current_native_block_state) ... ok
+2027-01-01T19:03:50.8542642Z test_stale_puffbuddies_generation_denies_active_messenger_conversation (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_stale_puffbuddies_generation_denies_active_messenger_conversation) ... ok
+2027-01-01T19:03:50.8544242Z test_unmatched_pair_denies_even_if_messenger_conversation_is_active (puffbuddies.tests.test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_unmatched_pair_denies_even_if_messenger_conversation_is_active) ... ok
+2027-01-01T19:03:50.8545560Z test_epoch_rejects_stale_or_malformed_actions (puffbuddies.tests.test_pb_r09_consent.ConsentEpochTests.test_epoch_rejects_stale_or_malformed_actions) ... ok
+2027-01-01T19:03:50.8546709Z Ran 38 tests in 0.004s
+2027-01-01T19:03:50.8546923Z OK
+2027-01-01T19:03:55.6228055Z test_two_users_and_concurrent_consent (puffbuddies.tests.test_pb_r09_consent.RelationshipJourney.test_two_users_and_concurrent_consent) ... ok
+2027-01-01T19:03:55.7146795Z PB-R09 actual two-process HTTPS/PostgreSQL consent, duplicate/concurrent actions, rematch and block qualification PASS
+2027-01-01T19:03:59.5615046Z test_recommendation_journey (puffbuddies.tests.test_pb_r08_discovery.DiscoveryJourney.test_recommendation_journey) ... ok
+2027-01-01T19:03:59.5619522Z Ran 2 tests in 8.391s
+2027-01-01T19:03:59.5619680Z OK
+2027-01-01T19:03:59.5621376Z PB-R08 actual HTTPS/PostgreSQL preference, reciprocal proximity, pagination, privacy and lifecycle qualification PASS
+2027-01-01T19:03:59.7362316Z PB-11 web static checks: PASS
+2027-01-01T19:03:59.8106790Z ok 1 - relationship and unmatch requests carry the currently presented consent epoch
+2027-01-01T19:03:59.8115387Z not ok 2 - relationship presentation uses current consent and clears stale match views
+2027-01-01T19:03:59.8123326Z   error: 'BLOCK'
+2027-01-01T19:03:59.8275244Z ok 3 - authority generation invalidates all derived client state
+2027-01-01T19:03:59.8284954Z ok 4 - stale authority generation fails closed
+2027-01-01T19:03:59.8286878Z ok 5 - sign out clears token and derived state
+2027-01-01T19:03:59.8288445Z ok 6 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T19:03:59.8290093Z ok 7 - API denial does not become successful client authority
+2027-01-01T19:03:59.8291258Z ok 8 - profile media handoff is bounded to supported image types and size
+2027-01-01T19:03:59.8292450Z ok 9 - core web MVP and baseline safety controls are always present
+2027-01-01T19:03:59.8298408Z ok 10 - web surface includes basic accessibility and responsive requirements
+2027-01-01T19:03:59.8305109Z ok 11 - runtime configuration never claims live deployment
+2027-01-01T19:03:59.8306521Z ok 12 - browser source contains no persistent-authority storage primitive
+2027-01-01T19:03:59.8307862Z ok 13 - API action surface delegates protected decisions to server endpoints
+2027-01-01T19:03:59.8401806Z # tests 13
+2027-01-01T19:03:59.8420817Z # pass 12
+2027-01-01T19:03:59.8427936Z # fail 1
+2027-01-01T19:03:59.8428248Z # skipped 0

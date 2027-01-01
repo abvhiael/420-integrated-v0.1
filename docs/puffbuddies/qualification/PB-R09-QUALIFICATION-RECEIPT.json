@@ -1,0 +1,53 @@
+{
+  "schema": "puffbuddies-pb-r09-qualification-v1",
+  "status": "REPOSITORY_CONSENT_QUALIFICATION_PASS",
+  "baseline": "b27a99d64b0de5a3acfad24b81a02714d7742c48",
+  "initial_source": "b5c2a8909fdad2f72ea023269d46afc2601f9113",
+  "qualified_source": "14187df9084373d7086eb50f9c093d43935abb25",
+  "reconciliation_main": "d1500f4fea5c8a4bbe694020e56ac28c3548c71d",
+  "evidence": [
+    {
+      "path": "docs/puffbuddies/qualification/PB-R09-JOB-164696818735.log",
+      "git_blob_sha": "fe2ada48e1b2509ddca16ecc34f244279f521ad5",
+      "source": "b5c2a8909fdad2f72ea023269d46afc2601f9113",
+      "run": 53184907450,
+      "job": 164696818735,
+      "conclusion": "failure",
+      "retained": "40 Python tests and 12 web tests passed; contextual control test failed."
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R09-CORRECTIVE-JOB-164697405575.log",
+      "git_blob_sha": "b0b01b3d93115fca569c09fcceea5fe700ac7a9d",
+      "source": "14187df9084373d7086eb50f9c093d43935abb25",
+      "run": 53185094499,
+      "job": 164697405575,
+      "conclusion": "success",
+      "retained": "Corrected contextual controls test, static checks and build passed."
+    }
+  ],
+  "tests": {
+    "domain": 38,
+    "https_postgresql": 2,
+    "web_initial_pass": 12,
+    "web_corrective_pass": 1,
+    "total": 53,
+    "passed": 53,
+    "remaining_failures": 0
+  },
+  "corrective_scope": [
+    "puffbuddies/web/app.js",
+    ".github/workflows/puffbuddies-r09-focused.yml"
+  ],
+  "limitations": [
+    "Actual Messenger delivery and remote revocation remain PB-R10.",
+    "Local HTTPS/PostgreSQL and web client/static tests; not live deployment."
+  ],
+  "ci": {
+    "focused_automatic_runs": 2,
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "passing_backend_restarts": 0,
+    "additional_live_infrastructure_spend": 0
+  },
+  "disposition": "COMPLETE upon verified repository integration; next PB-R10"
+}

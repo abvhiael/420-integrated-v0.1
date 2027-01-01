@@ -80,6 +80,8 @@ class MessengerJourney(PostgreSQLBackendTests):
             t.send(t.admin,{"to":factory,"data":t.hexhash(b"createAccount(address,address,bytes32)")[:10]+"".join(map(t.word,(controller,t.admin,1)))})
             account,=t.Local(t.config).read(factory,"getAddress(address,address,bytes32)",controller,t.admin,1)
             wallets[role]="0x"+t.word(account)[-40:]
+            # Same funded canonical smart-account fixture as the retained browser journey.
+            t.send(t.admin,{"to":wallets[role],"value":10**18})
         t.config["factory"]={"address":factory,"entry_point":t.admin,"height":0,
             "sha256":hashlib.sha256(bytes.fromhex(t.evm.get_code(factory)[2:])).hexdigest()}
         class LocalPB(owner.PuffBuddiesChain):
@@ -114,6 +116,14 @@ class MessengerJourney(PostgreSQLBackendTests):
         patch.dict(os.environ,env).start()
         patch.object(owner,"private_json",mounted).start()
         patch.object(owner,"PuffBuddiesChain",LocalPB).start()
+        real_receive=owner.receive
+        def diagnostic_receive(headers,raw):
+            try:return real_receive(headers,raw)
+            except Exception as exc:
+                import traceback
+                print("Local owner diagnostic:",type(exc).__name__,[(Path(f.filename).name,f.name,f.lineno) for f in traceback.extract_tb(exc.__traceback__)[-5:]],flush=True)
+                raise
+        patch.object(owner,"receive",diagnostic_receive).start()
         sock=socket.socket();sock.bind(("127.0.0.1",0));sock.listen()
         origin="https://127.0.0.1:"+str(sock.getsockname()[1])
         server=uvicorn.Server(uvicorn.Config(app,ssl_certfile=self.cert,ssl_keyfile=self.key,log_level="warning",access_log=False))

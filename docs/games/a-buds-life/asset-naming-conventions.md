@@ -200,3 +200,6 @@ All age-specific sprites share `characters/{character}/poses/`; all age-specific
 ## GFX-05 individual character pose master sheets
 
 The [GFX-05 pose standard](character-pose-standard.md) registers a source-only character-local contact-sheet exception: `characters/{character}/reference/abl-contact-gfx-05-{character}-{stage}-poses.png`. Registered supplementary variants may append `--{registered-variant}`. Full-cast review sheets remain under `review/gfx-05/`. All individual standard sprites remain under `characters/{character}/poses/` with the existing stage and pose filename tokens. The neutral reference is not a new neutral asset. No stage subdirectories or new production PNGs are created by this standard.
+
+## GFX-06 owner-approved supporting/family filename override
+For GFX-06, use the exact stable IDs and flat `supporting-characters/` and `family-characters/` paths in the [supporting-character registry](supporting-character-registry.json). This specific roster overrides the proposed `abl-support-...` grammar; retain originals and do not introduce per-character folders. Other categories are unchanged.

@@ -1259,7 +1259,7 @@
       "milestoneId": "GFX-05",
       "title": "Character poses and expressions",
       "sequence": 5,
-      "status": "in-progress",
+      "status": "closed",
       "predecessor": "GFX-04",
       "additionalDependencies": [
         "GFX-03",
@@ -1283,94 +1283,264 @@
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
+          ],
+          "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+          "notes": "Aggregate of 14 constituent closure receipts, not a new single-source qualification. The final constituent receipt records 576/576 registered pose combinations and independent merged readback."
         }
       ],
-      "qualifiedSourceCommit": null,
+      "qualifiedSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7",
       "archiveRefs": [
-        "qualification/abl-gfx05-01/standard-validation.json",
-        "qualification/abl-gfx05-01/merge-and-closure.json",
-        "qualification/abl-gfx05-02/template-qualification.json",
-        "qualification/abl-gfx05-02/merge-and-closure.json"
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx05-01/merge-and-closure.json",
-        "qualification/abl-gfx05-02/merge-and-closure.json"
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-01/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-02/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-03/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-04/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-05/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-06/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-07/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-08/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-09/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-10/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-11/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-12/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-13/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/2048c35a9561bd6437c8447a01230905aeb46633/qualification/abl-gfx05-14/merge-and-closure.json"
       ],
-      "pullRequest": null,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [
-        "All 576 character-stage-pose combinations qualified and integrated at static-art scope. Overall GFX-05 expression studies, modular props, scene reuse and applicable acceptance gates require separate reconciliation; runtime binding not approved."
-      ],
+      "pullRequest": 1947,
+      "mergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+      "closureReceipt": "qualification/abl-gfx05-13/merge-and-closure.json",
+      "acceptedAt": "2026-12-31",
+      "approvalRef": "Owner requested aggregate closure from 14 already-closed submilestones.",
+      "openIssues": [],
       "deferredRequirementRefs": [],
       "submilestones": [
         {
@@ -1866,13 +2036,122 @@
           "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
           "closureReceipt": "qualification/abl-gfx05-14/merge-and-closure.json"
         }
-      ]
+      ],
+      "aggregateClosure": {
+        "status": "closed by aggregate of all 14 previously verified submilestone closures",
+        "submilestones": [
+          {
+            "id": "GFX-05.01",
+            "path": "qualification/abl-gfx05-01/merge-and-closure.json",
+            "blob": "1ad5a12bb0b0f0e0cbcc2bfc58d8460d677bec44",
+            "mergeCommit": "f05168b4ff3a38f9801dde4c4243a594744e5735",
+            "qualifiedSourceCommit": "b65a86cb8551216d518e7b4fd519c574ada666cc"
+          },
+          {
+            "id": "GFX-05.02",
+            "path": "qualification/abl-gfx05-02/merge-and-closure.json",
+            "blob": "f8ded5f176a26ac95190df5700acab5592632297",
+            "mergeCommit": "03ea2ee9154a8912c03d848c9ff729a5389164ba",
+            "qualifiedSourceCommit": "daf84b867294f9af63b1db960c6202b4277a30b2"
+          },
+          {
+            "id": "GFX-05.03",
+            "path": "qualification/abl-gfx05-03/merge-and-closure.json",
+            "blob": "d5dbe18750bd17ea2a6b647c40df35f9fca91ee0",
+            "mergeCommit": "ad218aad8e66cd09a9eae3f582dbb48d9ef68f4e",
+            "qualifiedSourceCommit": "856d80c764eb7d7fe62df517eea7d79d9b6664ef"
+          },
+          {
+            "id": "GFX-05.04",
+            "path": "qualification/abl-gfx05-04/merge-and-closure.json",
+            "blob": "84e3a25861b76c7ac8c75b61401aa63e64aa2a1c",
+            "mergeCommit": "4edade7ac5316d642794838ff92f7169cace9880",
+            "qualifiedSourceCommit": "a32bb0938c22a473f06e105c9c86ac190ce74e80"
+          },
+          {
+            "id": "GFX-05.05",
+            "path": "qualification/abl-gfx05-05/merge-and-closure.json",
+            "blob": "ba9eb1378fd5072101e9749be834d719f43597a5",
+            "mergeCommit": "5f82543190f0e3f8698c39a22fdeeb108f58ac70",
+            "qualifiedSourceCommit": "409f33986accdf8ee0258b5e363acf6925fe2ed2"
+          },
+          {
+            "id": "GFX-05.06",
+            "path": "qualification/abl-gfx05-06/merge-and-closure.json",
+            "blob": "66bb0ee2436b1bf96d095b6899bff6dfddcc742a",
+            "mergeCommit": "9d1e0fda3d36d6f54abffe1fde926baf1d997666",
+            "qualifiedSourceCommit": "cbb788e3d9bd1fa9505b8b71b4f9a1da81872879"
+          },
+          {
+            "id": "GFX-05.07",
+            "path": "qualification/abl-gfx05-07/merge-and-closure.json",
+            "blob": "b59e46886ffdeffbe69b8033fcca464a3183bb57",
+            "mergeCommit": "d8e0cdc6f032a364263e4521590d8ce3fdd7bf29",
+            "qualifiedSourceCommit": "0f648e19c9317ed1a7db545c40e49238f0dabf6b"
+          },
+          {
+            "id": "GFX-05.08",
+            "path": "qualification/abl-gfx05-08/merge-and-closure.json",
+            "blob": "1cb5d6cf356b0880186a4e02351fd4f3b327b336",
+            "mergeCommit": "d2895713de88f75dbe1b801255e0165b6fc4bc3b",
+            "qualifiedSourceCommit": "b120673c316dfc695eac9f70ca8834c27e09844b"
+          },
+          {
+            "id": "GFX-05.09",
+            "path": "qualification/abl-gfx05-09/merge-and-closure.json",
+            "blob": "5cb3b404fee7ce00eded8c3d88b5671475afc811",
+            "mergeCommit": "3bfc05947e39d051be50ce98d091f571be9291e1",
+            "qualifiedSourceCommit": "fb29a0fc1ebd2fc5e8f8b83e89f253dd7ef23580"
+          },
+          {
+            "id": "GFX-05.10",
+            "path": "qualification/abl-gfx05-10/merge-and-closure.json",
+            "blob": "4dff6f30e512f594e696aa2ec8b344d86bd48b69",
+            "mergeCommit": "b181db0c6f0fd2002e1a341db542e41a3116d85e",
+            "qualifiedSourceCommit": "19352ba47c2f170be2e8f112b469ad99af933ec9"
+          },
+          {
+            "id": "GFX-05.11",
+            "path": "qualification/abl-gfx05-11/merge-and-closure.json",
+            "blob": "504150c7a9a4170279b7256d35249b926111ddbb",
+            "mergeCommit": "49497446c4f99a068554630c1e00014dbefc28da",
+            "qualifiedSourceCommit": "d98857ec6ff7c26b7c782853080ebfdd79f0a02d"
+          },
+          {
+            "id": "GFX-05.12",
+            "path": "qualification/abl-gfx05-12/merge-and-closure.json",
+            "blob": "14efbb0ae8ba50f538ded91a7f9d19660b9a7465",
+            "mergeCommit": "2693918abb84cd8b4b19bef9910141ee5e98072b",
+            "qualifiedSourceCommit": "9fc259b1158a47940da70bbbaaad9366c2f02755"
+          },
+          {
+            "id": "GFX-05.13",
+            "path": "qualification/abl-gfx05-13/merge-and-closure.json",
+            "blob": "bec6824559e886e87b8ca5e6cb7b67b5816111fd",
+            "mergeCommit": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+            "qualifiedSourceCommit": "f11044fdd32bc8defcee2ba4f74cd3a85214c2a7"
+          },
+          {
+            "id": "GFX-05.14",
+            "path": "qualification/abl-gfx05-14/merge-and-closure.json",
+            "blob": "27792ab7ed8073e5af194d4c9fa7d051cc9e439b",
+            "mergeCommit": "a7eb4f9a531313f07b8df94fcb09b49c3b85a978",
+            "qualifiedSourceCommit": "dc07518bc97d02ec2ec3cddcb4e24015285edd02"
+          }
+        ],
+        "expressiveCount": 504,
+        "retainedNeutralCount": 72,
+        "poseCombinationCount": 576,
+        "scope": "Aggregate parent reconciliation of already integrated GFX-05 submilestones; no synthetic new parent merge or repeated qualification. Final constituent GFX-05.13 confirms 504 expressive plus 72 retained neutral pose combinations.",
+        "finalConstituentMerge": "aef5b50c63ae6a5ebc6a3187415cbadca0345cfe",
+        "finalConstituentQualifiedIntegrationHead": "b24c4b8ede70cba41ee8c86024d83bf37cd075a0"
+      }
     },
     {
       "milestoneId": "GFX-06",
       "title": "Supporting characters and world inhabitants",
       "sequence": 6,
-      "status": "planned-blocked-by-predecessor",
+      "status": "qualified-pending-merge",
       "predecessor": "GFX-05",
       "additionalDependencies": [
         "GFX-03",
@@ -1880,90 +2159,114 @@
         "GFX-05"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Proposed 96 supporting-character assets; families, friends, shopkeepers, background inhabitants, recurring supporting figures, pets and appropriate age variants. Approve exact inventory first.",
+      "requiredDeliverables": "220 exact supporting and family PNG candidates: 68 extended-character poses, 48 child variants, 24 partners, 12 elders, 56 occupational community members and 12 pets. Flat owner-approved directories.",
       "specificAcceptance": "Distinct identities and source references, coherent species, poses and anchors; no inferred player relationships; age-appropriate scenes and storytelling support.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/supporting-character-registry.json",
+        "docs/games/a-buds-life/artwork-inventory.json",
+        "docs/games/a-buds-life/environmental-storytelling-registry.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Predecessor: all 14 constituent closure receipts match previously integrated merge commits; parent aggregate reconciled."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "220 approved native records and 1020 total physical inventory entries produced directly by exact-source qualification."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Corrected artwork run 53065917024 passed: 220 native PNGs, 220 SHA-256 values, alpha/size exceptions recorded, six group contact-sheet reviews; approximate layout-only anchors."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Original diagnostic and successful qualification archives retained on qualification-evidence."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Independent SHA-256 readback matched all 12 manifested files across the two retained archives."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Canonical records and flat folder naming reconciled; future runtime approval remains deferred."
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Artwork scope passed; global 420Docs strict build failed only on 16 unrelated FF-ROADMAP warnings after ABL link corrections. Resource workflows auto-triggered and are not GFX-06 gates; no all-CI pass assertion."
         },
         {
           "gateId": "GATE-08",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "PR #1963 integration eligibility and final exact tree readback pending."
         },
         {
           "gateId": "GATE-09",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Merge pending."
         },
         {
           "gateId": "GATE-10",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Post-merge independent readback and formal closure pending."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
-      "pullRequest": null,
+      "qualifiedSourceCommit": "2048c35a9561bd6437c8447a01230905aeb46633",
+      "archiveRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+      ],
+      "independentVerificationRefs": [
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork/SHA256SUMS"
+      ],
+      "pullRequest": 1963,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [],
+      "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+      "openIssues": [
+        "Final integration HEAD exact content readback and normal merge pending. Global documentation strict build remains separately failed on unrelated FF-ROADMAP links; do not claim global pass."
+      ],
       "deferredRequirementRefs": [
         "DEF-06"
       ]

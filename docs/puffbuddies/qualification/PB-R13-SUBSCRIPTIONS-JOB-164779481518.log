@@ -1,0 +1,390 @@
+﻿2027-01-01T22:41:41.7997067Z Current runner version: '2.338.2'
+2027-01-01T22:41:41.8018107Z ##[group]Runner Image Provisioner
+2027-01-01T22:41:41.8018837Z Hosted Compute Agent
+2027-01-01T22:41:41.8019413Z Version: 20261216.650
+2027-01-01T22:41:41.8020118Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-01T22:41:41.8020692Z Build Date: 2026-12-16T19:58:31Z
+2027-01-01T22:41:41.8021321Z Worker ID: {49c6a74b-2a69-4680-9109-d8ac6a28a451}
+2027-01-01T22:41:41.8021917Z Region: westus2
+2027-01-01T22:41:41.8022403Z Cloud: Azure
+2027-01-01T22:41:41.8022856Z ##[endgroup]
+2027-01-01T22:41:41.8023933Z ##[group]Operating System
+2027-01-01T22:41:41.8024506Z Ubuntu
+2027-01-01T22:41:41.8024960Z 26.04.1
+2027-01-01T22:41:41.8025365Z LTS
+2027-01-01T22:41:41.8025881Z ##[endgroup]
+2027-01-01T22:41:41.8026401Z ##[group]Runner Image
+2027-01-01T22:41:41.8026936Z Image: ubuntu-26.04
+2027-01-01T22:41:41.8027426Z Version: 20261220.41.1
+2027-01-01T22:41:41.8028498Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-01T22:41:41.8029944Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-01T22:41:41.8030816Z ##[endgroup]
+2027-01-01T22:41:41.8031707Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T22:41:41.8033797Z Contents: read
+2027-01-01T22:41:41.8034287Z Metadata: read
+2027-01-01T22:41:41.8034730Z ##[endgroup]
+2027-01-01T22:41:41.8036524Z Secret source: Actions
+2027-01-01T22:41:41.8037273Z Cache mode: write
+2027-01-01T22:41:41.8037933Z Prepare workflow directory
+2027-01-01T22:41:41.8300165Z Prepare all required actions
+2027-01-01T22:41:41.8354874Z Getting action download info
+2027-01-01T22:41:42.2397295Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T22:41:42.3481802Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-01T22:41:42.4322257Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-01T22:41:42.6166913Z Complete job name: subscriptions
+2027-01-01T22:41:42.6973715Z ##[group]Run actions/checkout@v4
+2027-01-01T22:41:42.6974438Z with:
+2027-01-01T22:41:42.6974852Z   repository: abvhiael/420-integrated-v0.1
+2027-01-01T22:41:42.6978211Z   token: ***
+2027-01-01T22:41:42.6978603Z   ssh-strict: true
+2027-01-01T22:41:42.6978993Z   ssh-user: git
+2027-01-01T22:41:42.6979385Z   persist-credentials: true
+2027-01-01T22:41:42.6980055Z   clean: true
+2027-01-01T22:41:42.6980453Z   sparse-checkout-cone-mode: true
+2027-01-01T22:41:42.6980904Z   fetch-depth: 1
+2027-01-01T22:41:42.6981288Z   fetch-tags: false
+2027-01-01T22:41:42.6981685Z   show-progress: true
+2027-01-01T22:41:42.6982074Z   lfs: false
+2027-01-01T22:41:42.6982444Z   submodules: false
+2027-01-01T22:41:42.6982836Z   set-safe-directory: true
+2027-01-01T22:41:42.6983273Z   allow-unsafe-pr-checkout: false
+2027-01-01T22:41:42.6983960Z ##[endgroup]
+2027-01-01T22:41:42.7819508Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-01T22:41:42.7822111Z ##[group]Getting Git version info
+2027-01-01T22:41:42.7823350Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T22:41:42.7825066Z [command]/usr/bin/git version
+2027-01-01T22:41:42.7854688Z git version 2.56.1
+2027-01-01T22:41:42.7883767Z ##[endgroup]
+2027-01-01T22:41:42.7891753Z Temporarily overriding HOME='/home/runner/work/_temp/a5bd266f-459e-46bc-a76e-c0c67d5ffb53' before making global git config changes
+2027-01-01T22:41:42.7897460Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T22:41:42.7901351Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T22:41:42.7959496Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T22:41:42.7962587Z ##[group]Initializing the repository
+2027-01-01T22:41:42.7966713Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T22:41:42.8090838Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T22:41:42.8092293Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T22:41:42.8093347Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T22:41:42.8094233Z hint: call:
+2027-01-01T22:41:42.8094795Z hint:
+2027-01-01T22:41:42.8095472Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T22:41:42.8096650Z hint:
+2027-01-01T22:41:42.8097436Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T22:41:42.8098897Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T22:41:42.8100538Z hint:
+2027-01-01T22:41:42.8103429Z hint: 	git branch -m <name>
+2027-01-01T22:41:42.8104500Z hint:
+2027-01-01T22:41:42.8105641Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T22:41:42.8107723Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-01T22:41:42.8111821Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T22:41:42.8162546Z ##[endgroup]
+2027-01-01T22:41:42.8163254Z ##[group]Disabling automatic garbage collection
+2027-01-01T22:41:42.8166684Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T22:41:42.8198952Z ##[endgroup]
+2027-01-01T22:41:42.8200631Z ##[group]Setting up auth
+2027-01-01T22:41:42.8205652Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T22:41:42.8239656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T22:41:42.8675545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T22:41:42.8709320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T22:41:42.8952113Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T22:41:42.8985908Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T22:41:42.9233036Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T22:41:42.9291112Z ##[endgroup]
+2027-01-01T22:41:42.9291809Z ##[group]Fetching the repository
+2027-01-01T22:41:42.9298531Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +20997e0fb2f452ea06d028f7d5f096ee06188228:refs/remotes/origin/puffbuddies-pb-r13-subscriptions-20270101
+2027-01-01T22:43:40.7048856Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T22:43:40.7059761Z  * [new ref]           20997e0fb2f452ea06d028f7d5f096ee06188228 -> origin/puffbuddies-pb-r13-subscriptions-20270101
+2027-01-01T22:43:40.7061759Z ##[endgroup]
+2027-01-01T22:43:40.7062190Z ##[group]Determining the checkout info
+2027-01-01T22:43:40.7062664Z ##[endgroup]
+2027-01-01T22:43:40.7062979Z [command]/usr/bin/git sparse-checkout disable
+2027-01-01T22:43:40.7096557Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-01T22:43:40.7153288Z ##[group]Checking out the ref
+2027-01-01T22:43:40.7159771Z [command]/usr/bin/git checkout --progress --force -B puffbuddies-pb-r13-subscriptions-20270101 refs/remotes/origin/puffbuddies-pb-r13-subscriptions-20270101
+2027-01-01T22:43:41.8723838Z Updating files:  10% (3275/30734)
+2027-01-01T22:43:42.1614013Z Updating files:  11% (3381/30734)
+2027-01-01T22:43:42.5672000Z Updating files:  12% (3689/30734)
+2027-01-01T22:43:42.7603553Z Updating files:  13% (3996/30734)
+2027-01-01T22:43:43.1186264Z Updating files:  13% (4080/30734)
+2027-01-01T22:43:43.2803002Z Updating files:  14% (4303/30734)
+2027-01-01T22:43:43.3694309Z Updating files:  15% (4611/30734)
+2027-01-01T22:43:43.5655473Z Updating files:  16% (4918/30734)
+2027-01-01T22:43:43.6588832Z Updating files:  17% (5225/30734)
+2027-01-01T22:43:43.7446604Z Updating files:  18% (5533/30734)
+2027-01-01T22:43:43.7672138Z Updating files:  18% (5817/30734)
+2027-01-01T22:43:43.8503162Z Updating files:  19% (5840/30734)
+2027-01-01T22:43:43.9014586Z Updating files:  20% (6147/30734)
+2027-01-01T22:43:43.9577911Z Updating files:  21% (6455/30734)
+2027-01-01T22:43:43.9870010Z Updating files:  22% (6762/30734)
+2027-01-01T22:43:44.0025537Z Updating files:  23% (7069/30734)
+2027-01-01T22:43:44.0169469Z Updating files:  24% (7377/30734)
+2027-01-01T22:43:44.5136105Z Updating files:  25% (7684/30734)
+2027-01-01T22:43:44.7539242Z Updating files:  26% (7991/30734)
+2027-01-01T22:43:44.8248416Z Updating files:  26% (8279/30734)
+2027-01-01T22:43:45.0333030Z Updating files:  27% (8299/30734)
+2027-01-01T22:43:45.0463195Z Updating files:  28% (8606/30734)
+2027-01-01T22:43:45.0572697Z Updating files:  29% (8913/30734)
+2027-01-01T22:43:45.1281315Z Updating files:  30% (9221/30734)
+2027-01-01T22:43:45.1442591Z Updating files:  31% (9528/30734)
+2027-01-01T22:43:45.1587302Z Updating files:  32% (9835/30734)
+2027-01-01T22:43:45.1736685Z Updating files:  33% (10143/30734)
+2027-01-01T22:43:45.1874483Z Updating files:  34% (10450/30734)
+2027-01-01T22:43:45.1994922Z Updating files:  35% (10757/30734)
+2027-01-01T22:43:45.2138420Z Updating files:  36% (11065/30734)
+2027-01-01T22:43:45.2301201Z Updating files:  37% (11372/30734)
+2027-01-01T22:43:45.2891928Z Updating files:  38% (11679/30734)
+2027-01-01T22:43:45.3123480Z Updating files:  39% (11987/30734)
+2027-01-01T22:43:45.3668867Z Updating files:  40% (12294/30734)
+2027-01-01T22:43:45.3832486Z Updating files:  41% (12601/30734)
+2027-01-01T22:43:45.3973847Z Updating files:  42% (12909/30734)
+2027-01-01T22:43:45.4077820Z Updating files:  43% (13216/30734)
+2027-01-01T22:43:45.4258942Z Updating files:  44% (13523/30734)
+2027-01-01T22:43:46.0256143Z Updating files:  45% (13831/30734)
+2027-01-01T22:43:46.0654424Z Updating files:  45% (13992/30734)
+2027-01-01T22:43:46.5271073Z Updating files:  46% (14138/30734)
+2027-01-01T22:43:46.5432521Z Updating files:  47% (14445/30734)
+2027-01-01T22:43:46.5779534Z Updating files:  48% (14753/30734)
+2027-01-01T22:43:46.7750500Z Updating files:  49% (15060/30734)
+2027-01-01T22:43:46.8028569Z Updating files:  49% (15158/30734)
+2027-01-01T22:43:46.8164998Z Updating files:  50% (15367/30734)
+2027-01-01T22:43:46.8348415Z Updating files:  51% (15675/30734)
+2027-01-01T22:43:46.8513433Z Updating files:  52% (15982/30734)
+2027-01-01T22:43:46.8698159Z Updating files:  53% (16290/30734)
+2027-01-01T22:43:46.9634238Z Updating files:  54% (16597/30734)
+2027-01-01T22:43:46.9784791Z Updating files:  55% (16904/30734)
+2027-01-01T22:43:46.9971432Z Updating files:  56% (17212/30734)
+2027-01-01T22:43:48.1056919Z Updating files:  57% (17519/30734)
+2027-01-01T22:43:48.7984679Z Updating files:  57% (17813/30734)
+2027-01-01T22:43:48.8496203Z Updating files:  57% (17825/30734)
+2027-01-01T22:43:49.0578252Z Updating files:  58% (17826/30734)
+2027-01-01T22:43:49.1331912Z Updating files:  59% (18134/30734)
+2027-01-01T22:43:49.1742335Z Updating files:  60% (18441/30734)
+2027-01-01T22:43:49.2352123Z Updating files:  61% (18748/30734)
+2027-01-01T22:43:49.2477455Z Updating files:  62% (19056/30734)
+2027-01-01T22:43:49.2620885Z Updating files:  63% (19363/30734)
+2027-01-01T22:43:49.3020968Z Updating files:  64% (19670/30734)
+2027-01-01T22:43:49.3174044Z Updating files:  65% (19978/30734)
+2027-01-01T22:43:49.3345355Z Updating files:  66% (20285/30734)
+2027-01-01T22:43:49.3496430Z Updating files:  67% (20592/30734)
+2027-01-01T22:43:49.7784014Z Updating files:  68% (20900/30734)
+2027-01-01T22:43:50.3865990Z Updating files:  68% (21046/30734)
+2027-01-01T22:43:50.5340081Z Updating files:  69% (21207/30734)
+2027-01-01T22:43:50.7099079Z Updating files:  70% (21514/30734)
+2027-01-01T22:43:50.7444083Z Updating files:  71% (21822/30734)
+2027-01-01T22:43:50.7604569Z Updating files:  71% (21940/30734)
+2027-01-01T22:43:51.1453044Z Updating files:  72% (22129/30734)
+2027-01-01T22:43:51.6653846Z Updating files:  73% (22436/30734)
+2027-01-01T22:43:51.7447537Z Updating files:  74% (22744/30734)
+2027-01-01T22:43:51.7454626Z Updating files:  74% (23040/30734)
+2027-01-01T22:43:51.8239207Z Updating files:  75% (23051/30734)
+2027-01-01T22:43:52.7485145Z Updating files:  76% (23358/30734)
+2027-01-01T22:43:52.8066544Z Updating files:  76% (23471/30734)
+2027-01-01T22:43:52.9356325Z Updating files:  77% (23666/30734)
+2027-01-01T22:43:52.9680173Z Updating files:  78% (23973/30734)
+2027-01-01T22:43:53.1468541Z Updating files:  79% (24280/30734)
+2027-01-01T22:43:53.2121040Z Updating files:  80% (24588/30734)
+2027-01-01T22:43:53.6613375Z Updating files:  81% (24895/30734)
+2027-01-01T22:43:53.7824970Z Updating files:  82% (25202/30734)
+2027-01-01T22:43:54.6957782Z Updating files:  82% (25240/30734)
+2027-01-01T22:43:54.7555481Z Updating files:  83% (25510/30734)
+2027-01-01T22:43:55.1616899Z Updating files:  83% (25670/30734)
+2027-01-01T22:43:55.1739543Z Updating files:  84% (25817/30734)
+2027-01-01T22:43:55.2875754Z Updating files:  85% (26124/30734)
+2027-01-01T22:43:55.3020532Z Updating files:  86% (26432/30734)
+2027-01-01T22:43:55.3155924Z Updating files:  87% (26739/30734)
+2027-01-01T22:43:55.3305185Z Updating files:  88% (27046/30734)
+2027-01-01T22:43:55.3448468Z Updating files:  89% (27354/30734)
+2027-01-01T22:43:55.3578047Z Updating files:  90% (27661/30734)
+2027-01-01T22:43:55.3727379Z Updating files:  91% (27968/30734)
+2027-01-01T22:43:55.3926875Z Updating files:  92% (28276/30734)
+2027-01-01T22:43:55.5072486Z Updating files:  93% (28583/30734)
+2027-01-01T22:43:55.5215050Z Updating files:  94% (28890/30734)
+2027-01-01T22:43:55.6321260Z Updating files:  95% (29198/30734)
+2027-01-01T22:43:55.6464450Z Updating files:  96% (29505/30734)
+2027-01-01T22:43:55.6619293Z Updating files:  97% (29812/30734)
+2027-01-01T22:43:55.6944880Z Updating files:  98% (30120/30734)
+2027-01-01T22:43:55.7351250Z Updating files:  99% (30427/30734)
+2027-01-01T22:43:55.7351799Z Updating files: 100% (30734/30734)
+2027-01-01T22:43:55.7352046Z Updating files: 100% (30734/30734), done.
+2027-01-01T22:43:56.0156170Z Switched to a new branch 'puffbuddies-pb-r13-subscriptions-20270101'
+2027-01-01T22:43:56.0158001Z branch 'puffbuddies-pb-r13-subscriptions-20270101' set up to track 'origin/puffbuddies-pb-r13-subscriptions-20270101'.
+2027-01-01T22:43:56.0792089Z ##[endgroup]
+2027-01-01T22:43:56.0851199Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T22:43:56.0880402Z 20997e0fb2f452ea06d028f7d5f096ee06188228
+2027-01-01T22:43:56.1196505Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2027-01-01T22:43:56.1196884Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-01T22:43:56.1678543Z shell: /usr/bin/bash -e {0}
+2027-01-01T22:43:56.1678834Z ##[endgroup]
+2027-01-01T22:43:56.3501609Z ##[group]Run actions/setup-python@v5
+2027-01-01T22:43:56.3501851Z with:
+2027-01-01T22:43:56.3502045Z   python-version: 3.12
+2027-01-01T22:43:56.3502238Z   check-latest: false
+2027-01-01T22:43:56.3504223Z   token: ***
+2027-01-01T22:43:56.3504421Z   update-environment: true
+2027-01-01T22:43:56.3504630Z   allow-prereleases: false
+2027-01-01T22:43:56.3504819Z   freethreaded: false
+2027-01-01T22:43:56.3505000Z ##[endgroup]
+2027-01-01T22:43:56.4615657Z ##[group]Installed versions
+2027-01-01T22:43:56.5393279Z (node:2172) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T22:43:56.5393987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T22:43:56.5394404Z Successfully set up CPython (3.12.16)
+2027-01-01T22:43:56.5394971Z ##[endgroup]
+2027-01-01T22:43:56.5691965Z ##[group]Run python -m pip install -r puffbuddies/requirements.txt
+2027-01-01T22:43:56.5693384Z [36;1mpython -m pip install -r puffbuddies/requirements.txt[0m
+2027-01-01T22:43:56.5770267Z shell: /usr/bin/bash -e {0}
+2027-01-01T22:43:56.5770668Z env:
+2027-01-01T22:43:56.5770921Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:43:56.5771282Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T22:43:56.5771616Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:43:56.5771927Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:43:56.5772226Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:43:56.5772525Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T22:43:56.5772787Z ##[endgroup]
+2027-01-01T22:43:57.6973361Z Collecting Pillow==13.0.0 (from -r puffbuddies/requirements.txt (line 1))
+2027-01-01T22:43:57.7365242Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2027-01-01T22:43:57.8150008Z Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T22:43:57.8256196Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2027-01-01T22:43:57.9804820Z Collecting cryptography<49,>=44 (from -r puffbuddies/requirements.txt (line 3))
+2027-01-01T22:43:57.9884037Z   Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2027-01-01T22:43:58.3520774Z Collecting typing-extensions>=4.6 (from psycopg==3.3.10->psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T22:43:58.3619034Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2027-01-01T22:43:58.7524243Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T22:43:58.7625662Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2027-01-01T22:43:59.0574928Z Collecting cffi>=2.0.0 (from cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T22:43:59.0649234Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2027-01-01T22:43:59.3121471Z Collecting pycparser (from cffi>=2.0.0->cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T22:43:59.3197229Z   Downloading pycparser-3.13-py3-none-any.whl.metadata (9.7 kB)
+2027-01-01T22:43:59.3337904Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2027-01-01T22:43:59.5027633Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 47.0 MB/s  0:00:00
+2027-01-01T22:43:59.5104746Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2027-01-01T22:43:59.5283642Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2027-01-01T22:43:59.6171752Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 42.2 MB/s  0:00:00
+2027-01-01T22:43:59.6268515Z Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2027-01-01T22:44:00.0492614Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 10.7 MB/s  0:00:00
+2027-01-01T22:44:00.0583069Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2027-01-01T22:44:00.3749793Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2027-01-01T22:44:00.7462782Z Downloading pycparser-3.13-py3-none-any.whl (64 kB)
+2027-01-01T22:44:01.1537030Z Installing collected packages: typing-extensions, pycparser, psycopg-binary, Pillow, psycopg, cffi, cryptography
+2027-01-01T22:44:02.4470169Z 
+2027-01-01T22:44:02.4482046Z Successfully installed Pillow-13.0.0 cffi-2.1.1 cryptography-48.0.1 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.13 typing-extensions-4.16.0
+2027-01-01T22:44:02.5573915Z ##[group]Run python -m unittest -v puffbuddies.tests.test_pb_r13_subscriptions
+2027-01-01T22:44:02.5574382Z [36;1mpython -m unittest -v puffbuddies.tests.test_pb_r13_subscriptions[0m
+2027-01-01T22:44:02.5611556Z shell: /usr/bin/bash -e {0}
+2027-01-01T22:44:02.5611764Z env:
+2027-01-01T22:44:02.5611980Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:02.5612490Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T22:44:02.5612845Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:02.5613142Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:02.5613439Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:02.5613753Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T22:44:02.5614016Z ##[endgroup]
+2027-01-01T22:44:04.1179175Z test_full_lifecycle_and_new_invoice_each_term (puffbuddies.tests.test_pb_r13_subscriptions.BillingLifecycleTests.test_full_lifecycle_and_new_invoice_each_term) ... ok
+2027-01-01T22:44:04.1182011Z test_approved_monthly_catalogue (puffbuddies.tests.test_pb_r13_subscriptions.SubscriptionTests.test_approved_monthly_catalogue) ... ok
+2027-01-01T22:44:04.1184224Z test_canonical_oracle_binding_and_fail_closed (puffbuddies.tests.test_pb_r13_subscriptions.SubscriptionTests.test_canonical_oracle_binding_and_fail_closed) ... ok
+2027-01-01T22:44:04.1185651Z test_exact_conversion_and_appreciation (puffbuddies.tests.test_pb_r13_subscriptions.SubscriptionTests.test_exact_conversion_and_appreciation) ... ok
+2027-01-01T22:44:04.1186836Z test_expiry_and_invalid_prices (puffbuddies.tests.test_pb_r13_subscriptions.SubscriptionTests.test_expiry_and_invalid_prices) ... ok
+2027-01-01T22:44:04.1188590Z 
+2027-01-01T22:44:04.1188864Z ----------------------------------------------------------------------
+2027-01-01T22:44:04.1189335Z Ran 5 tests in 0.779s
+2027-01-01T22:44:04.1189522Z 
+2027-01-01T22:44:04.1189603Z OK
+2027-01-01T22:44:04.1342771Z ##[group]Run temp="$(mktemp -d)"
+2027-01-01T22:44:04.1343055Z [36;1mtemp="$(mktemp -d)"[0m
+2027-01-01T22:44:04.1343271Z [36;1mtrap 'rm -rf "$temp"' EXIT[0m
+2027-01-01T22:44:04.1343799Z [36;1mopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null[0m
+2027-01-01T22:44:04.1344427Z [36;1mexport PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"[0m
+2027-01-01T22:44:04.1345211Z [36;1mpython -m unittest -v puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_tls_checkout_recovery puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_catalogue_and_unconfigured_checkout[0m
+2027-01-01T22:44:04.1383023Z shell: /usr/bin/bash -e {0}
+2027-01-01T22:44:04.1383232Z env:
+2027-01-01T22:44:04.1383454Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:04.1383850Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T22:44:04.1384190Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:04.1384502Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:04.1384809Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:04.1385112Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T22:44:04.1385377Z ##[endgroup]
+2027-01-01T22:44:08.6010126Z test_subscription_tls_checkout_recovery (puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_tls_checkout_recovery) ... ok
+2027-01-01T22:44:09.4063334Z test_subscription_catalogue_and_unconfigured_checkout (puffbuddies.tests.test_pb_r04_runtime.BackendTests.test_subscription_catalogue_and_unconfigured_checkout) ... ok
+2027-01-01T22:44:09.4063966Z 
+2027-01-01T22:44:09.4064280Z ----------------------------------------------------------------------
+2027-01-01T22:44:09.4064711Z Ran 2 tests in 4.828s
+2027-01-01T22:44:09.4064878Z 
+2027-01-01T22:44:09.4065029Z OK
+2027-01-01T22:44:09.4491785Z ##[group]Run actions/setup-node@v4
+2027-01-01T22:44:09.4492161Z with:
+2027-01-01T22:44:09.4492423Z   node-version: 22
+2027-01-01T22:44:09.4492706Z   always-auth: false
+2027-01-01T22:44:09.4492988Z   check-latest: false
+2027-01-01T22:44:09.4496665Z   token: ***
+2027-01-01T22:44:09.4496925Z env:
+2027-01-01T22:44:09.4497265Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.4498059Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T22:44:09.4498608Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.4499106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.4499595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.4500362Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T22:44:09.4500805Z ##[endgroup]
+2027-01-01T22:44:09.5822400Z (node:3473) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T22:44:09.5822984Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T22:44:09.5830974Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2027-01-01T22:44:09.5831594Z ##[group]Environment details
+2027-01-01T22:44:09.9654653Z node: v22.24.0
+2027-01-01T22:44:09.9654972Z npm: 10.9.9
+2027-01-01T22:44:09.9655210Z yarn: 1.22.22
+2027-01-01T22:44:09.9655908Z ##[endgroup]
+2027-01-01T22:44:09.9776075Z ##[group]Run node --check app.js
+2027-01-01T22:44:09.9776339Z [36;1mnode --check app.js[0m
+2027-01-01T22:44:09.9776554Z [36;1mnode --check api-client.js[0m
+2027-01-01T22:44:09.9777016Z [36;1mnode --test --test-name-pattern='subscription pricing is displayed|core web MVP and baseline safety controls' test/web.test.js[0m
+2027-01-01T22:44:09.9822429Z shell: /usr/bin/bash -e {0}
+2027-01-01T22:44:09.9822644Z env:
+2027-01-01T22:44:09.9822866Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.9823223Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T22:44:09.9823562Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.9823878Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.9824176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T22:44:09.9824485Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T22:44:09.9824858Z ##[endgroup]
+2027-01-01T22:44:10.0658085Z TAP version 13
+2027-01-01T22:44:10.0996159Z # Subtest: core web MVP and baseline safety controls are always present
+2027-01-01T22:44:10.1003364Z ok 1 - core web MVP and baseline safety controls are always present
+2027-01-01T22:44:10.1003992Z   ---
+2027-01-01T22:44:10.1004380Z   duration_ms: 1.281475
+2027-01-01T22:44:10.1004815Z   type: 'test'
+2027-01-01T22:44:10.1005144Z   ...
+2027-01-01T22:44:10.1009521Z # Subtest: subscription pricing is displayed without unconfigured checkout
+2027-01-01T22:44:10.1010983Z ok 2 - subscription pricing is displayed without unconfigured checkout
+2027-01-01T22:44:10.1011608Z   ---
+2027-01-01T22:44:10.1011990Z   duration_ms: 0.548556
+2027-01-01T22:44:10.1012355Z   type: 'test'
+2027-01-01T22:44:10.1012628Z   ...
+2027-01-01T22:44:10.1075929Z 1..2
+2027-01-01T22:44:10.1076709Z # tests 2
+2027-01-01T22:44:10.1077316Z # suites 0
+2027-01-01T22:44:10.1077727Z # pass 2
+2027-01-01T22:44:10.1078082Z # fail 0
+2027-01-01T22:44:10.1078955Z # cancelled 0
+2027-01-01T22:44:10.1079318Z # skipped 0
+2027-01-01T22:44:10.1079644Z # todo 0
+2027-01-01T22:44:10.1080459Z # duration_ms 52.415727
+2027-01-01T22:44:10.1191529Z Post job cleanup.
+2027-01-01T22:44:10.2203831Z (node:3533) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T22:44:10.2204451Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T22:44:10.2327294Z Post job cleanup.
+2027-01-01T22:44:10.3357888Z (node:3541) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T22:44:10.3359092Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T22:44:10.3483713Z Post job cleanup.
+2027-01-01T22:44:10.4256062Z [command]/usr/bin/git version
+2027-01-01T22:44:10.4292266Z git version 2.56.1
+2027-01-01T22:44:10.4323969Z Temporarily overriding HOME='/home/runner/work/_temp/16fe8fdb-dd28-440c-81aa-fd23800ca89a' before making global git config changes
+2027-01-01T22:44:10.4325438Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T22:44:10.4327799Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T22:44:10.4368618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T22:44:10.4400682Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T22:44:10.4722583Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T22:44:10.4762555Z http.https://github.com/.extraheader
+2027-01-01T22:44:10.4764599Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T22:44:10.4804092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T22:44:10.5116330Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T22:44:10.5147090Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T22:44:10.5582494Z Cleaning up orphan processes
+2027-01-01T22:44:10.5910210Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

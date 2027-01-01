@@ -1,0 +1,39 @@
+name: ABL-GFX-07 vehicle artwork production
+on:
+  pull_request:
+    paths:
+      - 'docs/games/a-buds-life/vehicle-registry.json'
+      - 'scripts/build-abl-gfx07.py'
+      - '.github/workflows/abl-gfx07-vehicles.yml'
+permissions:
+  contents: write
+jobs:
+  vehicles:
+    if: github.head_ref == 'implementation/abl-gfx07-vehicles' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            docs/games/a-buds-life
+            bong-goggles/web/assets/games/a-buds-life/vehicles
+            scripts
+            qualification/abl-gfx07
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/build-abl-gfx07.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abl-gfx07-qualification
+          path: qualification/abl-gfx07/
+      - name: Commit candidates to the implementation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bong-goggles/web/assets/games/a-buds-life/vehicles docs/games/a-buds-life/vehicle-registry.json docs/games/a-buds-life/artwork-inventory.json docs/games/a-buds-life/graphics-acceptance-register.json qualification/abl-gfx07
+          git commit -m "Produce and register 88 GFX-07 vehicle artwork candidates"
+          git push origin HEAD:refs/heads/implementation/abl-gfx07-vehicles

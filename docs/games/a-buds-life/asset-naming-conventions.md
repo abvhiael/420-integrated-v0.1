@@ -106,7 +106,7 @@ The default character pose view is front-three-quarter as established in D04; th
 ### Direction, states and variant tokens
 Proposed initial view vocabulary: `front`, `rear`, `side-left`, `side-right`, `front-three-quarter`, `rear-three-quarter`; board-specific directions require GFX-07/23 camera reconciliation and explicit registered view IDs. Do not mirror asymmetric art without approval. Proposed UI visual-state IDs: `normal`, `hover`, `focus`, `pressed`, `selected`, `disabled`, `unavailable`. Only applicable approved states are required; do not invent interactive features. Component/variant IDs must be registered before use. No filename is inferred from translated UI text.
 
-## 5. Vehicle identifiers (16)
+## 5. Vehicle identifiers (22)
 | Vehicle | Stable proposed ID |
 |---|---|
 | The Hippie Van | `hippie-van` |
@@ -125,6 +125,13 @@ Proposed initial view vocabulary: `front`, `rear`, `side-left`, `side-right`, `f
 | The Electric Coupe | `electric-coupe` |
 | The Humvee | `humvee` |
 | The Roadster (1967 Chevrolet Chevelle SS-inspired) | `roadster` |
+
+| The Bug | `bug` |
+| The Bat Cruiser | `bat-cruiser` |
+| The Wiener Wagon | `wiener-wagon` |
+| The Rat Rod | `rat-rod` |
+| The Dune Buggy | `dune-buggy` |
+| The Lowrider | `lowrider` |
 
 These IDs preserve all established vehicle identities; the exact directional sprite inventory and accessory attachment compatibility are approved in GFX-07/08. Dynamic player colour/ownership is not baked into these base filenames.
 
@@ -203,3 +210,6 @@ The [GFX-05 pose standard](character-pose-standard.md) registers a source-only c
 
 ## GFX-06 owner-approved supporting/family filename override
 For GFX-06, use the exact stable IDs and flat `supporting-characters/` and `family-characters/` paths in the [supporting-character registry](supporting-character-registry.json). This specific roster overrides the proposed `abl-support-...` grammar; retain originals and do not introduce per-character folders. Other categories are unchanged.
+
+## GFX-07 flat vehicle directory override
+Use `vehicles/abl-vehicle-{id}-front-three-quarter-{left|right}.png`, `vehicles/abl-vehicle-{id}-selection.png` and `vehicles/abl-shadow-vehicle-{id}.png`. All 22 identities are available at game start; dynamic ownership is separate. GFX-08 accessory paths unchanged. Mirrored asymmetric markings require disposition.

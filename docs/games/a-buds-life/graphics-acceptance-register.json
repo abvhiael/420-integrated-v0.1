@@ -2294,7 +2294,7 @@
       "milestoneId": "GFX-07",
       "title": "Vehicle master artwork",
       "sequence": 7,
-      "status": "planned-ready",
+      "status": "in-progress",
       "predecessor": "GFX-06",
       "additionalDependencies": [
         "GFX-01",
@@ -2305,16 +2305,20 @@
         "GFX-06"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "16 vehicle identities, approved directional views, consistent three-quarter projection, selection views and independently compositable shadows where needed.",
-      "specificAcceptance": "16/16 identities; scale, wheel contact, readable silhouettes and asymmetric markings; directional coverage and later board fit qualification explicitly tracked.",
-      "deliverableRefs": [],
+      "requiredDeliverables": "22 vehicle identities selectable at start, 44 directional sprites, 22 selection images and 22 separate shadows; 88 PNGs.",
+      "specificAcceptance": "22/22 identities, transparent 1024-square artwork, directional coverage, scale, contact proxies and asymmetric markings; monster truck and dragon van deferred.",
+      "deliverableRefs": [
+        "docs/games/a-buds-life/vehicle-registry.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass-source-scope",
+          "evidenceRefs": [
+            "docs/games/a-buds-life/vehicle-registry.json"
+          ],
+          "approvalRef": "Owner revised roster; all vehicles selectable from start.",
+          "notes": "22 exact source paths registered; GFX-01–06 closed."
         },
         {
           "gateId": "GATE-02",
@@ -2388,7 +2392,11 @@
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
+      "openIssues": [
+        "Original sixteen right-facing variants were mirrored at owner direction; reversed lettering remains on several vehicles. New left-facing variants mirror asymmetric details. Final markings disposition is outstanding.",
+        "Tractor source tyre edge is slightly flattened at the nameplate boundary.",
+        "Technical evidence, visual acceptance and integration pending."
+      ],
       "deferredRequirementRefs": []
     },
     {

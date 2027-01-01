@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-07",
+  "status": "source-registered",
+  "sourceCommit": "53ed3609169348ea6f9091f21fbacec56118d044",
+  "assetRoot": "bong-goggles/web/assets/games/a-buds-life/vehicles/",
+  "vehicleCount": 22,
+  "availableAtStart": true,
+  "deferred": [
+    "monster-truck",
+    "dragon-van"
+  ],
+  "target": {
+    "right": 22,
+    "left": 22,
+    "selection": 22,
+    "shadow": 22,
+    "total": 88
+  },
+  "ownership": "Dynamic indicators, separate from artwork",
+  "limitations": [
+    "Original sixteen right-facing variants were mirrored at owner direction; reversed lettering remains on several vehicles. New left-facing variants mirror asymmetric details. Final markings disposition is outstanding.",
+    "Tractor source tyre edge is slightly flattened at the nameplate boundary.",
+    "Wheel-contact and scale are static-art proxies; actual board fit and gameplay activation are downstream."
+  ],
+  "sources": [
+    {
+      "id": "hippie-van",
+      "displayName": "The Hippie Van",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-hippie-van-front-three-quarter-right.png",
+      "sourceBlob": "696fb33879fdfc6f6aa7be31a2e82c7f34fbac91",
+      "sourceBytes": 1428106,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "beater",
+      "displayName": "The Beater",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-beater-front-three-quarter-right.png",
+      "sourceBlob": "ae69c96ab139c6880dc549198edb854c6d8dddf4",
+      "sourceBytes": 963660,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "scoot",
+      "displayName": "The Scoot",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-scoot-front-three-quarter-right.png",
+      "sourceBlob": "727d69dd330c1ddc388f924efb737877df94cad6",
+      "sourceBytes": 1064068,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "family-wagon",
+      "displayName": "The Family Wagon",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-family-wagon-front-three-quarter-right.png",
+      "sourceBlob": "6abccfc3626ffc23aa7e72be7bab3016ac03f6cd",
+      "sourceBytes": 976198,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "magic-bus",
+      "displayName": "The Magic Bus",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-magic-bus-front-three-quarter-right.png",
+      "sourceBlob": "e4feb8c1933801f37cd40de71e9e5f943bf5c21b",
+      "sourceBytes": 1362285,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "free-spirit",
+      "displayName": "The Free Spirit",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-free-spirit-front-three-quarter-right.png",
+      "sourceBlob": "35a388677fcb34f17ca79cb75851bf5702318632",
+      "sourceBytes": 1319934,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "hearse",
+      "displayName": "The Hearse",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-hearse-front-three-quarter-right.png",
+      "sourceBlob": "41a57af93721a033382d28ed201661d5124791cb",
+      "sourceBytes": 839297,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "skateboard",
+      "displayName": "The Skateboard",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-skateboard-front-three-quarter-right.png",
+      "sourceBlob": "6547de95f2e65599f222ac7faec92defbdf663d5",
+      "sourceBytes": 898033,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "motorcycle",
+      "displayName": "The Motorcycle",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-motorcycle-front-three-quarter-right.png",
+      "sourceBlob": "e945fc80fbae5c7f8786805cb4c5bd74aeb8030e",
+      "sourceBytes": 1191430,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "limousine",
+      "displayName": "The Limousine",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-limousine-front-three-quarter-right.png",
+      "sourceBlob": "b2f3bc5a888b95fbac6bf4cffc8002c48da04f7b",
+      "sourceBytes": 821546,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "tractor",
+      "displayName": "The Tractor",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-tractor-front-three-quarter-right.png",
+      "sourceBlob": "f87727506e7d827cd8faf60bb60801dba1a4e978",
+      "sourceBytes": 1179576,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "ambulance",
+      "displayName": "The Ambulance",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-ambulance-front-three-quarter-right.png",
+      "sourceBlob": "38c88c863526dfdfc04eb5a3665c869df3de7544",
+      "sourceBytes": 1259927,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "tour-bus",
+      "displayName": "The Tour Bus",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-tour-bus-front-three-quarter-right.png",
+      "sourceBlob": "9ff0a75effcad2585ca85f3752b5140832f2852c",
+      "sourceBytes": 1327453,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "electric-coupe",
+      "displayName": "The Electric Coupe",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-electric-coupe-front-three-quarter-right.png",
+      "sourceBlob": "9099af6373479576b8f9599cdd7247fdfdbd4f31",
+      "sourceBytes": 980270,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "humvee",
+      "displayName": "The Humvee",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-humvee-front-three-quarter-right.png",
+      "sourceBlob": "9fc7ecb075995154056f4bae765708decf78c032",
+      "sourceBytes": 1173067,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "roadster",
+      "displayName": "The Roadster",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-roadster-front-three-quarter-right.png",
+      "sourceBlob": "6abfffa1a47953bde827a50b31ebc16cbb8e67be",
+      "sourceBytes": 866311,
+      "originalDirection": "left",
+      "availableAtStart": true
+    },
+    {
+      "id": "bug",
+      "displayName": "The Bug",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-bug-front-three-quarter-right.png",
+      "sourceBlob": "dc0862358dd4a40541f07b16853a173bdf84871c",
+      "sourceBytes": 3010148,
+      "originalDirection": "right",
+      "availableAtStart": true
+    },
+    {
+      "id": "bat-cruiser",
+      "displayName": "The Bat Cruiser",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-bat-cruiser-front-three-quarter-right.png",
+      "sourceBlob": "4034d2d35a777eafab36cf60199a0e5fabf8ea14",
+      "sourceBytes": 2497054,
+      "originalDirection": "right",
+      "availableAtStart": true
+    },
+    {
+      "id": "wiener-wagon",
+      "displayName": "The Wiener Wagon",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-wiener-wagon-front-three-quarter-right.png",
+      "sourceBlob": "cbfb2134c16e2062fa23648836591cae9f90d44d",
+      "sourceBytes": 3365753,
+      "originalDirection": "right",
+      "availableAtStart": true
+    },
+    {
+      "id": "rat-rod",
+      "displayName": "The Rat Rod",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-rat-rod-front-three-quarter-right.png",
+      "sourceBlob": "ea199e78ec042a9c319f837ce606bbbfd1852048",
+      "sourceBytes": 2989513,
+      "originalDirection": "right",
+      "availableAtStart": true
+    },
+    {
+      "id": "dune-buggy",
+      "displayName": "The Dune Buggy",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-dune-buggy-front-three-quarter-right.png",
+      "sourceBlob": "317813bd4546014c68bcc94b91670cfbbab8e843",
+      "sourceBytes": 3119406,
+      "originalDirection": "right",
+      "availableAtStart": true
+    },
+    {
+      "id": "lowrider",
+      "displayName": "The Lowrider",
+      "path": "bong-goggles/web/assets/games/a-buds-life/vehicles/abl-vehicle-lowrider-front-three-quarter-right.png",
+      "sourceBlob": "3c542a4944e29c5e5ae9e6a4519f08e48ab0db1d",
+      "sourceBytes": 2456983,
+      "originalDirection": "right",
+      "availableAtStart": true
+    }
+  ]
+}

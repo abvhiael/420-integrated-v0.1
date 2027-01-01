@@ -1,6 +1,6 @@
 # PB-R04 — Executable backend and application composition
 
-Status: implementation candidate; exact-source focused qualification pending.
+Status: executable backend, exact-source focused qualification PASS; repository milestone complete upon verified integration. Live deployment remains separate.
 
 ## Start the independent service
 
@@ -128,3 +128,7 @@ only the changed PB-14 transport and PB-16 source/privacy regressions plus
 the affected web static schema check. Canonical chain and owner responses in
 this test are local fixtures; PB-R03's real owner-side TLS qualification is
 retained unchanged. No live infrastructure or additional spend is required.
+
+## Qualification and closure receipt
+
+Exact source commit 966bfe5dfc79b32746fa33cfafb358ebd15af50e; [run 53159251378](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53159251378), job 164615824853: 20/20 tests passed (3 executable runtime integration/recovery tests, 11 changed PB-14 transport checks, 6 PB-16 security/privacy checks). Source compilation, Pillow dependency installation, independent TLS backend process, invalid-configuration CLI exit, and affected web static schema checks passed. Actual runtime gateway, SQLite transactions, HTTPS socket path, two-profile eligibility/profile/media/visibility/matching/safety/lifecycle flow, private report storage, restart, replay and worker expiry were exercised. Canonical RPC and external provider responses were controlled TLS qualification fixtures; PB-R03's actual local owner-process qualification is retained. No live hosting, actual issuer enrollment, operational Messenger/Notifications/Pay handoffs, or production PostgreSQL is claimed. The independent local service uses configured native provider transports; optional operational routes deny unavailable owners. The branch-only temporary workflow is retired in the evidence commit with no runtime changes after passing qualification. No manual dispatch, duplicate run, unrelated workflow or expenditure. [Retained log](qualification/PB-R04-JOB-164615824853.log) and [qualification receipt](qualification/PB-R04-QUALIFICATION-RECEIPT.json). Repository PB-R04 exit satisfied upon verified integration; next PB-R05.

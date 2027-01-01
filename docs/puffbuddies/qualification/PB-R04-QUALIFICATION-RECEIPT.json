@@ -1,0 +1,41 @@
+{
+  "schema": "puffbuddies-pb-r04-qualification-v1",
+  "status": "REPOSITORY_EXECUTABLE_BACKEND_PASS",
+  "baseline": "e27bb431128454662363ed7f66ffed055bfd00e5",
+  "qualified_source": "966bfe5dfc79b32746fa33cfafb358ebd15af50e",
+  "run": 53159251378,
+  "job": 164615824853,
+  "checkout": "966bfe5dfc79b32746fa33cfafb358ebd15af50e",
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "new_executable_runtime": 3,
+    "transport_regressions": 11,
+    "security_privacy_regressions": 6
+  },
+  "compile": "PASS",
+  "dependency_install": "PASS",
+  "independent_tls_process": "PASS",
+  "invalid_configuration_exit": "PASS",
+  "web_schema_static": "PASS",
+  "archive": {
+    "path": "docs/puffbuddies/qualification/PB-R04-JOB-164615824853.log",
+    "git_blob": "263e3f4134817a20739d7e6423651a649c4721f2"
+  },
+  "retained_evidence": "PB-R03 actual local upstream owner qualification and 34 consumer test executions; no upstream runtime changes",
+  "limitations": [
+    "External canonical chain and private owner responses in PB-R04 qualification are controlled TLS fixtures; actual owner handlers previously qualified in PB-R03.",
+    "Local single-instance SQLite is not production PostgreSQL; PB-R05 remains open.",
+    "Actual issuer enrollment, private media serving, richer proximity, operational Messenger/Notifications/Pay handoffs and complete moderation/deletion remain later explicitly scoped milestones.",
+    "No live deployment or actual network/provider credentials claimed."
+  ],
+  "ci": {
+    "automatic_focused_runs": 1,
+    "manual_dispatches": 0,
+    "reruns": 0,
+    "unrelated_workflows": 0,
+    "additional_spend": 0
+  },
+  "disposition": "COMPLETE upon verified repository integration; no live claim"
+}

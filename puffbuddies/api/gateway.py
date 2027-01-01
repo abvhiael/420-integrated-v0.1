@@ -1,0 +1,535 @@
+"""PB-R04 concrete domain gateway. No browser field is an authority grant."""
+from dataclasses import replace, dataclass
+from email.parser import BytesParser
+from email import policy as mail_policy
+from hashlib import sha256
+import io
+import re
+import secrets
+import time
+from typing import Mapping
+from PIL import Image, ImageOps, UnidentifiedImageError
+from puffbuddies.api.hardening import ApiDenied, DependencyUnavailable, GatewayResult, MediaBody, ROUTES
+from puffbuddies.domain.age_verification import AgeVerificationRequest, consume_verification_response
+from puffbuddies.domain.eligibility_state import initial_eligibility, apply_authoritative_projection
+from puffbuddies.domain.eligibility_persistence import load_eligibility, persist_eligibility
+from puffbuddies.domain.eligibility_authorization import bind_current_eligibility
+from puffbuddies.domain.authorization import AuthorizationContext, PrincipalKind
+from puffbuddies.domain.types import ProfileId, LifecycleState, EligibilityState, IntentMode, VisibilityAudience, RelationshipState, CannabisUse
+from puffbuddies.domain.profiles import (
+    PROFILE_TEXT_LIMITS, PROFILE_PRESENTATION_KEYS, ProfileVisibility, create_profile, edit_profile,
+    load_profile, persist_profile, persist_visibility, default_profile_visibility,
+    change_profile_visibility, activate_or_reactivate_profile, deactivate_profile,
+    request_profile_deletion, visible_profile_fields, encode_profile,
+)
+from puffbuddies.domain.state_machines import Authority, lifecycle_transition
+from puffbuddies.domain.discovery import (
+    CoarseDistanceBand, DiscoveryPreferencesRecord, DiscoverySubject, DiscoveryCandidate,
+    discover, persist_discovery_preferences, load_discovery_preferences,
+)
+from puffbuddies.domain.matching import (
+    load_pair, load_intent, persist_pair, persist_intent, MatchingContext,
+    bind_pair_relationship, record_like, record_pass, form_match, unmatch,
+)
+from puffbuddies.domain.safety import block_pair, submit_report, persist_case, ReportClass
+from puffbuddies.domain.messaging_eligibility import MessagingEligibilityPair, require_ordinary_messaging
+from puffbuddies.domain.messenger_integration import prepare_conversation_request, MessengerAccountBinding
+from puffbuddies.domain.verification_reputation import VerificationKind, load_indicator, verification_presentation
+from puffbuddies.domain.premium_entitlements import PremiumFeature, load_entitlement, entitlement_features
+from puffbuddies.persistence.revocation import DerivedAuthorityToken, next_revocation
+
+REF=re.compile(r"^pb-[0-9a-f]{48}$")
+OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,160}$")
+AREA=re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+# Private, coarse area identifiers are supplied by an authorized area catalogue,
+# never inferred from a free-form address or precise coordinates.
+DISTANCES={"LOCAL":CoarseDistanceBand.NEARBY,"REGIONAL":CoarseDistanceBand.REGIONAL,"WIDE":CoarseDistanceBand.DISTANT}
+
+def shape(value, required=(), optional=()):
+    if not isinstance(value,Mapping) or not set(required)<=set(value) or set(value)-set(required)-set(optional):
+        raise ApiDenied("invalid request schema")
+    return value
+
+def text(value,limit,*,nonempty=False):
+    if not isinstance(value,str) or len(value)>limit or "\0" in value or (nonempty and not value.strip()):
+        raise ApiDenied("invalid text")
+    return value
+
+def target(value):
+    if not isinstance(value,str) or not REF.fullmatch(value):
+        raise ApiDenied("invalid private profile reference")
+    return ProfileId(value)
+
+@dataclass(frozen=True)
+class HandoffPorts:
+    """Explicit trusted adapters for owner functions implemented in PB-R10/11.
+
+    Missing adapters are unavailable, never a permissive acknowledgement.
+    Messenger bindings are transient and must be independently authorized.
+    """
+    messenger_bindings: object=None
+    messenger_entry: object=None
+    notification_feed: object=None
+    notification_device: object=None
+    premium_reconcile: object=None
+
+class DomainGateway:
+    def __init__(self,store,providers,*,eligibility_policy,premium_policy,area_cells=(),
+                 ports=None,clock=time.time):
+        self.store,self.providers=store,providers
+        self.policy,self.premium_policy=eligibility_policy,premium_policy
+        self.cells=frozenset(area_cells)
+        if len(self.cells)>256 or any(not AREA.fullmatch(x) for x in self.cells):
+            raise ValueError("invalid approved coarse area catalogue")
+        self.ports=ports or HandoffPorts()
+        self.clock=clock
+        self.handlers={
+            "session":self.session,"eligibility":self.eligibility,"profile_get":self.profile_get,
+            "profile_put":self.profile_put,"profile_media":self.profile_media,
+            "discovery":self.discovery,"relationship_action":self.relationship_action,
+            "matches":self.matches,"messenger_entry":self.messenger_entry,
+            "notifications":self.notifications,"notification_device_post":self.device_post,
+            "notification_device_delete":self.device_delete,"safety_action":self.safety_action,
+            "visibility":self.visibility,"lifecycle":self.lifecycle,
+            "deletion_status":self.deletion_status,"verification":self.verification,"premium":self.premium,
+        }
+        if set(self.handlers)!={r.route_id for r in ROUTES.values()}:
+            raise ValueError("route/gateway mismatch")
+
+    def dispatch(self,route_id,*,session,payload,request_id):
+        if route_id not in self.handlers:
+            raise ApiDenied("unknown route")
+        if int(self.clock())>=session.expires_at_epoch or session.revoked:
+            raise ApiDenied("session expired")
+        try:
+            # Dependency failure or invalid mutation rolls back local canonical writes.
+            # Rate/replay reservation is separate and remains consumed on failure.
+            with self.store.transaction():
+                p=ProfileId(self.store.subject(session))
+                status,data=self.handlers[route_id](p,payload)
+                if int(self.clock())>=session.expires_at_epoch:
+                    raise ApiDenied("session expired")
+                gen=self.store.marker(str(p)).generation
+                return GatewayResult(status,data,gen)
+        except (PermissionError,ValueError,TypeError) as exc:
+            raise ApiDenied("application request denied") from None
+
+    def _state(self,p):
+        row=self.store.get("lifecycle",str(p))
+        return LifecycleState.UNREGISTERED if row is None else LifecycleState(row.values["state"])
+
+    def _write_state(self,p,state):
+        r=self.store.get("lifecycle",str(p))
+        self.store.put_current("lifecycle",str(p),{"profile_id":str(p),"state":state.value,
+                                                 "version":1 if r is None else r.values["version"]+1})
+
+    def _advance(self,p,reason):
+        self.store.advance(next_revocation(str(p),self.store.marker(str(p)).generation,reason))
+
+    def _elig(self,p):
+        now=int(self.clock())
+        old=load_eligibility(self.store,p)
+        current=old[0] if old else initial_eligibility(p,policy_version=self.policy,now_epoch=now)
+        req=AgeVerificationRequest(p,self.policy,secrets.token_hex(24),now)
+        try:
+            reply=self.providers.verify_adult_eligibility(req)
+            checked=int(self.clock())
+            projection=consume_verification_response(req,reply,now_epoch=checked)
+        except Exception:
+            # Do not use a cached positive eligibility result when its owner is
+            # unavailable. The entire protected operation fails closed.
+            raise DependencyUnavailable("current eligibility owner unavailable") from None
+        record=apply_authoritative_projection(current,projection,policy_version=self.policy,
+                  current_policy_version=self.policy,sequence=current.sequence+1,now_epoch=checked)
+        persist_eligibility(self.store,record,expected_version=old[1] if old else None)
+        if (current.state,current.policy_version,current.expires_at_epoch,current.source_version)!=(
+            record.state,record.policy_version,record.expires_at_epoch,record.source_version):
+            self._advance(p,"ELIGIBILITY_CHANGED")
+        state=self._state(p)
+        if state==LifecycleState.UNREGISTERED:
+            state=lifecycle_transition(state,LifecycleState.ELIGIBILITY_PENDING,Authority.ENTRY)
+            self._write_state(p,state)
+        # A failed/pending applicant may only proceed after a new authoritative
+        # conclusion. No existing suspension, restriction or deletion is lifted.
+        if state==LifecycleState.ELIGIBILITY_PENDING and record.state==EligibilityState.INELIGIBLE:
+            state=lifecycle_transition(state,LifecycleState.ELIGIBILITY_FAILED,Authority.ENTRY)
+            self._write_state(p,state)
+            self._advance(p,"ELIGIBILITY_FAILED")
+        if state==LifecycleState.ELIGIBILITY_PENDING and record.state==EligibilityState.ELIGIBLE:
+            state=lifecycle_transition(state,LifecycleState.PROFILE_INCOMPLETE,Authority.ENTRY)
+            self._write_state(p,state)
+            self._advance(p,"ELIGIBILITY_ADMITTED")
+        return record
+
+    def _profile(self,p,required=True):
+        profile,version=load_profile(self.store,p)
+        if profile is None and required:
+            raise ApiDenied("profile required")
+        if profile is not None and profile.lifecycle!=self._state(p):
+            raise DependencyUnavailable("lifecycle/profile mismatch")
+        return profile,version
+
+    def _ordinary(self,p):
+        record=self._elig(p)
+        if record.state!=EligibilityState.ELIGIBLE or self._state(p)!=LifecycleState.ACTIVE:
+            raise ApiDenied("current participation required")
+        profile,v=self._profile(p)
+        return record,profile,v
+
+    def _policies(self,profile):
+        out=[]
+        for field in PROFILE_PRESENTATION_KEYS:
+            row=self.store.get("visibility",f"{profile.profile_id}:{field}")
+            if row is not None:
+                v=row.values
+                if v["profile_id"]!=str(profile.profile_id) or v["field_key"]!=field:
+                    raise DependencyUnavailable("invalid visibility binding")
+                out.append(ProfileVisibility(profile.profile_id,field,VisibilityAudience(v["audience"]),v["version"]))
+        return tuple(out)
+
+    def _set_policies(self,profile,previous=(),*,override=None):
+        old={x.field_key:x.audience for x in previous}
+        for k in PROFILE_PRESENTATION_KEYS:
+            # New presentation fields default to private; explicit user
+            # visibility is required before exposing a field to others.
+            audience=override if override is not None else old.get(k,VisibilityAudience.PRIVATE_SELF)
+            if k in {"pronouns","relationship_intent","media_refs"}:
+                audience=VisibilityAudience.PRIVATE_SELF
+            item=ProfileVisibility(profile.profile_id,k,audience,profile.visibility_version)
+            key=f"{profile.profile_id}:{k}"
+            row=self.store.get("visibility",key)
+            persist_visibility(self.store,item,expected_version=row.version if row else None)
+
+    def _present_self(self,profile):
+        if profile is None:return None
+        return {"profileId":str(profile.profile_id),"displayName":profile.fields.get("display_name",""),
+                "about":profile.fields.get("bio",""),"prompt":profile.fields.get("prompt_1",""),
+                "intent":profile.mode.value,"state":profile.lifecycle.value,
+                "mediaRefs":list(profile.media_refs)}
+
+    def session(self,p,payload):
+        if payload is not None:raise ApiDenied("body denied")
+        return 200,{"status":"Session current.","profileId":str(p),"state":self._state(p).value}
+
+    def eligibility(self,p,payload):
+        rec=self._elig(p)
+        return 200,{"state":rec.state.value,"expiresAt":rec.expires_at_epoch,"policyVersion":rec.policy_version}
+
+    def profile_get(self,p,payload):
+        self._elig(p)
+        profile,_=self._profile(p,False)
+        return 200,{"profile":self._present_self(profile)}
+
+    def profile_put(self,p,payload):
+        data=shape(shape(payload,("profile",))["profile"],("displayName","intent"),
+                   ("about","prompt","coarseArea","distanceBand"))
+        rec=self._elig(p)
+        if rec.state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        mode=IntentMode(data["intent"])
+        fields={"display_name":text(data["displayName"],80,nonempty=True),
+                "bio":text(data.get("about",""),500),"prompt_1":text(data.get("prompt",""),300)}
+        profile,version=self._profile(p,False)
+        if profile is None:
+            profile=create_profile(p,mode=mode,eligibility=rec.state,lifecycle=self._state(p))
+        previous=self._policies(profile)
+        out=edit_profile(profile,actor_profile_id=p,display_fields=fields,mode=mode,
+                         current_generation=self.store.marker(str(p)).generation)
+        persist_profile(self.store,out.profile,expected_version=version)
+        self.store.advance(out.marker)
+        self._set_policies(out.profile,previous)
+        area=data.get("coarseArea","")
+        if area:
+            if not isinstance(area,str) or area not in self.cells:raise ApiDenied("unapproved coarse area")
+            # Only an approved coarse cell is retained, never an exact address.
+            old=self.store.get("location",str(p))
+            self.store.put_current("location",str(p),{"profile_id":str(p),"encrypted_location_ref":None,
+                  "coarse_discovery_cell":area,"version":1 if old is None else old.version+1})
+        elif "coarseArea" in data:
+            old=self.store.get("location",str(p))
+            if old:self.store.delete("location",str(p),expected_version=old.version)
+        prefs,pv=load_discovery_preferences(self.store,p)
+        band=DISTANCES[data.get("distanceBand","LOCAL")] if data.get("distanceBand","LOCAL") in DISTANCES else None
+        if band is None:raise ApiDenied("invalid distance band")
+        persist_discovery_preferences(self.store,DiscoveryPreferencesRecord(p,frozenset({mode}),band,
+                     None,1 if prefs is None else prefs.version+1),expected_version=pv)
+        return 200,{"profile":self._present_self(out.profile)}
+
+    def profile_media(self,p,payload):
+        rec=self._elig(p)
+        if rec.state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        profile,version=self._profile(p)
+        if not isinstance(payload,MediaBody):raise ApiDenied("multipart media required")
+        if len(payload.content_type)>256 or "\n" in payload.content_type or "\r" in payload.content_type:
+            raise ApiDenied("invalid media type")
+        msg=BytesParser(policy=mail_policy.default).parsebytes(
+            ("Content-Type: "+payload.content_type+"\r\nMIME-Version: 1.0\r\n\r\n").encode("ascii")+payload)
+        parts=list(msg.iter_parts()) if msg.is_multipart() and not msg.defects else []
+        if len(parts)!=1:raise ApiDenied("one media part required")
+        part=parts[0]
+        if part.get_content_disposition()!="form-data" or part.get_param("name",header="content-disposition")!="media" or part.is_multipart() or part.defects or part.get("Content-Transfer-Encoding") not in (None,"binary"):
+            raise ApiDenied("invalid media part")
+        mime=part.get_content_type()
+        formats={"image/png":"PNG","image/jpeg":"JPEG","image/webp":"WEBP"}
+        raw=part.get_payload(decode=True)
+        if mime not in formats or not raw or len(raw)>10*1024*1024 or len(profile.media_refs)>=6:
+            raise ApiDenied("media denied")
+        try:
+            # Limit decoder formats before opening. Decode and re-encode clean RGB
+            # pixels, discard original metadata, filenames, animation and EXIF GPS.
+            with Image.open(io.BytesIO(raw),formats=[formats[mime]]) as im:
+                if im.width<1 or im.height<1 or im.width*im.height>12_000_000 or getattr(im,"n_frames",1)!=1:
+                    raise ApiDenied("image dimensions denied")
+                im.load()
+                clean=ImageOps.exif_transpose(im).convert("RGB")
+                clean.thumbnail((2048,2048))
+                buf=io.BytesIO()
+                clean.save(buf,"JPEG",quality=85)
+                encoded=buf.getvalue()
+        except (OSError,ValueError,Image.DecompressionBombError,UnidentifiedImageError):
+            raise ApiDenied("image decoding denied") from None
+        if len(encoded)>5*1024*1024:raise ApiDenied("encoded image too large")
+        ref="media-"+secrets.token_hex(24)
+        self.store.db.execute("INSERT INTO private_media VALUES(?,?,?,?)",(ref,str(p),"image/jpeg",encoded))
+        out=edit_profile(profile,actor_profile_id=p,media_refs=(*profile.media_refs,ref),
+                         current_generation=self.store.marker(str(p)).generation)
+        persist_profile(self.store,out.profile,expected_version=version);self.store.advance(out.marker)
+        return 201,{"mediaRef":ref,"status":"stored_private"}
+
+    def _location(self,p):
+        row=self.store.get("location",str(p))
+        return row.values["coarse_discovery_cell"] if row else None
+
+    def _distance(self,a,b):
+        x,y=self._location(a),self._location(b)
+        # No invented proximity across cells. Until PB-R08 provides an approved
+        # coarse-area graph, only same configured cell is a known distance.
+        return CoarseDistanceBand.SAME_AREA if x and x==y and x in self.cells else None
+
+    def _subject(self,p,actor,record,profile,pair):
+        prefs,_=load_discovery_preferences(self.store,p)
+        if prefs is None:raise ApiDenied("preferences required")
+        marker=self.store.marker(str(p))
+        ctx=AuthorizationContext(PrincipalKind.USER,str(p),str(actor),lifecycle=profile.lifecycle)
+        bound=bind_current_eligibility(ctx,record,profile_id=p,current_policy_version=self.policy,
+                                      now_epoch=int(self.clock()))
+        bound=bind_pair_relationship(bound,pair)
+        return DiscoverySubject(bound,profile,prefs,CannabisUse.PREFER_NOT_TO_SAY,
+                                DerivedAuthorityToken(str(p),marker.generation),marker)
+
+    def _context(self,a,b,*,actor_current=None):
+        if a==b or not self.store.exists(str(b)):raise ApiDenied("target unavailable")
+        ar,ap,_=actor_current or self._ordinary(a)
+        br,bp,_=self._ordinary(b)
+        pair,version=load_pair(self.store,a,b)
+        sa=self._subject(a,b,ar,ap,pair);sb=self._subject(b,a,br,bp,pair)
+        dist=self._distance(a,b)
+        if dist is None:raise ApiDenied("unknown proximity")
+        return MatchingContext(sa,sb,DiscoveryCandidate(sb,self._policies(bp),dist),
+                              DiscoveryCandidate(sa,self._policies(ap),dist)),pair,version
+
+    @staticmethod
+    def _card(p,fields):
+        return {"profileId":str(p),"displayName":fields.get("display_name","Profile"),
+                "summary":fields.get("bio","")}
+
+    def discovery(self,p,payload):
+        current=self._ordinary(p)
+        out=[]
+        checked=0
+        for row in self.store.rows("profile",limit=100):
+            q=ProfileId(row.key)
+            if q==p:continue
+            # Avoid contacting identity for unrelated areas or revoked profiles.
+            if self._distance(p,q) is None or self._state(q)!=LifecycleState.ACTIVE:continue
+            if checked>=12:break
+            checked+=1
+            try:
+                ctx,pair,_=self._context(p,q,actor_current=current)
+                intent,_=load_intent(self.store,p,q)
+                if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED} or (
+                    intent is not None and intent.consent_epoch==pair.consent_epoch):continue
+                for r in discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):
+                    out.append(self._card(r.profile_id,r.presentation))
+            except (PermissionError,ValueError):
+                continue
+            if len(out)>=50:break
+        return 200,{"items":out}
+
+    def relationship_action(self,p,payload):
+        data=shape(payload,("profileId","action"))
+        q=target(data["profileId"])
+        action=data["action"]
+        if action not in ("LIKE","PASS"):raise ApiDenied("invalid relationship action")
+        ctx,pair,pv=self._context(p,q)
+        if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED}:raise ApiDenied("pair state denied")
+        if not discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):raise ApiDenied("target not discoverable")
+        old,version=load_intent(self.store,p,q)
+        if old is not None and old.consent_epoch==pair.consent_epoch:raise ApiDenied("intent already recorded")
+        fn=record_like if action=="LIKE" else record_pass
+        intent,marker,_=fn(ctx,actor_profile_id=p,pair=pair,actor_current_generation=self.store.marker(str(p)).generation)
+        persist_intent(self.store,intent,expected_version=version);self.store.advance(marker)
+        opposite,_=load_intent(self.store,q,p)
+        matched=False
+        if action=="LIKE" and opposite is not None and opposite.state==RelationshipState.LIKED and opposite.consent_epoch==pair.consent_epoch:
+            # Rebind contexts after the first intent advanced the generation.
+            ctx,pair,pv=self._context(p,q)
+            result=form_match(ctx,pair=pair,left_intent=intent,right_intent=opposite,
+                left_current_generation=self.store.marker(str(pair.left_profile_id)).generation,
+                right_current_generation=self.store.marker(str(pair.right_profile_id)).generation)
+            persist_pair(self.store,result.pair,expected_version=pv)
+            for m in result.markers:self.store.advance(m)
+            matched=True
+        return 200,{"message":"Match formed." if matched else action+" recorded.","matched":matched}
+
+    def _matched(self,p,q):
+        # Matched users may be in different locations or change preferences.
+        # Messaging/match viewing still requires the current consent/lifecycle/
+        # eligibility and block gates, never current discovery ranking.
+        ar,ap,_=self._ordinary(p);br,bp,_=self._ordinary(q)
+        pair,_=load_pair(self.store,p,q)
+        def bound(r,prof,actor):
+            marker=self.store.marker(str(prof.profile_id))
+            c=AuthorizationContext(PrincipalKind.USER,str(prof.profile_id),str(actor),lifecycle=prof.lifecycle)
+            b=bind_pair_relationship(bind_current_eligibility(c,r,profile_id=prof.profile_id,
+                    current_policy_version=self.policy,now_epoch=int(self.clock())),pair)
+            return b,DerivedAuthorityToken(marker.subject_id,marker.generation),marker
+        a,at,am=bound(ar,ap,q);b,bt,bm=bound(br,bp,p)
+        mp=MessagingEligibilityPair(a,b)
+        require_ordinary_messaging(mp,left_token=at,left_marker=am,right_token=bt,right_marker=bm)
+        return mp,at,am,bt,bm,bp
+
+    def matches(self,p,payload):
+        self._ordinary(p)
+        items=[]
+        checked=0
+        for row in self.store.rows("relationship",limit=1000):
+            v=row.values
+            if not row.key.startswith("pair:") or v["state"]!="MATCHED":continue
+            a,b=v["left_profile_id"],v["right_profile_id"]
+            if str(p) not in (a,b):continue
+            q=ProfileId(b if str(p)==a else a)
+            if checked>=12:break
+            checked+=1
+            try:
+                mp,at,am,bt,bm,bp=self._matched(p,q)
+                fields=visible_profile_fields(bp,self._policies(bp),mp.right.context)
+                items.append(self._card(q,fields))
+            except (PermissionError,ValueError):continue
+            if len(items)>=50:break
+        return 200,{"items":items}
+
+    def messenger_entry(self,p,payload):
+        q=target(shape(payload,("profileId",))["profileId"])
+        mp,at,am,bt,bm,_=self._matched(p,q)
+        if self.ports.messenger_bindings is None or self.ports.messenger_entry is None:
+            raise DependencyUnavailable("Messenger private handoff unavailable")
+        a,b=self.ports.messenger_bindings(p,q)
+        if not isinstance(a,MessengerAccountBinding) or not isinstance(b,MessengerAccountBinding):
+            raise DependencyUnavailable("invalid Messenger binding")
+        intent=prepare_conversation_request(mp,left_binding=a,right_binding=b,initiator_profile_id=p,
+            context_ref="pb-"+secrets.token_hex(24),reader=self.providers.messenger_reader_for((a.account_ref,b.account_ref)),
+            left_token=at,left_marker=am,right_token=bt,right_marker=bm)
+        ref=self.ports.messenger_entry(intent)
+        if not isinstance(ref,str) or not OPAQUE.fullmatch(ref):raise DependencyUnavailable("invalid Messenger entry reference")
+        return 200,{"allowed":True,"entryRef":ref}
+
+    def notifications(self,p,payload):
+        self._ordinary(p)
+        if self.ports.notification_feed is None:raise DependencyUnavailable("Notifications feed unavailable")
+        rows=self.ports.notification_feed(p)
+        if not isinstance(rows,(tuple,list)) or len(rows)>50:raise DependencyUnavailable("invalid notification feed")
+        items=[]
+        for row in rows:
+            row=shape(row,("kind",),("label",))
+            if row["kind"] not in {"MATCHED","MESSAGE_AVAILABLE"}:raise DependencyUnavailable("invalid notification kind")
+            items.append({"kind":row["kind"],"label":{"MATCHED":"New match","MESSAGE_AVAILABLE":"Message available"}[row["kind"]]})
+        return 200,{"items":items}
+
+    def _device(self,p,payload,operation):
+        if operation=="POST":self._ordinary(p)
+        data=shape(payload,("subscriptionId","deviceRef"))
+        if not isinstance(data["subscriptionId"],str) or not OPAQUE.fullmatch(data["subscriptionId"]):raise ApiDenied("invalid subscription")
+        if "deviceRef" in data and (not isinstance(data["deviceRef"],str) or not OPAQUE.fullmatch(data["deviceRef"])):raise ApiDenied("invalid device")
+        selection=self.providers.notifications_for(p).selected_subscription(data["subscriptionId"])
+        if selection is None:raise ApiDenied("subscription ownership denied")
+        if operation=="POST" and (not selection.subscription.active or selection.subscription.muted or not selection.subscription.operational_consent):raise ApiDenied("consent denied")
+        if self.ports.notification_device is None:raise DependencyUnavailable("Notifications device owner unavailable")
+        if self.ports.notification_device(p,operation,dict(data)) is not True:raise DependencyUnavailable("device operation not confirmed")
+        return 204,None
+
+    def device_post(self,p,payload):return self._device(p,payload,"POST")
+    def device_delete(self,p,payload):return self._device(p,payload,"DELETE")
+
+    def safety_action(self,p,payload):
+        data=shape(payload,("profileId","action"),("details",))
+        q=target(data["profileId"])
+        if q==p or not self.store.exists(str(q)):raise ApiDenied("target unavailable")
+        action=data["action"]
+        if self._state(p) in {LifecycleState.UNREGISTERED,LifecycleState.ELIGIBILITY_PENDING,LifecycleState.ELIGIBILITY_FAILED,LifecycleState.DELETION_COMPLETE,LifecycleState.RETAINED_EVIDENCE_ONLY}:raise ApiDenied("safety subject unavailable")
+        pair,pv=load_pair(self.store,p,q)
+        args={"actor_profile_id":p,"left_current_generation":self.store.marker(str(pair.left_profile_id)).generation,
+              "right_current_generation":self.store.marker(str(pair.right_profile_id)).generation}
+        if action in ("BLOCK","UNMATCH"):
+            outcome=(block_pair if action=="BLOCK" else unmatch)(pair,**args)
+            persist_pair(self.store,outcome.pair,expected_version=pv)
+            for marker in outcome.markers:self.store.advance(marker)
+        elif action=="REPORT":
+            d=shape(data.get("details",{}),(),("note","category"))
+            note=text(d.get("note",""),600)
+            category=ReportClass(d.get("category","OTHER"))
+            ref="report-"+secrets.token_hex(24)
+            # Evidence is private and purpose-limited, never returned in any API.
+            case=submit_report(case_id="case-"+secrets.token_hex(24),reporter_profile_id=p,subject_profile_id=q,
+                report_class=category,evidence_digest=sha256(note.encode()).hexdigest(),evidence_ref=ref,
+                policy_basis="PB-safety-v1",retention_reason="user-safety-report")
+            self.store.db.execute("INSERT INTO private_evidence VALUES(?,?,?)",(ref,str(p),note))
+            persist_case(self.store,case,expected_version=None)
+        else:raise ApiDenied("invalid safety action")
+        return 200,{"message":action+" recorded."}
+
+    def visibility(self,p,payload):
+        val=shape(payload,("visibility",))["visibility"]
+        if val not in ("DISCOVERABLE","HIDDEN"):raise ApiDenied("invalid visibility")
+        if val!="HIDDEN" and self._elig(p).state!=EligibilityState.ELIGIBLE:raise ApiDenied("eligibility required")
+        profile,v=self._profile(p)
+        audience=VisibilityAudience.DISCOVERABLE if val=="DISCOVERABLE" else VisibilityAudience.PRIVATE_SELF
+        updated,_,marker,_=change_profile_visibility(profile,actor_profile_id=p,field_key="display_name",
+                        audience=audience,current_generation=self.store.marker(str(p)).generation)
+        self._set_policies(updated,override=audience)
+        persist_profile(self.store,updated,expected_version=v);self.store.advance(marker)
+        return 200,{"visibility":val}
+
+    def lifecycle(self,p,payload):
+        action=shape(payload,("action",))["action"]
+        profile,v=self._profile(p)
+        gen=self.store.marker(str(p)).generation
+        if action=="REACTIVATE":
+            rec=self._elig(p)
+            gen=self.store.marker(str(p)).generation
+            out=activate_or_reactivate_profile(profile,eligibility=rec.state,current_generation=gen)
+        elif action=="DEACTIVATE":out=deactivate_profile(profile,actor_profile_id=p,current_generation=gen)
+        elif action=="DELETE_REQUEST":out=request_profile_deletion(profile,actor_profile_id=p,current_generation=gen)
+        else:raise ApiDenied("invalid lifecycle action")
+        persist_profile(self.store,out.profile,expected_version=v);self._write_state(p,out.profile.lifecycle)
+        self.store.advance(out.marker)
+        return 200,{"state":out.profile.lifecycle.value}
+
+    def deletion_status(self,p,payload):
+        return 200,{"state":self._state(p).value}
+
+    def verification(self,p,payload):
+        self._elig(p)
+        items=[r for k in VerificationKind for r,_ in (load_indicator(self.store,p,k),) if r is not None]
+        presentation=verification_presentation(items,profile_id=p,audience=VisibilityAudience.PRIVATE_SELF,now_epoch=int(self.clock()))
+        return 200,{"indicators":list(presentation.indicators)}
+
+    def premium(self,p,payload):
+        self._ordinary(p)
+        items=[r for k in PremiumFeature for r,_ in (load_entitlement(self.store,p,k),) if r is not None]
+        # No active paid feature is exposed without current owner reconciliation.
+        if items:
+            if self.ports.premium_reconcile is None:raise DependencyUnavailable("current Pay reconciliation unavailable")
+            items=self.ports.premium_reconcile(p,tuple(items))
+        allowed=entitlement_features(items,profile_id=p,lifecycle=self._state(p),
+                      now_epoch=int(self.clock()),current_policy_version=self.premium_policy)
+        return 200,{"features":sorted(x.value for x in allowed)}

@@ -64,14 +64,14 @@
             <option value="BOTH">Both</option>
           </select>
         </label>
-        <label>About<textarea name="about" maxlength="1200"></textarea></label>
-        <label>Prompt<textarea name="prompt" maxlength="500"></textarea></label>
-        <label>Coarse area<input name="coarseArea" maxlength="120" aria-describedby="location-help"></label>
+        <label>About<textarea name="about" maxlength="500"></textarea></label>
+        <label>Prompt<textarea name="prompt" maxlength="300"></textarea></label>
+        <label>Coarse area<input name="coarseArea" maxlength="32" aria-describedby="location-help"></label>
         <label>Discovery distance
           <select name="distanceBand"><option>LOCAL</option><option>REGIONAL</option><option>WIDE</option></select>
         </label>
       </div>
-      <small id="location-help">Use only coarse discovery area. Exact address/GPS is not a public web profile field.</small>
+      <small id="location-help">Use an approved coarse area code, not a street address or GPS coordinates. Leave blank to disable location-based discovery.</small>
       <div class="media-row">
         <label>Profile photo
           <input id="profile-media" type="file" accept="image/jpeg,image/png,image/webp">

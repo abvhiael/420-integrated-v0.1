@@ -21,6 +21,14 @@ TOKEN_LIMIT = 4096
 IDEMPOTENCY_RE = re.compile(r"^[A-Za-z0-9._:-]{16,128}$")
 
 
+class MediaBody(bytes):
+    """Retain wire bytes and the validated multipart content-type for the gateway."""
+    def __new__(cls, value, content_type):
+        obj=super().__new__(cls,value)
+        obj.content_type=content_type
+        return obj
+
+
 class ApiDenied(PermissionError):
     pass
 
@@ -184,8 +192,9 @@ def _json_object(raw: bytes) -> Mapping[str, Any]:
         return result
 
     try:
-        value = json.loads(text, object_pairs_hook=no_duplicates)
-    except (json.JSONDecodeError, UnicodeError) as exc:
+        value = json.loads(text, object_pairs_hook=no_duplicates,
+                           parse_constant=lambda _: (_ for _ in ()).throw(ApiDenied("nonfinite json")))
+    except (json.JSONDecodeError, UnicodeError, RecursionError) as exc:
         raise ApiDenied("invalid json") from exc
     if not isinstance(value, dict):
         raise ApiDenied("json object required")
@@ -231,7 +240,7 @@ class ApiTransport:
         if payload is None:
             payload = {"error": "request_denied", "requestId": request_id}
         body = b"" if status == 204 else json.dumps(
-            payload, separators=(",", ":"), sort_keys=True
+            payload, separators=(",", ":"), sort_keys=True, allow_nan=False
         ).encode("utf-8")
         try:
             self.audit_sink.record(request_id=request_id, route_id=route_id, status=status)
@@ -316,7 +325,7 @@ class ApiTransport:
             payload: Mapping[str, Any] | bytes | None = None
             if request.body:
                 ctype = _content_type(headers)
-                payload = _json_object(request.body) if ctype == "application/json" else request.body
+                payload = _json_object(request.body) if ctype == "application/json" else MediaBody(request.body,headers.get("content-type",""))
 
             if route.mutating:
                 key = headers.get("idempotency-key", "")

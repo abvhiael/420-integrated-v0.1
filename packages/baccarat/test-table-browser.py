@@ -3,7 +3,7 @@ import argparse, json, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 p=argparse.ArgumentParser();p.add_argument('dist',type=Path);p.add_argument('--browser',choices=['chromium','firefox','webkit'],required=True);p.add_argument('--executable');p.add_argument('--screenshot-dir',type=Path);args=p.parse_args()
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(args.dist.resolve())))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -32,7 +32,12 @@ try:
     if name=='settings':
      page.select_option('#avatar-setting','25');page.select_option('#back-setting','red');page.select_option('#felt-setting','blue');assert page.locator('#avatar').get_attribute('src').endswith('avatar-25-mystery-guest.png');assert page.locator('#play').evaluate("(e)=>e.classList.contains('custom-felt')")
     page.locator('#'+name+'-dialog form button').click()
-   page.locator('#message').fill('<img src=x onerror=alert(1)>');page.locator('#chat-form button').click();assert page.locator('#messages').inner_text().endswith('<img src=x onerror=alert(1)>');assert page.locator('#messages img').count()==0
+   message='<b>literal table message</b>'
+   page.locator('#message').fill(message)
+   page.locator('#chat-form button').click()
+   expect(page.locator('#messages p').last).to_have_text('You: '+message,timeout=5000)
+   expect(page.locator('#message')).to_have_value('')
+   assert page.locator('#messages b').count()==0
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    if width>780:
     assert page.locator('.sidebar').bounding_box()['x']>page.locator('.stage').bounding_box()['x']

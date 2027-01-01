@@ -1,0 +1,20 @@
+{
+  "milestone": "BAC-05",
+  "qualifiedSource": "3258e5d25bf4d95b478a6a903e37a8580a939824",
+  "execution": "V8 execution of exact committed engine, shoe, accounting and test function bodies, with frozen JSON inputs; independent re-fetch and repeated execution. Node test wrapper authored but not executed in this environment.",
+  "result": {
+    "assertions": 136399,
+    "settlementCases": 45000,
+    "canonicalFixtures": 36,
+    "integratedDenominationJourneys": 63
+  },
+  "sourcePins": {
+    "packages/baccarat/engine.mjs": "93947e6850929259a588b766d98678a4e9dd42e3",
+    "packages/baccarat/shoe.mjs": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+    "packages/baccarat/chips.mjs": "4d63af862fbf40962c5636c01b42b7ab4764ff28",
+    "packages/baccarat/chips.test.mjs": "28494398ea314a875cc23a47e872247839ebbce9",
+    "docs/games/classics/baccarat/v1/profile.json": "2a498974de0888fab1feebf58a04ead85574dbde",
+    "docs/games/classics/baccarat/v1/fixtures.json": "cd8aba5a96859a3e9f9afef37ea9a63a428517a1"
+  },
+  "scope": "Single-session free-play authority accounting; atomic returned shoe/session pair; production multi-seat transactional storage and authentication remain BAC-08. No monetary integration or deployment. No redundant BAC-03 or BAC-04 suite run."
+}

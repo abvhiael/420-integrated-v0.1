@@ -1,0 +1,14 @@
+{
+  "initial": {
+    "assertions": 136399,
+    "settlementCases": 45000,
+    "canonicalFixtures": 36,
+    "integratedDenominationJourneys": 63
+  },
+  "independentCommittedReadback": {
+    "assertions": 136399,
+    "settlementCases": 45000,
+    "canonicalFixtures": 36,
+    "integratedDenominationJourneys": 63
+  }
+}

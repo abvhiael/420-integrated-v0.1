@@ -2459,50 +2459,60 @@
       "milestoneId": "GFX-08",
       "title": "Vehicle accessories and customization artwork",
       "sequence": 8,
-      "status": "planned-ready",
+      "status": "in-progress-closeout-pending",
       "predecessor": "GFX-07",
       "additionalDependencies": [
         "GFX-07"
       ],
       "allPriorMilestonesMustBeClosed": true,
-      "requiredDeliverables": "Approved modular roof loads, decals, luggage and other accessories; dynamic ownership indicators separate from base vehicle.",
-      "specificAcceptance": "Registered compatibility/attachment matrix; clean alpha, scale, occlusion and no baked player ownership or gameplay advantage.",
+      "requiredDeliverables": "None: entire vehicle accessory/customization scope excluded by owner. Existing 22 vehicles unchanged.",
+      "specificAcceptance": "Document owner-approved scope exclusion; reconcile predecessor dependency and retain closure receipt. No accessory production required.",
       "deliverableRefs": [],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-07 closed; scope exclusion recorded in independently read-back archive."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "not-applicable-approved",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
+          "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+          "notes": "Entire artwork scope withdrawn; no production or application CI."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "not-applicable-approved",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
+          "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+          "notes": "Entire artwork scope withdrawn; no production or application CI."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-07 closed; scope exclusion recorded in independently read-back archive."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-07 closed; scope exclusion recorded in independently read-back archive."
         },
         {
           "gateId": "GATE-06",
@@ -2513,10 +2523,12 @@
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "not-applicable-approved",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
+          "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+          "notes": "Entire artwork scope withdrawn; no production or application CI."
         },
         {
           "gateId": "GATE-08",
@@ -2541,21 +2553,29 @@
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "archiveRefs": [
+        "https://chatgpt.com/library/d/6b37e15cde388191b1176bc848c385bc",
+        "qualification/abl-gfx09/registration-candidate.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx09/registration-candidate.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [],
-      "deferredRequirementRefs": []
+      "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+      "openIssues": [
+        "Record formal scope-exclusion closure after independent integration verification; no accessory artwork pending."
+      ],
+      "deferredRequirementRefs": [],
+      "scopeDisposition": "Owner-excluded in full; no customization production or qualification to execute. Formal recording is documentation-only and does not represent a delivered artwork milestone."
     },
     {
       "milestoneId": "GFX-09",
       "title": "Event card design and content registry",
       "sequence": 9,
-      "status": "planned-blocked-by-predecessor",
+      "status": "in-progress-closeout-pending",
       "predecessor": "GFX-08",
       "additionalDependencies": [
         "GFX-01",
@@ -2570,7 +2590,9 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "Approve canonical 512 event identities, eight decks × 64, effects/copy and titles through authorized content review; card layout, backs, readable transcripts, static scene plan and illustration template.",
       "specificAcceptance": "Exactly 512 registered event IDs, deck counts, no unapproved effects; one background coverage requirement per event; prototype art, contrast and content consistency. No game engine.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "qualification/abl-gfx09/registration-candidate.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
@@ -2581,31 +2603,39 @@
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Structural and static candidate qualification passed; mandatory content approval and canonical-source/font dispositions pending."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Structural and static candidate qualification passed; mandatory content approval and canonical-source/font dispositions pending."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "All candidate source packages and qualification report permanently archived and independently read back byte-for-byte."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "All candidate source packages and qualification report permanently archived and independently read back byte-for-byte."
         },
         {
           "gateId": "GATE-06",
@@ -2644,15 +2674,36 @@
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "archiveRefs": [
+        "https://chatgpt.com/library/d/6b37e15cde388191b1176bc848c385bc",
+        "qualification/abl-gfx09/registration-candidate.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx09/registration-candidate.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
-      "deferredRequirementRefs": []
+      "openIssues": [
+        "512 content and proposed effect records pending authorized content approval; do not treat numerical proposals as approved.",
+        "Eight player proof derivatives are not exact individual sprite PNGs; no canonical-source production render certified.",
+        "Exact production font binaries and browser rendering not qualified; fallback raster proof only.",
+        "No card artwork files integrated in runtime asset directories. No game engine, publication, database, CI or deployment qualification claimed."
+      ],
+      "deferredRequirementRefs": [],
+      "submilestones": [
+        "09.01 modular architecture (design approved in discussion)",
+        "09.02 layout and typography (layout approved in discussion; exact font qualification pending)",
+        "09.03 deck identities (16 candidate assets)",
+        "09.04 content catalogue (512 proposals, owner review pending)",
+        "09.05 composition templates (16, structurally qualified)",
+        "09.06 participant/environment mapping (512 structurally qualified)",
+        "09.07 history specification (512 coverage records, design candidate)",
+        "09.08 modular proof cards (8; source and font exceptions)",
+        "09.09 registration and closeout candidate (archive independently verified; formal closure pending)"
+      ]
     },
     {
       "milestoneId": "GFX-10",
@@ -6148,7 +6199,7 @@
     "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 6,
+    "revision": 7,
     "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
     "history": [
       {
@@ -6204,6 +6255,14 @@
         "evidenceRefs": [
           "qualification/abl-gfx05-05/merge-and-closure.json",
           "qualification/abl-gfx05-05/independent-readback.json"
+        ]
+      },
+      {
+        "revision": 7,
+        "sourceCommit": "613726d518a573c1ccfe20165b5a5e961d8ada1b",
+        "disposition": "GFX-08 owner-directed customization scope exclusion recorded; GFX-09.01–.09 candidate evidence archived and independently verified. No mandatory closure or downstream production approval asserted.",
+        "evidenceRefs": [
+          "qualification/abl-gfx09/registration-candidate.json"
         ]
       }
     ],

@@ -1,0 +1,63 @@
+{
+  "milestone": "ABL-GFX-09.09",
+  "status": "local structural and archival qualification passed; formal GFX-09 closure pending",
+  "sourceHead": "613726d518a573c1ccfe20165b5a5e961d8ada1b",
+  "vehicleCustomization": {
+    "milestone": "GFX-08",
+    "disposition": "owner-excluded entire deliverable scope; no accessory assets or implementation claimed",
+    "approval": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained."
+  },
+  "archive": {
+    "folder": "https://chatgpt.com/library/d/6b37e15cde388191b1176bc848c385bc",
+    "package": {
+      "filename": "ABL-GFX-09.09-registration-and-qualification-package.zip",
+      "bytes": 137512023,
+      "sha256": "ec73a4402e9f7cba9f82698c8568dab2373363a047900294c9e8d97c60021cc7",
+      "libraryFileId": "libfile_1a10dfb0218081918bc7f5466d54b083"
+    },
+    "report": {
+      "filename": "registration-and-qualification.json",
+      "bytes": 17064,
+      "sha256": "b00d1c954c7d9e4f2f2d4a1b1c7ce987be33b03faf33854aac94dde30a1289e0",
+      "libraryFileId": "libfile_98ae14e911b481918c852fb6950cb342"
+    },
+    "independentReadback": "Both files rematerialized from Library and compared byte-for-byte with the source. SHA-256 hashes matched."
+  },
+  "checks": {
+    "events": 512,
+    "decks": 8,
+    "cardsPerDeck": 64,
+    "compositionMappings": 512,
+    "characterMappings": 512,
+    "historyCoverage": 512,
+    "templates": 16,
+    "indexedAssets": 840,
+    "eligiblePoseLookups": 29664,
+    "confirmedEventOnly": 12,
+    "exactPrototypeCopyEffectMatches": 8,
+    "decodedPNGs": 41,
+    "deckBacks": 8,
+    "deckFrames": 8,
+    "backgrounds": 8,
+    "compositions": 8,
+    "faces": 8,
+    "foregrounds": 1,
+    "archiveCRC": "pass",
+    "internalPrototypeHashes": "pass"
+  },
+  "limitations": [
+    "512 content and proposed effect records pending authorized content approval; do not treat numerical proposals as approved.",
+    "Eight player proof derivatives are not exact individual sprite PNGs; no canonical-source production render certified.",
+    "Exact production font binaries and browser rendering not qualified; fallback raster proof only.",
+    "No card artwork files integrated in runtime asset directories. No game engine, publication, database, CI or deployment qualification claimed."
+  ],
+  "sourcePackageHashes": {
+    "ABL-GFX-09.03-deck-backs-and-frames-16-PNGs.zip": "0ff37ce698330277472eaeff1943fe875133d74b927c56c664591d2fc3b56b82",
+    "ABL-GFX-09.04-512-event-catalogue.xlsx": "c60aaf52d6b81e2266f1e3fce8a18a33965bae07d86fbd28a40a69a2ed7d760f",
+    "ABL-GFX-09.04-event-registry.json": "78a31daf536c36be0d6c652f3055c2774dcf030d7e9dc087c5aca3dd0ca8570b",
+    "ABL-GFX-09.05-composition-template-package.zip": "6a6ae9fe92d5e3fa4c022b6b1a3965f489bac7cc6cfdec81a88a5aae5d881d4b",
+    "ABL-GFX-09.06-mapping-package.zip": "2b16f13ca2ebffa1e64cbe833438f559b59d697cc7f9a44733d4f065b9dd7a21",
+    "ABL-GFX-09.07-lifetime-history-package.zip": "a4d8860da3f7268d1cccee6b5715440222e156d93b5859a1302418b3ec126bd9",
+    "ABL-GFX-09.08-modular-prototype-package.zip": "9ee172d13f15ecfe49c6421912c62b006a1670a1953d39cad5f19f235e54cdb0"
+  }
+}

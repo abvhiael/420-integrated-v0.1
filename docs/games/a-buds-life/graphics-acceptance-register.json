@@ -2294,7 +2294,7 @@
       "milestoneId": "GFX-07",
       "title": "Vehicle master artwork",
       "sequence": 7,
-      "status": "qualified-pending-merge",
+      "status": "closed",
       "predecessor": "GFX-06",
       "additionalDependencies": [
         "GFX-01",
@@ -2399,37 +2399,48 @@
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/pull/1966"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Normal exact-head merge eligibility established; main advance contained no overlapping ABL paths; GitHub normal merge accepted without override."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/pull/1966"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "PR #1966 merged at b41d200ab8cb6496ef98ade795f0156a20d7b55f."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx07/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/pull/1966"
+          ],
+          "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
+          "notes": "Post-merge main and PR verified, all 88 registered PNG Git blobs and byte lengths matched, 88 inventory entries and ten evidence files retained."
         }
       ],
       "qualifiedSourceCommit": "025349aaa0277e857a1129c3be657a0a7b7c88e8",
       "archiveRefs": [
-        "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07"
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/025349aaa0277e857a1129c3be657a0a7b7c88e8/qualification/abl-gfx07",
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/b41d200ab8cb6496ef98ade795f0156a20d7b55f/qualification/abl-gfx07"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx07/independent-readback.json"
+        "qualification/abl-gfx07/independent-readback.json",
+        "qualification/abl-gfx07/merge-and-closure.json"
       ],
       "pullRequest": 1966,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
+      "mergeCommit": "b41d200ab8cb6496ef98ade795f0156a20d7b55f",
+      "closureReceipt": "qualification/abl-gfx07/merge-and-closure.json",
+      "acceptedAt": "2026-12-31",
       "approvalRef": "Owner requested finalization of revised 22-vehicle roster; specific minor visual exceptions are reviewer dispositions, not separately owner-approved.",
       "openIssues": [],
       "deferredRequirementRefs": [
@@ -2441,13 +2452,14 @@
         "artworkRun": 53079725325,
         "artworkConclusion": "success",
         "global": "Unrelated automatic runs/action_required not considered scoped pass; no bypass or all-CI claim."
-      }
+      },
+      "qualifiedIntegrationHead": "92fedd28eb07078eb11c5b4e04121bd56fac9726"
     },
     {
       "milestoneId": "GFX-08",
       "title": "Vehicle accessories and customization artwork",
       "sequence": 8,
-      "status": "planned-blocked-by-predecessor",
+      "status": "planned-ready",
       "predecessor": "GFX-07",
       "additionalDependencies": [
         "GFX-07"

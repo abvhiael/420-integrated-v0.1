@@ -105896,6 +105896,7 @@
     "sourceCommit": "53ed3609169348ea6f9091f21fbacec56118d044",
     "technicalCandidates": 88,
     "runtimeApproved": 0,
-    "status": "static-art-qualified-pending-merge"
+    "status": "static-artwork-closed",
+    "closureReceipt": "qualification/abl-gfx07/merge-and-closure.json"
   }
 }

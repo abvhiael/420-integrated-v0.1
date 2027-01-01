@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "milestone": "GFX-07",
-  "status": "static-art-qualified-pending-merge",
+  "status": "static-artwork-closed",
   "sourceCommit": "53ed3609169348ea6f9091f21fbacec56118d044",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/vehicles/",
   "vehicleCount": 22,
@@ -4653,5 +4653,7 @@
     ],
     "allVehiclesAvailableAtStart": true
   },
-  "archiveReadbackRef": "qualification/abl-gfx07/independent-readback.json"
+  "archiveReadbackRef": "qualification/abl-gfx07/independent-readback.json",
+  "closureReceipt": "qualification/abl-gfx07/merge-and-closure.json",
+  "mergeCommit": "b41d200ab8cb6496ef98ade795f0156a20d7b55f"
 }

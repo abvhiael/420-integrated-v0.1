@@ -1,0 +1,115 @@
+{
+  "milestone": "BAC-05",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-06 — Gameplay interface",
+  "pr": 1977,
+  "qualifiedHead": "d5afd41320d8a176605338cb62feb8c8253ee610",
+  "mergeCommit": "d1500f4fea5c8a4bbe694020e56ac28c3548c71d",
+  "verifiedMain": "d1500f4fea5c8a4bbe694020e56ac28c3548c71d",
+  "mergeTree": "0a6bd7794b5296f5aca6430f2bee0b530080526e",
+  "parents": [
+    "b27a99d64b0de5a3acfad24b81a02714d7742c48",
+    "d5afd41320d8a176605338cb62feb8c8253ee610"
+  ],
+  "integration": {
+    "files": [
+      {
+        "path": "docs/games/classics/BAC-ACCEPTANCE.md",
+        "sha": "114f6eb1d44f4a31d67380e2e66123538217881d",
+        "match": true
+      },
+      {
+        "path": "docs/games/classics/BAC-ROADMAP.md",
+        "sha": "c2863995e182b7b1dff9ef031e6c007b18900245",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/README.md",
+        "sha": "588b9b54ab9e799913ca56f8affdf2fa480a27b6",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/chips.mjs",
+        "sha": "4d63af862fbf40962c5636c01b42b7ab4764ff28",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/chips.test.mjs",
+        "sha": "28494398ea314a875cc23a47e872247839ebbce9",
+        "match": true
+      }
+    ],
+    "exactSource": [
+      {
+        "path": "packages/baccarat/engine.mjs",
+        "sha": "93947e6850929259a588b766d98678a4e9dd42e3",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/shoe.mjs",
+        "sha": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/chips.mjs",
+        "sha": "4d63af862fbf40962c5636c01b42b7ab4764ff28",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/chips.test.mjs",
+        "sha": "28494398ea314a875cc23a47e872247839ebbce9",
+        "match": true
+      },
+      {
+        "path": "docs/games/classics/baccarat/v1/profile.json",
+        "sha": "2a498974de0888fab1feebf58a04ead85574dbde",
+        "match": true
+      },
+      {
+        "path": "docs/games/classics/baccarat/v1/fixtures.json",
+        "sha": "cd8aba5a96859a3e9f9afef37ea9a63a428517a1",
+        "match": true
+      }
+    ],
+    "interveningMainPathsPreserved": 15
+  },
+  "qualification": {
+    "assertionsPerExecution": 136399,
+    "independentV8Executions": 2,
+    "settlementCases": 45000,
+    "canonicalFixtures": 36,
+    "integratedDenominationJourneys": 63,
+    "nodeWrapperExecuted": false,
+    "accountingEvidence": "23f8a1aa934b431309a4648b37913d4b9a6c6626",
+    "docsRun": 53183268145,
+    "docsStages": 41,
+    "docsEvidence": "2f739f4d5122753051f38f91c76eba3e67f6e8b5",
+    "docsArchiveRecordsVerified": 4
+  },
+  "scope": "Single-session authority accounting, no deployed gameplay or multiplayer transactional persistence; BAC-08 owns multi-seat transactional integration. Existing engine and shoe unchanged.",
+  "administrativeReconciliation": "Verified closure receipt supersedes conditional pre-merge roadmap wording; reconcile wording with next substantive milestone to avoid evidence-only qualification.",
+  "ci": {
+    "manualDispatches": 0,
+    "unrelatedResourceOrGameActionsRuns": 0,
+    "incidentalWorkersBuildFailures": [
+      "shutterbud",
+      "reeferreview",
+      "420-integrated-status",
+      "420-integrated-explorer"
+    ],
+    "observedPostMergeRuns": [
+      {
+        "id": 53184305223,
+        "name": "420Docs Pages",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53184305382,
+        "name": "420Docs Qualification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}

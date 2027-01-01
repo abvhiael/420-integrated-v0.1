@@ -2584,7 +2584,7 @@
       "milestoneId": "GFX-09",
       "title": "Event card design and content registry",
       "sequence": 9,
-      "status": "in-progress-closeout-pending",
+      "status": "closed",
       "predecessor": "GFX-08",
       "additionalDependencies": [
         "GFX-01",
@@ -2600,128 +2600,149 @@
       "requiredDeliverables": "Approve canonical 512 event identities, eight decks × 64, effects/copy and titles through authorized content review; card layout, backs, readable transcripts, static scene plan and illustration template.",
       "specificAcceptance": "Exactly 512 registered event IDs, deck counts, no unapproved effects; one background coverage requirement per event; prototype art, contrast and content consistency. No game engine.",
       "deliverableRefs": [
-        "qualification/abl-gfx09/registration-candidate.json"
+        "qualification/abl-gfx09/registration-candidate.json",
+        "docs/games/a-buds-life/event-registry.json",
+        "docs/games/a-buds-life/event-prototype-registry.json",
+        "docs/games/a-buds-life/font-artwork-registry.json",
+        "docs/games/a-buds-life/artwork-inventory.json"
       ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "partial-scope-known-exact-source-pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json",
-            "qualification/abl-gfx09/registration-candidate.json"
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
           ],
-          "approvalRef": null,
-          "notes": "GFX-08 excluded and closed; GFX-09 exact artwork integration and authorized content approval still pending."
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "GFX-01 through 08 closed including owner exclusion."
         },
         {
           "gateId": "GATE-02",
-          "status": "partial-scope-known-exact-source-pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx09/registration-candidate.json"
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Structural and static candidate qualification passed; mandatory content approval and canonical-source/font dispositions pending."
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Eight decks of 64 approved for static artwork."
         },
         {
           "gateId": "GATE-03",
-          "status": "partial-scope-known-exact-source-pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx09/registration-candidate.json"
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Structural and static candidate qualification passed; mandatory content approval and canonical-source/font dispositions pending."
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Exact renders and 11 production fonts passed static checks."
         },
         {
           "gateId": "GATE-04",
           "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx09/registration-candidate.json"
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
           ],
-          "approvalRef": null,
-          "notes": "All candidate source packages and qualification report permanently archived and independently read back byte-for-byte."
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Evidence archived on main."
         },
         {
           "gateId": "GATE-05",
           "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx09/registration-candidate.json"
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
           ],
-          "approvalRef": null,
-          "notes": "All candidate source packages and qualification report permanently archived and independently read back byte-for-byte."
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Verified archived hashes and reproduced PNGs."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
+          ],
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Inventory and roadmap reconciled."
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
+          ],
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Focused local qualification with CI skipped."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
+          ],
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "PR 1980 verified mergeable at qualified head."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
+          ],
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "PR 1980 merged."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/final/qualification.json",
+            "qualification/abl-gfx09/final/closure.json"
+          ],
+          "approvalRef": "docs/games/a-buds-life/event-registry.json",
+          "notes": "Independent main tree match and formal closure."
         }
       ],
-      "qualifiedSourceCommit": null,
+      "qualifiedSourceCommit": "baebc232c97c4c440d6f4bb7b2c88eececb5077d",
       "archiveRefs": [
         "https://chatgpt.com/library/d/6b37e15cde388191b1176bc848c385bc",
-        "qualification/abl-gfx09/registration-candidate.json"
+        "qualification/abl-gfx09/registration-candidate.json",
+        "qualification/abl-gfx09/final/qualification.json",
+        "qualification/abl-gfx09/final/closure.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx09/registration-candidate.json"
+        "qualification/abl-gfx09/registration-candidate.json",
+        "qualification/abl-gfx09/final/closure.json"
       ],
-      "pullRequest": null,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
-      "approvalRef": null,
-      "openIssues": [
-        "512 content and proposed effect records pending authorized content approval; do not treat numerical proposals as approved.",
-        "Eight player proof derivatives are not exact individual sprite PNGs; no canonical-source production render certified.",
-        "Exact production font binaries and browser rendering not qualified; fallback raster proof only.",
-        "No card artwork files integrated in runtime asset directories. No game engine, publication, database, CI or deployment qualification claimed."
-      ],
+      "pullRequest": 1980,
+      "mergeCommit": "88aa6a57079476a205371dabd970dfe0d3581335",
+      "closureReceipt": "qualification/abl-gfx09/final/closure.json",
+      "acceptedAt": "2027-01-01",
+      "approvalRef": "docs/games/a-buds-life/event-registry.json",
+      "openIssues": [],
       "deferredRequirementRefs": [],
       "submilestones": [
-        "09.01 modular architecture (design approved in discussion)",
-        "09.02 layout and typography (layout approved in discussion; exact font qualification pending)",
-        "09.03 deck identities (16 candidate assets)",
-        "09.04 content catalogue (512 proposals, owner review pending)",
-        "09.05 composition templates (16, structurally qualified)",
-        "09.06 participant/environment mapping (512 structurally qualified)",
-        "09.07 history specification (512 coverage records, design candidate)",
-        "09.08 modular proof cards (8; source and font exceptions)",
-        "09.09 registration and closeout candidate (archive independently verified; formal closure pending)"
+        "09.01 Modular architecture",
+        "09.02 Layout and production typography",
+        "09.03 Eight backs and eight frames",
+        "09.04 Approved 512-event artwork baseline",
+        "09.05 Sixteen composition templates",
+        "09.06 Participant and environment mapping",
+        "09.07 History coverage for 512 events",
+        "09.08 Eight exact-source prototypes",
+        "09.09 Verified integration and closure"
       ]
     },
     {
       "milestoneId": "GFX-10",
       "title": "Good Karma deck artwork",
       "sequence": 10,
-      "status": "planned-blocked-by-predecessor",
+      "status": "in-progress",
       "predecessor": "GFX-09",
       "additionalDependencies": [
         "GFX-09"

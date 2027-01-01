@@ -1,0 +1,21 @@
+[
+  {
+    "id": 18422620836,
+    "name": "bac06-browser-evidence",
+    "size_in_bytes": 21019978,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18422620836",
+    "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18422620836/zip",
+    "expired": false,
+    "created_at": "2027-01-01T19:56:46Z",
+    "expires_at": "2027-01-08T19:55:05Z",
+    "updated_at": "2027-01-01T19:56:46Z",
+    "digest": "sha256:3f647d7881c6eb12e1ab52d70fedbccb3870023bd11f97f1b89da6adab3ab369",
+    "workflow_run": {
+      "id": 53191115240,
+      "repository_id": 1345598861,
+      "head_repository_id": 1345598861,
+      "head_branch": "qualification/bac-06-browser",
+      "head_sha": "6890882597647de709068af56e8c282e74bb2258"
+    }
+  }
+]

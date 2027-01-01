@@ -1,0 +1,95 @@
+{
+  "milestone": "BAC-06",
+  "candidate": "b90bdade0eb065f9a146febf7f485c8bde2d3ea8",
+  "qualificationHead": "6890882597647de709068af56e8c282e74bb2258",
+  "run": 53191115240,
+  "job": 164716467363,
+  "controllerRounds": 120,
+  "publishedAssets": 177,
+  "results": [
+    {
+      "browser": "chromium",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "results": [
+        {
+          "viewport": [
+            1920,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "passed": true
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "webkit": "failed immediate chat text assertion; targeted WebKit requalification required",
+  "sourceFiles": [
+    {
+      "path": "packages/baccarat/publish-table.mjs",
+      "sha": "ad6cb8a061caeb63f9b98cfe883332deeed9501e"
+    },
+    {
+      "path": "packages/baccarat/table-controller.mjs",
+      "sha": "a62c2f306e1a341deecbd142426bc96b916d66ce"
+    },
+    {
+      "path": "packages/baccarat/table-controller.test.mjs",
+      "sha": "4649c9bf9395be35e8f6249febcc52e3dfc93e24"
+    },
+    {
+      "path": "packages/baccarat/test-table-browser.py",
+      "sha": "db98d857f4022cf10d61b98e939acac5baae71b0"
+    },
+    {
+      "path": "packages/baccarat/ui/index.html",
+      "sha": "b40e28ecc297ae3ab5512e7aa5fd059300498a6d"
+    },
+    {
+      "path": "packages/baccarat/ui/table.css",
+      "sha": "c5002c89baf212047dd5e70034014f301d169a70"
+    },
+    {
+      "path": "packages/baccarat/ui/table.mjs",
+      "sha": "27fadb7d0842e8d0e2e3835f2bc5c295a71d450d"
+    }
+  ],
+  "scope": "Preserve successful Chromium/Firefox results; no changed gameplay runtime for assertion-only correction."
+}

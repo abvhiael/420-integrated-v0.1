@@ -1,6 +1,6 @@
 # RR-R17 — Definitive live-testnet handoff register
 
-**Checkpoint A repository release only.** Official public testnet manifest absent; all live entries NOT RUN. No paid infrastructure authorized. See [release register](RR-R17-RELEASE.json) and [runbook](RR-R17-RUNBOOK.md).
+**Checkpoint A closed — repository release only.** [Formal integration receipt](RR-R17-CLOSURE.md). Pinned pre-testnet release: `b3591f87703674e25aae94eb075b856d0663ff00`. This is not a deployed official-network release. Official public testnet manifest absent; all live entries NOT RUN. No paid infrastructure authorized. See [release register](RR-R17-RELEASE.json) and [runbook](RR-R17-RUNBOOK.md).
 
 | Gate | Responsible role | Required evidence |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 {
   "schema": "reefer-rr17-pretestnet-release-register-v1",
   "checkpoint": "A",
-  "status": "CANDIDATE_REQUIRES_FINAL_VERIFICATION",
+  "status": "CHECKPOINT_A_CLOSED",
   "functionalReferenceSha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
   "functionalReferenceTree": "2de8fa4dc19b31eb458d9644946c3ec980d476e2",
   "reconciledBaseSha": "fd9b789b5240d921a6d9328ea3426ae6f5e52b6b",
@@ -305,7 +305,9 @@
       "hosted alert routing and retention",
       "mounted-state and remote-provider restore rehearsal",
       "live RPO/RTO agreement"
-    ]
+    ],
+    "repositoryDisposition": "CLOSED_REPOSITORY_LOCAL",
+    "independentLiveDisposition": "NOT_RUN"
   },
   "allowedNonfunctionalDelta": [
     "bong-goggles/",
@@ -321,5 +323,27 @@
     "RR-R18",
     "RR-R19",
     "RR-R20"
-  ]
+  ],
+  "integration": {
+    "pullRequest": 1962,
+    "qualifiedSourceSha": "996af27f47d61dc44d840f547336e32cce70a8d4",
+    "qualifiedTree": "3736f3eab7026886fe434fbec74ea51609fee287",
+    "reconciledCandidateSha": "b92939cbe9bca8bbf6de699751ae15fc51f62aec",
+    "releaseSha": "b3591f87703674e25aae94eb075b856d0663ff00",
+    "releaseTree": "1c1488034a61d36036c36b2d859e1d4375b07645",
+    "mergedAt": "2027-01-01T00:45:26Z",
+    "qualificationRun": 53064069247,
+    "qualificationJob": 164315742131,
+    "archiveCommit": "7c7d903c1bd91cbb4e23f2b7de8c60cab31c0512",
+    "archivePath": "qualification/996af27f47d61dc44d840f547336e32cce70a8d4/rr-r17",
+    "independentReadback": "PASS",
+    "temporaryTriggerRetirement": "3f981f27cd5732a4456b71d98129bfcfb2ba638e",
+    "closureReceipt": "docs/reefer-review/RR-R17-CLOSURE.md",
+    "reconciliation": "Only 12 unrelated BongGoggles artwork additions distinguish verified source from merged release. No application, configuration, dependency or release-verifier change."
+  },
+  "next": {
+    "milestone": "RR-R18",
+    "status": "BLOCKED_OFFICIAL_TESTNET_MANIFEST_AND_APPROVED_INFRASTRUCTURE",
+    "liveQualificationComplete": false
+  }
 }

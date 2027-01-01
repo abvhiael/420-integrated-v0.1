@@ -1,0 +1,47 @@
+{
+  "schema": "puffbuddies-pb-r12-v1",
+  "baseline": "a740f14a91ce712a25b5d9f8d5bfe638a99649f6",
+  "implementation": "f08f37fa9cbd9ebb0845913bbc0f66a8986aef41",
+  "qualified_head": "1591eaf6d39bba64ac00fa43cde7e63b51fd583d",
+  "evidence": [
+    {
+      "path": "docs/puffbuddies/qualification/PB-R12-JOB-164745839088.log",
+      "job": 164745839088,
+      "run": 53200354416,
+      "conclusion": "success",
+      "source": "f08f37fa9cbd9ebb0845913bbc0f66a8986aef41",
+      "git_blob_sha": "d6d9dbef8339604a34dd4f60cb879ddff604925e"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R12-JOB-164746404223.log",
+      "job": 164746404223,
+      "run": 53200531214,
+      "conclusion": "failure",
+      "source": "f1a0d1d3b15e7decae43a94eb4d37f3d645d4f6a",
+      "git_blob_sha": "24b152c296cf843fc4be36d39ef7e4bc554b8c6d"
+    },
+    {
+      "path": "docs/puffbuddies/qualification/PB-R12-JOB-164746619827.log",
+      "job": 164746619827,
+      "run": 53200597619,
+      "conclusion": "success",
+      "source": "1591eaf6d39bba64ac00fa43cde7e63b51fd583d",
+      "git_blob_sha": "c16da19449e1bc0809a12c516aa7e11405ab5b73"
+    }
+  ],
+  "local": {
+    "existing_safety_domain": 14,
+    "policy": 3,
+    "web_static": "PASS",
+    "policy_correction": "Assert canonical ProfileDenied for a forbidden deactivation. Rechecked only that test."
+  },
+  "github": {
+    "postgresql": 2,
+    "chromium": 1,
+    "initial_browser_error": "Playwright selector collided with form named control matches. Switched to accessible names. Browser test alone repeated.",
+    "push_runs": 3,
+    "manual_dispatches": 0
+  },
+  "status": "PASS repository scope; complete on verified integration",
+  "next": "PB-R13"
+}

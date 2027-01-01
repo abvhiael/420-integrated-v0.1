@@ -10,15 +10,15 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | D04 | High | Confirmed | Native iOS placeholder destinations | mobile/ios/PuffBuddies/PuffBuddiesApp.swift | PB-R16 |
 | D05 | High | Confirmed | Native Android static labels | mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt | PB-R15 |
 | D06 | High | Confirmed | Native build emits manifest, no installable binary | mobile/scripts/build.mjs | PB-R15/R16 |
-| D07 | High | Confirmed | Manual profile ID for safety; contextual UX incomplete | web/index.html; web/app.js | PB-R12/R14 |
+| D07 | High | Repository web controls qualified | Contextual profile, match and incoming message controls integrated. Broader client review remains. | PB-R12-SAFETY.md | PB-R14 |
 | D08 | High | Profile and authorized preview reconciled by PB-R07; discovery preferences, ranking, coarse proximity, pagination and presentation qualified upon PB-R08 integration | Responsive integrated release UX and actual production area catalogue/hosting remain open | PB-R07-PROFILES-MEDIA.md; PB-R08-DISCOVERY.md; web/app.js | PB-R14/R17 |
 | D09 | High | Unverified current compatibility | Historical dependency interfaces; current contract/provider binding not established | integrations/ecosystem.py; PB-13 specification | PB-R02/R03 |
 | D10 | High | Local repository media storage and authorized delivery lifecycle qualified upon PB-R07 integration | Recovery-fenced private PostgreSQL object storage, access and deletion pass; production provisioning and operational validation remain open | PB-R07-PROFILES-MEDIA.md; storage/private_objects.py | PB-R17/R18 |
-| D11 | High | Messenger and notification repository operational integration qualified | Local owner TLS, canonical EVM, PostgreSQL, foreground delivery and privacy/revocation passed; production enrollment/deployment and moderator workflows remain open | PB-R10-MESSENGER.md; PB-R11-NOTIFICATIONS.md | PB-R12/R17 |
+| D11 | High | Messenger and notification repository operational integration qualified | Local owner TLS, canonical EVM, PostgreSQL, foreground delivery and privacy/revocation passed; moderator case workflow qualified in PB-R12. Production enrollment and deployment remain open | PB-R10-MESSENGER.md; PB-R11-NOTIFICATIONS.md; PB-R12-SAFETY.md | PB-R17 |
 | D12 | Medium | Confirmed UI limit | Premium availability display; approved checkout and settlement journey not proven | web/app.js; PB-10 specification | PB-R13 |
 | D13 | High | Confirmed evidence gap | Web tree differs from PB-16; historical job retrieval 404; no current browser/device evidence | Git tree comparison; PB-15/16 records | PB-R19 |
 | D14 | High | Open qualification obligation | Final current-main Level-3 closeout and deployment gates deferred | PB-16 qualification; live roadmap | PB-R17/R18/R20 |
-| D15 | High | Unverified operational path | Durable deletion, backup/restore, revocation propagation and operator readiness not proven | PB-17 roadmap | PB-R05/R12/R18 |
+| D15 | High | Repository deletion, recovery and case retention qualified | Live provider deletion and operational restore remain open | PB-R05-POSTGRES-PERSISTENCE.md; PB-R12-SAFETY.md | PB-R17/R18 |
 
 ## PB-R01 acceptance
 
@@ -47,7 +47,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | PB-R09 | Two independent accounts can match only through reciprocal consent and terminate access. | 53 repository tests PASS across retained and corrective qualification; COMPLETE upon verified integration; see PB-R09-CONSENT.md |
 | PB-R10 | Matched accounts can communicate through canonical Messenger; revocation and dependency failure honoured. | 40 repository tests PASS across retained and corrective qualification; COMPLETE upon verified integration; see PB-R10-MESSENGER.md |
 | PB-R11 | Applicable events deliver current privacy-minimized notifications and respect preferences/revocation. | 55 distinct repository tests and native compilation PASS; COMPLETE upon verified integration; see PB-R11-NOTIFICATIONS.md |
-| PB-R12 | Users can invoke safety and account exit; authorized moderators process cases with accountable access. | OPEN |
+| PB-R12 | Users can invoke safety and account exit; authorized moderators process cases with accountable access. | PASS and complete on verified integration. See PB-R12-SAFETY.md |
 | PB-R13 | Approved settlement maps to entitlement only; safety and consent never purchasable; disabled offers explicit. | OPEN |
 | PB-R14 | Complete usable web-first core journey across desktop/tablet/mobile browsers. | OPEN |
 | PB-R15 | Installable Android candidate and supported flows qualified where toolchain exists; external gates explicit. | OPEN |
@@ -80,3 +80,5 @@ PB-R09 disposition: reciprocal consent, duplicate/concurrent actions, stale epoc
 PB-R10 disposition: locally qualified actual Messenger TLS owner, canonical EVM message commitments/receipts and PostgreSQL application consent, encrypted attachments, recovery, revocation and outage denial. Production account-directory enrollment, approved release pins, actual deployment and integrated packaged-Wallet/browser qualification remain explicit deployment requirements. D11 notifications/moderation remain PB-R11/R12. Advance to PB-R11 — Notifications and event delivery.
 
 PB-R11 disposition: canonical recipient-scoped in-app delivery, match and actual confirmed message events, account/eligibility and safety case transitions, preferences, read/navigation, deduplication, stale suppression and native compilation qualified. Live owner enrollment, explicit database migration, native background push provider credentials and real device/store distribution remain deployment gates. Moderator operational workflow remains PB-R12. Advance to PB-R12 — Safety, moderation, verification and account lifecycle.
+
+PB-R12 disposition — PostgreSQL and Chromium safety workflows passed. Advance to PB-R13 — 420Pay and premium entitlement integration.

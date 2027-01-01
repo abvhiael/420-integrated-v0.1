@@ -1,0 +1,212 @@
+﻿2027-01-01T21:13:58.8167434Z Current runner version: '2.338.2'
+2027-01-01T21:13:58.8188242Z ##[group]Runner Image Provisioner
+2027-01-01T21:13:58.8188969Z Hosted Compute Agent
+2027-01-01T21:13:58.8189434Z Version: 20261216.650
+2027-01-01T21:13:58.8189982Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-01T21:13:58.8190603Z Build Date: 2026-12-16T19:58:31Z
+2027-01-01T21:13:58.8191617Z Worker ID: {2db61d36-9bae-427a-8f80-f8e7ea0a367f}
+2027-01-01T21:13:58.8192212Z Region: southcentralus
+2027-01-01T21:13:58.8192668Z Cloud: Azure
+2027-01-01T21:13:58.8193158Z ##[endgroup]
+2027-01-01T21:13:58.8194337Z ##[group]Operating System
+2027-01-01T21:13:58.8194839Z Ubuntu
+2027-01-01T21:13:58.8195276Z 26.04.1
+2027-01-01T21:13:58.8195697Z LTS
+2027-01-01T21:13:58.8196126Z ##[endgroup]
+2027-01-01T21:13:58.8196590Z ##[group]Runner Image
+2027-01-01T21:13:58.8197098Z Image: ubuntu-26.04
+2027-01-01T21:13:58.8197562Z Version: 20261220.41.1
+2027-01-01T21:13:58.8198578Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-01T21:13:58.8199801Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-01T21:13:58.8200600Z ##[endgroup]
+2027-01-01T21:13:58.8201845Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T21:13:58.8204142Z Contents: read
+2027-01-01T21:13:58.8204682Z Metadata: read
+2027-01-01T21:13:58.8205135Z ##[endgroup]
+2027-01-01T21:13:58.8206863Z Secret source: Actions
+2027-01-01T21:13:58.8207609Z Cache mode: write
+2027-01-01T21:13:58.8208197Z Prepare workflow directory
+2027-01-01T21:13:58.8521589Z Prepare all required actions
+2027-01-01T21:13:58.8580394Z Getting action download info
+2027-01-01T21:13:59.2045693Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T21:13:59.3234653Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-01T21:13:59.4789600Z Complete job name: reviews
+2027-01-01T21:13:59.5486670Z ##[group]Run actions/checkout@v4
+2027-01-01T21:13:59.5487532Z with:
+2027-01-01T21:13:59.5488046Z   sparse-checkout: puffbuddies
+2027-01-01T21:13:59.5488635Z   repository: abvhiael/420-integrated-v0.1
+2027-01-01T21:13:59.5492638Z   token: ***
+2027-01-01T21:13:59.5493127Z   ssh-strict: true
+2027-01-01T21:13:59.5493620Z   ssh-user: git
+2027-01-01T21:13:59.5494131Z   persist-credentials: true
+2027-01-01T21:13:59.5494657Z   clean: true
+2027-01-01T21:13:59.5495181Z   sparse-checkout-cone-mode: true
+2027-01-01T21:13:59.5495744Z   fetch-depth: 1
+2027-01-01T21:13:59.5496212Z   fetch-tags: false
+2027-01-01T21:13:59.5496766Z   show-progress: true
+2027-01-01T21:13:59.5497250Z   lfs: false
+2027-01-01T21:13:59.5497736Z   submodules: false
+2027-01-01T21:13:59.5498218Z   set-safe-directory: true
+2027-01-01T21:13:59.5498749Z   allow-unsafe-pr-checkout: false
+2027-01-01T21:13:59.5499486Z ##[endgroup]
+2027-01-01T21:13:59.6420161Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-01T21:13:59.6423658Z ##[group]Getting Git version info
+2027-01-01T21:13:59.6425544Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T21:13:59.6427315Z [command]/usr/bin/git version
+2027-01-01T21:13:59.6433236Z git version 2.56.1
+2027-01-01T21:13:59.6441503Z ##[endgroup]
+2027-01-01T21:13:59.6457526Z Temporarily overriding HOME='/home/runner/work/_temp/448ac409-69f1-4698-b171-d76ad541bb98' before making global git config changes
+2027-01-01T21:13:59.6460198Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T21:13:59.6475669Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:13:59.6544814Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T21:13:59.6546271Z ##[group]Initializing the repository
+2027-01-01T21:13:59.6547095Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:13:59.6638560Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T21:13:59.6640426Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T21:13:59.6641697Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T21:13:59.6642659Z hint: call:
+2027-01-01T21:13:59.6643139Z hint:
+2027-01-01T21:13:59.6643701Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T21:13:59.6644359Z hint:
+2027-01-01T21:13:59.6644956Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T21:13:59.6646430Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T21:13:59.6647634Z hint:
+2027-01-01T21:13:59.6648276Z hint: 	git branch -m <name>
+2027-01-01T21:13:59.6649027Z hint:
+2027-01-01T21:13:59.6649878Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T21:13:59.6666397Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-01T21:13:59.6675305Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T21:13:59.6728801Z ##[endgroup]
+2027-01-01T21:13:59.6730024Z ##[group]Disabling automatic garbage collection
+2027-01-01T21:13:59.6731935Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T21:13:59.6766769Z ##[endgroup]
+2027-01-01T21:13:59.6767990Z ##[group]Setting up auth
+2027-01-01T21:13:59.6773300Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T21:13:59.6798955Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T21:13:59.7179300Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T21:13:59.7207193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T21:13:59.7402837Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T21:13:59.7428772Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T21:13:59.7619285Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T21:13:59.7651596Z ##[endgroup]
+2027-01-01T21:13:59.7652784Z ##[group]Fetching the repository
+2027-01-01T21:13:59.7659159Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +1591eaf6d39bba64ac00fa43cde7e63b51fd583d:refs/remotes/origin/implementation/pb-r12-safety
+2027-01-01T21:14:00.3323959Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T21:14:00.3327299Z  * [new ref]         1591eaf6d39bba64ac00fa43cde7e63b51fd583d -> origin/implementation/pb-r12-safety
+2027-01-01T21:14:00.3334174Z ##[endgroup]
+2027-01-01T21:14:00.3336424Z ##[group]Determining the checkout info
+2027-01-01T21:14:00.3339088Z ##[endgroup]
+2027-01-01T21:14:00.3341233Z ##[group]Setting up sparse checkout
+2027-01-01T21:14:00.3343178Z [command]/usr/bin/git sparse-checkout set puffbuddies
+2027-01-01T21:14:00.3387395Z ##[endgroup]
+2027-01-01T21:14:00.3389269Z ##[group]Checking out the ref
+2027-01-01T21:14:00.3392175Z [command]/usr/bin/git checkout --progress --force -B implementation/pb-r12-safety refs/remotes/origin/implementation/pb-r12-safety
+2027-01-01T21:14:00.9161488Z Switched to a new branch 'implementation/pb-r12-safety'
+2027-01-01T21:14:00.9166158Z branch 'implementation/pb-r12-safety' set up to track 'origin/implementation/pb-r12-safety'.
+2027-01-01T21:14:00.9175704Z ##[endgroup]
+2027-01-01T21:14:00.9219593Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T21:14:00.9242271Z 1591eaf6d39bba64ac00fa43cde7e63b51fd583d
+2027-01-01T21:14:00.9570139Z ##[group]Run actions/setup-python@v5
+2027-01-01T21:14:00.9571859Z with:
+2027-01-01T21:14:00.9572696Z   python-version: 3.12
+2027-01-01T21:14:00.9573612Z   check-latest: false
+2027-01-01T21:14:00.9581799Z   token: ***
+2027-01-01T21:14:00.9582714Z   update-environment: true
+2027-01-01T21:14:00.9583687Z   allow-prereleases: false
+2027-01-01T21:14:00.9584644Z   freethreaded: false
+2027-01-01T21:14:00.9585566Z ##[endgroup]
+2027-01-01T21:14:01.0733843Z ##[group]Installed versions
+2027-01-01T21:14:01.0830013Z (node:2614) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T21:14:01.0832999Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T21:14:01.0835014Z Successfully set up CPython (3.12.16)
+2027-01-01T21:14:01.0837690Z ##[endgroup]
+2027-01-01T21:14:01.1032949Z ##[group]Run python -m pip install -r puffbuddies/requirements.txt playwright
+2027-01-01T21:14:01.1035729Z [36;1mpython -m pip install -r puffbuddies/requirements.txt playwright[0m
+2027-01-01T21:14:01.1118985Z shell: /usr/bin/bash -e {0}
+2027-01-01T21:14:01.1119986Z env:
+2027-01-01T21:14:01.1121373Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:01.1122931Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T21:14:01.1124477Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:01.1125917Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:01.1127326Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:01.1128748Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T21:14:01.1129944Z ##[endgroup]
+2027-01-01T21:14:01.8530753Z Collecting playwright
+2027-01-01T21:14:01.9021962Z   Downloading playwright-1.66.1-py3-none-manylinux1_x86_64.whl.metadata (3.9 kB)
+2027-01-01T21:14:02.0435596Z Collecting Pillow==13.0.0 (from -r puffbuddies/requirements.txt (line 1))
+2027-01-01T21:14:02.0557505Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2027-01-01T21:14:02.0827398Z Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:14:02.0951416Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2027-01-01T21:14:02.2383267Z Collecting cryptography<49,>=44 (from -r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:14:02.2507642Z   Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2027-01-01T21:14:02.2773427Z Collecting typing-extensions>=4.6 (from psycopg==3.3.10->psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:14:02.2900450Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2027-01-01T21:14:02.4132308Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:14:02.4338609Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2027-01-01T21:14:02.5215963Z Collecting cffi>=2.0.0 (from cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:14:02.5336092Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2027-01-01T21:14:02.6778569Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright)
+2027-01-01T21:14:02.6901476Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2027-01-01T21:14:02.7078081Z Collecting pycparser (from cffi>=2.0.0->cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:14:02.7200767Z   Downloading pycparser-3.13-py3-none-any.whl.metadata (9.7 kB)
+2027-01-01T21:14:02.7359106Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2027-01-01T21:14:02.8482255Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 84.4 MB/s  0:00:00
+2027-01-01T21:14:02.8600866Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2027-01-01T21:14:02.8747054Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2027-01-01T21:14:02.9067469Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 122.3 MB/s  0:00:00
+2027-01-01T21:14:02.9188669Z Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2027-01-01T21:14:02.9678532Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 96.8 MB/s  0:00:00
+2027-01-01T21:14:02.9803669Z Downloading playwright-1.66.1-py3-none-manylinux1_x86_64.whl (54.8 MB)
+2027-01-01T21:14:03.3599529Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.8/54.8 MB 144.4 MB/s  0:00:00
+2027-01-01T21:14:03.3726468Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+2027-01-01T21:14:03.3776773Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 128.6 MB/s  0:00:00
+2027-01-01T21:14:03.3897792Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2027-01-01T21:14:03.4041890Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2027-01-01T21:14:03.4250561Z Downloading pycparser-3.13-py3-none-any.whl (64 kB)
+2027-01-01T21:14:03.5552455Z Installing collected packages: typing-extensions, pycparser, psycopg-binary, Pillow, greenlet, psycopg, playwright, cffi, cryptography
+2027-01-01T21:14:05.3972838Z 
+2027-01-01T21:14:05.3985649Z Successfully installed Pillow-13.0.0 cffi-2.1.1 cryptography-48.0.1 greenlet-3.5.6 playwright-1.66.1 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.13 typing-extensions-4.16.0
+2027-01-01T21:14:05.4721381Z ##[group]Run temp="$(mktemp -d)"
+2027-01-01T21:14:05.4721808Z [36;1mtemp="$(mktemp -d)"[0m
+2027-01-01T21:14:05.4722165Z [36;1mtrap 'rm -rf "$temp"' EXIT[0m
+2027-01-01T21:14:05.4722813Z [36;1mopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null[0m
+2027-01-01T21:14:05.4723561Z [36;1mexport PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"[0m
+2027-01-01T21:14:05.4724009Z [36;1mnode puffbuddies/web/scripts/build.mjs[0m
+2027-01-01T21:14:05.4724463Z [36;1mpython -m unittest -v puffbuddies.tests.pb_r12_browser.Browser.test_context[0m
+2027-01-01T21:14:05.4749813Z shell: /usr/bin/bash -e {0}
+2027-01-01T21:14:05.4750208Z env:
+2027-01-01T21:14:05.4750536Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:05.4751176Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T21:14:05.4751768Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:05.4752198Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:05.4752593Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:14:05.4752975Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T21:14:05.4753387Z   PB_CHROMIUM: /usr/bin/google-chrome
+2027-01-01T21:14:05.4753732Z   PB_LOCAL_SQLITE_QUALIFICATION: 1
+2027-01-01T21:14:05.4754047Z ##[endgroup]
+2027-01-01T21:14:05.6630255Z PB-11 static build: PASS
+2027-01-01T21:14:13.8760636Z test_context (puffbuddies.tests.pb_r12_browser.Browser.test_context) ... ok
+2027-01-01T21:14:13.8762810Z 
+2027-01-01T21:14:13.8763277Z ----------------------------------------------------------------------
+2027-01-01T21:14:13.8763770Z Ran 1 test in 7.738s
+2027-01-01T21:14:13.8763989Z 
+2027-01-01T21:14:13.8764128Z OK
+2027-01-01T21:14:13.9345554Z Post job cleanup.
+2027-01-01T21:14:14.0374799Z (node:3677) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T21:14:14.0375594Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T21:14:14.0514668Z Post job cleanup.
+2027-01-01T21:14:14.1255442Z [command]/usr/bin/git version
+2027-01-01T21:14:14.1288692Z git version 2.56.1
+2027-01-01T21:14:14.1318202Z Temporarily overriding HOME='/home/runner/work/_temp/a7b7a2f3-ddca-4515-b9a6-6bedc3c979da' before making global git config changes
+2027-01-01T21:14:14.1319625Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T21:14:14.1323155Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:14:14.1356596Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T21:14:14.1388894Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T21:14:14.1662001Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T21:14:14.1684027Z http.https://github.com/.extraheader
+2027-01-01T21:14:14.1693828Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T21:14:14.1719761Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T21:14:14.2044651Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T21:14:14.2071668Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T21:14:14.2490878Z Cleaning up orphan processes
+2027-01-01T21:14:14.2759037Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

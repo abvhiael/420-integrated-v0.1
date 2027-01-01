@@ -108,6 +108,15 @@ class RuntimeStore:
         return tuple(StoredRecord(table,k,v,json.loads(raw)) for k,v,raw in self.db.execute(
             "SELECT key,version,value FROM records WHERE tab=? AND key>? ORDER BY key LIMIT ?",(table,after,limit)))
 
+    def participant_pairs(self,profile,*,limit=50):
+        if not isinstance(profile,str) or not re.fullmatch(r"pb-[0-9a-f]{48}",profile) or type(limit) is not int or not 1<=limit<=100:
+            raise ValueError("bounded private participant query required")
+        # Match only canonical pair keys for the authenticated participant. No
+        # global relationship enumeration or directional intent disclosure.
+        return tuple(StoredRecord("relationship",k,v,json.loads(raw)) for k,v,raw in self.db.execute(
+            "SELECT key,version,value FROM records WHERE tab=? AND (key LIKE ? OR key LIKE ?) AND value LIKE ? ORDER BY key LIMIT ?",
+            ("relationship","pair:"+profile+"|%","pair:%|"+profile,'%"state":"MATCHED"%',limit)))
+
     def subject(self,session,*,allow_deleted=False):
         ref=sha256(("puffbuddies/session-subject/v1:"+session.subject_ref).encode()).hexdigest()
         row=self.db.execute("SELECT profile,generation,upstream_generation,deleted FROM subjects WHERE subject=?",(ref,)).fetchone()

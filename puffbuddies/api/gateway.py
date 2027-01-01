@@ -30,7 +30,7 @@ from puffbuddies.domain.discovery import (
 )
 from puffbuddies.domain.matching import (
     load_pair, load_intent, persist_pair, persist_intent, MatchingContext,
-    bind_pair_relationship, record_like, record_pass, form_match, unmatch,
+    bind_pair_relationship, record_like, record_pass, form_match, unmatch, require_consent_epoch,
 )
 from puffbuddies.domain.safety import block_pair, submit_report, persist_case, ReportClass
 from puffbuddies.domain.messaging_eligibility import MessagingEligibilityPair, require_ordinary_messaging
@@ -495,6 +495,7 @@ class DomainGateway:
                     for result in discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):
                         card=self._card(result.profile_id,result.presentation)
                         if rich:
+                            card["consentEpoch"]=pair.consent_epoch
                             fields=result.presentation
                             card["presentation"]={k:fields[k] for k in ("mode","prompt_1","prompt_2","prompt_3","lifestyle","interests") if k in fields}
                         out.append(card)
@@ -512,22 +513,37 @@ class DomainGateway:
         return self._recommend(p,payload,rich=True)
 
     def relationship_action(self,p,payload):
-        data=shape(payload,("profileId","action"))
+        data=shape(payload,("profileId","action"),("consentEpoch",))
         q=target(data["profileId"])
         action=data["action"]
         if action not in ("LIKE","PASS"):raise ApiDenied("invalid relationship action")
-        ctx,pair,pv=self._context(p,q)
-        if pair.state in {RelationshipState.BLOCKED,RelationshipState.MATCHED}:raise ApiDenied("pair state denied")
-        if not discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):raise ApiDenied("target not discoverable")
+        if q==p or not self.store.exists(str(q)):raise ApiDenied("target unavailable")
+        # The repository transaction serializes pair reads and writes across
+        # connections. Check the presented epoch before any mutation.
+        pair,pv=load_pair(self.store,p,q)
+        require_consent_epoch(pair,data.get("consentEpoch"))
+        if pair.state==RelationshipState.BLOCKED:raise ApiDenied("pair state denied")
         old,version=load_intent(self.store,p,q)
-        if old is not None and old.consent_epoch==pair.consent_epoch:raise ApiDenied("intent already recorded")
+        wanted=RelationshipState.LIKED if action=="LIKE" else RelationshipState.PASSED
+        if old is not None and old.consent_epoch==pair.consent_epoch:
+            if old.state!=wanted:raise ApiDenied("intent already recorded")
+            if pair.state==RelationshipState.MATCHED:
+                self._matched(p,q)
+            else:
+                ctx,_,_=self._context(p,q)
+                if not discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):raise ApiDenied("target unavailable")
+            return 200,{"message":"Match current." if pair.state==RelationshipState.MATCHED else action+" already recorded.",
+                        "matched":pair.state==RelationshipState.MATCHED,"duplicate":True,"consentEpoch":pair.consent_epoch}
+        if pair.state==RelationshipState.MATCHED:raise ApiDenied("pair state denied")
+        ctx,pair,pv=self._context(p,q)
+        require_consent_epoch(pair,data.get("consentEpoch"))
+        if not discover(ctx.left,(ctx.right_as_seen_by_left,),limit=1):raise ApiDenied("target not discoverable")
         fn=record_like if action=="LIKE" else record_pass
         intent,marker,_=fn(ctx,actor_profile_id=p,pair=pair,actor_current_generation=self.store.marker(str(p)).generation)
         persist_intent(self.store,intent,expected_version=version);self.store.advance(marker)
         opposite,_=load_intent(self.store,q,p)
         matched=False
         if action=="LIKE" and opposite is not None and opposite.state==RelationshipState.LIKED and opposite.consent_epoch==pair.consent_epoch:
-            # Rebind contexts after the first intent advanced the generation.
             ctx,pair,pv=self._context(p,q)
             result=form_match(ctx,pair=pair,left_intent=intent,right_intent=opposite,
                 left_current_generation=self.store.marker(str(pair.left_profile_id)).generation,
@@ -535,7 +551,8 @@ class DomainGateway:
             persist_pair(self.store,result.pair,expected_version=pv)
             for m in result.markers:self.store.advance(m)
             matched=True
-        return 200,{"message":"Match formed." if matched else action+" recorded.","matched":matched}
+        return 200,{"message":"Match formed." if matched else action+" recorded.","matched":matched,
+                    "duplicate":False,"consentEpoch":pair.consent_epoch}
 
     def _matched(self,p,q):
         # Matched users may be in different locations or change preferences.
@@ -558,7 +575,7 @@ class DomainGateway:
         self._ordinary(p)
         items=[]
         checked=0
-        for row in self.store.rows("relationship",limit=1000):
+        for row in self.store.participant_pairs(str(p),limit=50):
             v=row.values
             if not row.key.startswith("pair:") or v["state"]!="MATCHED":continue
             a,b=v["left_profile_id"],v["right_profile_id"]
@@ -569,13 +586,19 @@ class DomainGateway:
             try:
                 mp,at,am,bt,bm,bp=self._matched(p,q)
                 fields=visible_profile_fields(bp,self._policies(bp),mp.right.context)
-                items.append(self._card(q,fields))
+                pair,_=load_pair(self.store,p,q)
+                card=self._card(q,fields)
+                card["consentEpoch"]=pair.consent_epoch
+                items.append(card)
             except (PermissionError,ValueError):continue
             if len(items)>=50:break
         return 200,{"items":items}
 
     def messenger_entry(self,p,payload):
-        q=target(shape(payload,("profileId",))["profileId"])
+        data=shape(payload,("profileId",),("consentEpoch",))
+        q=target(data["profileId"])
+        pair,_=load_pair(self.store,p,q)
+        require_consent_epoch(pair,data.get("consentEpoch"))
         mp,at,am,bt,bm,_=self._matched(p,q)
         if self.ports.messenger_bindings is None or self.ports.messenger_entry is None:
             raise DependencyUnavailable("Messenger private handoff unavailable")
@@ -617,7 +640,7 @@ class DomainGateway:
     def device_delete(self,p,payload):return self._device(p,payload,"DELETE")
 
     def safety_action(self,p,payload):
-        data=shape(payload,("profileId","action"),("details",))
+        data=shape(payload,("profileId","action"),("details","consentEpoch"))
         q=target(data["profileId"])
         if q==p or not self.store.exists(str(q)):raise ApiDenied("target unavailable")
         action=data["action"]
@@ -626,6 +649,16 @@ class DomainGateway:
         args={"actor_profile_id":p,"left_current_generation":self.store.marker(str(pair.left_profile_id)).generation,
               "right_current_generation":self.store.marker(str(pair.right_profile_id)).generation}
         if action in ("BLOCK","UNMATCH"):
+            if action=="BLOCK" and pair.state==RelationshipState.BLOCKED:
+                return 200,{"message":"BLOCK recorded."}
+            if action=="UNMATCH":
+                epoch=data.get("consentEpoch")
+                # A repeated unmatch for the immediately preceding epoch is a
+                # no-op only while the pair remains unmatched; never terminate
+                # a later match using an old request.
+                if pair.state==RelationshipState.UNMATCHED and type(epoch) is int and epoch==pair.consent_epoch-1:
+                    return 200,{"message":"UNMATCH recorded."}
+                require_consent_epoch(pair,epoch)
             outcome=(block_pair if action=="BLOCK" else unmatch)(pair,**args)
             persist_pair(self.store,outcome.pair,expected_version=pv)
             for marker in outcome.markers:self.store.advance(marker)

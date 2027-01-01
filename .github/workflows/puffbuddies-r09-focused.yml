@@ -1,0 +1,60 @@
+name: PuffBuddies PB-R09 focused consent
+on:
+  push:
+    branches: [implementation/pb-r09-consent]
+    paths:
+      - 'puffbuddies/**'
+      - '.github/workflows/puffbuddies-r09-focused.yml'
+permissions:
+  contents: read
+jobs:
+  consent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-qualification
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            puffbuddies
+            contracts/src/ServiceIds420.sol
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned backend dependencies
+        run: python -m pip install --disable-pip-version-check -r puffbuddies/requirements.txt
+      - name: Consent and affected discovery and messaging authorization regressions
+        run: |
+          python -m compileall -q puffbuddies/api puffbuddies/domain puffbuddies/storage
+          python -m unittest -v puffbuddies.tests.test_pb_5_likes_matching puffbuddies.tests.test_pb_5_integration puffbuddies.tests.test_pb_2_9_messaging_eligibility puffbuddies.tests.test_pb_6_messenger_integration puffbuddies.tests.test_pb_r09_consent.ConsentEpochTests
+      - name: Actual PostgreSQL HTTPS concurrent relationship journey
+        env:
+          PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
+        run: |
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
+          python -m unittest -v puffbuddies.tests.test_pb_r09_consent.RelationshipJourney.test_two_users_and_concurrent_consent puffbuddies.tests.test_pb_r08_discovery.DiscoveryJourney.test_recommendation_journey
+      - name: Affected web consent controls
+        run: |
+          cd puffbuddies/web
+          node --check app.js
+          npm run check
+          node --test test/consent-management.test.js test/web.test.js
+          npm run build

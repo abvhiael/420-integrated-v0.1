@@ -81,7 +81,7 @@ class DiscoveryJourney(PostgreSQLBackendTests):
         for _ in range(20):
             self.assertLessEqual(len(page["items"]),8)
             for card in page["items"]:
-                self.assertEqual(set(card),{"profileId","displayName","summary","presentation"})
+                self.assertEqual(set(card),{"profileId","displayName","summary","presentation","consentEpoch"})
                 for forbidden in ("coarseArea","cannabis","distance"):self.assertNotIn(forbidden,card["presentation"])
                 seen.append(card["profileId"])
             if not page["nextCursor"]:break

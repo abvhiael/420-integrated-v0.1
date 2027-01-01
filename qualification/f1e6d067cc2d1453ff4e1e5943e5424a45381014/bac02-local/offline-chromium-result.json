@@ -1,0 +1,43 @@
+{
+  "browser": "system Chromium",
+  "mode": "offline embedded published bytes, no HTTP delivery",
+  "verifiedSha256": 177,
+  "results": [
+    {
+      "viewport": [
+        1920,
+        900
+      ],
+      "images": 177,
+      "avatarChoices": 25,
+      "backChoices": 8,
+      "feltChoices": 5,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "images": 177,
+      "avatarChoices": 25,
+      "backChoices": 8,
+      "feltChoices": 5,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "images": 177,
+      "avatarChoices": 25,
+      "backChoices": 8,
+      "feltChoices": 5,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

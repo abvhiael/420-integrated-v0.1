@@ -1,0 +1,89 @@
+{
+  "milestone": "BAC-02",
+  "status": "PARTIAL_QUALIFICATION",
+  "head": "f1e6d067cc2d1453ff4e1e5943e5424a45381014",
+  "sourceCommit": "429ef06b5a9ad4464acb0b486d5652d2b7d8a116",
+  "artworkIdentityCommit": "a4ee10793e1d26120cdf2ddc0ed29dcf7ac0463b",
+  "sourceTreeHashesMatched": 9,
+  "originalPNGCount": 171,
+  "correctedPNGCount": 172,
+  "runtimePNGCount": 177,
+  "renamedAssets": 37,
+  "excludedPlaceholders": 10,
+  "cardDimensions": [
+    120,
+    192
+  ],
+  "avatarDimensions": [
+    112,
+    112
+  ],
+  "courtSuitMarks": 12,
+  "sourceManifestBlob": "38a36218972d825886672b9e7ce20af5afcd213c",
+  "testedCodeBlobs": {
+    "core/baccarat-art.js": "49c9906ea42c9a576bc78481147e42e0aa57be4b",
+    "core/baccarat-artwork-preview.html": "c61d94bfaa7f46deabad18c59968e3eb7599cb66",
+    "core/baccarat-artwork-preview.css": "0d6533f786b166d15174152ca5341ed354bb8ce4",
+    "core/baccarat-artwork-preview.js": "fdcf2ac0af91ac48bdac94f16a5053c12a85f574",
+    "scripts/baccarat-art-publish.mjs": "a6adde05be54a1fa4de8af144d03d02f8381bb7b",
+    "test/baccarat-art-browser.py": "67ebdd11e7e85c6eaccf9bd8eba57790b4748419"
+  },
+  "localPublishedBytes": 12973049,
+  "localPublication": "PASS",
+  "localVerifyOnly": "PASS",
+  "localToolchain": {
+    "node": "22.16.0",
+    "sharp": "0.34.1",
+    "repositorySharp": "0.35.6",
+    "playwright": "1.57.0"
+  },
+  "localManifestSHA256": "40865041577ac205e9c214831df014559f9f2f4884a4bbbbdf308222e75fd0ec",
+  "localEvidenceZipSHA256": "886fd0d26081c2d0b991bd9983c4600df194b912d4094efe66b1d99534160a2e",
+  "browserHTTPFailure": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR",
+  "offlineBrowser": {
+    "browser": "system Chromium",
+    "mode": "offline embedded published bytes, no HTTP delivery",
+    "verifiedSha256": 177,
+    "results": [
+      {
+        "viewport": [
+          1920,
+          900
+        ],
+        "images": 177,
+        "avatarChoices": 25,
+        "backChoices": 8,
+        "feltChoices": 5,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "images": 177,
+        "avatarChoices": 25,
+        "backChoices": 8,
+        "feltChoices": 5,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "images": 177,
+        "avatarChoices": 25,
+        "backChoices": 8,
+        "feltChoices": 5,
+        "overflow": false,
+        "errors": []
+      }
+    ]
+  },
+  "githubFocusedRun": 53160137709,
+  "qualificationBoundary": "Isolated publisher/preview; shared production build and game activation unchanged. Hosted browser, locked-toolchain and final integration not yet verified. Local archive ZIP retained separately, this repository record is a local receipt, not the full original ZIP.",
+  "ci": "Exact-candidate branch-only scope guard. General web suite excluded on matched development push; PR and main gates unchanged. PR not opened because known broad PR triggers include unrelated ResourceProtocol and Resource 8A8 when workflow files are changed."
+}

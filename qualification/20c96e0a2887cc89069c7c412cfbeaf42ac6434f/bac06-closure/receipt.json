@@ -1,0 +1,118 @@
+{
+  "milestone": "BAC-06",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-07 — Local gameplay",
+  "pr": 1982,
+  "qualifiedHead": "20c96e0a2887cc89069c7c412cfbeaf42ac6434f",
+  "mergeCommit": "a740f14a91ce712a25b5d9f8d5bfe638a99649f6",
+  "verifiedMain": "a740f14a91ce712a25b5d9f8d5bfe638a99649f6",
+  "mergeTree": "98b95d4c76ab590cf46fd3569426eed65057e699",
+  "parents": [
+    "b743b4ac83186b75989633399a2024c3e30878ce",
+    "20c96e0a2887cc89069c7c412cfbeaf42ac6434f"
+  ],
+  "integration": {
+    "matchedPRFiles": 10,
+    "expectedPRFiles": 10,
+    "verifiedSourcePins": [
+      {
+        "path": "packages/baccarat/engine.mjs",
+        "sha": "93947e6850929259a588b766d98678a4e9dd42e3",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/shoe.mjs",
+        "sha": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/chips.mjs",
+        "sha": "4d63af862fbf40962c5636c01b42b7ab4764ff28",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/publish-table.mjs",
+        "sha": "ad6cb8a061caeb63f9b98cfe883332deeed9501e",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/table-controller.mjs",
+        "sha": "a62c2f306e1a341deecbd142426bc96b916d66ce",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/table-controller.test.mjs",
+        "sha": "4649c9bf9395be35e8f6249febcc52e3dfc93e24",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/ui/index.html",
+        "sha": "b40e28ecc297ae3ab5512e7aa5fd059300498a6d",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/ui/table.css",
+        "sha": "c5002c89baf212047dd5e70034014f301d169a70",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/ui/table.mjs",
+        "sha": "27fadb7d0842e8d0e2e3835f2bc5c295a71d450d",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/test-table-browser.py",
+        "sha": "0ba5afa2fa405be09f0f6d7f8dd9f02d924a5e78",
+        "match": true
+      },
+      {
+        "path": "bong-goggles/web/core/baccarat-art.js",
+        "sha": "49c9906ea42c9a576bc78481147e42e0aa57be4b",
+        "match": true
+      }
+    ],
+    "interveningMainPathsPreserved": 39,
+    "overlap": 0
+  },
+  "qualification": {
+    "controllerRounds": 120,
+    "publishedAssets": 177,
+    "browserViewports": 9,
+    "chromiumFirefoxRun": 53191115240,
+    "webkitRun": 53191495728,
+    "originalEvidence": "561a8e46cf27e2366386c8118a6d4a6ed5f0062e",
+    "webkitEvidence": "51a7dfa9b23e1b2e71ca993d361517668fbd064f",
+    "docsRun": 53192128419,
+    "docsStages": 41,
+    "docsEvidence": "3074c27e37d2cb9b6f7ac3b317bd12de5f2536b0",
+    "docsArchiveRecordsVerified": 4,
+    "originalZipChecksumsVerified": 2,
+    "memberChecksumsVerified": 28,
+    "screenshotBinaryRetention": "Original Actions artifacts; binaries not embedded in repository."
+  },
+  "temporaryRunnerRetired": "60877ed0b6db4c31d24166700067bc9b974e2629",
+  "scope": "Isolated full-screen interface; production catalogue release, durable local sessions and multiplayer remain later milestones.",
+  "administrativeReconciliation": "Closure supersedes conditional BAC-06 roadmap status; update main roadmap wording with next substantive BAC-07 implementation rather than trigger evidence-only CI.",
+  "ci": {
+    "unrelatedDocsJobsSkipped": 21,
+    "incidentalWorkersBuildFailures": [
+      "shutterbud",
+      "reeferreview",
+      "420-integrated-explorer",
+      "420-integrated-status"
+    ],
+    "postMergeObservedRuns": [
+      {
+        "id": 53199723763,
+        "name": "420Docs Pages",
+        "status": "in_progress"
+      },
+      {
+        "id": 53199724084,
+        "name": "420Docs Qualification",
+        "status": "in_progress"
+      }
+    ],
+    "redundantBrowserRuns": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "milestone": "BAC-07",
+  "status": "ACTIVE",
+  "baseline": "a740f14a91ce712a25b5d9f8d5bfe638a99649f6",
+  "predecessor": "BAC-06",
+  "scope": [
+    "Wallet-free practice and computer table",
+    "Customization",
+    "Local session persistence",
+    "Recovery",
+    "Focused endurance qualification"
+  ],
+  "constraints": [
+    "Retain approved artwork and qualified engine/shoe/accounting",
+    "No production catalogue activation or multiplayer claims",
+    "No unrelated tests or additional paid infrastructure"
+  ],
+  "implementationStatus": "Not yet implemented"
+}

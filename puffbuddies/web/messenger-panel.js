@@ -175,6 +175,11 @@ export async function mountMessenger(root,api,initial,isCurrent){
          p.textContent="Encrypted attachment: "+attachment.name+" ("+attachment.data.length+" bytes)";
          const b=document.createElement("button");b.type="button";b.textContent="Save attachment";b.addEventListener("click",async()=>{try{await current();const u=URL.createObjectURL(new Blob([attachment.data],{type:"application/octet-stream"}));const a=document.createElement("a");a.href=u;a.download=attachment.name;a.click();URL.revokeObjectURL(u)}catch{messages.replaceChildren()}});p.append(b);
        }else p.textContent=(incoming?"Received: ":"Sent: ")+plain;
+       if(incoming){
+         const report=document.createElement("button");report.type="button";report.textContent="Report message";
+         report.addEventListener("click",()=>{if(alive)document.dispatchEvent(new CustomEvent("pb-report",{detail:{profileId:scope.peer,messageId:m.message_id,consentEpoch:ctx.consentEpoch}}))});
+         p.append(report);
+       }
        if(incoming){const b=document.createElement("button");b.type="button";b.textContent="Acknowledge read";b.addEventListener("click",async()=>{if(busy)return;busy=true;try{await op("ack",{device:d.id,message_id:m.message_id,read:true},d);b.disabled=true}catch{messages.replaceChildren()}finally{busy=false}});p.append(b)}
        messages.append(p);
      }

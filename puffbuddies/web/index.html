@@ -149,10 +149,19 @@
             <option value="UNMATCH">Unmatch</option>
           </select>
         </label>
-        <label>Report category / note<textarea name="details" maxlength="600"></textarea></label>
+        <label>Report category<select name="category"><option value="HARASSMENT_THREATS">Harassment threats</option><option value="STALKING_DOXXING_LOCATION">Stalking doxxing location</option><option value="IMPERSONATION_CATFISHING">Impersonation catfishing</option><option value="MINOR_ELIGIBILITY">Minor eligibility</option><option value="SEXUAL_EXPLOITATION">Sexual exploitation</option><option value="FRAUD_EXTORTION">Fraud extortion</option><option value="HATE_ABUSE">Hate abuse</option><option value="SPAM_BOTTING_MANIPULATION">Spam botting manipulation</option><option value="BLOCK_BAN_EVASION">Block ban evasion</option><option value="DANGEROUS_UNLAWFUL">Dangerous unlawful</option><option value="CANNABIS_COERCION_UNSAFE_TRANSACTION">Cannabis coercion unsafe transaction</option><option value="OTHER">Other</option></select></label>
+        <p id="report-context"></p>
+        <label>Private statement for reviewers<textarea name="details" maxlength="600"></textarea></label>
       </div>
       <button type="submit">Apply safety action</button>
     </form>
+    <button type="button" id="mine">My decisions and appeals</button>
+    <details><summary>Moderator dashboard</summary>
+      <p>Staff access only. Review the statement before deciding. A separate reviewer handles appeals.</p>
+      <button type="button" id="queue">Load assigned queue</button>
+    </details>
+    <button type="button" id="clear-reviews">Clear private view</button>
+    <div id="reviews" aria-live="polite"></div>
     <div id="safety-output" class="panel" aria-live="assertive"></div>
   </section>
 

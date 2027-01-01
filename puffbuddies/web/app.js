@@ -8,6 +8,85 @@ let runtime;
 let api;
 let login;
 let authEpoch=0;
+let messageReport=null, reviewEpoch=0;
+function addButton(parent,label,onClick){
+  const b=document.createElement("button");b.type="button";b.textContent=label;
+  b.addEventListener("click",onClick);parent.append(b);return b;
+}
+function clearPrivateView(){
+  reviewEpoch++;$("reviews").replaceChildren();messageReport=null;
+  $("safety-form").reset();$("report-context").textContent="";
+}
+function prepareReport(item){
+  clearPrivateView();
+  const form=$("safety-form");
+  form.elements.namedItem("profileId").value=item.profileId;
+  form.elements.namedItem("action").value="REPORT";
+  if(item.messageId){
+    messageReport=item;
+    $("report-context").textContent="Reporting this message. Only a reference and your statement are shared. The encrypted text stays private.";
+  }
+  form.scrollIntoView({block:"center"});form.elements.namedItem("category").focus();
+}
+function contextControls(root,profileId){
+  addButton(root,"Block",()=>safety(profileId,"BLOCK",{}));
+  addButton(root,"Report",()=>prepareReport({profileId}));
+}
+document.addEventListener("pb-report",e=>prepareReport(e.detail));
+$("safety-form").addEventListener("input",e=>{
+  if(["profileId","action"].includes(e.target.name)){messageReport=null;$("report-context").textContent=""}
+});
+$("clear-reviews").addEventListener("click",clearPrivateView);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearPrivateView()});
+window.addEventListener("pagehide",clearPrivateView);
+$("queue").addEventListener("click",()=>showCases("QUEUE"));
+$("mine").addEventListener("click",()=>showCases("MINE"));
+async function showCases(operation,after=""){
+  const root=$("reviews"),serial=++reviewEpoch;
+  root.replaceChildren();
+  const send=body=>guarded(()=>api.reviews(body),"safety-output");
+  const page=await send({operation,after});
+  if(!page||serial!==reviewEpoch)return;
+  if(!page.items.length)root.textContent="No applicable decisions on this page.";
+  for(const item of page.items){
+    const card=document.createElement("article"),title=document.createElement("h3");
+    title.textContent=[item.priority,item.category,item.state,item.action].join(" · ").replaceAll("_"," ");
+    card.append(title);root.append(card);
+    const {caseId,version}=item;
+    const detail=document.createElement("p");card.append(detail);
+    const reason=document.createElement("textarea");reason.maxLength=600;
+    reason.placeholder=operation==="MINE"?"Why should this decision be reviewed?":"Record your reason";
+    reason.setAttribute("aria-label",reason.placeholder);
+    const actions=document.createElement("div");
+    if(operation==="QUEUE"&&item.canOpen){
+      addButton(card,"Review private statement",async()=>{
+        const record=await send({operation:"OPEN",caseId,version,reason:""});
+        if(!record||serial!==reviewEpoch)return;
+        detail.textContent="Reporter statement (unverified) — "+record.statement;
+        for(const [action,note,stamp] of record.history){
+          const line=document.createElement("p");
+          line.textContent=new Date(stamp*1000).toLocaleString()+" · "+action+" — "+note;
+          detail.append(line);
+        }
+        actions.hidden=false;
+      });
+      actions.hidden=true;
+    }
+    if(item.operations.length)actions.append(reason);
+    card.append(actions);
+    for(const op of item.operations)addButton(actions,op.replaceAll("_"," "),async()=>{
+      if(!reason.value.trim()){reason.focus();return}
+      if(!confirm("Confirm "+op.toLowerCase().replaceAll("_"," ")+" for this case?"))return;
+      const result=await send({operation:op,caseId,version,reason:reason.value});
+      if(result&&serial===reviewEpoch){
+        setOutput("safety-output","Case updated — "+result.state);
+        await showCases(operation,after);
+      }
+    });
+  }
+  if(page.next)addButton(root,"Next cases",()=>showCases(operation,page.next));
+  if(after)addButton(root,"First page",()=>showCases(operation));
+}
 let suppressResume=false;
 let discoveryCursor=null;
 let discoveryRequest=0;
@@ -85,6 +164,8 @@ async function showPreview(profileId,audience,rootId){
  const epoch=authEpoch,root=$(rootId);root.replaceChildren();
  const out=await api.preview(profileId,audience);clientState.applyAuthorityGeneration(generationOf(out));
  if(epoch!==authEpoch)return;
+ if(profileId)contextControls(root,profileId);
+ for(const label of out.indicators||[])root.append(document.createTextNode(label.replaceAll("_"," ")));
  const fields=out.fields||{};for(const [key,value] of Object.entries(fields)){
   if(key==="media_refs")continue;
   const el=document.createElement("p");el.textContent=key.replaceAll("_"," ")+": "+String(value);root.append(el);
@@ -94,7 +175,7 @@ async function showPreview(profileId,audience,rootId){
 }
 
 function resetPresentation(){
-  ++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
+  clearPrivateView();++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
   $("discovery-preferences-form")?.reset();
   for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
@@ -114,7 +195,7 @@ async function enter(){
   const session=await api.session();if(epoch!==authEpoch)return;
   clientState.status="SIGNED_IN";const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
   if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();}
-  if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){setOutput("entry-output","Account deletion complete.");return;}
+  if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){setOutput("entry-output",session.state==="DELETION_COMPLETE"?"Account deletion complete.":"Account deletion pending.");return;}
   const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
 }
 
@@ -132,7 +213,7 @@ async function guarded(action,outputId){
   catch(error){
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
+      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -148,6 +229,7 @@ function renderCards(id,items,kind){
     if(item.summary){const p=document.createElement("p");p.textContent=safeText(item.summary);card.append(p)}
     const preview=document.createElement("button");preview.type="button";preview.textContent="View profile";preview.addEventListener("click",()=>guarded(()=>showPreview(item.profileId,undefined,"peer-preview"),"profile-output"));card.append(preview);
     if(kind==="discovery"){
+
       for(const [key,val] of Object.entries(item.presentation||{})){if(typeof val!=="string"||!val)continue;const detail=document.createElement("p");detail.textContent=(key==="mode"?{DATING:"Dating",BUDDY:"Friendship",BOTH:"Dating and friendship"}[val]||val:val);card.append(detail)}
       for(const action of ["LIKE","PASS"]){
         const b=document.createElement("button");b.type="button";b.textContent=action==="LIKE"?"Like":"Pass";
@@ -162,15 +244,7 @@ function renderCards(id,items,kind){
       unmatch.addEventListener("click",()=>safety(item.profileId,"UNMATCH",{},item.consentEpoch));card.append(unmatch);
     }
     if(kind==="match"||kind==="discovery"){
-      const block=document.createElement("button");block.type="button";block.textContent="Block";
-      block.addEventListener("click",()=>safety(item.profileId,"BLOCK",{}));card.append(block);
-      const report=document.createElement("button");report.type="button";report.textContent="Report";
-      report.addEventListener("click",()=>{
-        const form=$("safety-form");
-        form.elements.namedItem("profileId").value=item.profileId;
-        form.elements.namedItem("action").value="REPORT";
-        form.scrollIntoView({block:"center"});
-      });card.append(report);
+      contextControls(card,item.profileId);
     }
     root.append(card);
   }
@@ -202,7 +276,7 @@ async function safety(profileId,action,details,consentEpoch){
   if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   clearDiscoveryView();clearMatchView();
-  setOutput("safety-output",safeText(data.message||action+" accepted."));
+  clearPrivateView();setOutput("safety-output",safeText(data.message||action+" accepted."));
 }
 
 async function openMessenger(profileId,consentEpoch){
@@ -224,6 +298,11 @@ async function loadVerification(){
   const data=await guarded(()=>api.verification(),"profile-output");if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   const root=$("verification-badges");root.replaceChildren();
+  for(const item of data.controls||[]){
+    addButton(root,(item.visible?"Hide ":"Show ")+item.kind.replaceAll("_"," ").toLowerCase()+" on profile",async()=>{
+      if(await guarded(()=>api.reviews({operation:"VISIBILITY",kind:item.kind,visible:!item.visible}),"profile-output"))await loadVerification();
+    });
+  }
   for(const label of data.indicators||[]){const span=document.createElement("span");span.className="chip";span.textContent=safeText(label);root.append(span)}
 }
 
@@ -349,14 +428,21 @@ $("notification-preferences").addEventListener("submit",ev=>{
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearNotices();else if(clientState.status==="SIGNED_IN")guarded(refreshNotices,"notification-list")});
 
 $("safety-form").addEventListener("submit",(ev)=>{ev.preventDefault();const f=new FormData(ev.currentTarget);
-  safety(f.get("profileId"),f.get("action"),{note:f.get("details")||""});
+  const details={note:f.get("details")||"",category:f.get("category")};
+  if(messageReport&&f.get("profileId")===messageReport.profileId&&f.get("action")==="REPORT"){
+    details.messageId=messageReport.messageId;details.consentEpoch=messageReport.consentEpoch;
+  }
+  safety(f.get("profileId"),f.get("action"),details);
 });
 $("visibility-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const f=new FormData(ev.currentTarget);const data=await api.visibility(f.get("visibility"));
   clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();clearMatchView();clearNotices();setOutput("settings-output","Visibility updated.");
 },"settings-output")});
 $("lifecycle-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
-  const f=new FormData(ev.currentTarget);const data=await api.lifecycle(f.get("action"));
+  const f=new FormData(ev.currentTarget);
+  if(f.get("action")==="DELETE_REQUEST"&&!confirm("Permanently delete your account? Safety records may be retained for case review."))return;
+  const data=await api.lifecycle(f.get("action"));
+  clearPrivateView();clearMatchView();clearProfileMedia();clearNotices();clientState.clearDerived();
   clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();setOutput("settings-output",safeText(data.state||"Lifecycle updated."));
 },"settings-output")});
 $("check-deletion").addEventListener("click",()=>guarded(async()=>{
@@ -370,4 +456,3 @@ $("refresh-premium").addEventListener("click",()=>guarded(async()=>{
   for(const feature of clientState.premium){const span=document.createElement("span");span.className="chip";span.textContent=safeText(feature);root.append(span)}
   if(!root.children.length)root.textContent="No active premium features.";
 },"premium-list"));
-

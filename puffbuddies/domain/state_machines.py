@@ -38,6 +38,7 @@ LIFECYCLE_TRANSITIONS = frozenset({
     Transition(LifecycleState.DEACTIVATED,LifecycleState.SUSPENDED,Authority.SAFETY),
     Transition(LifecycleState.RESTRICTED,LifecycleState.SUSPENDED,Authority.SAFETY),
     *{Transition(s,LifecycleState.BANNED,Authority.SAFETY) for s in LifecycleState if s not in {LifecycleState.DELETION_COMPLETE,LifecycleState.RETAINED_EVIDENCE_ONLY}},
+    Transition(LifecycleState.APPEAL_REVIEW,LifecycleState.DEACTIVATED,Authority.REVIEW),
     Transition(LifecycleState.RESTRICTED,LifecycleState.APPEAL_REVIEW,Authority.REVIEW),
     Transition(LifecycleState.SUSPENDED,LifecycleState.APPEAL_REVIEW,Authority.REVIEW),
     Transition(LifecycleState.BANNED,LifecycleState.APPEAL_REVIEW,Authority.REVIEW),

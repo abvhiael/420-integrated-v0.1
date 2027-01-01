@@ -1,0 +1,250 @@
+﻿2027-01-01T21:13:24.5601103Z Current runner version: '2.338.2'
+2027-01-01T21:13:24.5634571Z ##[group]Runner Image Provisioner
+2027-01-01T21:13:24.5635783Z Hosted Compute Agent
+2027-01-01T21:13:24.5636703Z Version: 20261216.650
+2027-01-01T21:13:24.5637588Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-01T21:13:24.5638844Z Build Date: 2026-12-16T19:58:31Z
+2027-01-01T21:13:24.5639894Z Worker ID: {ef0bf976-84a4-4271-b597-966a5e8a8982}
+2027-01-01T21:13:24.5640844Z Region: eastus
+2027-01-01T21:13:24.5641598Z Cloud: Azure
+2027-01-01T21:13:24.5642309Z ##[endgroup]
+2027-01-01T21:13:24.5644178Z ##[group]Operating System
+2027-01-01T21:13:24.5645086Z Ubuntu
+2027-01-01T21:13:24.5645763Z 26.04.1
+2027-01-01T21:13:24.5646503Z LTS
+2027-01-01T21:13:24.5647191Z ##[endgroup]
+2027-01-01T21:13:24.5648215Z ##[group]Runner Image
+2027-01-01T21:13:24.5649179Z Image: ubuntu-26.04
+2027-01-01T21:13:24.5649927Z Version: 20261220.41.1
+2027-01-01T21:13:24.5651844Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-01T21:13:24.5653962Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-01T21:13:24.5655407Z ##[endgroup]
+2027-01-01T21:13:24.5657417Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T21:13:24.5661221Z Contents: read
+2027-01-01T21:13:24.5662114Z Metadata: read
+2027-01-01T21:13:24.5663005Z ##[endgroup]
+2027-01-01T21:13:24.5665717Z Secret source: Actions
+2027-01-01T21:13:24.5667128Z Cache mode: write
+2027-01-01T21:13:24.5668777Z Prepare workflow directory
+2027-01-01T21:13:24.6124795Z Prepare all required actions
+2027-01-01T21:13:24.6229457Z Getting action download info
+2027-01-01T21:13:24.9231182Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T21:13:25.0181618Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-01T21:13:25.1940468Z Complete job name: reviews
+2027-01-01T21:13:25.2749343Z ##[group]Run actions/checkout@v4
+2027-01-01T21:13:25.2751171Z with:
+2027-01-01T21:13:25.2751833Z   sparse-checkout: puffbuddies
+2027-01-01T21:13:25.2752477Z   repository: abvhiael/420-integrated-v0.1
+2027-01-01T21:13:25.2756710Z   token: ***
+2027-01-01T21:13:25.2757281Z   ssh-strict: true
+2027-01-01T21:13:25.2757802Z   ssh-user: git
+2027-01-01T21:13:25.2759122Z   persist-credentials: true
+2027-01-01T21:13:25.2759702Z   clean: true
+2027-01-01T21:13:25.2760244Z   sparse-checkout-cone-mode: true
+2027-01-01T21:13:25.2760882Z   fetch-depth: 1
+2027-01-01T21:13:25.2761394Z   fetch-tags: false
+2027-01-01T21:13:25.2761917Z   show-progress: true
+2027-01-01T21:13:25.2762452Z   lfs: false
+2027-01-01T21:13:25.2762965Z   submodules: false
+2027-01-01T21:13:25.2763498Z   set-safe-directory: true
+2027-01-01T21:13:25.2764307Z   allow-unsafe-pr-checkout: false
+2027-01-01T21:13:25.2765387Z ##[endgroup]
+2027-01-01T21:13:25.3775487Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-01T21:13:25.3778273Z ##[group]Getting Git version info
+2027-01-01T21:13:25.3779261Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T21:13:25.3780564Z [command]/usr/bin/git version
+2027-01-01T21:13:25.3781153Z git version 2.56.1
+2027-01-01T21:13:25.3785369Z ##[endgroup]
+2027-01-01T21:13:25.3803405Z Temporarily overriding HOME='/home/runner/work/_temp/ddc8f1dc-008a-44a7-87ad-e308d074cc35' before making global git config changes
+2027-01-01T21:13:25.3805366Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T21:13:25.3808485Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:13:25.3877257Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T21:13:25.3881203Z ##[group]Initializing the repository
+2027-01-01T21:13:25.3886960Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:13:25.3994682Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T21:13:25.3996112Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T21:13:25.3997181Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T21:13:25.3998572Z hint: call:
+2027-01-01T21:13:25.3999107Z hint:
+2027-01-01T21:13:25.3999745Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T21:13:25.4000417Z hint:
+2027-01-01T21:13:25.4001040Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T21:13:25.4002047Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T21:13:25.4002908Z hint:
+2027-01-01T21:13:25.4003416Z hint: 	git branch -m <name>
+2027-01-01T21:13:25.4003954Z hint:
+2027-01-01T21:13:25.4004620Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T21:13:25.4009237Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-01T21:13:25.4021271Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T21:13:25.4092278Z ##[endgroup]
+2027-01-01T21:13:25.4117788Z ##[group]Disabling automatic garbage collection
+2027-01-01T21:13:25.4119696Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T21:13:25.4179838Z ##[endgroup]
+2027-01-01T21:13:25.4181975Z ##[group]Setting up auth
+2027-01-01T21:13:25.4183810Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T21:13:25.4214174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T21:13:25.4610593Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T21:13:25.4671616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T21:13:25.4871944Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T21:13:25.4904215Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T21:13:25.5124607Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T21:13:25.5163797Z ##[endgroup]
+2027-01-01T21:13:25.5164822Z ##[group]Fetching the repository
+2027-01-01T21:13:25.5174318Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +f1a0d1d3b15e7decae43a94eb4d37f3d645d4f6a:refs/remotes/origin/implementation/pb-r12-safety
+2027-01-01T21:13:25.8216987Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T21:13:25.8218815Z  * [new ref]         f1a0d1d3b15e7decae43a94eb4d37f3d645d4f6a -> origin/implementation/pb-r12-safety
+2027-01-01T21:13:25.8222226Z ##[endgroup]
+2027-01-01T21:13:25.8223536Z ##[group]Determining the checkout info
+2027-01-01T21:13:25.8224974Z ##[endgroup]
+2027-01-01T21:13:25.8226507Z ##[group]Setting up sparse checkout
+2027-01-01T21:13:25.8230143Z [command]/usr/bin/git sparse-checkout set puffbuddies
+2027-01-01T21:13:25.8285284Z ##[endgroup]
+2027-01-01T21:13:25.8286734Z ##[group]Checking out the ref
+2027-01-01T21:13:25.8289213Z [command]/usr/bin/git checkout --progress --force -B implementation/pb-r12-safety refs/remotes/origin/implementation/pb-r12-safety
+2027-01-01T21:13:26.1316908Z Switched to a new branch 'implementation/pb-r12-safety'
+2027-01-01T21:13:26.1321680Z branch 'implementation/pb-r12-safety' set up to track 'origin/implementation/pb-r12-safety'.
+2027-01-01T21:13:26.1331903Z ##[endgroup]
+2027-01-01T21:13:26.1380504Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T21:13:26.1404128Z f1a0d1d3b15e7decae43a94eb4d37f3d645d4f6a
+2027-01-01T21:13:26.1774013Z ##[group]Run actions/setup-python@v5
+2027-01-01T21:13:26.1775634Z with:
+2027-01-01T21:13:26.1776704Z   python-version: 3.12
+2027-01-01T21:13:26.1778174Z   check-latest: false
+2027-01-01T21:13:26.1789549Z   token: ***
+2027-01-01T21:13:26.1790713Z   update-environment: true
+2027-01-01T21:13:26.1792173Z   allow-prereleases: false
+2027-01-01T21:13:26.1793545Z   freethreaded: false
+2027-01-01T21:13:26.1794704Z ##[endgroup]
+2027-01-01T21:13:26.3194471Z ##[group]Installed versions
+2027-01-01T21:13:26.3318968Z (node:2358) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T21:13:26.3322880Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T21:13:26.3325399Z Successfully set up CPython (3.12.16)
+2027-01-01T21:13:26.3328458Z ##[endgroup]
+2027-01-01T21:13:26.3556960Z ##[group]Run python -m pip install -r puffbuddies/requirements.txt playwright
+2027-01-01T21:13:26.3560741Z [36;1mpython -m pip install -r puffbuddies/requirements.txt playwright[0m
+2027-01-01T21:13:26.3672976Z shell: /usr/bin/bash -e {0}
+2027-01-01T21:13:26.3674477Z env:
+2027-01-01T21:13:26.3675989Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:26.3678394Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T21:13:26.3681418Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:26.3683822Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:26.3685728Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:26.3688221Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T21:13:26.3690831Z ##[endgroup]
+2027-01-01T21:13:27.1819957Z Collecting playwright
+2027-01-01T21:13:27.2248354Z   Downloading playwright-1.66.1-py3-none-manylinux1_x86_64.whl.metadata (3.9 kB)
+2027-01-01T21:13:27.3774645Z Collecting Pillow==13.0.0 (from -r puffbuddies/requirements.txt (line 1))
+2027-01-01T21:13:27.3811122Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2027-01-01T21:13:27.3983114Z Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:13:27.4018847Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2027-01-01T21:13:27.5663537Z Collecting cryptography<49,>=44 (from -r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:13:27.5705051Z   Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2027-01-01T21:13:27.5876462Z Collecting typing-extensions>=4.6 (from psycopg==3.3.10->psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:13:27.5910870Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2027-01-01T21:13:27.7293040Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-01T21:13:27.7332073Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2027-01-01T21:13:27.8193892Z Collecting cffi>=2.0.0 (from cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:13:27.8236067Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2027-01-01T21:13:27.9555143Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright)
+2027-01-01T21:13:27.9596909Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2027-01-01T21:13:27.9724260Z Collecting pycparser (from cffi>=2.0.0->cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-01T21:13:27.9768572Z   Downloading pycparser-3.13-py3-none-any.whl.metadata (9.7 kB)
+2027-01-01T21:13:27.9846532Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2027-01-01T21:13:28.0399056Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 151.5 MB/s  0:00:00
+2027-01-01T21:13:28.0434219Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2027-01-01T21:13:28.0509404Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2027-01-01T21:13:28.0788603Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 145.1 MB/s  0:00:00
+2027-01-01T21:13:28.0831652Z Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2027-01-01T21:13:28.1198747Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 131.7 MB/s  0:00:00
+2027-01-01T21:13:28.1254721Z Downloading playwright-1.66.1-py3-none-manylinux1_x86_64.whl (54.8 MB)
+2027-01-01T21:13:28.5370065Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.8/54.8 MB 133.3 MB/s  0:00:00
+2027-01-01T21:13:28.5410187Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+2027-01-01T21:13:28.5479823Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 85.4 MB/s  0:00:00
+2027-01-01T21:13:28.5524178Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2027-01-01T21:13:28.5587382Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2027-01-01T21:13:28.5645931Z Downloading pycparser-3.13-py3-none-any.whl (64 kB)
+2027-01-01T21:13:28.7068978Z Installing collected packages: typing-extensions, pycparser, psycopg-binary, Pillow, greenlet, psycopg, playwright, cffi, cryptography
+2027-01-01T21:13:30.6317809Z 
+2027-01-01T21:13:30.6333071Z Successfully installed Pillow-13.0.0 cffi-2.1.1 cryptography-48.0.1 greenlet-3.5.6 playwright-1.66.1 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.13 typing-extensions-4.16.0
+2027-01-01T21:13:30.7155219Z ##[group]Run temp="$(mktemp -d)"
+2027-01-01T21:13:30.7155728Z [36;1mtemp="$(mktemp -d)"[0m
+2027-01-01T21:13:30.7156120Z [36;1mtrap 'rm -rf "$temp"' EXIT[0m
+2027-01-01T21:13:30.7156868Z [36;1mopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null[0m
+2027-01-01T21:13:30.7157731Z [36;1mexport PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"[0m
+2027-01-01T21:13:30.7158397Z [36;1mnode puffbuddies/web/scripts/build.mjs[0m
+2027-01-01T21:13:30.7159260Z [36;1mpython -m unittest -v puffbuddies.tests.pb_r12_browser.Browser.test_context[0m
+2027-01-01T21:13:30.7189924Z shell: /usr/bin/bash -e {0}
+2027-01-01T21:13:30.7190298Z env:
+2027-01-01T21:13:30.7190661Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:30.7191246Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T21:13:30.7191840Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:30.7192338Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:30.7192797Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T21:13:30.7193255Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T21:13:30.7193726Z   PB_CHROMIUM: /usr/bin/google-chrome
+2027-01-01T21:13:30.7194125Z   PB_LOCAL_SQLITE_QUALIFICATION: 1
+2027-01-01T21:13:30.7194513Z ##[endgroup]
+2027-01-01T21:13:30.9487189Z PB-11 static build: PASS
+2027-01-01T21:13:35.2740338Z test_context (puffbuddies.tests.pb_r12_browser.Browser.test_context) ... ERROR
+2027-01-01T21:13:35.4040123Z 
+2027-01-01T21:13:35.4041097Z ======================================================================
+2027-01-01T21:13:35.4042238Z ERROR: test_context (puffbuddies.tests.pb_r12_browser.Browser.test_context)
+2027-01-01T21:13:35.4042786Z ----------------------------------------------------------------------
+2027-01-01T21:13:35.4043282Z Traceback (most recent call last):
+2027-01-01T21:13:35.4049595Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/tests/pb_r12_browser.py", line 50, in test_context
+2027-01-01T21:13:35.4050349Z     a.click("#safety-form button")
+2027-01-01T21:13:35.4051085Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 16530, in click
+2027-01-01T21:13:35.4051714Z     self._sync(
+2027-01-01T21:13:35.4052590Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+2027-01-01T21:13:35.4053247Z     return task.result()
+2027-01-01T21:13:35.4053600Z            ^^^^^^^^^^^^^
+2027-01-01T21:13:35.4054154Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1127, in click
+2027-01-01T21:13:35.4054750Z     return await self._main_frame.click(
+2027-01-01T21:13:35.4055111Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-01T21:13:35.4055737Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 575, in click
+2027-01-01T21:13:35.4056324Z     return await self._channel.click(
+2027-01-01T21:13:35.4056708Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-01T21:13:35.4057333Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+2027-01-01T21:13:35.4058099Z     raise e from None
+2027-01-01T21:13:35.4059048Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+2027-01-01T21:13:35.4059693Z     result = await zone.run_async(lambda: awaitable)
+2027-01-01T21:13:35.4060123Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-01T21:13:35.4060766Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+2027-01-01T21:13:35.4061581Z     return await func()
+2027-01-01T21:13:35.4061902Z            ^^^^^^^^^^^^
+2027-01-01T21:13:35.4062358Z playwright._impl._errors.Error: Page.click: TypeError: element.matches is not a function
+2027-01-01T21:13:35.4062909Z     at SelectorEvaluatorImpl._matchesCSS (<anonymous>:5949:20)
+2027-01-01T21:13:35.4063355Z     at <anonymous>:5821:31
+2027-01-01T21:13:35.4063780Z     at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+2027-01-01T21:13:35.4064250Z     at SelectorEvaluatorImpl._matchesSimple (<anonymous>:5818:17)
+2027-01-01T21:13:35.4064678Z     at <anonymous>:5885:20
+2027-01-01T21:13:35.4065025Z     at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+2027-01-01T21:13:35.4065512Z     at SelectorEvaluatorImpl._matchesParents (<anonymous>:5868:17)
+2027-01-01T21:13:35.4065944Z     at <anonymous>:5781:54
+2027-01-01T21:13:35.4066274Z     at Array.filter (<anonymous>)
+2027-01-01T21:13:35.4066623Z     at <anonymous>:5781:29
+2027-01-01T21:13:35.4066925Z Call log:
+2027-01-01T21:13:35.4067294Z   - waiting for locator("#safety-form button")
+2027-01-01T21:13:35.4067519Z 
+2027-01-01T21:13:35.4067527Z 
+2027-01-01T21:13:35.4067764Z ----------------------------------------------------------------------
+2027-01-01T21:13:35.4068461Z Ran 1 test in 3.834s
+2027-01-01T21:13:35.4068630Z 
+2027-01-01T21:13:35.4068779Z FAILED (errors=1)
+2027-01-01T21:13:35.4598920Z ##[error]Process completed with exit code 1.
+2027-01-01T21:13:35.4756768Z Post job cleanup.
+2027-01-01T21:13:35.5598178Z [command]/usr/bin/git version
+2027-01-01T21:13:35.5645085Z git version 2.56.1
+2027-01-01T21:13:35.5687207Z Temporarily overriding HOME='/home/runner/work/_temp/e880fcb4-861e-4b94-a5c1-444648e9354a' before making global git config changes
+2027-01-01T21:13:35.5688568Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T21:13:35.5709488Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T21:13:35.5742223Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T21:13:35.5776381Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T21:13:35.6102053Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T21:13:35.6139261Z http.https://github.com/.extraheader
+2027-01-01T21:13:35.6156476Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T21:13:35.6228818Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T21:13:35.6539903Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T21:13:35.6595371Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T21:13:35.7105759Z Cleaning up orphan processes
+2027-01-01T21:13:35.7422529Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

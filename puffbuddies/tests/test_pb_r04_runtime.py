@@ -73,7 +73,7 @@ class OwnerRPCHandler(Handler):
         if name=="420Wallet":
             if f.fail_wallet:return self.reply({},503)
             token=body["token"]
-            active=token in ("alice-token","bob-token","charlie-token") and token not in f.revoked_tokens
+            active=token in ("alice-token","bob-token","charlie-token")+getattr(f,"extra_tokens",()) and token not in f.revoked_tokens
             result={"active":active,"token_sha256":sha256(token.encode()).hexdigest(),"session":None}
             if active:
                 result["session"]={"session_ref":"session:"+token,"subject_ref":"subject:"+token,

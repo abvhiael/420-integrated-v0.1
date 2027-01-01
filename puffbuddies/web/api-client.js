@@ -77,6 +77,7 @@ export function createApiClient({apiBase,tokenProvider,epochProvider=()=>0,fetch
     saveNotificationPreferences:(preferences)=>request("/notifications/preferences",{method:"PUT",body:{preferences}}),
     openNotification:(notificationId)=>request("/notifications/open",{method:"POST",body:{notificationId}}),
 
+    reviews:(body)=>request("/safety/reviews",{method:"POST",body}),
     safetyAction:(profileId,action,details={},consentEpoch)=>request("/safety/action",{method:"POST",body:{profileId,action,details,consentEpoch}}),
     visibility:(visibility)=>request("/profile/visibility",{method:"PUT",body:{visibility}}),
     lifecycle:(action)=>request("/lifecycle",{method:"POST",body:{action}}),

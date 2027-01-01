@@ -1,0 +1,95 @@
+{
+  "milestone": "BAC-01",
+  "head": "48bea3ef8cfffc286f294d99f3fe93adb7a3651d",
+  "run": 53082923349,
+  "job": 164376650213,
+  "qualification": "FAILED",
+  "warnings": [
+    "2027-01-01T03:39:19.5463494Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff08/integration-receipt.json', but the target '../qualification/ff08/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5466620Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff09/integration-receipt.json', but the target '../qualification/ff09/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5476339Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff10/integration-receipt.json', but the target '../qualification/ff10/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5479307Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/integration-receipt.json', but the target '../qualification/ff11/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5484417Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff08/archive-verification.json', but the target '../qualification/ff08/archive-verification.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5487273Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff08/integration-receipt.json', but the target '../qualification/ff08/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5491765Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff09/archive-verification.json', but the target '../qualification/ff09/archive-verification.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5494760Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff09/integration-receipt.json', but the target '../qualification/ff09/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5497600Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff10/archive-verification.json', but the target '../qualification/ff10/archive-verification.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5500789Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff10/integration-receipt.json', but the target '../qualification/ff10/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5505954Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/integration-receipt.json', but the target '../qualification/ff11/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5510691Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/ci-control-result.json', but the target '../qualification/ff11/ci-control-result.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5513367Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/testnet-deferral.json', but the target '../qualification/ff11/testnet-deferral.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5518038Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/testnet-deferral.json', but the target '../qualification/ff11/testnet-deferral.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5520758Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ff11/integration-receipt.json', but the target '../qualification/ff11/integration-receipt.json' is not found among documentation files.",
+    "2027-01-01T03:39:19.5523620Z WARNING -  Doc file 'games/classics/FF-ROADMAP.md' contains a link '../../../qualification/ffux01/integration-receipt.json', but the target '../qualification/ffux01/integration-receipt.json' is not found among documentation files."
+  ],
+  "otherRuns": [
+    {
+      "id": 53082923243,
+      "name": "420Governance audit qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 53082923187,
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53082923216,
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 53082923155,
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53082923143,
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53082923196,
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53082923349,
+      "name": "420Docs Qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 53082923148,
+      "name": "420BnB BNB-1.2 Product Contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53082923157,
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 53082923278,
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 53082923240,
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "correction": "692117a515b20664ad0b1fc59e0fe38cf46fdfc3",
+  "note": "FF roadmap was byte-identical on original main; existing evidence files verified at base. Correction changes links only."
+}

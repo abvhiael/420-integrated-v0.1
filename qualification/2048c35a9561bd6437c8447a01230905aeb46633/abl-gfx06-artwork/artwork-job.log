@@ -1,0 +1,330 @@
+﻿2027-01-01T00:59:29.4809833Z Current runner version: '2.338.2'
+2027-01-01T00:59:29.4837065Z ##[group]Runner Image Provisioner
+2027-01-01T00:59:29.4838187Z Hosted Compute Agent
+2027-01-01T00:59:29.4838901Z Version: 20261216.650
+2027-01-01T00:59:29.4839637Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-01T00:59:29.4840622Z Build Date: 2026-12-16T19:58:31Z
+2027-01-01T00:59:29.4841579Z Worker ID: {f73e081f-52b6-41c1-aa01-de9444190613}
+2027-01-01T00:59:29.4842573Z Region: eastus2
+2027-01-01T00:59:29.4843273Z Cloud: Azure
+2027-01-01T00:59:29.4844211Z ##[endgroup]
+2027-01-01T00:59:29.4845891Z ##[group]Operating System
+2027-01-01T00:59:29.4846646Z Ubuntu
+2027-01-01T00:59:29.4847413Z 26.04.1
+2027-01-01T00:59:29.4848058Z LTS
+2027-01-01T00:59:29.4848710Z ##[endgroup]
+2027-01-01T00:59:29.4849476Z ##[group]Runner Image
+2027-01-01T00:59:29.4850306Z Image: ubuntu-26.04
+2027-01-01T00:59:29.4851162Z Version: 20261220.41.1
+2027-01-01T00:59:29.4852725Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-01T00:59:29.4855126Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-01T00:59:29.4856393Z ##[endgroup]
+2027-01-01T00:59:29.4857867Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T00:59:29.4860101Z Actions: read
+2027-01-01T00:59:29.4860895Z Contents: read
+2027-01-01T00:59:29.4861581Z Metadata: read
+2027-01-01T00:59:29.4862279Z ##[endgroup]
+2027-01-01T00:59:29.4864749Z Secret source: Actions
+2027-01-01T00:59:29.4865875Z Cache mode: write
+2027-01-01T00:59:29.4867183Z Prepare workflow directory
+2027-01-01T00:59:29.5233760Z Prepare all required actions
+2027-01-01T00:59:29.5313141Z Getting action download info
+2027-01-01T00:59:29.8041735Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T00:59:29.8916233Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-01T00:59:29.9915005Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-01T00:59:30.1873132Z Complete job name: artwork
+2027-01-01T00:59:30.2638446Z ##[group]Run actions/checkout@v4
+2027-01-01T00:59:30.2639107Z with:
+2027-01-01T00:59:30.2639495Z   ref: 2048c35a9561bd6437c8447a01230905aeb46633
+2027-01-01T00:59:30.2640591Z   sparse-checkout: docs/games/a-buds-life
+bong-goggles/web/assets/games/a-buds-life/supporting-characters
+bong-goggles/web/assets/games/a-buds-life/family-characters
+scripts
+
+2027-01-01T00:59:30.2641687Z   repository: abvhiael/420-integrated-v0.1
+2027-01-01T00:59:30.2644841Z   token: ***
+2027-01-01T00:59:30.2645195Z   ssh-strict: true
+2027-01-01T00:59:30.2645559Z   ssh-user: git
+2027-01-01T00:59:30.2645924Z   persist-credentials: true
+2027-01-01T00:59:30.2646322Z   clean: true
+2027-01-01T00:59:30.2646693Z   sparse-checkout-cone-mode: true
+2027-01-01T00:59:30.2647116Z   fetch-depth: 1
+2027-01-01T00:59:30.2647470Z   fetch-tags: false
+2027-01-01T00:59:30.2647830Z   show-progress: true
+2027-01-01T00:59:30.2648208Z   lfs: false
+2027-01-01T00:59:30.2648546Z   submodules: false
+2027-01-01T00:59:30.2648937Z   set-safe-directory: true
+2027-01-01T00:59:30.2649352Z   allow-unsafe-pr-checkout: false
+2027-01-01T00:59:30.2650004Z ##[endgroup]
+2027-01-01T00:59:30.3495816Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-01T00:59:30.3497846Z ##[group]Getting Git version info
+2027-01-01T00:59:30.3498857Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T00:59:30.3500258Z [command]/usr/bin/git version
+2027-01-01T00:59:30.3500886Z git version 2.56.1
+2027-01-01T00:59:30.3505666Z ##[endgroup]
+2027-01-01T00:59:30.3519775Z Temporarily overriding HOME='/home/runner/work/_temp/93bb8ff7-3f44-4265-a634-6e4dac83bccf' before making global git config changes
+2027-01-01T00:59:30.3523963Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T00:59:30.3525173Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T00:59:30.3581808Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-01T00:59:30.3584345Z ##[group]Initializing the repository
+2027-01-01T00:59:30.3588157Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T00:59:30.4386047Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T00:59:30.4387095Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T00:59:30.4388255Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T00:59:30.4388958Z hint: call:
+2027-01-01T00:59:30.4389395Z hint:
+2027-01-01T00:59:30.4389923Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T00:59:30.4390543Z hint:
+2027-01-01T00:59:30.4391114Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T00:59:30.4391963Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T00:59:30.4392695Z hint:
+2027-01-01T00:59:30.4393147Z hint: 	git branch -m <name>
+2027-01-01T00:59:30.4393843Z hint:
+2027-01-01T00:59:30.4394602Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T00:59:30.4395928Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-01T00:59:30.4406726Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T00:59:30.5008696Z ##[endgroup]
+2027-01-01T00:59:30.5009980Z ##[group]Disabling automatic garbage collection
+2027-01-01T00:59:30.5011863Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T00:59:30.5045984Z ##[endgroup]
+2027-01-01T00:59:30.5046944Z ##[group]Setting up auth
+2027-01-01T00:59:30.5052884Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T00:59:30.5085988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T00:59:30.5539921Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T00:59:30.5569736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T00:59:30.5803370Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T00:59:30.5832642Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T00:59:30.6075422Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T00:59:30.6110893Z ##[endgroup]
+2027-01-01T00:59:30.6111666Z ##[group]Fetching the repository
+2027-01-01T00:59:30.6118787Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 2048c35a9561bd6437c8447a01230905aeb46633
+2027-01-01T00:59:30.9049914Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-01T00:59:30.9050900Z  * branch            2048c35a9561bd6437c8447a01230905aeb46633 -> FETCH_HEAD
+2027-01-01T00:59:30.9054046Z ##[endgroup]
+2027-01-01T00:59:30.9055175Z ##[group]Determining the checkout info
+2027-01-01T00:59:30.9056800Z ##[endgroup]
+2027-01-01T00:59:30.9058626Z ##[group]Setting up sparse checkout
+2027-01-01T00:59:30.9075269Z [command]/usr/bin/git sparse-checkout set docs/games/a-buds-life bong-goggles/web/assets/games/a-buds-life/supporting-characters bong-goggles/web/assets/games/a-buds-life/family-characters scripts
+2027-01-01T00:59:30.9120851Z ##[endgroup]
+2027-01-01T00:59:30.9121486Z ##[group]Checking out the ref
+2027-01-01T00:59:30.9124722Z [command]/usr/bin/git checkout --progress --force 2048c35a9561bd6437c8447a01230905aeb46633
+2027-01-01T00:59:43.4052543Z Updating files:   0% (1/1855)
+2027-01-01T00:59:43.4061430Z Updating files:   1% (19/1855)
+2027-01-01T00:59:43.4067934Z Updating files:   2% (38/1855)
+2027-01-01T00:59:43.4075859Z Updating files:   3% (56/1855)
+2027-01-01T00:59:43.4162164Z Updating files:   4% (75/1855)
+2027-01-01T00:59:43.4232623Z Updating files:   5% (93/1855)
+2027-01-01T00:59:43.4313768Z Updating files:   6% (112/1855)
+2027-01-01T00:59:43.4446080Z Updating files:   7% (130/1855)
+2027-01-01T00:59:43.4544084Z Updating files:   8% (149/1855)
+2027-01-01T00:59:43.4654711Z Updating files:   9% (167/1855)
+2027-01-01T00:59:43.4884933Z Updating files:  10% (186/1855)
+2027-01-01T00:59:43.5064027Z Updating files:  11% (205/1855)
+2027-01-01T00:59:43.5217822Z Updating files:  12% (223/1855)
+2027-01-01T00:59:43.5293952Z Updating files:  13% (242/1855)
+2027-01-01T00:59:43.5498216Z Updating files:  14% (260/1855)
+2027-01-01T00:59:43.5630499Z Updating files:  15% (279/1855)
+2027-01-01T00:59:43.5653861Z Updating files:  16% (297/1855)
+2027-01-01T00:59:43.5664515Z Updating files:  17% (316/1855)
+2027-01-01T00:59:43.5673610Z Updating files:  18% (334/1855)
+2027-01-01T00:59:43.5680418Z Updating files:  19% (353/1855)
+2027-01-01T00:59:43.5692191Z Updating files:  20% (371/1855)
+2027-01-01T00:59:43.5703296Z Updating files:  21% (390/1855)
+2027-01-01T00:59:43.5714882Z Updating files:  22% (409/1855)
+2027-01-01T00:59:43.5729892Z Updating files:  23% (427/1855)
+2027-01-01T00:59:43.5738372Z Updating files:  24% (446/1855)
+2027-01-01T00:59:43.5750616Z Updating files:  25% (464/1855)
+2027-01-01T00:59:43.5759746Z Updating files:  26% (483/1855)
+2027-01-01T00:59:43.5768916Z Updating files:  27% (501/1855)
+2027-01-01T00:59:43.5838662Z Updating files:  28% (520/1855)
+2027-01-01T00:59:43.5839321Z Updating files:  29% (538/1855)
+2027-01-01T00:59:43.5839966Z Updating files:  30% (557/1855)
+2027-01-01T00:59:43.5840507Z Updating files:  31% (576/1855)
+2027-01-01T00:59:43.5840975Z Updating files:  32% (594/1855)
+2027-01-01T00:59:43.5852249Z Updating files:  33% (613/1855)
+2027-01-01T00:59:43.5853386Z Updating files:  34% (631/1855)
+2027-01-01T00:59:43.5864374Z Updating files:  35% (650/1855)
+2027-01-01T00:59:43.5942320Z Updating files:  36% (668/1855)
+2027-01-01T00:59:43.5991496Z Updating files:  37% (687/1855)
+2027-01-01T00:59:43.6001691Z Updating files:  38% (705/1855)
+2027-01-01T00:59:43.6009400Z Updating files:  39% (724/1855)
+2027-01-01T00:59:43.6020367Z Updating files:  40% (742/1855)
+2027-01-01T00:59:43.6029709Z Updating files:  41% (761/1855)
+2027-01-01T00:59:43.6040488Z Updating files:  42% (780/1855)
+2027-01-01T00:59:43.6049767Z Updating files:  43% (798/1855)
+2027-01-01T00:59:43.6059615Z Updating files:  44% (817/1855)
+2027-01-01T00:59:43.6068533Z Updating files:  45% (835/1855)
+2027-01-01T00:59:43.6076575Z Updating files:  46% (854/1855)
+2027-01-01T00:59:43.6081997Z Updating files:  47% (872/1855)
+2027-01-01T00:59:43.6088754Z Updating files:  48% (891/1855)
+2027-01-01T00:59:43.6097830Z Updating files:  49% (909/1855)
+2027-01-01T00:59:43.6106217Z Updating files:  50% (928/1855)
+2027-01-01T00:59:43.6112970Z Updating files:  51% (947/1855)
+2027-01-01T00:59:43.6121175Z Updating files:  52% (965/1855)
+2027-01-01T00:59:43.6130947Z Updating files:  53% (984/1855)
+2027-01-01T00:59:43.6143187Z Updating files:  54% (1002/1855)
+2027-01-01T00:59:43.6156828Z Updating files:  55% (1021/1855)
+2027-01-01T00:59:43.6167360Z Updating files:  56% (1039/1855)
+2027-01-01T00:59:43.6177251Z Updating files:  57% (1058/1855)
+2027-01-01T00:59:43.6183897Z Updating files:  58% (1076/1855)
+2027-01-01T00:59:43.6190327Z Updating files:  59% (1095/1855)
+2027-01-01T00:59:43.6199314Z Updating files:  60% (1113/1855)
+2027-01-01T00:59:43.6206699Z Updating files:  61% (1132/1855)
+2027-01-01T00:59:43.6213879Z Updating files:  62% (1151/1855)
+2027-01-01T00:59:43.6222937Z Updating files:  63% (1169/1855)
+2027-01-01T00:59:43.6231166Z Updating files:  64% (1188/1855)
+2027-01-01T00:59:43.6242875Z Updating files:  65% (1206/1855)
+2027-01-01T00:59:43.6250096Z Updating files:  66% (1225/1855)
+2027-01-01T00:59:43.6258577Z Updating files:  67% (1243/1855)
+2027-01-01T00:59:43.6266572Z Updating files:  68% (1262/1855)
+2027-01-01T00:59:43.6273935Z Updating files:  69% (1280/1855)
+2027-01-01T00:59:43.6282186Z Updating files:  70% (1299/1855)
+2027-01-01T00:59:43.6291687Z Updating files:  71% (1318/1855)
+2027-01-01T00:59:43.6301867Z Updating files:  72% (1336/1855)
+2027-01-01T00:59:43.6310913Z Updating files:  73% (1355/1855)
+2027-01-01T00:59:43.6319149Z Updating files:  74% (1373/1855)
+2027-01-01T00:59:43.6330320Z Updating files:  75% (1392/1855)
+2027-01-01T00:59:43.6338615Z Updating files:  76% (1410/1855)
+2027-01-01T00:59:43.6346394Z Updating files:  77% (1429/1855)
+2027-01-01T00:59:43.6355935Z Updating files:  78% (1447/1855)
+2027-01-01T00:59:43.6363721Z Updating files:  79% (1466/1855)
+2027-01-01T00:59:43.6374439Z Updating files:  80% (1484/1855)
+2027-01-01T00:59:43.6385760Z Updating files:  81% (1503/1855)
+2027-01-01T00:59:43.6397134Z Updating files:  82% (1522/1855)
+2027-01-01T00:59:43.6407006Z Updating files:  83% (1540/1855)
+2027-01-01T00:59:43.6414811Z Updating files:  84% (1559/1855)
+2027-01-01T00:59:43.6423389Z Updating files:  85% (1577/1855)
+2027-01-01T00:59:43.6432122Z Updating files:  86% (1596/1855)
+2027-01-01T00:59:43.6440609Z Updating files:  87% (1614/1855)
+2027-01-01T00:59:43.6447991Z Updating files:  88% (1633/1855)
+2027-01-01T00:59:43.6455398Z Updating files:  89% (1651/1855)
+2027-01-01T00:59:43.6464575Z Updating files:  90% (1670/1855)
+2027-01-01T00:59:43.6474038Z Updating files:  91% (1689/1855)
+2027-01-01T00:59:43.6483724Z Updating files:  92% (1707/1855)
+2027-01-01T00:59:43.6493602Z Updating files:  93% (1726/1855)
+2027-01-01T00:59:43.6502525Z Updating files:  94% (1744/1855)
+2027-01-01T00:59:43.6510804Z Updating files:  95% (1763/1855)
+2027-01-01T00:59:43.6521332Z Updating files:  96% (1781/1855)
+2027-01-01T00:59:43.6529231Z Updating files:  97% (1800/1855)
+2027-01-01T00:59:43.6538773Z Updating files:  98% (1818/1855)
+2027-01-01T00:59:43.6546564Z Updating files:  99% (1837/1855)
+2027-01-01T00:59:43.6546954Z Updating files: 100% (1855/1855)
+2027-01-01T00:59:43.6547274Z Updating files: 100% (1855/1855), done.
+2027-01-01T00:59:43.6753781Z Note: switching to '2048c35a9561bd6437c8447a01230905aeb46633'.
+2027-01-01T00:59:43.6754194Z 
+2027-01-01T00:59:43.6754400Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-01T00:59:43.6754790Z changes and commit them, and you can discard any commits you make in this
+2027-01-01T00:59:43.6755172Z state without impacting any branches by switching back to a branch.
+2027-01-01T00:59:43.6755391Z 
+2027-01-01T00:59:43.6755553Z If you want to create a new branch to retain commits you create, you may
+2027-01-01T00:59:43.6755916Z do so (now or later) by using -c with the switch command. Example:
+2027-01-01T00:59:43.6756128Z 
+2027-01-01T00:59:43.6756216Z   git switch -c <new-branch-name>
+2027-01-01T00:59:43.6756370Z 
+2027-01-01T00:59:43.6756455Z Or undo this operation with:
+2027-01-01T00:59:43.6756589Z 
+2027-01-01T00:59:43.6756661Z   git switch -
+2027-01-01T00:59:43.6756813Z 
+2027-01-01T00:59:43.6756993Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-01T00:59:43.6757236Z 
+2027-01-01T00:59:43.6757478Z HEAD is now at 2048c35 Reconcile GFX-06 native exceptions, static-art review and prior closure receipts
+2027-01-01T00:59:43.6786082Z ##[endgroup]
+2027-01-01T00:59:43.6831013Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T00:59:43.6852890Z 2048c35a9561bd6437c8447a01230905aeb46633
+2027-01-01T00:59:43.7076912Z ##[group]Run actions/setup-python@v5
+2027-01-01T00:59:43.7077170Z with:
+2027-01-01T00:59:43.7077338Z   python-version: 3.12
+2027-01-01T00:59:43.7077532Z   check-latest: false
+2027-01-01T00:59:43.7079367Z   token: ***
+2027-01-01T00:59:43.7079545Z   update-environment: true
+2027-01-01T00:59:43.7079746Z   allow-prereleases: false
+2027-01-01T00:59:43.7079939Z   freethreaded: false
+2027-01-01T00:59:43.7080128Z ##[endgroup]
+2027-01-01T00:59:43.8128867Z ##[group]Installed versions
+2027-01-01T00:59:43.8220350Z (node:2144) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T00:59:43.8221694Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T00:59:43.8222208Z Successfully set up CPython (3.12.16)
+2027-01-01T00:59:43.8222832Z ##[endgroup]
+2027-01-01T00:59:43.8335178Z ##[group]Run python -m pip install Pillow==11.3.0
+2027-01-01T00:59:43.8335601Z [36;1mpython -m pip install Pillow==11.3.0[0m
+2027-01-01T00:59:43.8418851Z shell: /usr/bin/bash -e {0}
+2027-01-01T00:59:43.8419085Z env:
+2027-01-01T00:59:43.8419321Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:43.8419681Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T00:59:43.8420019Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:43.8420317Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:43.8420616Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:43.8420955Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T00:59:43.8421212Z ##[endgroup]
+2027-01-01T00:59:44.6871820Z Collecting Pillow==11.3.0
+2027-01-01T00:59:44.7211945Z   Downloading pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+2027-01-01T00:59:44.7332804Z Downloading pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+2027-01-01T00:59:44.8103385Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 108.5 MB/s  0:00:00
+2027-01-01T00:59:44.8983957Z Installing collected packages: Pillow
+2027-01-01T00:59:45.1516479Z Successfully installed Pillow-11.3.0
+2027-01-01T00:59:45.1966639Z ##[group]Run python scripts/qualify-abl-gfx06.py
+2027-01-01T00:59:45.1966974Z [36;1mpython scripts/qualify-abl-gfx06.py[0m
+2027-01-01T00:59:45.2006238Z shell: /usr/bin/bash -e {0}
+2027-01-01T00:59:45.2006450Z env:
+2027-01-01T00:59:45.2006672Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:45.2007043Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T00:59:45.2007373Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:45.2007679Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:45.2007971Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:45.2008270Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T00:59:45.2008531Z ##[endgroup]
+2027-01-01T00:59:48.2689893Z {
+2027-01-01T00:59:48.2690307Z   "head": "2048c35a9561bd6437c8447a01230905aeb46633",
+2027-01-01T00:59:48.2690701Z   "count": 220,
+2027-01-01T00:59:48.2691023Z   "errors": []
+2027-01-01T00:59:48.2691232Z }
+2027-01-01T00:59:48.2691591Z Registered 220 native source records; 1020 total physical inventory entries.
+2027-01-01T00:59:48.2923732Z ##[group]Run actions/upload-artifact@v4
+2027-01-01T00:59:48.2924018Z with:
+2027-01-01T00:59:48.2924197Z   name: abl-gfx06-exact-source
+2027-01-01T00:59:48.2924432Z   path: gfx06-qualification/
+2027-01-01T00:59:48.2924628Z   if-no-files-found: error
+2027-01-01T00:59:48.2924820Z   compression-level: 6
+2027-01-01T00:59:48.2925031Z   overwrite: false
+2027-01-01T00:59:48.2925260Z   include-hidden-files: false
+2027-01-01T00:59:48.2925456Z env:
+2027-01-01T00:59:48.2925666Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:48.2926004Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-01T00:59:48.2926338Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:48.2926642Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:48.2926940Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-01T00:59:48.2927236Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-01T00:59:48.2927527Z ##[endgroup]
+2027-01-01T00:59:48.4238741Z (node:2183) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T00:59:48.4239782Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T00:59:48.4317029Z With the provided path, there will be 16 files uploaded
+2027-01-01T00:59:48.4323993Z Artifact name is valid!
+2027-01-01T00:59:48.4324333Z Root directory input is valid!
+2027-01-01T00:59:48.6441028Z Beginning upload of artifact content to blob storage
+2027-01-01T00:59:48.8331453Z (node:2183) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-01T00:59:48.9359598Z Uploaded bytes 4867946
+2027-01-01T00:59:48.9468512Z Finished uploading artifact content to blob storage!
+2027-01-01T00:59:48.9469624Z SHA256 digest of uploaded artifact zip is f8d10ba501c2595f0dff6a8b2953ddbb785deb6d0c7d1e5b953d62fbe47b2331
+2027-01-01T00:59:48.9470823Z Finalizing artifact upload
+2027-01-01T00:59:49.2668469Z Artifact abl-gfx06-exact-source.zip successfully finalized. Artifact ID 18370867859
+2027-01-01T00:59:49.2669372Z Artifact abl-gfx06-exact-source has been successfully uploaded! Final size is 4867946 bytes. Artifact ID is 18370867859
+2027-01-01T00:59:49.2675451Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53065917024/artifacts/18370867859
+2027-01-01T00:59:49.2886302Z Post job cleanup.
+2027-01-01T00:59:49.3841721Z (node:2198) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T00:59:49.3842617Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T00:59:49.4021656Z Post job cleanup.
+2027-01-01T00:59:49.4732182Z [command]/usr/bin/git version
+2027-01-01T00:59:49.4769156Z git version 2.56.1
+2027-01-01T00:59:49.4802489Z Temporarily overriding HOME='/home/runner/work/_temp/ad715ee7-64c8-4a10-8ab3-25aede314a04' before making global git config changes
+2027-01-01T00:59:49.4803876Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T00:59:49.4808012Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-01T00:59:49.4859569Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T00:59:49.4900309Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T00:59:49.5374424Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T00:59:49.5377215Z http.https://github.com/.extraheader
+2027-01-01T00:59:49.5446751Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T00:59:49.5449507Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T00:59:49.5819717Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T00:59:49.5856502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T00:59:49.6262198Z Cleaning up orphan processes
+2027-01-01T00:59:49.6624120Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

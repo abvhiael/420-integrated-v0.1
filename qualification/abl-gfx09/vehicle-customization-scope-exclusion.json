@@ -1,0 +1,20 @@
+{
+  "milestone": "GFX-08",
+  "closureKind": "owner-directed scope exclusion; not artwork delivery",
+  "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+  "retainedBaseVehicles": 22,
+  "excludedDeliverables": "All optional vehicle accessories and customization; no production or runtime work remains in this withdrawn scope.",
+  "scopeRecordCommit": "3a9b6e18e4c337c148cf10b14b24b6021893ed9a",
+  "independentMainReadback": {
+    "head": "3a9b6e18e4c337c148cf10b14b24b6021893ed9a",
+    "verifiedPaths": [
+      "docs/games/a-buds-life/graphics-acceptance-register.json",
+      "docs/games/a-buds-life/graphics-roadmap.md",
+      "qualification/abl-gfx09/registration-candidate.json"
+    ],
+    "registrationReceiptBlob": "453dc503a7fc4c9a23b7bceb2bf0d721a9d97950",
+    "observedWorkflowRuns": 0
+  },
+  "integrationDisposition": "Documentation-only scope exclusion integrated directly on unprotected main. No artwork PR, merge or production qualification exists or is claimed because the entire artwork deliverable was withdrawn.",
+  "status": "closed by scope exclusion"
+}

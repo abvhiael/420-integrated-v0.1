@@ -2459,7 +2459,7 @@
       "milestoneId": "GFX-08",
       "title": "Vehicle accessories and customization artwork",
       "sequence": 8,
-      "status": "in-progress-closeout-pending",
+      "status": "closed",
       "predecessor": "GFX-07",
       "additionalDependencies": [
         "GFX-07"
@@ -2516,10 +2516,12 @@
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Owner scope exclusion recorded on main and independently read back; closure as withdrawal only."
         },
         {
           "gateId": "GATE-07",
@@ -2532,44 +2534,51 @@
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "not-applicable-approved",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
+          ],
+          "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+          "notes": "Owner withdrew entire deliverable. No implementation PR or merge exists; verified scope record only."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "not-applicable-approved",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
+          ],
+          "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
+          "notes": "Owner withdrew entire deliverable. No implementation PR or merge exists; verified scope record only."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Owner scope exclusion recorded on main and independently read back; closure as withdrawal only."
         }
       ],
-      "qualifiedSourceCommit": null,
+      "qualifiedSourceCommit": "3a9b6e18e4c337c148cf10b14b24b6021893ed9a",
       "archiveRefs": [
         "https://chatgpt.com/library/d/6b37e15cde388191b1176bc848c385bc",
         "qualification/abl-gfx09/registration-candidate.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx09/registration-candidate.json"
+        "qualification/abl-gfx09/registration-candidate.json",
+        "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
       ],
       "pullRequest": null,
       "mergeCommit": null,
-      "closureReceipt": null,
+      "closureReceipt": "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json",
       "acceptedAt": null,
       "approvalRef": "Owner instruction: skip vehicle customization completely; reconsider only if more vehicles are added later. Existing 22 base vehicles retained.",
-      "openIssues": [
-        "Record formal scope-exclusion closure after independent integration verification; no accessory artwork pending."
-      ],
+      "openIssues": [],
       "deferredRequirementRefs": [],
-      "scopeDisposition": "Owner-excluded in full; no customization production or qualification to execute. Formal recording is documentation-only and does not represent a delivered artwork milestone."
+      "scopeDisposition": "Owner-excluded in full; no customization production or qualification to execute. Formal recording is documentation-only and does not represent a delivered artwork milestone.",
+      "closureKind": "owner-directed scope exclusion; not artwork delivery",
+      "scopeRecordCommit": "3a9b6e18e4c337c148cf10b14b24b6021893ed9a"
     },
     {
       "milestoneId": "GFX-09",
@@ -2596,10 +2605,13 @@
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json",
+            "qualification/abl-gfx09/registration-candidate.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-08 excluded and closed; GFX-09 exact artwork integration and authorized content approval still pending."
         },
         {
           "gateId": "GATE-02",
@@ -6199,7 +6211,7 @@
     "condition": "GFX-01–04 formally closed and verified on main; GFX-05 ready; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 7,
+    "revision": 8,
     "approvalRef": "User-directed GFX-04 native-resolution candidate acceptance. Retain exact native artwork, no artificial upscaling, no general D07 baseline revision, no runtime approval.",
     "history": [
       {
@@ -6263,6 +6275,14 @@
         "disposition": "GFX-08 owner-directed customization scope exclusion recorded; GFX-09.01–.09 candidate evidence archived and independently verified. No mandatory closure or downstream production approval asserted.",
         "evidenceRefs": [
           "qualification/abl-gfx09/registration-candidate.json"
+        ]
+      },
+      {
+        "revision": 8,
+        "sourceCommit": "3a9b6e18e4c337c148cf10b14b24b6021893ed9a",
+        "disposition": "GFX-08 closed by explicit owner-directed scope withdrawal, not delivery. Verified documentation integration; no artwork or application CI required. GFX-09 stays closeout-pending.",
+        "evidenceRefs": [
+          "qualification/abl-gfx09/vehicle-customization-scope-exclusion.json"
         ]
       }
     ],

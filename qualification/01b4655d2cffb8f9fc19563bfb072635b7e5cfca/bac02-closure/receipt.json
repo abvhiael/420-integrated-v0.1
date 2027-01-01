@@ -1,0 +1,59 @@
+{
+  "milestone": "BAC-02",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-03",
+  "pr": 1971,
+  "qualifiedHead": "01b4655d2cffb8f9fc19563bfb072635b7e5cfca",
+  "mergeCommit": "613726d518a573c1ccfe20165b5a5e961d8ada1b",
+  "verifiedMain": "613726d518a573c1ccfe20165b5a5e961d8ada1b",
+  "mergeTree": "4a7d5f8f5a29bea236527b1f1d801c84c99f71b0",
+  "mergeParents": [
+    "4fd4b40e3dfd4c812db30837569d79d2a2931d96",
+    "01b4655d2cffb8f9fc19563bfb072635b7e5cfca"
+  ],
+  "integration": {
+    "matchedPRFileRecords": 78,
+    "expectedPRFileRecords": 78,
+    "interveningPuffBuddiesPaths": 15,
+    "overlap": 0
+  },
+  "qualification": {
+    "artworkRun": 53160406950,
+    "sourcePNG": 172,
+    "runtimePNG": 177,
+    "browserViewports": 9,
+    "browserChecksumVerifications": 531,
+    "successfulPRWorkflows": 18,
+    "originalEvidenceCommit": "10009e39cf83d7433ae7f326d96bdc372ad1d83f",
+    "integrationEvidenceCommit": "d65c130e1fc53a56f85378444925a0c3656aa5d0"
+  },
+  "scope": "Artwork and isolated publication only; shared production hook and live gameplay not qualified.",
+  "knownCIMaintenance": "Post-merge exact-base verifier assumes b2f1261; main advanced through 15 non-overlapping PuffBuddies paths. Owner directed ordinary merge after disclosure. No branch protection changes; integrated tree independently verified. Do not claim post-merge CI pass.",
+  "postMergeObservedRuns": [
+    {
+      "id": 53172863646,
+      "name": "420Docs Pages",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 53172863410,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 53172863714,
+      "name": "420Docs Qualification",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 53172863386,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "roadmapBAC02": "| BAC-02 | Artwork reconciliation | Verify 171 uploaded PNGs; alpha, equal card sizes, rank/suit, names, missing/misaligned decor and icons, registry/checksums, actual rendering. | Closed on verified integration — [artwork qualification](BAC-02-ARTWORK.md) |"
+}

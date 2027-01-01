@@ -177,7 +177,7 @@ async function showPreview(profileId,audience,rootId){
 function resetPresentation(){
   clearPrivateView();++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
   $("discovery-preferences-form")?.reset();
-  for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"]){$(id)?.replaceChildren()}
+  for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
 }
@@ -213,7 +213,7 @@ async function guarded(action,outputId){
   catch(error){
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","notification-list"])$(id)?.replaceChildren();
+      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"])$(id)?.replaceChildren();
     }
     setOutput(outputId,error?.message||"Request denied",true);
     return null;
@@ -450,12 +450,72 @@ $("check-deletion").addEventListener("click",()=>guarded(async()=>{
   setOutput("settings-output",safeText(data.state||"Deletion status unavailable."));
 },"settings-output"));
 
-$("refresh-premium").addEventListener("click",()=>guarded(async()=>{
+function subscriptionNative(value){
+  if(typeof value!=="string"||!/^(0|[1-9][0-9]{0,77})$/.test(value))return "Unavailable";
+  const units=BigInt(value),scale=10n**18n,part=(units%scale).toString().padStart(18,"0").replace(/0+$/,"");
+  return (units/scale).toString()+(part?"."+part:"")+" $420";
+}
+async function refreshPremium(){
   const data=await api.premium();clientState.applyAuthorityGeneration(generationOf(data));clientState.premium=data.features||[];
   const root=$("premium-list");root.replaceChildren();
   for(const feature of clientState.premium){const span=document.createElement("span");span.className="chip";span.textContent=safeText(feature);root.append(span)}
   if(!root.children.length)root.textContent="No active premium features.";
+  const offers=$("subscription-offers");offers.replaceChildren();
+  for(const offer of data.offers||[]){
+    if(!["FREE","PLUS","PREMIUM"].includes(offer.tier)||!Number.isSafeInteger(offer.usdCents)||offer.usdCents<0)continue;
+    const card=document.createElement("article"),name=document.createElement("h3"),price=document.createElement("p"),features=document.createElement("p");
+    name.textContent="PuffBuddies "+({FREE:"Free",PLUS:"Plus",PREMIUM:"Premium"})[offer.tier];
+    const usd=(offer.usdCents/100).toFixed(2);
+    const native=subscriptionNative(offer.nativeUnits);
+    price.textContent="$"+usd+" USD / "+native+(offer.tier==="FREE"?"":" per month (estimate)");
+    features.textContent=(offer.features||[]).map(safeText).join(" · ")||"All core features and safety controls";
+    card.append(name,price,features);
+    if(data.checkoutAvailable===true&&offer.tier!=="FREE"){
+      const button=document.createElement("button");button.type="button";button.textContent="Select "+name.textContent;
+      button.addEventListener("click",()=>guarded(async()=>{await api.premiumAction({action:"select",tier:offer.tier});await refreshPremium()},"premium-checkout-status"));
+      card.append(button);
+    }
+    offers.append(card);
+  }
   $("premium-checkout-status").textContent=data.checkoutAvailable===true
-    ? "Approved offers may be available; no purchase is initiated by this screen."
-    : "Checkout is unavailable until approved offers are published. Core safety and consent controls remain free.";
-},"premium-list"));
+    ? "Review the current 420Pay quote before approving payment. Renewal is manual; no automatic charges."
+    : "Checkout is unavailable until current pricing and 420Pay are verified. Core safety and consent controls remain free.";
+  const actions=$("subscription-actions");actions.replaceChildren();
+  const subscription=data.subscription;
+  if(subscription){
+    const summary=document.createElement("p");
+    summary.textContent="Current: "+safeText(subscription.activeTier)+" · Next: "+safeText(subscription.nextTier);
+    if(Number.isSafeInteger(subscription.activeUntil))summary.textContent+=" · Paid until "+new Date(subscription.activeUntil*1000).toLocaleString();
+    actions.append(summary);
+    if(subscription.nextTier!=="FREE"){
+      const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel future subscription";
+      cancel.addEventListener("click",()=>guarded(async()=>{await api.premiumAction({action:"cancel"});await refreshPremium()},"premium-checkout-status"));
+      actions.append(cancel);
+    }
+    const pending=subscription.pending;
+    if(pending){
+      const message=document.createElement("p");message.textContent="Pending "+safeText(pending.tier)+": $"+(pending.usdCents/100).toFixed(2)+" USD / "+subscriptionNative(pending.nativeUnits)+" (locked until "+new Date(pending.expiresAt*1000).toLocaleTimeString()+"). Refresh to recover a submitted payment.";
+      if(pending.cancelled)message.textContent+=" No new checkout will be opened; existing payments are still reconciled.";
+      actions.append(message);
+      if(!pending.cancelled&&data.checkoutAvailable===true){
+        const checkout=document.createElement("button");checkout.type="button";checkout.textContent="Prepare / recover 420Pay checkout";
+        checkout.addEventListener("click",()=>guarded(async()=>{
+          const result=await api.premiumAction({action:"checkout"});
+          if(result.checkoutUrl){
+            const url=new URL(result.checkoutUrl);
+            const p=new URLSearchParams(url.hash.slice(5));
+            if(url.protocol!=="https:"||url.username||url.password||url.pathname!=="/"||url.search||
+               !url.hash.startsWith("#pay?")||p.size!==4||p.get("v")!=="1"||p.get("kind")!=="invoice"||
+               !/^[1-9][0-9]*$/.test(p.get("chain")||"")||!/^0x[0-9a-f]{64}$/.test(p.get("id")||""))throw Error("Invalid 420Pay checkout");
+            const a=document.createElement("a");a.href=url.href;a.rel="noopener noreferrer";a.target="_blank";
+            const q=result.pending;
+            a.textContent="Open 420Pay: $"+(q.usdCents/100).toFixed(2)+" USD / "+subscriptionNative(q.nativeUnits);
+            checkout.replaceWith(a);
+          }else{await refreshPremium();$("premium-checkout-status").textContent="Invoice is not yet finalized. Recover the same checkout after refreshing.";}
+        },"premium-checkout-status"));
+        actions.append(checkout);
+      }
+    }
+  }
+}
+$("refresh-premium").addEventListener("click",()=>guarded(refreshPremium,"premium-list"));

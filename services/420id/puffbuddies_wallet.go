@@ -137,3 +137,31 @@ func (w *PBWalletOwner) RevokeAll(token string) bool {
  for k,v:=range w.inflight{if v.address==g.proof.address{delete(w.inflight,k)}}
  return true
 }
+
+// PaymentAccount is a confidential, operation-scoped payer lookup for an
+// already-authenticated current PuffBuddies session. It creates no new grant,
+// does not persist a dating profile/wallet association, and never signs payment.
+func (w *PBWalletOwner) PaymentAccount(ctx context.Context, sessionRef, subjectRef string, generation uint64) (string,error) {
+ w.mu.Lock()
+ w.prune(w.clock().Unix())
+ var selected pbGrant
+ var digest [32]byte
+ found:=false
+ for k,v:=range w.grants {
+  if v.session.SessionRef==sessionRef && v.session.SubjectRef==subjectRef && v.session.Generation==generation {
+   selected=v;digest=k;found=true;break
+  }
+ }
+ w.mu.Unlock()
+ if !found{return "",ErrAuthentication}
+ if selected.proof.kind=="contract" {
+  valid,e:=w.verify(ctx,selected.proof,selected.signature)
+  if e!=nil{return "",ErrUnavailable}
+  if !valid{w.mu.Lock();delete(w.grants,digest);w.mu.Unlock();return "",ErrAuthentication}
+ }
+ w.mu.Lock();defer w.mu.Unlock()
+ w.prune(w.clock().Unix())
+ current,ok:=w.grants[digest]
+ if !ok || current.session!=selected.session || current.session.Revoked{return "",ErrAuthentication}
+ return current.proof.address,nil
+}

@@ -55,6 +55,9 @@ class RuntimeConfig:
     messenger_context_key: str | None=field(default=None,repr=False)
     notification_event_key: str | None=field(default=None,repr=False)
     notification_event_origin: str | None=None
+    subscription_billing: dict | None=field(default=None,repr=False)
+    subscription_invoice_key: str | None=field(default=None,repr=False)
+    subscription_merchant_key: str | None=field(default=None,repr=False)
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -98,6 +101,16 @@ class RuntimeConfig:
         if self.notification_event_key is not None:
             if not re.fullmatch(r"[!-~]{32,4096}",self.notification_event_key) or self.notification_event_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key]:raise ValueError("independent Notifications event credential required")
         elif self.notification_event_origin is not None:raise ValueError("Notifications event credential required")
+        if self.subscription_billing is not None:
+            if not isinstance(self.subscription_billing,dict) or set(self.subscription_billing)!={"merchant_id","merchant","payout","pay_origin","pins","execution_origin","execution_path","refund_seconds"}:
+                raise ValueError("explicit subscription merchant configuration required")
+            if not isinstance(self.subscription_invoice_key,str) or not re.fullmatch(r"[0-9a-f]{64}",self.subscription_invoice_key) or int(self.subscription_invoice_key,16)==0 or self.subscription_invoice_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key,self.notification_event_key]:
+                raise ValueError("independent stable subscription invoice key required")
+            if (not isinstance(self.subscription_merchant_key,str) or not re.fullmatch(r"[!-~]{32,4096}",self.subscription_merchant_key)
+                    or self.subscription_merchant_key in creds+[self.wallet_control_key,self.messenger_source_key,self.messenger_ingress,self.messenger_context_key,self.notification_event_key,self.subscription_invoice_key]):
+                raise ValueError("independent merchant execution credential required")
+        elif self.subscription_invoice_key is not None or self.subscription_merchant_key is not None:
+            raise ValueError("subscription credentials require explicit merchant configuration")
         if self.database_fence_dir and Path(self.database_fence_dir).resolve()==Path(self.directory).resolve():
             raise ValueError("independent recovery fence directory required")
 
@@ -112,7 +125,7 @@ class RuntimeConfig:
         with open(config_file,"rb") as f:raw=f.read(65537)
         if len(raw)>65536:raise ValueError("runtime config too large")
         cfg=strict_object(raw)
-        if set(cfg)-{"area_links","messenger"}!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
+        if set(cfg)-{"area_links","messenger","subscription_billing"}!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
                        "provider_config","private_bindings","eligibility_policy","premium_policy","area_cells","worker_interval"} or cfg["schema"]!="puffbuddies-runtime-v1":
             raise ValueError("invalid runtime configuration")
         if not isinstance(cfg["allowed_hosts"],list) or not all(isinstance(x,str) for x in cfg["allowed_hosts"]) or len(set(cfg["allowed_hosts"]))!=len(cfg["allowed_hosts"]):
@@ -126,7 +139,7 @@ class RuntimeConfig:
                    cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
                    env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
                    env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
-                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()),cfg.get("messenger"),env.get("PB_MESSENGER_INGRESS"),env.get("PB_MESSENGER_SOURCE_KEY"),env.get("PB_MESSENGER_CONTEXT_KEY"),env.get("PB_NOTIFICATION_EVENT_KEY"),env.get("PB_NOTIFICATION_EVENT_ORIGIN"))
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()),cfg.get("messenger"),env.get("PB_MESSENGER_INGRESS"),env.get("PB_MESSENGER_SOURCE_KEY"),env.get("PB_MESSENGER_CONTEXT_KEY"),env.get("PB_NOTIFICATION_EVENT_KEY"),env.get("PB_NOTIFICATION_EVENT_ORIGIN"),cfg.get("subscription_billing"),env.get("PB_SUBSCRIPTION_INVOICE_KEY"),env.get("PB_SUBSCRIPTION_MERCHANT_KEY"))
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -152,8 +165,23 @@ class Runtime:
         if config.messenger_config is not None:
             messenger=MessengerBridge(config.messenger_config,config.messenger_ingress,config.messenger_source_key,config.messenger_context_key,self.providers.chain.config.chain_id,clock)
         notice_owner=NotificationOwner(config.notification_event_origin or config.private_bindings["420Notifications"]["origin"],config.notification_event_key,self.providers) if config.notification_event_key else None
+        billing=None
+        if config.subscription_billing is not None:
+            from puffbuddies.domain.subscription_billing import SubscriptionBilling
+            from puffbuddies.integrations.subscription_pay import CanonicalSubscriptionPay
+            from puffbuddies.integrations.chain_reader import ContractPin
+            from puffbuddies.integrations.native_transport import NativeTransport,ProviderOrigin
+            c=config.subscription_billing
+            if not isinstance(c["pins"],dict):
+                raise ValueError("subscription Pay pins required")
+            transport=NativeTransport(ProviderOrigin(c["execution_origin"]),timeout=4,max_bytes=16384,
+                 private_path=c["execution_path"],service_credential=config.subscription_merchant_key)
+            authority=CanonicalSubscriptionPay(self.providers,c["merchant_id"],c["merchant"],c["payout"],
+                c["pay_origin"],{k:ContractPin(**v) for k,v in c["pins"].items()},transport,c["execution_path"],c["refund_seconds"])
+            billing=SubscriptionBilling(self.store,authority,self.providers.subscription_price,
+                bytes.fromhex(config.subscription_invoice_key),config.premium_policy,clock)
         self.gateway=DomainGateway(self.store,self.providers,eligibility_policy=config.eligibility_policy,
-            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links,messenger=messenger,notice_owner=notice_owner)
+            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links,messenger=messenger,notice_owner=notice_owner,billing=billing)
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,
             rate_limiter=self.store,replay_guard=self.store,audit_sink=self.store,allowed_hosts=config.hosts,
             require_https=require_https)

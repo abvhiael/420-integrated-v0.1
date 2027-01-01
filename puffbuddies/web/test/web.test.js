@@ -97,11 +97,16 @@ test("API action surface delegates protected decisions to server endpoints",()=>
     "/deletion/status","/verification","/premium/entitlements"]) assert.ok(source.includes(route),route);
 });
 
-test("premium checkout is explicitly disabled until approved offers exist",()=>{
+test("subscription pricing is displayed without unconfigured checkout",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   const source=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(html,/id="premium-checkout-status"/);
-  assert.match(html,/Checkout is unavailable until approved offers are published/);
+  assert.match(html,/Checkout is unavailable until current pricing and 420Pay are verified/);
   assert.match(source,/data\.checkoutAvailable===true/);
-  assert.match(source,/Checkout is unavailable until approved offers are published/);
+  assert.match(html,/id="subscription-offers"/);
+  assert.match(source,/BigInt\(value\)/);
+  assert.match(source,/subscriptionNative\(offer\.nativeUnits\)/);
+  assert.match(source,/subscriptionNative\(pending\.nativeUnits\)/);
+  assert.match(source,/offer\.usdCents/);
+  assert.match(source,/Checkout is unavailable until current pricing and 420Pay are verified/);
 });

@@ -30,7 +30,10 @@ def compose(config: dict, *, private: PrivateOwnerPorts | None = None,
     """
     if type(allow_test_loopback) is not bool:
         raise ValueError("test mode must be explicit")
-    row = _shape(config, ("schema","chain_id","genesis_hash","private_rpc_origin",
+    if not isinstance(config, dict):
+        raise ValueError("invalid provider configuration")
+    oracle_config = config.get("subscription_oracle")
+    row = _shape({k:v for k,v in config.items() if k != "subscription_oracle"}, ("schema","chain_id","genesis_hash","private_rpc_origin",
                           "registry","services","components","public_origins",
                           "approved_analytics_metrics"))
     if row["schema"] != "puffbuddies-provider-composition-v1":
@@ -65,7 +68,12 @@ def compose(config: dict, *, private: PrivateOwnerPorts | None = None,
             allow_test_loopback=allow_test_loopback)
     elif private_credentials is not None:
         raise ValueError("private credentials require explicit owner bindings")
-    return ProviderComposition(chain,public,private or PrivateOwnerPorts(),clock)
+    oracle = None
+    if "subscription_oracle" in config:
+        from .subscription_oracle import SubscriptionOracle
+        o = _shape(oracle_config, ("feed_id","revision","contract"))
+        oracle = SubscriptionOracle(chain, ServicePin(o["revision"], _pin(o["contract"])), o["feed_id"])
+    return ProviderComposition(chain,public,private or PrivateOwnerPorts(),clock,oracle)
 
 
 def load_configuration(path: str | Path, *, private=None, clock=time.time,

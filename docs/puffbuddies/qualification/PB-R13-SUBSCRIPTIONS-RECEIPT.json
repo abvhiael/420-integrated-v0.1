@@ -1,0 +1,27 @@
+{
+  "milestone": "PB-R13",
+  "scope": "subscription configuration, local lifecycle, TLS runtime with controlled chain and merchant fixtures, actual Wallet owner, web",
+  "run_id": 53210970679,
+  "candidate": "20997e0fb2f452ea06d028f7d5f096ee06188228",
+  "conclusion": "success",
+  "tests": {
+    "python": 7,
+    "web": 2,
+    "go": 1
+  },
+  "jobs": [
+    {
+      "id": 164779481127,
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R13-SUBSCRIPTIONS-JOB-164779481127.log"
+    },
+    {
+      "id": 164779481518,
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R13-SUBSCRIPTIONS-JOB-164779481518.log"
+    }
+  ],
+  "limitations": [
+    "No live payment, approved production merchant or live Oracle feed; chain and merchant fixture observations are not production settlement."
+  ]
+}

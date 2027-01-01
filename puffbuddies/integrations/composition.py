@@ -56,6 +56,7 @@ class ProviderComposition:
     public: PublicProviders
     private: PrivateOwnerPorts = field(default_factory=PrivateOwnerPorts)
     clock: Callable = time.time
+    subscription_oracle: object | None = None
 
     def __post_init__(self):
         if self.public.chain is not self.chain:
@@ -107,6 +108,21 @@ class ProviderComposition:
         if not recipient or self.private.notifications is None:
             raise ProviderUnavailable("approved recipient-scoped Notifications owner unavailable")
         return RecipientNotifications(self,recipient)
+
+    def subscription_price(self):
+        if self.subscription_oracle is None:
+            return None
+        return self.subscription_oracle.read()
+
+    def payment_account(self,session,profile):
+        from puffbuddies.domain.premium_entitlements import PaymentAccountBinding
+        if self.private.wallet is None:
+            raise ProviderUnavailable("approved Wallet payment account owner unavailable")
+        self.chain.service("420Wallet")
+        binding=self.private.wallet.payment_account(session,profile)
+        if not isinstance(binding,PaymentAccountBinding) or binding.profile_id!=profile:
+            raise ProviderUnavailable("Wallet payment account scope mismatch")
+        return binding
 
     def payment_reader_for(self, payment_ref):
         """Scope the canonical Pay read to an already authorized invoice/payment."""

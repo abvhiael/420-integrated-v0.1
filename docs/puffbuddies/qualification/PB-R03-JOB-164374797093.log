@@ -1,0 +1,9 @@
+2027-01-01T03:35:51.8277093Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T03:35:51.8300968Z 8748c14089c6cc7b1a45b576143f1c496cfa2009
+2027-01-01T03:35:51.8497099Z ##[group]Run python -m unittest -v puffbuddies.tests.test_pb_r03_private_owners puffbuddies.tests.test_pb_r03_provider_composition.CompositionTests.test_transport_rejects_redirect_and_unsafe_config
+2027-01-01T03:35:52.0792312Z test_confidential_composition_over_real_http (puffbuddies.tests.test_pb_r03_private_owners.PrivateOwnerTransportTests.test_confidential_composition_over_real_http) ... ok
+2027-01-01T03:35:52.0896811Z test_credentials_are_bound_to_one_operation_and_separate (puffbuddies.tests.test_pb_r03_private_owners.PrivateOwnerTransportTests.test_credentials_are_bound_to_one_operation_and_separate) ... ok
+2027-01-01T03:35:52.1155074Z test_scope_freshness_and_minimum_disclosure (puffbuddies.tests.test_pb_r03_private_owners.PrivateOwnerTransportTests.test_scope_freshness_and_minimum_disclosure) ... ok
+2027-01-01T03:35:52.1268418Z test_transport_rejects_redirect_and_unsafe_config (puffbuddies.tests.test_pb_r03_provider_composition.CompositionTests.test_transport_rejects_redirect_and_unsafe_config) ... ok
+2027-01-01T03:35:52.1270160Z Ran 4 tests in 0.079s
+2027-01-01T03:35:52.1270475Z OK

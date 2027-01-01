@@ -1,0 +1,46 @@
+{
+  "schema": "puffbuddies-pb-r03-progress-receipt-v1",
+  "status": "NOT_QUALIFIED",
+  "baseline": "3763ebe22987600f0a38200c28a1aba007d6da86",
+  "original_candidate": "2c9c6ed88d96eb7710bf3031ae7d60460bd46ab3",
+  "confidential_consumer_candidate": "8748c14089c6cc7b1a45b576143f1c496cfa2009",
+  "workflow_observations": [
+    {
+      "run": 53081291854,
+      "job": 164371406148,
+      "head": "2c9c6ed88d96eb7710bf3031ae7d60460bd46ab3",
+      "status": "queued",
+      "conclusion": null,
+      "scope": "original focused native provider and retained regressions"
+    },
+    {
+      "run": 53082336475,
+      "job": 164374797093,
+      "head": "8748c14089c6cc7b1a45b576143f1c496cfa2009",
+      "status": "queued",
+      "conclusion": null,
+      "scope": "confidential owner transport and changed native transport regression"
+    }
+  ],
+  "independent_static_check": {
+    "algorithm": "Keccak-256 checked against known empty-message digest",
+    "service_preimages_matched": 12,
+    "abi_selectors_matched": 10,
+    "scope": "constant verification only; not runtime qualification"
+  },
+  "limitations": [
+    "No runner allocation in either observed job; no test result to archive.",
+    "Local git ls-remote failed DNS resolution; public raw source fetch failed; no local complete source checkout.",
+    "No PuffBuddies entry in services/420id/app-gateway/catalogue.json; 420ID account SSO does not confer Wallet authority.",
+    "PB-2.4 requires independently approved private eligibility verifier; no actual provider binding established.",
+    "Notifications canonical subscription records lack recipient/destination ownership binding; existing native delivery HTTP API is scoped to 420Bet.",
+    "config/protocol.json has no assigned chain ID; deployed provider and code identity not verified."
+  ],
+  "ci": {
+    "manual_dispatches": 0,
+    "reruns": 0,
+    "cancelled": 0,
+    "observed_other_push_workflows": 0
+  },
+  "closure": "OPEN; no qualification, merge or deployment claimed"
+}

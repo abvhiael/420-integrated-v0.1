@@ -38,7 +38,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | --- | --- | --- |
 | PB-R01 | All seven PB-R01 deliverables present and validated; no new runtime qualification asserted. | Documentation qualification PASS; COMPLETE upon verified integration of PR #1964 |
 | PB-R02 | Current interface and authority compatibility recorded; no invented PuffBuddies contract/address/service ID. | 43 focused tests and service verifier PASS; COMPLETE upon verified integration; see PB-R02-PROTOCOL-AUTHORITY.md |
-| PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | OPEN |
+| PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | Consumer implementation and fixture qualification PASS (34 executions, 33 distinct tests); integration upon verified merge. OPEN upstream Wallet, Identity, Notifications and canonical provider composition; see PB-R03-PROVIDER-COMPOSITION.md |
 | PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | OPEN |
 | PB-R05 | Canonical state persists across restart with transactional invariants and migration/recovery qualification. | OPEN |
 | PB-R06 | Eligible adult can enter normally without copying a token; expiry/revocation and fail-closed decisions verified. | OPEN |
@@ -60,3 +60,5 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 Each later closure records candidate SHA, affected tests, actual outcomes, retained evidence applicability, outstanding external gates and integration receipt. Preserve this baseline as historical evidence; update status only after evidence. PB-R01 does not authorize additional scope, product features, spending or deployment. No runtime code changes required for the assigned inventory/reconciliation milestone.
 
 PB-R02 disposition: repository consumer/source compatibility slice of D09 reconciled; D09 remains OPEN for PB-R03 provider composition and current shared Pay artifact evidence, plus applicable live gates. No new PuffBuddies contract or service ID.
+
+PB-R03 disposition: qualified executable consumer slice retained; D09 remains OPEN for actual owner bindings, canonical provider-process composition, current shared Pay artifact correspondence and applicable live gates. No owner approval or deployment was inferred from a fixture result.

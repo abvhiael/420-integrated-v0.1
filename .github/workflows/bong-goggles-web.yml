@@ -87,9 +87,93 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/ca07-closeout-scope.yml
+  # BAC-02 focused branch qualification (BEGIN)
+  bac02-scope:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/implementation/bac-02-artwork'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      isolated: ${{ steps.classify.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: .github/workflows/bong-goggles-web.yml
+          sparse-checkout-cone-mode: false
+      - name: Verify exact isolated Baccarat candidate and scope change
+        id: classify
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          set -eu
+          candidate=429ef06b5a9ad4464acb0b486d5652d2b7d8a116
+          isolated=false
+          if [ "$BASE" = aed38a5e1a99eb432d92e8e0e09689d2b8e4c448 ] && \
+             [ "$(git rev-parse HEAD)" = "$HEAD" ] && \
+             [ "$(git rev-parse HEAD^)" = "$candidate" ] && \
+             [ "$(git diff --name-only "$candidate" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
+            isolated=true
+          fi
+          echo "isolated=$isolated" >> "$GITHUB_OUTPUT"
+          echo "BAC-02 exact-source isolated=$isolated"
+  bac02-artwork:
+    needs: [bac02-scope]
+    if: needs.bac02-scope.result == 'success' && needs.bac02-scope.outputs.isolated == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            bong-goggles/web/assets/games/baccarat/
+            bong-goggles/web/core/baccarat-art*
+            bong-goggles/web/scripts/baccarat-art-publish.mjs
+            bong-goggles/web/test/baccarat-art-browser.py
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify only Baccarat source and publication
+        working-directory: bong-goggles/web
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --no-audit --no-fund
+          node scripts/baccarat-art-publish.mjs "$RUNNER_TEMP/bac02"
+          node scripts/baccarat-art-publish.mjs "$RUNNER_TEMP/bac02" --verify
+      - name: Qualify Baccarat publication in three browsers
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium firefox webkit
+          for browser in chromium firefox webkit; do
+            python test/baccarat-art-browser.py "$RUNNER_TEMP/bac02" --browser "$browser" | tee "$RUNNER_TEMP/bac02-$browser.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bac02-artwork-qualification
+          path: |
+            ${{ runner.temp }}/bac02/assets/games/baccarat/asset-manifest.json
+            ${{ runner.temp }}/bac02-*.json
+          if-no-files-found: error
+  # BAC-02 focused branch qualification (END)
   verify-bong-goggles-web:
-    needs: [tb01-scope, ca07-scope, ca08-scope]
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true'))))) }}
+    needs: [tb01-scope, ca07-scope, ca08-scope, bac02-scope]
+    if: ${{ always() && (needs.bac02-scope.result != 'success' || needs.bac02-scope.outputs.isolated != 'true') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')))))) }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read

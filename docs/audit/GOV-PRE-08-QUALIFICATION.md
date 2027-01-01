@@ -33,6 +33,8 @@ Historical **FROZEN_V3** remains intact at `contracts/config/genesis-config-comm
 
 `scripts/gov-pre-08/materialize-local-vesting.py` deployed the **real** `FounderVestingRegistry` constructor on a separate earlier-time disposable Anvil chain, captured actual compiler-bound runtime and storage, and used **Anvil-only** state-setup APIs to materialize that actual runtime/slot state at the already-funded synthetic 0x0427. Readbacks established immutable 0x0429 Timelock, 3 distinct beneficiaries, the synthetic Genesis start time, zero claimed amounts, 13 fortnightly releases, 50/25/25 allocations, and rejection of premature founder claims. A **second pair of independent fresh Anvil chains reproduced exactly the code hash, constructor address, ABI/layout digest, all materialized storage slots, all three recipients and 500k funding** in the same workflow. This is a legitimate local constructor/predeploy rehearsal, **not** a transaction authorized by a founder, a real Geth block-zero deployment, a live signature or a completed new V4 Genesis.
 
+<a id="gov-pre-08-pre-testnet-step-1--complete-local-contract-deployment-qualified"></a>
+
 ## GOV-PRE-08 pre-testnet Step 1 — complete local contract deployment qualified
 
 **Step 1 locally complete; full GOV-PRE-08 remains OPEN.** This step was implemented on [PR #1335](https://github.com/abvhiael/420-integrated-v0.1/pull/1335) without modifying any of the frozen V3 release inputs, real founder identities, policy constants or prior passing evidence. The **exact qualified executable source and CI workflow HEAD** is `32729091d09cf055f05a242259e961b216a87c19`. The scoped [workflow #45062812203](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/45062812203), job `137332282391`, completed **SUCCESS**; artifact `gov-pre-08-unsigned-v4-32729091d09cf055f05a242259e961b216a87c19` (ID `14770431526`, 15,860 bytes) contains exact-head and source import closure fingerprints, both actual Foundry deployment logs, matched graph hash, Genesis/vesting rehearsals and the existing source candidate. Earlier workflow [#45062589098](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/45062589098) had **all eight actual Foundry test executions PASS** but failed on the log extraction parser; the final passing SHA corrects solely that parser.
@@ -58,6 +60,8 @@ The tests require all fourteen deployed code addresses, exact component resoluti
 
 **Scope boundary:** This qualifies Step 1's **local EVM deployment graph**, not an Anvil multi-process launch, live governance vote, owner-signed founder claims, approved canonical V4 component ID catalogue, paid vault balances, approved V4 Genesis, or any public testnet deployment. Local pseudo-Timelock calls and the synthetic founders are explicitly fixture operations; cannot be released. Actual Vault funding and authorized payment/settlement were **subsequently qualified locally in Step 2** below, without implying real-network deployment or signatures.
 
+
+<a id="gov-pre-08-pre-testnet-step-2--funded-local-v4-shaped-genesis-and-reconciliation-qualified"></a>
 
 ## GOV-PRE-08 pre-testnet Step 2 — funded local V4-shaped Genesis and reconciliation QUALIFIED
 

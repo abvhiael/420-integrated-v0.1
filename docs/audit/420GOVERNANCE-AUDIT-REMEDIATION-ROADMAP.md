@@ -92,6 +92,8 @@ GOV-PRE-04 completes local code/qualification delivery **only**, not GOV-AUDIT-9
 
 ---
 
+<a id="gov-pre-08--genesis-integration-pre-testnet-work-and-testnet-handoff"></a>
+
 ## GOV-PRE-08 — Genesis integration: pre-testnet work and testnet handoff
 
 **Status: PARTIALLY IMPLEMENTED; PRE-TESTNET EXIT NOT SATISFIED; NO LIVE V4 APPROVAL.** The original GOV-PRE-08 deliverables and acceptance are unchanged. [Retained implementation/qualification evidence](GOV-PRE-08-QUALIFICATION.md) plus [merged Step 1 PR #1335](https://github.com/abvhiael/420-integrated-v0.1/pull/1335) and [merged Step 2 PR #1337](https://github.com/abvhiael/420-integrated-v0.1/pull/1337) show a source-bound **unsigned** V4 candidate, real source compilation (14 modules), **26 focused tests**, synthetic 42m Genesis funding verified against local RPC, and reproducible local constructor/runtime/storage for **FounderVestingRegistry at 0x0427 only**. The subsequent Step 1 / Step 2 qualification below **does satisfy the complete *local* deployment and native funding acceptance**, but **not** signed network deployment, approved V4, cross-protocol integration or the remaining GOV-PRE-08 pre-testnet gates.
@@ -422,6 +424,8 @@ Perform Level-2/phase closeout qualification against the exact reconciled head.
 Documentation and evidence describe the implementation that actually exists at the qualified SHA.
 
 ---
+
+<a id="gov-pre-resource-collateral--resource-provider-economic-policy"></a>
 
 ## GOV-PRE-RESOURCE-COLLATERAL — Resource provider economic policy
 

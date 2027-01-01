@@ -17,6 +17,8 @@ Post-Genesis approved production deployment, registration, legal/privacy/adverti
 Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: **OPEN — operational qualification only.**
 
 
+<a id="ss-19--deferred-ss-07-operational-media-acceptance"></a>
+
 ## SS-19 — Deferred SS-07 operational media acceptance
 
 Owner-authorized transfer, 2026-12-22. SS-07 pre-testnet repository acceptance is closed upon merge. All three gates below remain OPEN, mandatory before enabling canonical SmokeSignals media in a deployed environment. No production or financial authority is conferred by repository qualification.

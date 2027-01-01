@@ -38,6 +38,8 @@ Production URL: https://bonggoggles.420integrated.org/core/five-hundred-table . 
 
 [Permanent evidence](../../../qualification/fh08/) includes all three original and corrective archives, provenance, final public report and independent verification register. The original failure records remain immutable. Closeout adds evidence, qualification-only fixture/workflow and documentation, not deployed runtime changes. The original FH-08 deployed source was `c01ed4f10dfec642712593b3404ab1b39a58075b`; the subsequent qualified correction below records the newer production identity. Unrelated later main work is preserved, not represented as part of the qualified published package. No additional gameplay, security, backend build, publication or infrastructure activation is required for this wallet-free closeout. Full operational closure remains explicitly open.
 
+<a id="post-publication-correction--persistent-hand-visibility-and-trick-pacing"></a>
+
 ## Post-publication correction — persistent hand visibility and trick pacing
 
 Status: QUALIFIED AND CLOSED (2026-12-25 Saskatchewan time, effective on evidence closeout merge). The preceding FH-08 publication evidence remains historical and immutable. This correction supersedes its deployed runtime identity only; authenticated production and persistence remain deferred.

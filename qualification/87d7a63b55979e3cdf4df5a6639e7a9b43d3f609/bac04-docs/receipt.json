@@ -1,0 +1,143 @@
+{
+  "milestone": "BAC-04",
+  "qualifiedHead": "87d7a63b55979e3cdf4df5a6639e7a9b43d3f609",
+  "pr": 1976,
+  "run": 53177410218,
+  "job": 164673105620,
+  "conclusion": "success",
+  "documentationStages": 41,
+  "nodeEvidence": "d2a437bd03f2e232146fcb8d0b59aae74b1132fe",
+  "checks": [
+    {
+      "name": "Workers Builds: 420-integrated-status",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Workers Builds: reeferreview",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Workers Builds: 420-integrated-explorer",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "grow-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "hz-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Workers Builds: shutterbud",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "scope": "Documentation only; exact-source shoe evidence reused without repeat qualification."
+}

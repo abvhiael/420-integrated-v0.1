@@ -4,8 +4,8 @@ Authority: [BAC-01](BAC-01-RULES.md); [acceptance register](BAC-ACCEPTANCE.md). 
 
 | Milestone | Title | Acceptance scope | Status |
 | --- | --- | --- | --- |
-| BAC-01 | Canonical rules and architecture | Versioned identity, rules, shoe, settlement, architecture, UI, fixtures and register; integrated specification. | Specification candidate — closure requires verified integration |
-| BAC-02 | Artwork reconciliation | Verify 171 uploaded PNGs; alpha, equal card sizes, rank/suit, names, missing/misaligned decor and icons, registry/checksums, actual rendering. | Pending |
+| BAC-01 | Canonical rules and architecture | Versioned identity, rules, shoe, settlement, architecture, UI, fixtures and register; integrated specification. | Closed — verified integration; [closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/1ab964068d479e569d0c0f9abf93e112afed3c71/qualification/692117a515b20664ad0b1fc59e0fe38cf46fdfc3/bac01-closure/receipt.json) |
+| BAC-02 | Artwork reconciliation | Verify 171 uploaded PNGs; alpha, equal card sizes, rank/suit, names, missing/misaligned decor and icons, registry/checksums, actual rendering. | Active — [artwork qualification](BAC-02-ARTWORK.md) |
 | BAC-03 | Deterministic engine | Card values, naturals, complete matrix, phase transitions, replay and shared JSON fixtures. | Pending |
 | BAC-04 | Shoe and dealing | 416 unique cards, shuffle, burn, cut, conservation, replacement and persistence. | Pending |
 | BAC-05 | Chip accounting | Selection, reserve, exact commission, push, refunds, idempotency and free reset. | Pending |

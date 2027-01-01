@@ -1,6 +1,6 @@
 # Baccarat acceptance register
 
-Scope: BAC-01 specification and BAC-02 isolated artwork publication; no gameplay implementation or live deployment. Evidence: [rules](BAC-01-RULES.md), [profile](baccarat/v1/profile.json), [fixtures](baccarat/v1/fixtures.json), [roadmap](BAC-ROADMAP.md).
+Scope: BAC-01 specification, BAC-02 isolated artwork publication, BAC-03 deterministic engine and BAC-04 authority-owned shoe; no live deployment. Evidence: [rules](BAC-01-RULES.md), [profile](baccarat/v1/profile.json), [fixtures](baccarat/v1/fixtures.json), [roadmap](BAC-ROADMAP.md).
 
 | Criterion | Acceptance evidence | Status |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ BAC-01 closed after exact-head qualification and independently verified PR #1967
 
 ## BAC-03 — Deterministic engine
 
-The dependency-free JavaScript engine and shared language-neutral vectors are in `packages/baccarat/`. The existing BAC-01 profile and ten original round fixtures are unchanged. Independent exact-source V8 execution passed 63,121 assertions across 10,000 round scenarios, 100 initial-total pairs, 80 Banker matrix cases and 190 parity cases. [Retained evidence](https://github.com/abvhiael/420-integrated-v0.1/blob/d73c823956cc16f18679c2740a5673f2a43678fc/qualification/4dcfb060277939a1ac65493b6e58d85eb1d1ca38/bac03-local/receipt.json). The Node module wrapper is not yet independently executed in a local Node environment. Runtime backend parity belongs to BAC-08; shoe lifecycle and chip accounting belong to BAC-04 and BAC-05. Integration closure requires verification of the implementation and applicable gates.
+The dependency-free JavaScript engine and shared language-neutral vectors are in `packages/baccarat/`. The existing BAC-01 profile and ten original round fixtures are unchanged. Independent exact-source V8 execution passed 63,121 assertions across 10,000 round scenarios, 100 initial-total pairs, 80 Banker matrix cases and 190 parity cases. [Retained evidence](https://github.com/abvhiael/420-integrated-v0.1/blob/d73c823956cc16f18679c2740a5673f2a43678fc/qualification/4dcfb060277939a1ac65493b6e58d85eb1d1ca38/bac03-local/receipt.json). The exact-source Node 22.16.0 suite subsequently passed all 63,121 assertions. Runtime backend parity belongs to BAC-08; shoe lifecycle and chip accounting belong to BAC-04 and BAC-05. BAC-03 was merged and independently verified. [Closure receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/18cb1029c5e2e9bb89e35e23755247d13abaf123/qualification/6ac9bce73fec8c6ca60c7bbff202bd66373f1d67/bac03-closure/receipt.json).
 
 | Criterion | Evidence | Status |
 | --- | --- | --- |
@@ -39,3 +39,18 @@ The dependency-free JavaScript engine and shared language-neutral vectors are in
 | BAC-03.05–08 | Naturals, all drawing decisions, every outcome and card count | Passed |
 | BAC-03.09–11 | Strict phases, command/card validation, immutable replay and recovery validation | Passed |
 | BAC-03.12 | 190 versioned shared language-neutral parity vectors and original fixtures | Passed |
+
+## BAC-04 — Card shoe and dealing mechanics
+
+The private authority shoe module uses the unchanged BAC-03 engine. The normal shuffle uses Web Crypto and rejection-sampled Fisher–Yates; deterministic seeds and ordered fixtures are explicit test-only interfaces. Full state restoration verifies the 416 identities, burn count, dealing order, round replay, cursor, and cut transitions. Public projection excludes hidden burns, undealt stock, seeds, physical copy identities and private snapshots. Settlement acknowledgment is not chip accounting. Server transport authorization and database integration remain BAC-08 responsibilities.
+
+| Criterion | Acceptance evidence | Status |
+| --- | --- | --- |
+| BAC-04.01–02 | 52-card and 416-card construction; unique physical identities | Passed |
+| BAC-04.03–04 | Rejection sampling, secure entropy, seeded fixtures, all 13 burn ranks | Passed |
+| BAC-04.05–07 | Cut and final-round lifecycle; alternating and conditional dealing | Passed |
+| BAC-04.08–10 | Full conservation, remaining-card information, automatic replacement | Passed |
+| BAC-04.11 | Versioned snapshot recovery, replay validation, corruption rejection and repeated pre-deal void recovery | Passed |
+| BAC-04.12 | Allowlisted public projection and future-order noninterference | Passed at module boundary |
+
+Node 22.16.0: 60,235 assertions, 24 complete seeded shoes, 1,943 resolved rounds, 145 snapshot restorations, 24 cut crossings, 24 final rounds, 12 seeded replacements and secure generation/replacement. Recovery after 417 consecutive pre-deal voids passed. [Original qualification log and receipt](https://github.com/abvhiael/420-integrated-v0.1/tree/d2a437bd03f2e232146fcb8d0b59aae74b1132fe/qualification/53c6009a7a1a29b22043521b8644a16dbbe75c1d/bac04-local). Formal integration closure is recorded separately after merge verification.

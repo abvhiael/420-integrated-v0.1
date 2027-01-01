@@ -1,0 +1,265 @@
+{
+  "schema": "reefer-rr17-pretestnet-release-register-v1",
+  "checkpoint": "A",
+  "status": "CANDIDATE_REQUIRES_FINAL_VERIFICATION",
+  "functionalReferenceSha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
+  "functionalReferenceTree": "2de8fa4dc19b31eb458d9644946c3ec980d476e2",
+  "reconciledBaseSha": "fd9b789b5240d921a6d9328ea3426ae6f5e52b6b",
+  "officialManifest": "developer-hub/manifests/testnet.json",
+  "liveQualificationComplete": false,
+  "launchAuthority": false,
+  "additionalPaidResourcesAuthorized": false,
+  "dependencies": [
+    {
+      "name": "420 Identity",
+      "serviceId": "420/service/identity/v1",
+      "qualification": "RR-R03",
+      "owner": "Wallet/Identity owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official finalized Identity420/Names420 addresses and code hashes; Wallet chain/origin, activation and revocation"
+    },
+    {
+      "name": "420 Rights",
+      "serviceId": "420/service/rights/v1",
+      "qualification": "RR-R06",
+      "owner": "Rights/Registry owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official Registry/Router, ABI/interface/code hashes and finalized provenance"
+    },
+    {
+      "name": "420 Storage",
+      "serviceId": "420/service/resource-protocol/v1",
+      "qualification": "RR-R05",
+      "owner": "Storage owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Qualified encrypted owner-scoped provider, independent retention and integrity recovery"
+    },
+    {
+      "name": "420 Search",
+      "serviceId": "420/service/search/v1",
+      "qualification": "RR-R07",
+      "owner": "Search/Indexer owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Official Indexer finality/reorg, public projection and withdrawal"
+    },
+    {
+      "name": "420 Notifications",
+      "serviceId": "420/service/notifications/v1",
+      "qualification": "RR-R08",
+      "owner": "Notifications owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Consent, authenticated authority, delivery receipts and deduplication"
+    },
+    {
+      "name": "420Mail",
+      "serviceId": "420/service/mail/v1",
+      "qualification": "RR-R09",
+      "owner": "Mail owner",
+      "repositoryStatus": "RETAINED_LOCAL_QUALIFICATION",
+      "liveStatus": "NOT_RUN",
+      "liveGate": "Authorized internal sender and delivery, opt-in, receipt/replay; external SMTP/newsletters disabled"
+    }
+  ],
+  "evidence": [
+    {
+      "milestones": [
+        "RR-R01",
+        "RR-R02"
+      ],
+      "sourceSha": "8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+      "mergeSha": "91cb41733f3bfbc15a9b80ea2184110c64ebb3eb",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/8103b78fc1e3a4584cd84cdeaa95b7213c2e3dae",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1937
+    },
+    {
+      "milestones": [
+        "RR-R03"
+      ],
+      "sourceSha": "dcc9bcded207327d58459141c15377657dd10a2c",
+      "mergeSha": "4fbb46f6719647be380659dad78936f71756e29d",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/dcc9bcded207327d58459141c15377657dd10a2c",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1940
+    },
+    {
+      "milestones": [
+        "RR-R04"
+      ],
+      "sourceSha": "1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+      "mergeSha": "75ba061158652192ee4a223e5281227bd4451b93",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/1f2e50fcd964c318301f15f16c7ce2f3f91d07c9",
+      "metadata": "manifest.json",
+      "closure": "closure/receipt.json",
+      "pr": 1941
+    },
+    {
+      "milestones": [
+        "RR-R05"
+      ],
+      "sourceSha": "156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2",
+      "mergeSha": "bfaca21d08a9369365d0e8fc3277a976814ea7f8",
+      "archiveCommit": "1e34077ac71078abf1d715dbfb70126f56d94902",
+      "archivePath": "qualification/156fe019ca4682c6b9c68ff68d4f7caef3b5a2d2/rr-r05",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R05-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R06"
+      ],
+      "sourceSha": "1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb",
+      "mergeSha": "8fcccbbf68575c503faa7a42b32bf55c6eecd21b",
+      "archiveCommit": "787b05b39d18b11766bc2d91d32aefdd664b190e",
+      "archivePath": "qualification/1489d6cf034b0a9caaca167dc57c5a3cdbccbbfb/rr-r06",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R06-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R07"
+      ],
+      "sourceSha": "b292a7c5293442c15b21bb0a3978986af3f402b1",
+      "mergeSha": "332c79ec033954b9293ce3a8e649fac1bd86e038",
+      "archiveCommit": "0cef4bb59508928577ec6de76c1ce99e27eb45bd",
+      "archivePath": "qualification/b292a7c5293442c15b21bb0a3978986af3f402b1/rr-r07",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R07-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R08"
+      ],
+      "sourceSha": "43cd58512d3ad51c88809f14d10d244cbbfb491d",
+      "mergeSha": "08c6214b9b65eb7adc205de4cf118953433a76ff",
+      "archiveCommit": "508696a15fc700800ecf54d9acc054e05915d26b",
+      "archivePath": "qualification/43cd58512d3ad51c88809f14d10d244cbbfb491d/rr-r08",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R08-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R09"
+      ],
+      "sourceSha": "f49f5658d5bc35523704451e58487d8476484deb",
+      "mergeSha": "4411c3c26cac5f6d42940c7d75095c235292238b",
+      "archiveCommit": "da8596ff3949e224f03aeeff6d507a229bf35c7f",
+      "archivePath": "qualification/f49f5658d5bc35523704451e58487d8476484deb/rr-r09",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R09-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R10"
+      ],
+      "sourceSha": "5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc",
+      "mergeSha": "612baa1923b07991ba4df3e0521a487271fdd8e7",
+      "archiveCommit": "ee511ecc017459254d3614162a3273e092eca854",
+      "archivePath": "qualification/5c0e3e76cdf14e3c173000ad69e18e5fc02db7bc/rr-r10",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R10-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R11"
+      ],
+      "sourceSha": "f55159c891c20f3e94327a570a3849a341b31884",
+      "mergeSha": "7e655aee54178b696ca11927d71cb50c42c36572",
+      "archiveCommit": "d8ad7f2df25b0ecff42c631ffe043db6823dace4",
+      "archivePath": "qualification/f55159c891c20f3e94327a570a3849a341b31884/rr-r11",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R11-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R12"
+      ],
+      "sourceSha": "3f26243e0889eebb1ef6e7a19140c6425d487903",
+      "mergeSha": "736ea455c6325fd68e2831b1e1757d3be2d36834",
+      "archiveCommit": "38d75b65e357f7d63129a08edfe660bf44bbce5f",
+      "archivePath": "qualification/3f26243e0889eebb1ef6e7a19140c6425d487903/rr-r12",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R12-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R13"
+      ],
+      "sourceSha": "eb4c4805a17588dd451005dbc5f4a7f8d31268b2",
+      "mergeSha": "8bbf4fb915b4f927d01d2c1255c2a7585dbf689a",
+      "archiveCommit": "77ef9efdb1e0ec038f9b14b11eeae92305b61705",
+      "archivePath": "qualification/eb4c4805a17588dd451005dbc5f4a7f8d31268b2/rr-r13",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R13-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R14"
+      ],
+      "sourceSha": "41159f101461d6f3972a833c633d5d0faf60373c",
+      "mergeSha": "09576780e245939698803bc3fa8dc1c9fa862e17",
+      "archiveCommit": "a776d4eac23753985bb1f814ec92cb4c0f259b5e",
+      "archivePath": "qualification/41159f101461d6f3972a833c633d5d0faf60373c/rr-r14",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R14-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R15"
+      ],
+      "sourceSha": "816296db678b884bb7d4a280327a8dc5eaa34eb4",
+      "mergeSha": "0ba2e72b9c47fa13349ac1c7d9bb58d8cd6ad935",
+      "archiveCommit": "a1fecb9e119a31ee6ca64baf064751de974cae3d",
+      "archivePath": "qualification/816296db678b884bb7d4a280327a8dc5eaa34eb4/rr-r15",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R15-CLOSURE.md"
+    },
+    {
+      "milestones": [
+        "RR-R16"
+      ],
+      "sourceSha": "bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3",
+      "mergeSha": "a154e1bf045ad35e77b6d766514428beafdf0872",
+      "archiveCommit": "b66be6897861b451a1ad6d4860f4457c6c27575e",
+      "archivePath": "qualification/bcb9c4c35ba88c8e803578c6388e88f5d5bcd9d3/rr-r16",
+      "metadata": "PROVENANCE.json",
+      "closure": "docs/reefer-review/RR-R16-CLOSURE.md"
+    }
+  ],
+  "security": {
+    "repositoryRegister": "docs/reefer-review/RR-R15-SECURITY.md",
+    "liveGates": [
+      "independent deployed security review",
+      "approved distributed ingress controls",
+      "credential custody and rotation",
+      "hosted alert routing and retention",
+      "mounted-state and remote-provider restore rehearsal",
+      "live RPO/RTO agreement"
+    ]
+  },
+  "allowedNonfunctionalDelta": [
+    "bong-goggles/",
+    "docs/reefer-review/RR-R16-CLOSURE.md",
+    "docs/reefer-review/RR-R16-QUALIFICATION.md",
+    "docs/reefer-review/RR-R-ROADMAP.md",
+    "docs/reefer-review/RR-R17-RELEASE.json",
+    "docs/reefer-review/RR-R17-RUNBOOK.md",
+    "docs/reefer-review/RR-R17-LIVE-HANDOFF.md",
+    "scripts/verify-reefer-review-rr17-release.py"
+  ],
+  "liveMilestones": [
+    "RR-R18",
+    "RR-R19",
+    "RR-R20"
+  ]
+}

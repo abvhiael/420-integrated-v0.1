@@ -2151,7 +2151,7 @@
       "milestoneId": "GFX-06",
       "title": "Supporting characters and world inhabitants",
       "sequence": 6,
-      "status": "qualified-pending-merge",
+      "status": "closed",
       "predecessor": "GFX-05",
       "additionalDependencies": [
         "GFX-03",
@@ -2223,59 +2223,78 @@
         },
         {
           "gateId": "GATE-07",
-          "status": "partial-scope-known-exact-source-pending",
+          "status": "pass",
           "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
             "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
           ],
           "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
-          "notes": "Artwork scope passed; global 420Docs strict build failed only on 16 unrelated FF-ROADMAP warnings after ABL link corrections. Resource workflows auto-triggered and are not GFX-06 gates; no all-CI pass assertion."
+          "notes": "Scoped artwork qualification passed and exact final integration head independently checked: 220 unchanged PNG blob IDs and sizes, both archived generated registry blobs, 15 historical ABL links resolved, seven changed paths only. Unrelated automatic workflows and global docs failure/pending status explicitly recorded; no global CI success claimed."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "PR #1963 integration eligibility and final exact tree readback pending."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "PR #1963 reconciled to current main, exact-head normal GitHub merge eligibility verified; no force or override."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "Merge pending."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "GitHub reported merged at 127c82c2a8042b022c8d03ba674799117f642997."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "Post-merge independent readback and formal closure pending."
+          "status": "pass",
+          "evidenceRefs": [
+            "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
+            "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+          ],
+          "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
+          "notes": "Independent merged tree identity and 220/220 PNG readback verified; immutable closure receipt archived and SHA-256 checked."
         }
       ],
       "qualifiedSourceCommit": "2048c35a9561bd6437c8447a01230905aeb46633",
       "archiveRefs": [
-        "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork"
+        "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json"
       ],
       "independentVerificationRefs": [
-        "https://github.com/abvhiael/420-integrated-v0.1/tree/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork/SHA256SUMS"
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
+        "https://github.com/abvhiael/420-integrated-v0.1/blob/1f3391f56cee53ccdcf2de95e44333987da6aeb3/qualification/2048c35a9561bd6437c8447a01230905aeb46633/abl-gfx06-artwork/SHA256SUMS"
       ],
       "pullRequest": 1963,
-      "mergeCommit": null,
-      "closureReceipt": null,
-      "acceptedAt": null,
+      "mergeCommit": "127c82c2a8042b022c8d03ba674799117f642997",
+      "closureReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json",
+      "acceptedAt": "2026-12-31",
       "approvalRef": "Owner requested native source and approximate static-art acceptance, final integration and formal closure.",
-      "openIssues": [
-        "Final integration HEAD exact content readback and normal merge pending. Global documentation strict build remains separately failed on unrelated FF-ROADMAP links; do not claim global pass."
-      ],
+      "openIssues": [],
       "deferredRequirementRefs": [
         "DEF-06"
-      ]
+      ],
+      "qualifiedIntegrationHead": "9103dd6a9638ca9483fe70778c019e88c59ca7ce",
+      "closureScope": "Native static artwork only; all 220 assets qualified and merged. No runtime, gameplay, deployment or global docs pass asserted.",
+      "ciDisposition": {
+        "artworkRun": 53065917024,
+        "artworkConclusion": "success",
+        "finalIntegrationCheck": "Independent exact source byte/registry inheritance and affected link checks, merged tree match.",
+        "globalDocs": "Corrected run failed on 16 existing unrelated FF-ROADMAP warnings; final integration-head global run pending at merge. Tracked separately, not a claim of all CI success.",
+        "automaticResource": "Unrelated automatically triggered jobs not treated as artwork qualification."
+      }
     },
     {
       "milestoneId": "GFX-07",
       "title": "Vehicle master artwork",
       "sequence": 7,
-      "status": "planned-blocked-by-predecessor",
+      "status": "planned-ready",
       "predecessor": "GFX-06",
       "additionalDependencies": [
         "GFX-01",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx04-native-candidates-qualified-and-closed",
+  "status": "gfx06-native-candidates-qualified-and-closed",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
@@ -79835,7 +79835,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.49521531100478466,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -80025,7 +80025,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.4964114832535885,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -87577,7 +87577,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.4944178628389155,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -88428,7 +88428,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.4944178628389155,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -89370,7 +89370,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.4944178628389155,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -90782,7 +90782,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.5,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -93235,7 +93235,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.4920255183413078,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -95840,7 +95840,7 @@
       "anchorUnits": "normalized",
       "anchorCoordinates": [
         0.48724082934609253,
-        1.0
+        1
       ],
       "scaleReference": "native static artwork; scene calibration downstream",
       "milestone": "GFX-06",
@@ -101484,8 +101484,10 @@
     "path": "docs/games/a-buds-life/supporting-character-registry.json",
     "sourceCommit": "03f51e12adaf858b00ebba3428922abf0b638268",
     "observedCandidateCount": 220,
-    "status": "native-static-art-qualified",
+    "status": "native-static-art-qualified-and-integrated",
     "qualifiedSourceHead": "2048c35a9561bd6437c8447a01230905aeb46633",
-    "registeredPhysicalAssets": 220
+    "registeredPhysicalAssets": 220,
+    "mergeCommit": "127c82c2a8042b022c8d03ba674799117f642997",
+    "closureReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/8fc43bf1ba252832cc76a8c88fe63e5c757a5110/qualification/9103dd6a9638ca9483fe70778c019e88c59ca7ce/abl-gfx06-closure/merge-and-closure.json"
   }
 }

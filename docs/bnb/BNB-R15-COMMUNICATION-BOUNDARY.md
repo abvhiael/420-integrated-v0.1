@@ -8,6 +8,8 @@ BnB owns booking context and current participant eligibility, not Messenger endp
 
 R15.1 covers Identity and Wallet authority. R15.2 covers Messenger and device lifecycle. R15.3 covers service delivery. R15.4 covers privacy, moderation and recovery. R15.5 covers the client. R15.6 covers integration infrastructure. R15.7 covers release evidence. R15.8 covers responsive and security checks. R15.9 records integrated acceptance.
 
+<a id="r159--integrated-acceptance-register"></a>
+
 ### R15.9 — Integrated acceptance register
 
 This is a reconstruction from the requested work and earlier acceptance summary. The original numbered list could not be recovered. Pass refers only to the named local exercise. Partial rows retain the missing integration check. The official testnet gates are separate.

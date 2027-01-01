@@ -4,6 +4,8 @@
 
 Canonical parents: [BongGoggles roadmap](BONG-GOGGLES-ROADMAP.md), [Classics roadmap](BONG-GOGGLES-CLASSICS-ROADMAP.md), [RUM-12 acceptance register](games/classics/RUM-12-MULTIPLAYER-RELEASE.md), [RUM-11 acceptance register](games/classics/RUM-11-LOCAL-PRODUCTION.md).
 
+<a id="bg-tn-rum-12--rummy-deferred-release-and-programme-closeout"></a>
+
 ## BG-TN-RUM-12 — Rummy deferred release and programme closeout
 
 Status: **NOT STARTED as a testnet milestone; retained pre-testnet implementation and evidence below.** Retain all outstanding acceptance obligations, with live production activation separately gated on actual infrastructure availability and explicit release authorization. Testnet success cannot certify production.

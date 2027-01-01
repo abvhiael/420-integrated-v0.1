@@ -321,6 +321,8 @@ The post-snapshot recovery implementation [PR #1710](https://github.com/abvhiael
 
 No redundant qualification is requested by this administrative closure. Maintain existing fail-closed activation controls and the mandatory deferred acceptance criteria above.
 
+<a id="bnb-r17--qualification-and-operational-release-reconciliation-2026-12-19"></a>
+
 ## BNB-R17 — qualification and operational release reconciliation (2026-12-19)
 
 **Status: PRE-TESTNET R17 CLOSED (2026-12-19).** Repository qualification, candidate publication and evidence reconciliation complete. Independent release approval and operational deployment acceptance remain mandatory deferred testnet work by explicit owner authorization; no official release or live acceptance is claimed. [Implementation PR #1729](https://github.com/abvhiael/420-integrated-v0.1/pull/1729) was merged, followed by documentation PR #1730. The qualified pre-network release candidate is pinned to `3087e092687a8691cb2060a969ceca6d1e0ac93c` ([source](https://github.com/abvhiael/420-integrated-v0.1/commit/3087e092687a8691cb2060a969ceca6d1e0ac93c)); this is not an approved official release.

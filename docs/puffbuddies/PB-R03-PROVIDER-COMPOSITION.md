@@ -1,6 +1,6 @@
 # PB-R03 — Ecosystem provider composition
 
-Status: repository implementation candidate; qualification and actual owner bindings pending. Baseline 3763ebe22987600f0a38200c28a1aba007d6da86.
+Status: consumer implementation and focused repository qualification PASS; integration candidate; actual upstream owner bindings and canonical provider-process qualification OPEN. Baseline 3763ebe22987600f0a38200c28a1aba007d6da86.
 
 ## Implemented consumer paths
 
@@ -13,7 +13,7 @@ The composition loader in puffbuddies/integrations/configuration.py constructs n
 | 420Names | Names420.resolve(bytes32), minimized selected public name conclusion | Private RPC; no reverse membership lookup. |
 | 420Verify | GET /v1/verify/{chainID}/{address}/{runtimeCodeHash}; bounded deployment evidence | verify/api/api.go, approved protocol deployments only. |
 | 420Messenger | Scoped endpoint/block/conversation reads, canonical router getters and resident code pins | contracts/src/messenger; no dating-context chain writes. Actual user-approved handoff/delivery remains PB-R10. |
-| 420Notifications | Recipient-bound subscription selection port and exact ID check | notifications/api/service.go owns subscriptions; existing HTTP delivery API is 420Bet-specific, not a PuffBuddies endpoint. Independent recipient ownership and consent binding not established. |
+| 420Notifications | Recipient-bound subscription selection port and exact ID check | notifications/api/service.go owns subscriptions; existing HTTP delivery API is restricted to 420Bet and 420Commerce, not a PuffBuddies endpoint. Independent recipient ownership and consent binding not established. |
 | 420Pay | Scoped PaymentRegistry420.getPayment, Registry component binding and refund/tip projection | packages/420-pay-sdk/src/abi.ts, contracts/src/pay; no signing/custody. Actual checkout remains PB-R13. |
 | ProtocolRegistry | getService(bytes32), approved revision and runtime binding | contracts/src/apps/ProtocolRegistry.sol; independent service endpoint pins. |
 | 420AppStore | GET /v1/apps, compare selected public service with Registry | appstore/api/discovery.go; no authority from ranking/sponsorship. |
@@ -34,4 +34,19 @@ The focused regression uses a real loopback HTTP listener with fixture responses
 
 Three executable confidential consumer clients are added in private_providers.py and wired by compose/load_configuration. These are explicitly new PuffBuddies-side adapter contracts, not an assertion that existing owners expose these HTTP routes. The operator supplies independently approved origin/path bindings, separate service credentials via server-side configuration, exact Registry revision and chain ID, plus approved verifier release/scheme. The response must echo application, service, release, network, operation and fresh request nonce; the Wallet result binds the presented token digest, the Identity result is minimum-disclosure and challenge-bound, and Notifications requires an independent owner decision for the exact private recipient/subscription pair. Credentials remain confined to the configured POST path. No positive response is fabricated when the owner is unavailable. Public and private fixture tests are distinct; the earlier submitted run 53081291854 is preserved.
 
-The actual owners must implement the contract or supply a compatible authenticated binding. Current 420ID confidential app catalogue omits PuffBuddies and 420ID account-only SSO does not grant wallet authority; the Identity proof provider/scheme has not been approved or implemented by its owner; the canonical Notifications subscription model contains no owner/destination binding and its existing delivery HTTP endpoint is restricted to another tenant. These facts block actual provider composition and formal PB-R03 closure; do not equate successful fixture tests with owner-backed or live qualification. No new infrastructure spending or credentials created.
+The actual owners must implement the contract or supply a compatible authenticated binding. Current 420ID confidential app catalogue omits PuffBuddies and 420ID account-only SSO does not grant wallet authority; the Identity proof provider/scheme has not been approved or implemented by its owner; the canonical Notifications subscription model contains no owner/destination binding and its existing delivery HTTP endpoint is restricted to Bet and Commerce tenants. These facts block actual provider composition and formal PB-R03 closure; do not equate successful fixture tests with owner-backed or live qualification. No new infrastructure spending or credentials created.
+
+## Exact-source qualification and integration disposition
+
+- Run 53081291854 / job 164371406148: 30 tests PASS, canonical service identity verifier PASS, exact checkout 2c9c6ed88d96eb7710bf3031ae7d60460bd46ab3. [Retained log excerpt](qualification/PB-R03-JOB-164371406148.log).
+- Run 53082336475 / job 164374797093: 4 tests PASS, exact checkout 8748c14089c6cc7b1a45b576143f1c496cfa2009. [Retained log excerpt](qualification/PB-R03-JOB-164374797093.log). One transport regression repeated because the transport changed; 33 distinct passing tests across the two runs.
+- Scope: actual consumer socket I/O against fixtures and retained application tests, not actual upstream service process or canonical chain qualification. No reruns or new workflows in the archival/integration session. Retire the temporary workflow after successful runs; preserve both results. The qualified candidate is safe to integrate with all actual provider configuration absent by default. Full PB-R03 closure is not claimed.
+
+### Evidence-backed upstream gate status
+
+- Wallet: services/420id/app-gateway/catalogue.json (blob be90d387789d3ea16cb57df11230d2f54c1a9a48) does not approve PuffBuddies. Optional 420ID wallet-link proves association only, explicitly not login/capability or on-chain authorization (services/420id/wallet_link.go). Existing DoobTube/ReeferReview wallet gateways are application-specific. A distinct approved PuffBuddies Wallet grant/owner binding is necessary; do not repurpose another application's scope.
+- Identity: PB-2.4-PRIVACY-PRESERVING-ELIGIBILITY-PROOFS.md (blob 2f9fe139bf7eb44320f102c708b6a82a17fa50a0) explicitly reserves selection of the concrete proof mechanism to the approved Identity/attestation owner. Current Identity420 credential schema alone does not establish an adult-policy result. An approved private verifier release, scheme, and authenticated owner endpoint remain required; never invent proof approval or an age conclusion.
+- Notifications: notifications/subscriptions/model.go has filters, channels and consent but no recipient/destination ownership binding. notifications/runtime/delivery_api.go (blob 9f4762dc8bf814a26be60dadafb0759ab684d7fd) admits only bet-worker/420bet and commerce-worker/420commerce. A real recipient-scoped owner binding must be established independently; cannot reuse another tenant's delivery authority.
+- Network: config/protocol.json (blob a63f61aa519b370071d2a2e5bc2924c1885bbd9f) still has chain_id=null. Canonical deployment code/network pins, current shared Pay artifact correspondence and actual provider-process/live qualification remain unverified. No deployment or paid infrastructure change initiated.
+
+See [qualification receipt](qualification/PB-R03-QUALIFICATION-RECEIPT.json). The consumer slice may be integrated; D09 and PB-R03.01/.04/.10 upstream requirements remain OPEN. Do not mistake this receipt for formal milestone completion.

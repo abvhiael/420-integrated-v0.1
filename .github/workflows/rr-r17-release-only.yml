@@ -1,0 +1,84 @@
+name: RR-R17 final release continuity and evidence only
+on:
+  push:
+    branches: [qualification/rr-r17-release-only]
+    paths: ['.github/workflows/rr-r17-release-only.yml']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FINAL_SHA: 996af27f47d61dc44d840f547336e32cce70a8d4
+      FINAL_TREE: 3736f3eab7026886fe434fbec74ea51609fee287
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.FINAL_SHA }}
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            docs/reefer-review
+            docs/audit
+            config
+            cmd/reefer-review
+            developer-hub/manifests
+            testnet/services
+            testnet/public/metadata
+            .github/workflows
+      - name: Final exact-source qualification and retained evidence review
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          test "$(git rev-parse HEAD)" = "$FINAL_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$FINAL_TREE"
+          e="$RUNNER_TEMP/rr17"
+          mkdir -p "$e"
+          python3 scripts/verify-reefer-review-rr17-release.py "$e/release-verification.json" | tee "$e/verification.log"
+          grep -q RR17_CHECKPOINT_A_VERIFICATION=PASS "$e/verification.log"
+          git rev-parse HEAD HEAD^{tree} > "$e/source.txt"
+          cp docs/reefer-review/RR-R17-RELEASE.json "$e/release-register.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'rr17'
+          r=json.loads((e/'release-verification.json').read_text())
+          assert r['repositorySha']==os.environ['FINAL_SHA'] and r['treeSha']==os.environ['FINAL_TREE']
+          assert r['status']=='PASS' and r['dependencyCount']==6 and len(r['retainedEvidence'])==15
+          assert r['liveQualificationComplete'] is False and r['launchAuthority'] is False
+          (e/'PROVENANCE.json').write_text(json.dumps(dict(milestone='RR-R17',qualified_source_sha=r['repositorySha'],qualified_tree=r['treeSha'],run_id=int(os.environ['GITHUB_RUN_ID']),scope='release continuity and retained evidence metadata verification',covered_milestones=16,dependency_count=6,liveQualificationComplete=False),indent=2)+'\n')
+          PY
+          (cd "$e"; sha256sum PROVENANCE.json release-verification.json verification.log source.txt release-register.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rr-r17-release-verification
+          path: ${{ runner.temp }}/rr17
+          if-no-files-found: error
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/${{ env.FINAL_SHA }}
+      - name: Archive final verification and independently read back
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="qualification/$FINAL_SHA/rr-r17"
+          test ! -e "$p"
+          mkdir -p "$p"
+          cp -a "$RUNNER_TEMP/rr17/." "$p/"
+          git add -f -- "$p"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'RR-R17: archive final release continuity verification [skip ci]'
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch --depth=1 origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          mkdir -p "$RUNNER_TEMP/rr17-readback"
+          git archive "$commit" "$p" | tar -x -C "$RUNNER_TEMP/rr17-readback"
+          (cd "$RUNNER_TEMP/rr17-readback/$p"; sha256sum -c SHA256SUMS)
+          printf 'ARCHIVE_COMMIT=%s\nARCHIVE_PATH=%s\nINDEPENDENT_READBACK=PASS\n' "$commit" "$p" | tee -a "$GITHUB_STEP_SUMMARY"

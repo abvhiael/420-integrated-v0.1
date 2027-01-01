@@ -71,240 +71,25 @@ on:
 
 jobs:
   tb01-scope:
-    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-01:'))) || ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:')))))) }}
+    if: ${{ ((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) || (((github.event_name == 'pull_request' && github.head_ref == 'implementation/rum-01-artwork') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'RUM-01:'))) || ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && ((github.event_name == 'pull_request' && (github.head_ref == 'implementation/tb-01-artwork' || github.head_ref == 'implementation/tb-06-local')) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (startsWith(github.event.head_commit.message, 'TB-01:') || startsWith(github.event.head_commit.message, 'TB-06:'))))))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/tb01-closeout-scope.yml
   ca08-scope:
     needs: [tb01-scope]
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance')))) }}
+    if: ${{ (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) || needs.tb01-scope.result == 'success') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance'))))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/ca08-closeout-scope.yml
   ca07-scope:
     needs: [tb01-scope]
-    if: ${{ (github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive')))) }}
+    if: ${{ (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) || needs.tb01-scope.result == 'success') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (true) && (github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive'))))) }}
     permissions:
       contents: read
     uses: ./.github/workflows/ca07-closeout-scope.yml
-  # BAC-02 focused branch qualification (BEGIN)
-  bac02-scope:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/implementation/bac-02-artwork'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      isolated: ${{ steps.classify.outputs.isolated }}
-      preflight: ${{ steps.classify.outputs.preflight }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-          sparse-checkout: .github/workflows/bong-goggles-web.yml
-          sparse-checkout-cone-mode: false
-      - name: Verify exact isolated Baccarat candidate and scope change
-        id: classify
-        env:
-          BASE: ${{ github.event.before }}
-          HEAD: ${{ github.sha }}
-        run: |
-          set -eu
-          candidate=429ef06b5a9ad4464acb0b486d5652d2b7d8a116
-          isolated=false
-          preflight=false
-          if [ "$BASE" = aed38a5e1a99eb432d92e8e0e09689d2b8e4c448 ] && \
-             [ "$(git rev-parse HEAD)" = "$HEAD" ] && \
-             [ "$(git rev-parse HEAD^)" = "$candidate" ] && \
-             [ "$(git diff --name-only "$candidate" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
-            isolated=true
-          fi
-          if [ "$BASE" = f1e6d067cc2d1453ff4e1e5943e5424a45381014 ] && \
-             [ "$(git rev-parse HEAD)" = "$HEAD" ] && \
-             [ "$(git rev-parse HEAD^)" = "$BASE" ] && \
-             [ "$(git diff --name-only "$BASE" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
-            isolated=true
-          fi
-          if [ "$BASE" = de5873f5cc7e17071473c9a4d41bfee6987e2356 ] && \
-             [ "$(git rev-parse HEAD)" = "$HEAD" ] && \
-             [ "$(git rev-parse HEAD^)" = "$BASE" ] && \
-             [ "$(git diff --name-only "$BASE" "$HEAD")" = ".github/workflows/bong-goggles-web.yml" ]; then
-            isolated=true
-            preflight=true
-          fi
-          echo "preflight=$preflight" >> "$GITHUB_OUTPUT"
-          echo "isolated=$isolated" >> "$GITHUB_OUTPUT"
-          echo "BAC-02 exact-source isolated=$isolated"
-  bac02-artwork:
-    needs: [bac02-scope]
-    if: needs.bac02-scope.result == 'success' && needs.bac02-scope.outputs.isolated == 'true' && needs.bac02-scope.outputs.preflight != 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            bong-goggles/web/assets/games/baccarat/
-            bong-goggles/web/core/baccarat-art*
-            bong-goggles/web/scripts/baccarat-art-publish.mjs
-            bong-goggles/web/test/baccarat-art-browser.py
-            bong-goggles/web/package.json
-            bong-goggles/web/package-lock.json
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Qualify only Baccarat source and publication
-        working-directory: bong-goggles/web
-        run: |
-          set -eu
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          npm ci --no-audit --no-fund
-          node scripts/baccarat-art-publish.mjs "$RUNNER_TEMP/bac02"
-          node scripts/baccarat-art-publish.mjs "$RUNNER_TEMP/bac02" --verify
-      - name: Qualify Baccarat publication in three browsers
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
-          python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium firefox webkit
-          for browser in chromium firefox webkit; do
-            python test/baccarat-art-browser.py "$RUNNER_TEMP/bac02" --browser "$browser" | tee "$RUNNER_TEMP/bac02-$browser.json"
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bac02-artwork-qualification
-          path: |
-            ${{ runner.temp }}/bac02/assets/games/baccarat/asset-manifest.json
-            ${{ runner.temp }}/bac02-*.json
-          if-no-files-found: error
-  bac02-integration-preflight:
-    needs: [bac02-scope]
-    if: needs.bac02-scope.result == 'success' && needs.bac02-scope.outputs.preflight == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          sparse-checkout: .github/workflows
-          persist-credentials: false
-      - name: Inventory prospective PR and main triggers without rerunning artwork
-        run: |
-          set -euo pipefail
-          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
-          python3 - <<'PY'
-          import pathlib, subprocess, re, yaml, json
-          def git(*args):
-              return subprocess.check_output(['git',*args],text=True).strip()
-          base='b2f12612f29ba6eaf0be386ae6d6139a34c29aba'
-          qualified='de5873f5cc7e17071473c9a4d41bfee6987e2356'
-          ancestor=git('merge-base',base,qualified)
-          paths=set(git('diff','--no-renames','--name-only',ancestor,qualified).splitlines())
-          paths.remove('.github/workflows/bong-goggles-web.yml')
-          drift=set(git('diff','--no-renames','--name-only',ancestor,base).splitlines())
-          assert not paths & drift
-          def match(p,v):
-              p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
-              return re.fullmatch(p,v) is not None
-          def selected(patterns,v):
-              result=False
-              for p in patterns:
-                  if match(p,v): result=not p.startswith('!')
-              return result
-          def active(c,event):
-              c=c or {}
-              if not isinstance(c,dict): return True
-              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']): return False
-              if 'branches' in c and not selected(c['branches'],'main'): return False
-              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'): return False
-              if event=='push' and 'tags' in c and 'branches' not in c: return False
-              if 'paths' in c and not any(selected(c['paths'],p) for p in paths): return False
-              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths): return False
-              return True
-          report=[]
-          for p in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
-              if p.name=='bong-goggles-web.yml':
-                  src=git('show',base+':'+str(p))
-              else: src=p.read_text()
-              d=yaml.load(src,Loader=yaml.BaseLoader)
-              if not isinstance(d,dict): continue
-              events=d.get('on',{})
-              if isinstance(events,str): events={events:{}}
-              if isinstance(events,list): events={x:{} for x in events}
-              if not isinstance(events,dict): continue
-              triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
-              if triggered: report.append({'path':str(p),'events':triggered,'jobs':list(d.get('jobs',{}))})
-          result={'base':base,'qualified':qualified,'changed_paths':sorted(paths),'main_drift_count':len(drift),'workflow_count':len(list(pathlib.Path('.github/workflows').glob('*.y*ml'))),'triggered':report}
-          pathlib.Path('/tmp/bac02-trigger-inventory.json').write_text(json.dumps(result,indent=2)+'\n')
-          print(json.dumps(result))
-          PY
-      - name: Retain original successful artifact and verify every member
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import base64, hashlib, io, json, os, subprocess, zipfile, pathlib
-          repo=os.environ['REPO']
-          head='de5873f5cc7e17071473c9a4d41bfee6987e2356'
-          expected='cb57768429056bb2661cf0e8483a6a9a096aafb15258c0371d8f652a9a0640d7'
-          def api(path,method='GET',body=None):
-              args=['gh','api','--method',method,'repos/'+repo+'/'+path]
-              if body is not None:
-                  args+=['--input','-']
-              return subprocess.check_output(args,input=None if body is None else json.dumps(body).encode())
-          run=json.loads(api('actions/runs/53160406950'))
-          assert run['head_sha']==head and run['conclusion']=='success'
-          archive=api('actions/artifacts/18410152720/zip')
-          assert hashlib.sha256(archive).hexdigest()==expected
-          with zipfile.ZipFile(io.BytesIO(archive)) as z:
-              assert z.testzip() is None
-              members={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
-          assert len(members)==4
-          payload={'original.zip':archive,'MEMBER-SHA256SUMS':''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in sorted(members.items())).encode(),'artifact-manifest.json':members['bac02/assets/games/baccarat/asset-manifest.json'],'trigger-inventory.json':pathlib.Path('/tmp/bac02-trigger-inventory.json').read_bytes()}
-          payload['SHA256SUMS']=''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in sorted(payload.items())).encode()
-          prefix='qualification/'+head+'/bac02-original-artifact/'
-          ref=json.loads(api('git/ref/heads/qualification-evidence'))
-          parent=ref['object']['sha']
-          base=json.loads(api('git/commits/'+parent))['tree']['sha']
-          entries=[]
-          for name,data in payload.items():
-              blob=json.loads(api('git/blobs','POST',{'content':base64.b64encode(data).decode(),'encoding':'base64'}))['sha']
-              entries.append({'path':prefix+name,'mode':'100644','type':'blob','sha':blob})
-          tree=json.loads(api('git/trees','POST',{'base_tree':base,'tree':entries}))['sha']
-          commit=json.loads(api('git/commits','POST',{'message':'BAC-02: retain original qualification artifact and integration trigger inventory','tree':tree,'parents':[parent]}))['sha']
-          assert json.loads(api('git/ref/heads/qualification-evidence'))['object']['sha']==parent
-          result=json.loads(api('git/refs/heads/qualification-evidence','PATCH',{'sha':commit,'force':False}))
-          assert result['object']['sha']==commit
-          for entry,(name,data) in zip(entries,payload.items()):
-              read=json.loads(api('git/blobs/'+entry['sha']))
-              assert base64.b64decode(read['content'])==data
-              assert json.loads(api('contents/'+prefix+name+'?ref='+commit))['sha']==entry['sha']
-          print(json.dumps({'archive_commit':commit,'verified_files':len(payload),'zip_sha256':expected,'original_artifact_retained':True}))
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bac02-integration-preflight
-          path: /tmp/bac02-trigger-inventory.json
-          if-no-files-found: error
-  # BAC-02 focused branch qualification (END)
   verify-bong-goggles-web:
-    needs: [tb01-scope, ca07-scope, ca08-scope, bac02-scope]
-    if: ${{ always() && (needs.bac02-scope.result != 'success' || needs.bac02-scope.outputs.isolated != 'true') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')))))) }}
+    needs: [tb01-scope, ca07-scope, ca08-scope]
+    if: ${{ (!((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:'))))) || needs.tb01-scope.result == 'success') && ((github.head_ref != 'implementation/tb-09-browser-accessibility' && github.ref != 'refs/heads/implementation/tb-09-browser-accessibility') && ((github.head_ref != 'implementation/tb-08-social' && github.ref != 'refs/heads/implementation/tb-08-social') && (always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')))))) }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read

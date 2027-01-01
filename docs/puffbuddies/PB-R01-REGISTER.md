@@ -5,7 +5,7 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | ID | Priority | Classification | Deficiency | Source evidence (under puffbuddies unless noted) | Owner |
 | --- | --- | --- | --- | --- | --- |
 | D01 | Critical | Confirmed | Non-durable storage and logical-only schema | storage/memory.py; persistence/schema.py | PB-R05 |
-| D02 | Critical | Observed gap in app subtree | Injected WSGI/API but no standalone executable composition root in subtree | api/wsgi.py; api/hardening.py | PB-R04 |
+| D02 | Critical | Resolved upon PB-R04 verified integration | Independent executable TLS service, concrete domain gateway, native configured provider composition, worker and readiness | runtime.py; api/gateway.py; PB-R04-EXECUTABLE-BACKEND.md | PB-R04 |
 | D03 | Critical | Confirmed | Manual token entry and non-deployed-only runtime | web/index.html; web/app.js; web/runtime-config.json | PB-R06/R14/R17 |
 | D04 | High | Confirmed | Native iOS placeholder destinations | mobile/ios/PuffBuddies/PuffBuddiesApp.swift | PB-R16 |
 | D05 | High | Confirmed | Native Android static labels | mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt | PB-R15 |
@@ -38,8 +38,8 @@ Baseline `a0e1b7db8cec53590c49a3d45f3ecd89b5e82f93`. All deficiencies OPEN pendi
 | --- | --- | --- |
 | PB-R01 | All seven PB-R01 deliverables present and validated; no new runtime qualification asserted. | Documentation qualification PASS; COMPLETE upon verified integration of PR #1964 |
 | PB-R02 | Current interface and authority compatibility recorded; no invented PuffBuddies contract/address/service ID. | 43 focused tests and service verifier PASS; COMPLETE upon verified integration; see PB-R02-PROTOCOL-AUTHORITY.md |
-| PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | Consumer implementation and fixture qualification PASS (34 executions, 33 distinct tests); integration upon verified merge. OPEN upstream Wallet, Identity, Notifications and canonical provider composition; see PB-R03-PROVIDER-COMPOSITION.md |
-| PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | OPEN |
+| PB-R03 | All required adapters executable and qualified with provider-backed composition where available; unavailable live gates identified. | Consumer qualification PASS (34 executions, 33 distinct tests); actual upstream TLS owner qualification PASS (7 Go tests and executable build); COMPLETE upon verified integration; see PB-R03-UPSTREAM-OWNERS.md |
+| PB-R04 | Backend starts and invokes real domain handlers through configured dependencies; no mock-only production path. | 20 focused tests, source compilation, independent HTTPS service and web schema checks PASS; COMPLETE upon verified integration; see PB-R04-EXECUTABLE-BACKEND.md |
 | PB-R05 | Canonical state persists across restart with transactional invariants and migration/recovery qualification. | OPEN |
 | PB-R06 | Eligible adult can enter normally without copying a token; expiry/revocation and fail-closed decisions verified. | OPEN |
 | PB-R07 | User can create, view, edit and manage authorized photos and preferences; privacy and lifecycle preserved. | OPEN |
@@ -62,3 +62,7 @@ Each later closure records candidate SHA, affected tests, actual outcomes, retai
 PB-R02 disposition: repository consumer/source compatibility slice of D09 reconciled; D09 remains OPEN for PB-R03 provider composition and current shared Pay artifact evidence, plus applicable live gates. No new PuffBuddies contract or service ID.
 
 PB-R03 disposition: qualified executable consumer slice retained; D09 remains OPEN for actual owner bindings, canonical provider-process composition, current shared Pay artifact correspondence and applicable live gates. No owner approval or deployment was inferred from a fixture result.
+
+PB-R03 upstream disposition: repository owner-source gaps resolved and actual local provider composition qualified. D09 source/consumer/provider compatibility slice reconciled; current shared Pay compiled artifact correspondence and actual deployment/network/issuer provisioning remain release gates. The private verifier scheme is implemented, not a claim of real-world issuer approval. See PB-R03-UPSTREAM-OWNERS.md. Advance to PB-R04 after verified integration.
+
+PB-R04 disposition: D02 executable application composition resolved upon verified integration. SQLite local transactional backend qualifies startup and restart; D01 and PB-R05 PostgreSQL physical persistence, migration, durable production revocation/deletion and recovery remain OPEN. PB-R06/07/08/10/11/12/13 retain actual enrollment, richer profiles/proximity, operational owner handoffs and lifecycle/paid-feature work. PB-R17/19 retain live deployment/integrated qualification. Advance to PB-R05.

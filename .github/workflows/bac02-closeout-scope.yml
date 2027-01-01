@@ -1,0 +1,158 @@
+name: BAC-02 exact-source closeout verification
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.verify.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: .github/workflows
+      - name: Verify unchanged qualified artwork, exact CI control changes and retained evidence
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, re, subprocess, zipfile
+          ANCHOR = 'b2f12612f29ba6eaf0be386ae6d6139a34c29aba'
+          QUALIFIED = 'de5873f5cc7e17071473c9a4d41bfee6987e2356'
+          ARCHIVE = '10009e39cf83d7433ae7f326d96bdc372ad1d83f'
+          PIN = '__BAC02_PIN__'
+          SELF = '.github/workflows/bac02-closeout-scope.yml'
+          ART = 'bong-goggles/web/assets/games/baccarat'
+          DIR = '.github/workflows/'
+          WEB = ["auth-8-wallet-independent-social.yml","bc-3-4-chess-ui.yml","bc-3-5-chess-multiplayer.yml","bc-3-6-chess-history.yml","bc-3-7-chess-adversarial.yml","bc-4-2-word-salad.yml","bc-4-4-2-browser.yml","bg-backgammon-qualification.yml","bong-goggles-web.yml","bonggoggles-memory-qualification.yml","ce5-crazy-eights-multiplayer.yml","ce6-crazy-eights-release.yml","ck-4-2-checkers-players.yml","ck-4-3-checkers-accessibility.yml","dm-dominoes-multiplayer-qualification.yml"]
+          RESOURCE = ["resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml"]
+          REUSABLE = ["tb01-closeout-scope.yml","hz-r02-resource-scope.yml"]
+          TRIGGER = "((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:')))))"
+          CONTROL = {DIR+n for n in WEB+RESOURCE+REUSABLE}|{SELF}
+          DOCS = set(["docs/games/classics/BAC-ROADMAP.md","docs/games/classics/BAC-ACCEPTANCE.md","docs/games/classics/BAC-02-ARTWORK.md"])
+          CODE = set(["bong-goggles/web/core/baccarat-art.js","bong-goggles/web/core/baccarat-art.json","bong-goggles/web/core/baccarat-artwork-preview.css","bong-goggles/web/core/baccarat-artwork-preview.html","bong-goggles/web/core/baccarat-artwork-preview.js","bong-goggles/web/scripts/baccarat-art-publish.mjs","bong-goggles/web/test/baccarat-art-browser.py"])
+          def git(*args): return subprocess.check_output(['git',*args])
+          def rev(ref): return git('rev-parse',ref).decode().strip()
+          def read(ref,path): return git('show',ref+':'+path)
+          def changes(a,b): return {os.fsdecode(p) for p in git('diff','--no-renames','--name-only','-z',a,b).split(b'\0') if p}
+          def tree(ref,p): return git('ls-tree','-r',ref,'--',p)
+          def sha(data): return hashlib.sha256(data).hexdigest()
+          head=os.environ['HEAD']; base=os.environ['BASE']; event=os.environ['EVENT']; ref=os.environ['REF']
+          assert rev('HEAD')==head and event in ('push','pull_request')
+          for ancestor in (QUALIFIED,PIN,ANCHOR): git('merge-base','--is-ancestor',ancestor,head)
+          qualified_base=git('merge-base',ANCHOR,QUALIFIED).decode().strip()
+          original=changes(qualified_base,QUALIFIED)
+          source={p for p in original if p.startswith(ART+'/') or p in CODE}
+          assert original==source|DOCS|{DIR+'bong-goggles-web.yml'}
+          expected=source|DOCS|CONTROL
+          assert changes(ANCHOR,PIN)==expected
+          if event=='pull_request':
+              assert base==ANCHOR and git('merge-base',base,head).decode().strip()==ANCHOR
+          elif ref=='refs/heads/main':
+              assert base==ANCHOR
+          else:
+              assert ref=='refs/heads/implementation/bac-02-artwork'
+          assert changes(ANCHOR,head)==expected
+          assert changes(PIN,head)=={SELF}
+          assert read(head,SELF)==read(PIN,SELF).replace(b"PIN = '__BAC02_PIN__'",("PIN = '"+PIN+"'").encode(),1)
+          for p in [ART,*sorted(CODE),'bong-goggles/web/package.json','bong-goggles/web/package-lock.json']:
+              assert tree(QUALIFIED,p)==tree(head,p),(p,'qualified source drift')
+          for p in ('bong-goggles/web/package.json','bong-goggles/web/package-lock.json'):
+              assert tree(ANCHOR,p)==tree(head,p)
+          # Reconstruct every control change from the untouched main workflow.
+          # All existing test steps, trigger filters and non-BAC conditions stay unchanged.
+          for name in WEB+RESOURCE:
+              scope='tb01-scope' if name in WEB else 'grow-r10-scope'
+              job=''; selected=guarded=0; out=[]
+              for line in read(ANCHOR,DIR+name).decode().split('\n'):
+                  m=re.fullmatch(r'  ([\w-]+):',line)
+                  if m: job=m.group(1)
+                  if line.startswith('    if: '):
+                      exp=line[8:]
+                      if exp.startswith('\u0024{{ ') and exp.endswith(' }}'): exp=exp[4:-3]
+                      if job==scope:
+                          selected+=1
+                          line='    if: \u0024{{ '+TRIGGER+' || ('+exp+') }}'
+                      elif 'needs.'+scope+'.' in line:
+                          guarded+=1
+                          line='    if: \u0024{{ (!'+TRIGGER+' || needs.'+scope+".result == 'success') && ("+exp+') }}'
+                  out.append(line)
+              assert selected==1 and guarded>0 and '\n'.join(out).encode()==read(head,DIR+name),name
+          for name in REUSABLE:
+              job='verify' if name=='tb01-closeout-scope.yml' else 'scope'
+              old=read(ANCHOR,DIR+name).decode()
+              output='value: \u0024{{ jobs.'+job+'.outputs.isolated }}'
+              assert output in old
+              new=old.replace(output,'value: \u0024{{ jobs.bac02.outputs.isolated || jobs.'+job+'.outputs.isolated }}').replace('\njobs:\n  '+job+':\n','\njobs:\n  bac02:\n    if: \u0024{{ '+TRIGGER+' }}\n    uses: ./'+SELF+'\n  '+job+':\n    if: \u0024{{ !'+TRIGGER+' }}\n')
+              assert new.encode()==read(head,DIR+name),name
+          try: rev(ARCHIVE+'^{commit}')
+          except subprocess.CalledProcessError: git('fetch','--no-tags','origin',ARCHIVE)
+          root='qualification/'+QUALIFIED+'/'
+          raw=read(ARCHIVE,root+'bac02-original-artifact/original.zip')
+          assert sha(raw)=='cb57768429056bb2661cf0e8483a6a9a096aafb15258c0371d8f652a9a0640d7'
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              members={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
+          sums=''.join(sha(v)+'  '+k+'\n' for k,v in sorted(members.items())).encode()
+          assert sums==read(ARCHIVE,root+'bac02-original-artifact/MEMBER-SHA256SUMS')
+          manifest=json.loads(members['bac02/assets/games/baccarat/asset-manifest.json'])
+          assert manifest['sourceCount']==172 and manifest['runtimeCount']==177
+          assert len(manifest['sources'])==172 and len(manifest['assets'])==177
+          actual={}
+          for row in git('ls-tree','-r',head,'--',ART).decode().splitlines():
+              meta,p=row.split('\t',1); actual[p[len(ART)+1:]]=meta.split()[2]
+          assert actual=={r['path']:r['blob'] for r in manifest['sources']}
+          for b in ('chromium','firefox','webkit'):
+              report=json.loads(members['bac02-'+b+'.json'])
+              assert report['browser']==b and report['verifiedSha256']==177 and len(report['results'])==3 and not report['errors']
+          receipt=json.loads(read(ARCHIVE,root+'bac02-run-53160406950/run.json'))
+          assert receipt['id']==53160406950 and receipt['head_sha']==QUALIFIED and receipt['conclusion']=='success'
+          if event=='push' and ref=='refs/heads/implementation/bac-02-artwork':
+              import yaml
+              def match(p,v):
+                  p=re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+                  return re.fullmatch(p,v) is not None
+              def selected(patterns,v):
+                  state=False
+                  for p in patterns:
+                      if match(p,v): state=not p.startswith('!')
+                  return state
+              def active(c,e):
+                  c=c or {}
+                  if not isinstance(c,dict): return True
+                  if 'types' in c and e.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']): return False
+                  if 'branches' in c and not selected(c['branches'],'main'): return False
+                  if 'branches-ignore' in c and selected(c['branches-ignore'],'main'): return False
+                  if e=='push' and 'tags' in c and 'branches' not in c: return False
+                  if 'paths' in c and not any(selected(c['paths'],p) for p in expected): return False
+                  if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in expected): return False
+                  return True
+              allowed=set(WEB+RESOURCE+['docs-qualify.yml','docs-pages.yml'])
+              triggered=[]
+              for p in sorted(pathlib.Path(DIR).glob('*.y*ml')):
+                  doc=yaml.load(p.read_text(),Loader=yaml.BaseLoader)
+                  if not isinstance(doc,dict): continue
+                  ev=doc.get('on',{})
+                  if isinstance(ev,str): ev={ev:{}}
+                  if isinstance(ev,list): ev={x:{} for x in ev}
+                  if not isinstance(ev,dict): continue
+                  for e in ('pull_request','pull_request_target','push'):
+                      if e in ev and active(ev[e],e): triggered.append([p.name,e])
+              print(json.dumps({'prospectiveIntegrationTriggers':triggered}))
+              assert all(n in allowed and e!='pull_request_target' for n,e in triggered),triggered
+          print(json.dumps({'exactScope':True,'head':head,'qualified':QUALIFIED,'base':ANCHOR,'changedPaths':len(expected),'scopeControls':len(CONTROL),'originalZipSha256':sha(raw),'artworkAssets':177,'browserViewports':9}))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write('isolated=true\n')
+          PY

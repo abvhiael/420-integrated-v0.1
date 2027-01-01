@@ -5,17 +5,19 @@ ingress. It deliberately does not interpret X-Forwarded-* headers.
 """
 from __future__ import annotations
 
+import time
+
 from .hardening import ApiRequest, ApiTransport, MEDIA_LIMIT
 
 
-def create_wsgi_app(transport: ApiTransport):
+def create_wsgi_app(transport: ApiTransport, *, clock=time.time):
     def app(environ, start_response):
         raw_length = environ.get("CONTENT_LENGTH", "") or "0"
         try:
             length = int(raw_length)
         except ValueError:
             length = MEDIA_LIMIT + 1
-        if length < 0 or length > MEDIA_LIMIT:
+        if environ.get("HTTP_TRANSFER_ENCODING") or length < 0 or length > MEDIA_LIMIT:
             body = b'{"error":"request_denied"}'
             start_response("413 Payload Too Large", [
                 ("Content-Type", "application/json; charset=utf-8"),
@@ -34,12 +36,12 @@ def create_wsgi_app(transport: ApiTransport):
             headers["Content-Length"] = str(environ["CONTENT_LENGTH"])
         response = transport.handle(ApiRequest(
             method=str(environ.get("REQUEST_METHOD", "GET")),
-            path=str(environ.get("PATH_INFO", "")),
+            path=str(environ.get("PATH_INFO", "")) + ("?" + str(environ["QUERY_STRING"]) if environ.get("QUERY_STRING") else ""),
             headers=headers,
             body=body,
             scheme=str(environ.get("wsgi.url_scheme", "")),
             host=str(environ.get("HTTP_HOST", "")),
-            now_epoch=int(environ.get("puffbuddies.now_epoch", 0)),
+            now_epoch=int(clock()),
         ))
         reason = {
             200:"OK",201:"Created",202:"Accepted",204:"No Content",400:"Bad Request",

@@ -15,6 +15,8 @@ from puffbuddies.domain.protocol_compatibility import payment_status_name, valid
 
 
 PAY_SERVICE_ID = "420/service/pay/v1"
+# Same maximum finalized-observation age as the canonical chain reader.
+MAX_PAYMENT_OBSERVATION_AGE_SECONDS = 300
 
 
 class PremiumDenied(PermissionError):
@@ -72,8 +74,9 @@ class PremiumOffer:
                 raise PremiumDenied(f"bounded {name} required")
         if self.settlement_amount<=0 or self.term_seconds<=0:
             raise PremiumDenied("positive settlement amount and term required")
-        if not self.features:
-            raise PremiumDenied("offer must grant at least one bounded feature")
+        if (not isinstance(self.features, frozenset) or not self.features
+                or any(not isinstance(feature, PremiumFeature) for feature in self.features)):
+            raise PremiumDenied("offer must grant only canonical bounded features")
 
 
 @dataclass(frozen=True)
@@ -168,6 +171,11 @@ def _payment_matches_offer(payment:PaymentSettlementSnapshot,offer:PremiumOffer)
     )
 
 
+def _require_current_payment(payment: PaymentSettlementSnapshot, now_epoch: int) -> None:
+    if type(now_epoch) is not int or not 0 <= now_epoch - payment.observed_at_epoch <= MAX_PAYMENT_OBSERVATION_AGE_SECONDS:
+        raise PremiumDenied("stale or future payment observation")
+
+
 def grant_entitlements(
     *,
     profile_id:ProfileId,
@@ -189,8 +197,7 @@ def grant_entitlements(
         raise PremiumDenied("payment does not bind canonical premium offer")
     if payment.status!=PayStatus.SETTLED or payment.refunded_amount!=0:
         raise PremiumDenied("only fully settled non-refunded payment grants entitlement")
-    if payment.observed_at_epoch>now_epoch:
-        raise PremiumDenied("future payment observation")
+    _require_current_payment(payment, now_epoch)
     expires=now_epoch+offer.term_seconds
     return tuple(
         PremiumEntitlement(
@@ -217,15 +224,18 @@ def reconcile_entitlement(
         raise PremiumDenied("feature no longer belongs to offer")
     if current_policy_version!=entitlement.policy_version or current_policy_version!=offer.policy_version:
         return replace(entitlement,state=EntitlementState.REVOKED,version=entitlement.version+1)
+    if entitlement.state != EntitlementState.ACTIVE:
+        return entitlement
+    if now_epoch < entitlement.issued_at_epoch:
+        raise PremiumDenied("entitlement not yet effective")
+    if now_epoch>=entitlement.expires_at_epoch:
+        return replace(entitlement,state=EntitlementState.EXPIRED,version=entitlement.version+1)
     payment=_read_payment(reader,payment_ref)
     if payment.payer_ref!=account_binding.payer_ref or not _payment_matches_offer(payment,offer):
         raise PremiumDenied("payment binding mismatch")
-    if now_epoch>=entitlement.expires_at_epoch:
-        return replace(entitlement,state=EntitlementState.EXPIRED,version=entitlement.version+1)
+    _require_current_payment(payment, now_epoch)
     if payment.status!=PayStatus.SETTLED or payment.refunded_amount!=0:
         return replace(entitlement,state=EntitlementState.REVOKED,version=entitlement.version+1)
-    if payment.observed_at_epoch>now_epoch:
-        raise PremiumDenied("future payment observation")
     return entitlement
 
 
@@ -244,7 +254,7 @@ def feature_allowed(
         return False
     if entitlement.policy_version!=current_policy_version:
         return False
-    if now_epoch>=entitlement.expires_at_epoch:
+    if not entitlement.issued_at_epoch <= now_epoch < entitlement.expires_at_epoch:
         return False
     # Premium never activates/reactivates or bypasses lifecycle/safety.
     return lifecycle==LifecycleState.ACTIVE

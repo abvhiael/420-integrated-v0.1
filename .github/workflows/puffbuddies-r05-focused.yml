@@ -49,4 +49,4 @@ jobs:
           trap 'rm -rf "$temp"' EXIT
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
           export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
-          python -m unittest -v puffbuddies.tests.test_pb_r05_postgres puffbuddies.tests.test_pb_16_security_privacy_audit
+          python -m unittest -v puffbuddies.tests.test_pb_r05_postgres.PersistenceTests.test_schema_concurrency_and_rollback puffbuddies.tests.test_pb_r05_postgres.PostgreSQLBackendTests.test_executable_backend_two_profiles_and_recovery

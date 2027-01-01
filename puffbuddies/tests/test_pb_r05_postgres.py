@@ -85,7 +85,7 @@ class PersistenceTests(unittest.TestCase):
         p,q,now=self.seed()
         with s.transaction():
             self.assertEqual(s.conn.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall(),[(1,),(2,)])
-            self.assertEqual({x[0] for x in s.conn.execute("SELECT relname FROM pg_class WHERE relnamespace='puffbuddies'::regnamespace AND relispartition").fetchall()},{"record_"+t for t in TABLES})
+            self.assertEqual({x[0] for x in s.conn.execute("SELECT relname FROM pg_class WHERE relnamespace='puffbuddies'::regnamespace AND relispartition AND relkind='r'").fetchall()},{"record_"+t for t in TABLES})
             original=s.get("profile",p)
         with self.assertRaises(InvalidRecord):
             with s.transaction():

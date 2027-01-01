@@ -155,7 +155,7 @@ class RuntimeStore:
         with self.transaction():
             self.db.execute("DELETE FROM rate WHERE bucket<?",(now_epoch//60-1,))
             b=now_epoch//60
-            self.db.execute("INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(session,route,bucket) DO UPDATE SET count=count+1",(session,route_id,b))
+            self.db.execute("INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(session,route,bucket) DO UPDATE SET count=rate.count+1",(session,route_id,b))
             n=self.db.execute("SELECT count FROM rate WHERE session=? AND route=? AND bucket=?",(session,route_id,b)).fetchone()[0]
             return n<=30
 

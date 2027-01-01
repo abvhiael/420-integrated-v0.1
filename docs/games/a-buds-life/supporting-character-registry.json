@@ -21,7 +21,7 @@
     "pets": "Player assigns pet name; breed/type asset identity remains stable."
   },
   "naming": "Owner-approved flat folders and exact filenames take precedence over proposed D08 template; no renames or additional subfolders.",
-  "nativeArtwork": "Retain exact uploaded originals. Proposed technical exceptions: 512-square exports, eight 1254-square healthcare originals, and alpha max 254 on sparky-watts and moss-mcroot; verify actual bytes and resolve technical disposition before formal acceptance. No runtime approval.",
+  "nativeArtwork": "Retain exact native exports: 209 at 512×512, 8 at 1254×1254, 3 at 512×600; two maximum-alpha-254 exceptions. Untagged source colour and edge-touching native framing retained for static art, not normalized runtime master compliance.",
   "assets": [
     {
       "assetId": "barnaby-burrows",
@@ -38,7 +38,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "barry-bucktooth",
@@ -55,7 +60,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "charlie-chronic",
@@ -72,7 +82,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "chester-catnip",
@@ -89,7 +104,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-badger-older-boy",
@@ -105,7 +125,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-badger-older-girl",
@@ -121,7 +146,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-badger-young-boy",
@@ -137,7 +167,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-badger-young-girl",
@@ -153,7 +188,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-beaver-older-boy",
@@ -169,7 +209,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-beaver-older-girl",
@@ -185,7 +230,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-beaver-young-boy",
@@ -201,7 +251,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-beaver-young-girl",
@@ -217,7 +272,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-cat-older-boy",
@@ -233,7 +293,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-cat-older-girl",
@@ -249,7 +314,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-cat-young-boy",
@@ -265,7 +335,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-cat-young-girl",
@@ -281,7 +356,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-fox-older-boy",
@@ -297,7 +377,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-fox-older-girl",
@@ -313,7 +398,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-fox-young-boy",
@@ -329,7 +419,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-fox-young-girl",
@@ -345,7 +440,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-marten-older-boy",
@@ -361,7 +461,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-marten-older-girl",
@@ -377,7 +482,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-marten-young-boy",
@@ -393,7 +503,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-marten-young-girl",
@@ -409,7 +524,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-mouse-older-boy",
@@ -425,7 +545,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-mouse-older-girl",
@@ -441,7 +566,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-mouse-young-boy",
@@ -457,7 +587,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-mouse-young-girl",
@@ -473,7 +608,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-opossum-older-boy",
@@ -489,7 +629,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-opossum-older-girl",
@@ -505,7 +650,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-opossum-young-boy",
@@ -521,7 +671,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-opossum-young-girl",
@@ -537,7 +692,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-porcupine-older-boy",
@@ -553,7 +713,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-porcupine-older-girl",
@@ -569,7 +734,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-porcupine-young-boy",
@@ -585,7 +755,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-porcupine-young-girl",
@@ -601,7 +776,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-possum-older-boy",
@@ -617,7 +797,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-possum-older-girl",
@@ -633,7 +818,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-possum-young-boy",
@@ -649,7 +839,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-possum-young-girl",
@@ -665,7 +860,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-prairie-dog-older-boy",
@@ -681,7 +881,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-prairie-dog-older-girl",
@@ -697,7 +902,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-prairie-dog-young-boy",
@@ -713,7 +923,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-prairie-dog-young-girl",
@@ -729,7 +944,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-raccoon-older-boy",
@@ -745,7 +965,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-raccoon-older-girl",
@@ -761,7 +986,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-raccoon-young-boy",
@@ -777,7 +1007,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-raccoon-young-girl",
@@ -793,7 +1028,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-skunk-older-boy",
@@ -809,7 +1049,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-skunk-older-girl",
@@ -825,7 +1070,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-skunk-young-boy",
@@ -841,7 +1091,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "child-skunk-young-girl",
@@ -857,7 +1112,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "crumbs-callahan",
@@ -874,7 +1134,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "delilah-downwind",
@@ -891,7 +1156,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "dolly-dumpster",
@@ -908,7 +1178,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "dusty-dog",
@@ -925,7 +1200,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "edna-earthroot",
@@ -942,7 +1222,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-badger-male",
@@ -957,7 +1242,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-beaver-female",
@@ -972,7 +1262,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-beaver-male",
@@ -987,7 +1282,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-cat-female",
@@ -1002,7 +1302,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-fox-female",
@@ -1017,7 +1322,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-fox-male",
@@ -1032,7 +1342,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-mouse-female",
@@ -1047,7 +1362,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-porcupine-male",
@@ -1062,7 +1382,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-possum-male",
@@ -1077,7 +1402,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-raccoon-female",
@@ -1092,7 +1422,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-raccoon-male",
@@ -1107,7 +1442,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "elder-skunk-female",
@@ -1122,7 +1462,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "lola-longwhiskers",
@@ -1139,7 +1484,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "milo-marten",
@@ -1156,7 +1506,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "mina-marten",
@@ -1173,7 +1528,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "myron-fox",
@@ -1190,7 +1550,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "ollie-opossum",
@@ -1207,7 +1572,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "opal-possum",
@@ -1224,7 +1594,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-bearded-dragon",
@@ -1238,7 +1613,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-cat-black",
@@ -1252,7 +1632,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-cat-long-haired",
@@ -1266,7 +1651,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-cat-orange-tabby",
@@ -1280,7 +1670,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-dog-german-shepherd",
@@ -1294,7 +1689,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-dog-golden-retriever",
@@ -1308,7 +1708,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-dog-mixed-breed",
@@ -1322,7 +1727,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-dog-terrier",
@@ -1336,7 +1746,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-gecko",
@@ -1350,7 +1765,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-hamster",
@@ -1364,7 +1784,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-parrot",
@@ -1378,7 +1803,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pet-turtle",
@@ -1392,7 +1822,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "poppy-punkwell",
@@ -1409,7 +1844,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "prairie-belle",
@@ -1426,7 +1866,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "robbie-raccoon",
@@ -1443,7 +1888,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "roxy-foxtrot",
@@ -1460,7 +1910,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "ruby-raccoon",
@@ -1477,7 +1932,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scooter-scraps",
@@ -1494,7 +1954,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "spiky-sam",
@@ -1511,7 +1976,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "willow-beaver",
@@ -1528,7 +1998,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "winnie-whiskers",
@@ -1545,7 +2020,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "archibald-mcquack-pose-01",
@@ -1562,7 +2042,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "archibald-mcquack-pose-02",
@@ -1579,7 +2064,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "archibald-mcquack-pose-03",
@@ -1596,7 +2086,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "archibald-mcquack-pose-04",
@@ -1613,7 +2108,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "axel-greasepaw",
@@ -1631,7 +2131,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "barley-blackwood",
@@ -1649,7 +2154,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "big-bud-bernard-pose-01",
@@ -1666,7 +2176,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "big-bud-bernard-pose-02",
@@ -1683,7 +2198,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "big-bud-bernard-pose-03",
@@ -1700,7 +2220,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "big-bud-bernard-pose-04",
@@ -1717,7 +2242,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "billy-bong-gruff-pose-01",
@@ -1734,7 +2264,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "billy-bong-gruff-pose-02",
@@ -1751,7 +2286,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "billy-bong-gruff-pose-03",
@@ -1768,7 +2308,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "billy-bong-gruff-pose-04",
@@ -1785,7 +2330,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "biscuits-the-bobcat-pose-01",
@@ -1802,7 +2352,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "biscuits-the-bobcat-pose-02",
@@ -1819,7 +2374,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "biscuits-the-bobcat-pose-03",
@@ -1836,7 +2396,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "biscuits-the-bobcat-pose-04",
@@ -1853,7 +2418,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "bruno-blackbear",
@@ -1871,7 +2441,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "bucky-bracewell",
@@ -1889,7 +2464,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "budrick-greenleaf",
@@ -1907,7 +2487,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "buzz-bristleton",
@@ -1925,7 +2510,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "chester-checkin",
@@ -1943,7 +2533,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "chief-smokey-stump",
@@ -1961,7 +2556,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "cinder-sid-pose-01",
@@ -1978,7 +2578,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "cinder-sid-pose-02",
@@ -1995,7 +2600,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "cinder-sid-pose-03",
@@ -2012,7 +2622,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "cinder-sid-pose-04",
@@ -2029,7 +2644,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        600
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "clarence-clawson",
@@ -2047,7 +2667,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "clutch-mcmuffler",
@@ -2065,7 +2690,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "constable-buckthorn",
@@ -2083,7 +2713,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "digger-mcdirt",
@@ -2101,7 +2736,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "dj-echo",
@@ -2119,7 +2759,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "dot-deedwell",
@@ -2137,7 +2782,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "edgar-caw",
@@ -2155,7 +2805,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "fern-fawnwell",
@@ -2173,7 +2828,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gladys-generalstore",
@@ -2191,7 +2851,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gordie-pose-01",
@@ -2208,7 +2873,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gordie-pose-02",
@@ -2225,7 +2895,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gordie-pose-03",
@@ -2242,7 +2917,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gordie-pose-04",
@@ -2259,7 +2939,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "gus-timberjaw",
@@ -2277,7 +2962,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hank-hemlock",
@@ -2295,7 +2985,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hank-honeycomb",
@@ -2313,7 +3008,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hazel-hopwell",
@@ -2331,7 +3031,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hazel-huckleberry",
@@ -2349,7 +3054,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hi-fi-hank-pose-01",
@@ -2366,7 +3076,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hi-fi-hank-pose-02",
@@ -2383,7 +3098,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hi-fi-hank-pose-03",
@@ -2400,7 +3120,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hi-fi-hank-pose-04",
@@ -2417,7 +3142,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hippie-potamus-pose-01",
@@ -2434,7 +3164,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hippie-potamus-pose-02",
@@ -2451,7 +3186,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hippie-potamus-pose-03",
@@ -2468,7 +3208,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hippie-potamus-pose-04",
@@ -2485,7 +3230,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "hoot-mccoy",
@@ -2503,7 +3253,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "howie-pose-01",
@@ -2520,7 +3275,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "howie-pose-02",
@@ -2537,7 +3297,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "howie-pose-03",
@@ -2554,7 +3319,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "howie-pose-04",
@@ -2571,7 +3341,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "jitters-jackrabbit",
@@ -2589,7 +3364,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "koma-the-koala-pose-01",
@@ -2606,7 +3386,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "koma-the-koala-pose-02",
@@ -2623,7 +3408,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "koma-the-koala-pose-03",
@@ -2640,7 +3430,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "koma-the-koala-pose-04",
@@ -2657,7 +3452,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "ledger-longtail",
@@ -2675,7 +3475,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "longhaul-al-pose-01",
@@ -2692,7 +3497,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "longhaul-al-pose-02",
@@ -2709,7 +3519,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "longhaul-al-pose-03",
@@ -2726,7 +3541,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "longhaul-al-pose-04",
@@ -2743,7 +3563,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "lorne-lakecast",
@@ -2761,7 +3586,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "louie-lostandfound",
@@ -2779,7 +3609,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "mayor-honkerson",
@@ -2797,7 +3632,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "melody-magpie",
@@ -2815,7 +3655,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "millie-maplecrumb",
@@ -2833,7 +3678,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "moss-mcroot",
@@ -2851,7 +3701,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": "Maximum alpha 254; meaningful transparency and visible artwork retained."
     },
     {
       "assetId": "murray-mcsnooze-pose-01",
@@ -2868,7 +3723,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "murray-mcsnooze-pose-02",
@@ -2885,7 +3745,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "murray-mcsnooze-pose-03",
@@ -2902,7 +3767,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        600
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "murray-mcsnooze-pose-04",
@@ -2919,7 +3789,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        600
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "nevermore-pose-01",
@@ -2936,7 +3811,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "nevermore-pose-02",
@@ -2953,7 +3833,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "nevermore-pose-03",
@@ -2970,7 +3855,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "nevermore-pose-04",
@@ -2987,7 +3877,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "otis-overeasy",
@@ -3005,7 +3900,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "otto-von-otter-pose-01",
@@ -3022,7 +3922,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "otto-von-otter-pose-02",
@@ -3039,7 +3944,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "otto-von-otter-pose-03",
@@ -3056,7 +3966,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "otto-von-otter-pose-04",
@@ -3073,7 +3988,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "paige-turner",
@@ -3091,7 +4011,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "penny-pillwood",
@@ -3109,7 +4034,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "penny-pinchpaw",
@@ -3127,7 +4057,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "percy-pipewrench",
@@ -3145,7 +4080,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "petunia-petal",
@@ -3163,7 +4103,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pigeon-impossible-pose-01",
@@ -3180,7 +4125,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pigeon-impossible-pose-02",
@@ -3197,7 +4147,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pigeon-impossible-pose-03",
@@ -3214,7 +4169,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "pigeon-impossible-pose-04",
@@ -3231,7 +4191,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "professor-trichome",
@@ -3249,7 +4214,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "ranger-cedar",
@@ -3267,7 +4237,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "reggie-reel",
@@ -3285,7 +4260,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "rocky-ridgeback",
@@ -3303,7 +4283,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "rosie-rootstock",
@@ -3321,7 +4306,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "roxanne-razorclaw",
@@ -3339,7 +4329,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "rustbucket-roy",
@@ -3357,7 +4352,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "rusty-strings",
@@ -3375,7 +4375,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scribbles-mcgraw",
@@ -3393,7 +4398,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scumbag-shamus-pose-01",
@@ -3410,7 +4420,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scumbag-shamus-pose-02",
@@ -3427,7 +4442,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scumbag-shamus-pose-03",
@@ -3444,7 +4464,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "scumbag-shamus-pose-04",
@@ -3461,7 +4486,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "sheldon-slowburn",
@@ -3479,7 +4509,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "shutter-mcflash",
@@ -3497,7 +4532,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "sparky-watts",
@@ -3515,7 +4555,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": "Maximum alpha 254; meaningful transparency and visible artwork retained."
     },
     {
       "assetId": "sticky-fingers-finn",
@@ -3533,7 +4578,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "sunny-seedwell",
@@ -3551,7 +4601,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "thrifty-trudy",
@@ -3569,7 +4624,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "twitch-the-ermine-pose-01",
@@ -3586,7 +4646,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "twitch-the-ermine-pose-02",
@@ -3603,7 +4668,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "twitch-the-ermine-pose-03",
@@ -3620,7 +4690,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "twitch-the-ermine-pose-04",
@@ -3637,7 +4712,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "tyler-tailwhip",
@@ -3655,7 +4735,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "wally-woodchuck",
@@ -3673,7 +4758,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "willow-wren",
@@ -3691,7 +4781,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     },
     {
       "assetId": "woody-woodwell",
@@ -3709,7 +4804,12 @@
       "revision": 1,
       "classification": "runtime-candidate",
       "approvalState": "review",
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "nativeDimensions": [
+        512,
+        512
+      ],
+      "nativeAlphaException": null
     }
   ],
   "excludedNonArtwork": [
@@ -3725,5 +4825,10 @@
       "byteLength": 1,
       "disposition": "retain unchanged; exclude from artwork and publication"
     }
-  ]
+  ],
+  "staticRegistration": {
+    "scope": "Exact-source contact-sheet visual review; approximate static-art anchors computed from native alpha bounds. Bottom-centre is a layout proxy, not anatomical foot contact for seated, airborne or prop-bearing poses. Scene-relative sizing and runtime interaction remain downstream.",
+    "visualEvidence": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53064917321/artifacts/18371063179",
+    "visualReview": "All six group sheets inspected; retain identities, outfits, poses and embedded occupational props. No redraw or resampling. Native edge framing documented."
+  }
 }

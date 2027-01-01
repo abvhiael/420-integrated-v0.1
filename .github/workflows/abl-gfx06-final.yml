@@ -8,6 +8,7 @@ on:
       - '.github/workflows/abl-gfx06-final.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   artwork:
     if: github.head_ref == 'implementation/abl-gfx06-final'
@@ -28,6 +29,7 @@ jobs:
       - run: python -m pip install Pillow==11.3.0
       - run: python scripts/qualify-abl-gfx06.py
       - uses: actions/upload-artifact@v4
+        id: artwork-artifact
         if: always()
         with:
           name: abl-gfx06-exact-source

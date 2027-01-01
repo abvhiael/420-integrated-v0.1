@@ -4,7 +4,7 @@ import path from "node:path";
 const root=path.resolve(import.meta.dirname,"..");
 const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 const errors=[];
-const required=["index.html","styles.css","app.js","api-client.js","state.js","wallet-login.js","runtime-config.json","package.json"];
+const required=["index.html","styles.css","app.js","api-client.js","state.js","wallet-login.js","messenger-panel.js","messenger-crypto.js","runtime-config.json","package.json"];
 for(const f of required) if(!fs.existsSync(path.join(root,f))) errors.push(`missing ${f}`);
 
 const html=read("index.html");

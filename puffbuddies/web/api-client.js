@@ -70,6 +70,8 @@ export function createApiClient({apiBase,tokenProvider,epochProvider=()=>0,fetch
     relationshipAction:(profileId,action,consentEpoch)=>request("/relationships/action",{method:"POST",body:{profileId,action,consentEpoch}}),
     matches:()=>request("/matches"),
     messengerEntry:(profileId,consentEpoch)=>request("/messenger/entry",{method:"POST",body:{profileId,consentEpoch}}),
+    messengerContext:(scope)=>request("/messenger/context",{method:"POST",body:scope}),
+    messengerExchange:(operation)=>request("/messenger/exchange",{method:"POST",body:operation}),
     notifications:()=>request("/notifications"),
     safetyAction:(profileId,action,details={},consentEpoch)=>request("/safety/action",{method:"POST",body:{profileId,action,details,consentEpoch}}),
     visibility:(visibility)=>request("/profile/visibility",{method:"PUT",body:{visibility}}),

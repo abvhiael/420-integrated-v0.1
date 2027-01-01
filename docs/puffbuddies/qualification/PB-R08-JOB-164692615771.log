@@ -1,0 +1,57 @@
+2027-01-01T18:52:44.9593615Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T18:52:44.9614713Z d617d6212065f0f56c4a61d2bb7c021e45c5c5cb
+2027-01-01T18:52:47.5715299Z test_bounded_limit (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_bounded_limit) ... ok
+2027-01-01T18:52:47.5716324Z test_candidate_preferences_are_also_respected (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_candidate_preferences_are_also_respected) ... ok
+2027-01-01T18:52:47.5717805Z test_cannabis_compatibility_is_private_hard_filter_without_coercion (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_cannabis_compatibility_is_private_hard_filter_without_coercion) ... ok
+2027-01-01T18:52:47.5719165Z test_coarse_distance_is_hard_filter_and_never_returned (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_coarse_distance_is_hard_filter_and_never_returned) ... ok
+2027-01-01T18:52:47.5720543Z test_current_allowed_candidate_is_returned_with_only_discoverable_profile_presentation (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_current_allowed_candidate_is_returned_with_only_discoverable_profile_presentation) ... ok
+2027-01-01T18:52:47.5721820Z test_hard_exclusions_run_before_ranking (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_hard_exclusions_run_before_ranking) ... ok
+2027-01-01T18:52:47.5722983Z test_inputs_exclude_wealth_payment_precise_location_and_safety_scores (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_inputs_exclude_wealth_payment_precise_location_and_safety_scores) ... ok
+2027-01-01T18:52:47.5724309Z test_missing_or_non_discoverable_profile_presentation_excludes_candidate (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_missing_or_non_discoverable_profile_presentation_excludes_candidate) ... ok
+2027-01-01T18:52:47.5725459Z test_mode_compatibility_is_mutual (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_mode_compatibility_is_mutual) ... ok
+2027-01-01T18:52:47.5726775Z test_preferences_persist_privately_with_optimistic_concurrency (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_preferences_persist_privately_with_optimistic_concurrency) ... ok
+2027-01-01T18:52:47.5728132Z test_ranking_does_not_create_relationship_or_messaging_authority (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_ranking_does_not_create_relationship_or_messaging_authority) ... ok
+2027-01-01T18:52:47.5729371Z test_ranking_failure_degrades_to_safe_deterministic_order (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_ranking_failure_degrades_to_safe_deterministic_order) ... ok
+2027-01-01T18:52:47.5730614Z test_ranking_is_derived_and_deterministic_after_hard_filters (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_ranking_is_derived_and_deterministic_after_hard_filters) ... ok
+2027-01-01T18:52:47.5731666Z test_self_discovery_is_excluded (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_self_discovery_is_excluded) ... ok
+2027-01-01T18:52:47.5732957Z test_stale_discovery_generation_is_excluded (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_stale_discovery_generation_is_excluded) ... ok
+2027-01-01T18:52:47.5734139Z test_stale_visibility_version_excludes_fields_and_candidate (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_stale_visibility_version_excludes_fields_and_candidate) ... ok
+2027-01-01T18:52:47.5735261Z test_unknown_proximity_fails_closed (puffbuddies.tests.test_pb_4_discovery.PB4DiscoveryTests.test_unknown_proximity_fails_closed) ... ok
+2027-01-01T18:52:47.5736353Z test_admin_service_or_algorithm_principal_cannot_like (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_admin_service_or_algorithm_principal_cannot_like) ... ok
+2027-01-01T18:52:47.5737919Z test_directional_intents_and_pair_persist_privately (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_directional_intents_and_pair_persist_privately) ... ok
+2027-01-01T18:52:47.5739259Z test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch) ... ok
+2027-01-01T18:52:47.5740426Z test_match_rechecks_current_pair_authority (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_match_rechecks_current_pair_authority) ... ok
+2027-01-01T18:52:47.5741684Z test_one_sided_like_is_private_intent_not_match_or_message_consent (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_one_sided_like_is_private_intent_not_match_or_message_consent) ... ok
+2027-01-01T18:52:47.5743015Z test_optimistic_concurrency_prevents_stale_relationship_write (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_optimistic_concurrency_prevents_stale_relationship_write) ... ok
+2027-01-01T18:52:47.5744437Z test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields) ... ok
+2027-01-01T18:52:47.5745770Z test_pair_binding_enables_messaging_only_after_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_binding_enables_messaging_only_after_match) ... ok
+2027-01-01T18:52:47.5747204Z test_pass_prevents_match_until_actor_explicitly_changes_intent (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_pass_prevents_match_until_actor_explicitly_changes_intent) ... ok
+2027-01-01T18:52:47.5748352Z test_reciprocal_current_likes_form_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_reciprocal_current_likes_form_match) ... ok
+2027-01-01T18:52:47.5749405Z test_stale_generation_cannot_like_or_match (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_generation_cannot_like_or_match) ... ok
+2027-01-01T18:52:47.5750468Z test_stale_pre_unmatch_likes_cannot_rematch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_pre_unmatch_likes_cannot_rematch) ... ok
+2027-01-01T18:52:47.5751586Z test_unmatch_is_unilateral_immediate_and_advances_epoch (puffbuddies.tests.test_pb_5_likes_matching.PB5LikesMatchingTests.test_unmatch_is_unilateral_immediate_and_advances_epoch) ... ok
+2027-01-01T18:52:47.5752766Z test_approved_coarse_graph_and_opaque_cursor_lifecycle (puffbuddies.tests.test_pb_r08_discovery.PagingPolicyTests.test_approved_coarse_graph_and_opaque_cursor_lifecycle) ... ok
+2027-01-01T18:52:47.5753833Z Ran 31 tests in 0.003s
+2027-01-01T18:52:47.5754037Z OK
+2027-01-01T18:52:51.4849708Z test_recommendation_journey (puffbuddies.tests.test_pb_r08_discovery.DiscoveryJourney.test_recommendation_journey) ... ok
+2027-01-01T18:52:51.4853584Z Ran 1 test in 3.665s
+2027-01-01T18:52:51.4853784Z OK
+2027-01-01T18:52:51.4854759Z PB-R08 actual HTTPS/PostgreSQL preference, reciprocal proximity, pagination, privacy and lifecycle qualification PASS
+2027-01-01T18:52:51.6499095Z PB-11 web static checks: PASS
+2027-01-01T18:52:51.7237196Z ok 1 - recommendations and preferences use bounded same-origin server requests
+2027-01-01T18:52:51.7239937Z ok 2 - discovery controls expose preferences, refresh, continuation and empty status
+2027-01-01T18:52:51.7447132Z ok 3 - authority generation invalidates all derived client state
+2027-01-01T18:52:51.7448406Z ok 4 - stale authority generation fails closed
+2027-01-01T18:52:51.7449656Z ok 5 - sign out clears token and derived state
+2027-01-01T18:52:51.7451664Z ok 6 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-01T18:52:51.7452953Z ok 7 - API denial does not become successful client authority
+2027-01-01T18:52:51.7457458Z ok 8 - profile media handoff is bounded to supported image types and size
+2027-01-01T18:52:51.7459437Z ok 9 - core web MVP and baseline safety controls are always present
+2027-01-01T18:52:51.7461171Z ok 10 - web surface includes basic accessibility and responsive requirements
+2027-01-01T18:52:51.7462861Z ok 11 - runtime configuration never claims live deployment
+2027-01-01T18:52:51.7489543Z ok 12 - browser source contains no persistent-authority storage primitive
+2027-01-01T18:52:51.7491257Z ok 13 - API action surface delegates protected decisions to server endpoints
+2027-01-01T18:52:51.7592399Z # tests 13
+2027-01-01T18:52:51.7592918Z # pass 13
+2027-01-01T18:52:51.7593368Z # fail 0
+2027-01-01T18:52:51.8606965Z PB-11 static build: PASS

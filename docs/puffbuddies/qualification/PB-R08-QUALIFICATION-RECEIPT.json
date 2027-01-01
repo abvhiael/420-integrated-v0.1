@@ -1,0 +1,41 @@
+{
+  "schema": "puffbuddies-pb-r08-qualification-v1",
+  "status": "REPOSITORY_DISCOVERY_QUALIFICATION_PASS",
+  "baseline": "8594461bd01e1a87a29401ca3f1ecd62760b8688",
+  "qualified_source": "d617d6212065f0f56c4a61d2bb7c021e45c5c5cb",
+  "reconciliation_main": "8594461bd01e1a87a29401ca3f1ecd62760b8688",
+  "run_id": 53183579910,
+  "job_id": 164692615771,
+  "job_conclusion": "success",
+  "evidence": {
+    "path": "docs/puffbuddies/qualification/PB-R08-JOB-164692615771.log",
+    "git_blob_sha": "a82fbc13112cc296a319838fee32788c21ca78c9",
+    "kind": "retained exact-source job log extract"
+  },
+  "tests": {
+    "domain": 31,
+    "https_postgresql": 1,
+    "web": 13,
+    "total": 45,
+    "passed": 45,
+    "failed": 0
+  },
+  "checks": [
+    "Python compilation",
+    "actual HTTPS/PostgreSQL recommendation lifecycle",
+    "web static checks and build"
+  ],
+  "limitations": [
+    "Operator-approved real coarse-area catalogue and production hosting remain deployment gates.",
+    "Web API/client and static tests, not live browser deployment.",
+    "Bounded recommendation scanning validated in local qualification, not a production-scale load test."
+  ],
+  "ci": {
+    "focused_automatic_runs": 1,
+    "manual_dispatches": 0,
+    "unrelated_runs_observed": 0,
+    "qualification_restarts": 0,
+    "additional_live_infrastructure_spend": 0
+  },
+  "disposition": "COMPLETE upon verified repository integration; next PB-R09"
+}

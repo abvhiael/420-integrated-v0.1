@@ -1,0 +1,52 @@
+name: PuffBuddies PB-R05 focused PostgreSQL qualification
+on:
+  push:
+    branches: [implementation/pb-r05-postgres]
+    paths:
+      - 'puffbuddies/storage/**'
+      - 'puffbuddies/persistence/postgres/**'
+      - 'puffbuddies/runtime.py'
+      - 'puffbuddies/api/gateway.py'
+      - 'puffbuddies/requirements.txt'
+      - 'puffbuddies/tests/test_pb_r05_postgres.py'
+      - '.github/workflows/puffbuddies-r05-focused.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-qualification
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            puffbuddies
+            contracts/src/libraries/ServiceIds420.sol
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned backend dependencies
+        run: python -m pip install --disable-pip-version-check -r puffbuddies/requirements.txt
+      - name: Actual PostgreSQL integration
+        env:
+          PB_R05_TEST_DSN: host=127.0.0.1 port=${{ job.services.postgres.ports[5432] }} dbname=postgres user=postgres password=local-qualification sslmode=disable
+        run: |
+          python -m compileall -q puffbuddies/storage puffbuddies/runtime.py puffbuddies/api/gateway.py puffbuddies/tests/test_pb_r05_postgres.py
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$temp/key.pem" -out "$temp/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$temp/cert.pem" PB_R04_TEST_KEY="$temp/key.pem"
+          python -m unittest -v puffbuddies.tests.test_pb_r05_postgres puffbuddies.tests.test_pb_16_security_privacy_audit

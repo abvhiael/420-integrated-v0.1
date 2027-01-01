@@ -130,7 +130,7 @@ class BackendTests(unittest.TestCase):
             "eligibility_policy":"policy","premium_policy":"premium-v1","area_cells":["area-a","area-b"],
             "worker_interval":10}
         self.config_path.write_text(json.dumps(self.config_data))
-        self.env={"PB_RUNTIME_CONFIG":str(self.config_path),"SSL_CERT_FILE":self.cert}
+        self.env={"PB_RUNTIME_CONFIG":str(self.config_path),"SSL_CERT_FILE":self.cert,"PB_LOCAL_SQLITE_QUALIFICATION":"1"}
         self.env.update({"PB_"+n.removeprefix("420").upper()+"_READ_KEY":v for n,v in CREDENTIALS.items()})
         self.process=None
         self.addCleanup(self.stop_process)

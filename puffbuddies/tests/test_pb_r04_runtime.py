@@ -220,7 +220,12 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.request("/notifications")[0],503)
         self.assertEqual(self.request("/notifications/device","alice-token","POST",{"subscriptionId":"sub","deviceRef":"device"})[0],503)
         self.assertEqual(self.request("/notifications/device","bob-token","POST",{"subscriptionId":"sub","deviceRef":"device"})[0],403)
-        self.assertEqual(self.ok("/premium/entitlements")["features"],[])
+        premium=self.ok("/premium/entitlements")
+        self.assertEqual(premium["features"],[])
+        self.assertEqual(premium["offers"],[])
+        self.assertIs(premium["checkoutAvailable"],False)
+        self.assertEqual(premium["checkoutReason"],"NO_APPROVED_OFFERS")
+        self.assertEqual(set(premium["featureInventory"]),{"ADVANCED_FILTERS","LIKED_YOU","INCOGNITO","PROFILE_CUSTOMIZATION","UNDO_REWIND","COSMETIC"})
         self.assertEqual(self.ok("/verification")["indicators"],[])
         self.fixture.decisions[q]="INELIGIBLE"
         self.assertEqual(self.ok("/matches")["items"],[])

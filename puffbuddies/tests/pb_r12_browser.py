@@ -47,7 +47,7 @@ class Browser(r04.BackendTests):
             bob.get_by_text("Report",exact=True).click()
             a.select_option("#safety-form select[name=category]","IMPERSONATION_CATFISHING")
             a.fill("#safety-form textarea","Unverified duplicate profile")
-            a.click("#safety-form button")
+            a.get_by_role("button",name="Apply safety action",exact=True).click()
             expect(a.locator("#safety-output")).to_have_text("Report filed.")
             a.close()
             def decision(page,op):
@@ -59,7 +59,7 @@ class Browser(r04.BackendTests):
                 view.get_by_text(op,exact=True).click()
                 expect(view.get_by_text(op,exact=True)).to_have_count(0)
             m=open_page(2)
-            m.click("#safety summary")
+            m.get_by_text("Moderator dashboard",exact=True).click()
             m.click("#queue")
             expect(m.locator("#reviews")).to_contain_text("IMPERSONATION CATFISHING")
             for op in ["TRIAGE","REVIEW","BAN"]:
@@ -72,7 +72,7 @@ class Browser(r04.BackendTests):
             expect(b.locator("#safety-output")).to_contain_text("APPEALED")
             b.close()
             reviewer=open_page(3)
-            reviewer.click("#safety summary")
+            reviewer.get_by_text("Moderator dashboard",exact=True).click()
             reviewer.click("#queue")
             decision(reviewer,"UPHOLD")
             expect(reviewer.locator("#safety-output")).to_contain_text("CLOSED")

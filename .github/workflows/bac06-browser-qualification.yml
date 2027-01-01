@@ -1,0 +1,74 @@
+name: BAC-06 isolated browser qualification
+on:
+  push:
+    branches:
+      - qualification/bac-06-browser
+    paths:
+      - 'packages/baccarat/**'
+      - '.github/workflows/bac06-browser-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            packages/baccarat/
+            bong-goggles/web/assets/games/baccarat/
+            bong-goggles/web/core/baccarat-art.js
+            bong-goggles/web/core/baccarat-art.json
+            bong-goggles/web/core/baccarat-artwork-preview.html
+            bong-goggles/web/core/baccarat-artwork-preview.js
+            bong-goggles/web/core/baccarat-artwork-preview.css
+            bong-goggles/web/scripts/baccarat-art-publish.mjs
+            bong-goggles/web/package.json
+            bong-goggles/web/package-lock.json
+      - name: Verify exact qualified candidate source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = b872092df8fe4f758008f6687e69bb1be6eacfc1
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/bac06-browser-qualification.yml
+          git diff --exit-code HEAD^ HEAD -- packages/baccarat bong-goggles/web
+          mkdir -p "$RUNNER_TEMP/bac06-evidence"
+          git ls-tree -r HEAD -- packages/baccarat > "$RUNNER_TEMP/bac06-evidence/source-pins.txt"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish unchanged Baccarat gameplay candidate for WebKit
+        id: publish
+        run: |
+          set -euo pipefail
+          npm ci --prefix bong-goggles/web --no-audit --no-fund
+          node packages/baccarat/publish-table.mjs "$RUNNER_TEMP/bac06-dist" | tee "$RUNNER_TEMP/bac06-evidence/publication.log"
+      - name: Install only required browser engines
+        id: install
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps webkit
+      - name: WebKit gameplay at desktop tablet mobile
+        if: always() && steps.install.outcome == 'success' && steps.publish.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python packages/baccarat/test-table-browser.py "$RUNNER_TEMP/bac06-dist" --browser webkit --screenshot-dir "$RUNNER_TEMP/bac06-evidence/screenshots" | tee "$RUNNER_TEMP/bac06-evidence/webkit.json"
+      - name: Generate evidence checksums
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/bac06-evidence"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bac06-webkit-corrective-evidence
+          path: ${{ runner.temp }}/bac06-evidence/
+          if-no-files-found: error

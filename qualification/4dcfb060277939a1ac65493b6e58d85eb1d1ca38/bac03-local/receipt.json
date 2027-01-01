@@ -1,0 +1,46 @@
+{
+  "milestone": "BAC-03",
+  "head": "4dcfb060277939a1ac65493b6e58d85eb1d1ca38",
+  "base": "84a4bf39078715f01fb7a3aac83817a4172a2684",
+  "observedMain": "4c8c8a05d39042cf54c7ce960ffe98dc94ebd40d",
+  "mainDriftPaths": 20,
+  "overlap": [],
+  "qualification": "PASS in V8 for exact committed engine and test function bodies; Node module wrapper not executed",
+  "execution": "Initial test and independent read-back execution of exact Git blob-pinned source in isolated V8; Node local network DNS blocked for downloading repository files",
+  "assertions": 63121,
+  "rounds": 10000,
+  "initialTotalPairs": 100,
+  "bankerMatrixCases": 80,
+  "canonicalRoundFixtures": 10,
+  "sharedParityCases": 190,
+  "outcomes": {
+    "PLAYER": 4429,
+    "BANKER": 4555,
+    "TIE": 1016,
+    "natural": 3600,
+    "four": 4000,
+    "five": 2940,
+    "six": 3060
+  },
+  "files": [
+    {
+      "path": "packages/baccarat/README.md",
+      "sha": "10a10c831dfc03b668478dfcafb72e00fa6ad580"
+    },
+    {
+      "path": "packages/baccarat/engine.mjs",
+      "sha": "93947e6850929259a588b766d98678a4e9dd42e3"
+    },
+    {
+      "path": "packages/baccarat/engine.test.mjs",
+      "sha": "d02db376a8f4cd4743cc982e6d7cb4ece714514a"
+    },
+    {
+      "path": "packages/baccarat/testdata/round-vectors.json",
+      "sha": "42bd639a7834aab635ef603bc53abc48559d2508"
+    }
+  ],
+  "rulesProfileBlob": "2a498974de0888fab1feebf58a04ead85574dbde",
+  "originalFixturesBlob": "cd8aba5a96859a3e9f9afef37ea9a63a428517a1",
+  "scope": "Standalone deterministic engine. Cross-language backend runtime parity, settlement, shoe lifecycle, and UI are later milestones. No CI manually dispatched."
+}

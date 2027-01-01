@@ -1,0 +1,13 @@
+{
+  "head": "f1e6d067cc2d1453ff4e1e5943e5424a45381014",
+  "run": 53160137709,
+  "lockedPublisher": "PASS",
+  "lockedReadback": "PASS",
+  "sourcePNG": 172,
+  "runtimePNG": 177,
+  "bytes": 12973001,
+  "browser": "BLOCKED by unsupported ubuntu26.04-x64 in Playwright 1.57.0",
+  "generalWebSuite": "SKIPPED",
+  "correctiveHead": "de5873f5cc7e17071473c9a4d41bfee6987e2356",
+  "note": "No browser assertion ran. Runner corrected to ubuntu-24.04; source blobs unchanged."
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "id": 164618615972,
+    "name": "bac02-scope",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Verify exact isolated Baccarat candidate and scope change",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      }
+    ]
+  },
+  {
+    "id": 164618617448,
+    "name": "tb01-scope",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164618618249,
+    "name": "ca08-scope",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164618618304,
+    "name": "ca07-scope",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164618775903,
+    "name": "bac02-artwork",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Qualify only Baccarat source and publication",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Qualify Baccarat publication in three browsers",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  {
+    "id": 164618778374,
+    "name": "verify-bong-goggles-web",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53160137709,
+    "logs_url": null,
+    "steps": null
+  }
+]

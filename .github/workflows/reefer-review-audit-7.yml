@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/qualify-reefer-review-testnet.py'
       - 'scripts/verify-reefer-audit-7-testnet-readiness.py'
+      - 'scripts/test_reefer_rr16_evidence.py'
+      - 'scripts/verify-reefer-review-rr16-evidence.py'
       - '.github/workflows/reefer-review-live-testnet.yml'
       - '.github/workflows/reefer-review-audit-7.yml'
       - 'docs/audit/REEFER-AUDIT-7-LIVE-EVIDENCE-DRAFT.example.json'
@@ -37,13 +39,21 @@ jobs:
           python3 -m py_compile scripts/qualify-reefer-review-testnet.py
           python3 -m py_compile scripts/verify-reefer-audit-7-testnet-readiness.py
 
+      - name: Validate evidence harness regressions
+        run: python3 -m unittest discover -s scripts -p 'test_reefer_rr16*.py' -v
+
       - name: Fail-closed REEFER-AUDIT-7 readiness
         shell: bash
         run: |
           set -euo pipefail
           python3 scripts/verify-reefer-audit-7-testnet-readiness.py | tee /tmp/reefer-audit-7-readiness.txt
-          grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' /tmp/reefer-audit-7-readiness.txt
-          grep -q 'liveQualificationComplete=false' /tmp/reefer-audit-7-readiness.txt
+          if test -f developer-hub/manifests/testnet.json; then
+            grep -q 'REEFER_AUDIT_7_READINESS=LIVE_EVIDENCE_RETAINED' /tmp/reefer-audit-7-readiness.txt
+            grep -q 'liveQualificationComplete=true' /tmp/reefer-audit-7-readiness.txt
+          else
+            grep -q 'REEFER_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_MANIFEST' /tmp/reefer-audit-7-readiness.txt
+            grep -q 'liveQualificationComplete=false' /tmp/reefer-audit-7-readiness.txt
+          fi
 
       - name: Hostile template cannot satisfy live qualification
         shell: bash

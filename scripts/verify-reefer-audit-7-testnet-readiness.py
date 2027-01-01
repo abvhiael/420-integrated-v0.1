@@ -2,6 +2,7 @@
 import json
 import pathlib
 import sys
+import importlib.util
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OFFICIAL = ROOT / "developer-hub/manifests/testnet.json"
@@ -48,10 +49,13 @@ if OFFICIAL.exists():
         fail("official testnet manifest exists but environment is not testnet")
     if PASS_EVIDENCE.exists():
         evidence = load(PASS_EVIDENCE)
-        if evidence.get("phase") != "REEFER-AUDIT-7" or evidence.get("status") != "PASS":
-            fail("retained REEFER-AUDIT-7 evidence is not PASS")
-        if not evidence.get("repositorySha"):
-            fail("retained REEFER-AUDIT-7 evidence lacks exact repository SHA")
+        try:
+            spec = importlib.util.spec_from_file_location("reefer_live_validator", RUNNER)
+            validator = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(validator)
+            validator.validate(manifest, validator.sha256(OFFICIAL), evidence, evidence.get("repositorySha"), PASS_EVIDENCE.parent, retained=True)
+        except (ValueError, TypeError, KeyError, OSError) as exc:
+            fail("retained REEFER-AUDIT-7 evidence rejected: " + str(exc))
     else:
         fail("official testnet manifest exists but REEFER-AUDIT-7 PASS evidence is missing")
 else:

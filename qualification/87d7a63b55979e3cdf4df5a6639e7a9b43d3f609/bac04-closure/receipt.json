@@ -1,0 +1,103 @@
+{
+  "milestone": "BAC-04",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-05 — Chip accounting and settlement",
+  "pr": 1976,
+  "qualifiedHead": "87d7a63b55979e3cdf4df5a6639e7a9b43d3f609",
+  "mergeCommit": "8594461bd01e1a87a29401ca3f1ecd62760b8688",
+  "verifiedMain": "8594461bd01e1a87a29401ca3f1ecd62760b8688",
+  "mergeTree": "bb63768880df56f15b070a02bd2a0d0920abb88e",
+  "parents": [
+    "038531a04832ce35f05ac2c65e648463a2b2a362",
+    "87d7a63b55979e3cdf4df5a6639e7a9b43d3f609"
+  ],
+  "integration": {
+    "files": [
+      {
+        "path": "docs/games/classics/BAC-ACCEPTANCE.md",
+        "sha": "311d60fdfbd232b8e1e295490ce0abe6b86b945f",
+        "match": true
+      },
+      {
+        "path": "docs/games/classics/BAC-ROADMAP.md",
+        "sha": "f829b740340107ada2103754cc8c431e8b47bcbd",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/README.md",
+        "sha": "0269235fe0c83648005b9ed28a3bacf6c02ddda7",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/shoe.mjs",
+        "sha": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/shoe.test.mjs",
+        "sha": "f53d455ec9e3a52c34baf13b021e6eb5cc3dcb66",
+        "match": true
+      }
+    ],
+    "exactSource": [
+      {
+        "path": "packages/baccarat/shoe.mjs",
+        "sha": "39ead8de91a3e1b2be0600e645767ab0b1e8698e",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/shoe.test.mjs",
+        "sha": "f53d455ec9e3a52c34baf13b021e6eb5cc3dcb66",
+        "match": true
+      },
+      {
+        "path": "packages/baccarat/engine.mjs",
+        "sha": "93947e6850929259a588b766d98678a4e9dd42e3",
+        "match": true
+      },
+      {
+        "path": "docs/games/classics/baccarat/v1/profile.json",
+        "sha": "2a498974de0888fab1feebf58a04ead85574dbde",
+        "match": true
+      }
+    ],
+    "interveningMainPathsPreserved": 17
+  },
+  "qualification": {
+    "assertions": 60235,
+    "shoes": 24,
+    "resolvedRounds": 1943,
+    "snapshotRestores": 145,
+    "nodeEvidence": "d2a437bd03f2e232146fcb8d0b59aae74b1132fe",
+    "docsRun": 53177410218,
+    "docsStages": 41,
+    "docsEvidence": "953fc43578fa2f39a2290a6b9a389f25c35a5a52",
+    "docsArchiveRecordsVerified": 4
+  },
+  "scope": "Authority-owned shoe module, not deployed multiplayer transport or database. Earlier rules engine unchanged.",
+  "administrativeReconciliation": "Closure receipt supersedes conditional pre-merge status; fold administrative roadmap wording into next substantive milestone rather than trigger evidence-only qualification.",
+  "ci": {
+    "manualDispatches": 0,
+    "unrelatedResourceOrGameActionsRuns": 0,
+    "incidentalWorkersBuildFailures": [
+      "420-integrated-status",
+      "reeferreview",
+      "420-integrated-explorer",
+      "shutterbud"
+    ],
+    "observedPostMergeRuns": [
+      {
+        "id": 53181700021,
+        "name": "420Docs Pages",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53181700236,
+        "name": "420Docs Qualification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}

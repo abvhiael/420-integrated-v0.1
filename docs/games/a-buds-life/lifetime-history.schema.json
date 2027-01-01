@@ -1,0 +1,718 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ABL lifetime history design candidate",
+  "description": "Snapshot or separate append-only illustration recipe; runtime acceptance requires semantic checks in addition to schema validation.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/recipe"
+    }
+  ],
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "assetId",
+        "path",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "participant": {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "characterId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "species": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ageYears": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "relationshipAtEvent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "presence": {
+          "enum": [
+            "present",
+            "absent",
+            "remembered",
+            "imagined",
+            "unknown"
+          ]
+        },
+        "bindingSource": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "entityId",
+        "role",
+        "displayName",
+        "characterId",
+        "species",
+        "ageYears",
+        "relationshipAtEvent",
+        "presence",
+        "bindingSource"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "measures": {
+          "type": "object",
+          "properties": {
+            "budBucks": {
+              "type": "integer"
+            },
+            "happiness": {
+              "type": "integer"
+            },
+            "health": {
+              "type": "integer"
+            },
+            "karma": {
+              "type": "integer"
+            },
+            "freedom": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "budBucks",
+            "happiness",
+            "health",
+            "karma",
+            "freedom"
+          ],
+          "additionalProperties": false
+        },
+        "partnerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "childIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "grandchildIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "petIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "vehicleId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "careerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "housingId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "businessIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "retired": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "measures",
+        "partnerId",
+        "childIds",
+        "grandchildIds",
+        "petIds",
+        "vehicleId",
+        "careerId",
+        "housingId",
+        "businessIds",
+        "retired"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "measure": {
+          "enum": [
+            "budBucks",
+            "happiness",
+            "health",
+            "karma",
+            "freedom"
+          ]
+        },
+        "before": {
+          "type": "integer"
+        },
+        "after": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "measure",
+        "before",
+        "after",
+        "delta"
+      ],
+      "additionalProperties": false
+    },
+    "eventSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "card",
+            "non-card"
+          ]
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cardId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sceneId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "catalogueRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "activationMode": {
+          "enum": [
+            "eligible-draw",
+            "confirmed-event-only",
+            "registered-non-card"
+          ]
+        },
+        "sourceOccurrenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmationId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contentStatus": {
+          "enum": [
+            "approved",
+            "fixture-only"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "eventId",
+        "cardId",
+        "sceneId",
+        "catalogueRevision",
+        "activationMode",
+        "sourceOccurrenceId",
+        "confirmationId",
+        "contentStatus"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0-review"
+        },
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "playthroughId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gameTime": {
+          "type": "object",
+          "properties": {
+            "turn": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "withinTurn": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ageYears": {
+              "type": "integer",
+              "minimum": 18
+            },
+            "stage": {
+              "enum": [
+                "germination",
+                "taking-root",
+                "vegetative-growth",
+                "flowering",
+                "ripening",
+                "harvest"
+              ]
+            },
+            "boardSpaceId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "turn",
+            "withinTurn",
+            "ageYears",
+            "stage",
+            "boardSpaceId"
+          ],
+          "additionalProperties": false
+        },
+        "player": {
+          "type": "object",
+          "properties": {
+            "characterId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stage": {
+              "enum": [
+                "germination",
+                "taking-root",
+                "vegetative-growth",
+                "flowering",
+                "ripening",
+                "harvest"
+              ]
+            },
+            "pose": {
+              "enum": [
+                "neutral",
+                "celebrating",
+                "disappointed",
+                "working",
+                "relaxing",
+                "surprised",
+                "contemplating",
+                "affectionate"
+              ]
+            }
+          },
+          "required": [
+            "characterId",
+            "displayName",
+            "stage",
+            "pose"
+          ],
+          "additionalProperties": false
+        },
+        "source": {
+          "$ref": "#/$defs/eventSource"
+        },
+        "decision": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not-required",
+                "resolved",
+                "declined"
+              ]
+            },
+            "choiceId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "labelAtEvent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "choiceId",
+            "labelAtEvent"
+          ],
+          "additionalProperties": false
+        },
+        "titleAtEvent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrativeAtEvent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcomeText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "$ref": "#/$defs/state"
+        },
+        "after": {
+          "$ref": "#/$defs/state"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/participant"
+          }
+        },
+        "achievementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "historyVisibility": {
+          "enum": [
+            "private",
+            "shared-by-explicit-choice"
+          ]
+        },
+        "recordClass": {
+          "enum": [
+            "committed",
+            "synthetic-fixture"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "snapshotId",
+        "playthroughId",
+        "playerId",
+        "sequence",
+        "gameTime",
+        "player",
+        "source",
+        "decision",
+        "titleAtEvent",
+        "narrativeAtEvent",
+        "outcomeText",
+        "before",
+        "after",
+        "effects",
+        "participants",
+        "achievementIds",
+        "historyVisibility",
+        "recordClass"
+      ],
+      "additionalProperties": false
+    },
+    "visualBinding": {
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "$ref": "#/$defs/asset"
+        },
+        "anchor": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "z": {
+          "type": "integer"
+        },
+        "contact": {
+          "enum": [
+            "ground",
+            "seat",
+            "other"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "slotId",
+        "entityId",
+        "asset",
+        "anchor",
+        "scale",
+        "z",
+        "contact",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipeRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sceneId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pending-artwork",
+            "ready",
+            "symbolic",
+            "review-needed"
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/asset"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visualBinding"
+          }
+        },
+        "foreground": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "shadowAssets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "symbolicNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "omittedSlots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "artworkManifestRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compositionRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "renderProfileRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixtureOnly": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "snapshotId",
+        "recipeRevision",
+        "templateId",
+        "sceneId",
+        "status",
+        "background",
+        "participants",
+        "foreground",
+        "shadowAssets",
+        "symbolicNotes",
+        "omittedSlots",
+        "artworkManifestRevision",
+        "compositionRevision",
+        "renderProfileRevision",
+        "fixtureOnly"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "ready",
+                  "symbolic"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "background": {
+                "$ref": "#/$defs/asset"
+              },
+              "artworkManifestRevision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "renderProfileRevision": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

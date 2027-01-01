@@ -1,0 +1,63 @@
+{
+  "milestone": "BAC-03",
+  "status": "CLOSED",
+  "nextMilestone": "BAC-04",
+  "pr": 1974,
+  "qualifiedHead": "6ac9bce73fec8c6ca60c7bbff202bd66373f1d67",
+  "mergeCommit": "0699e3a14fb16c9c6ffb0b4c1b98bb10cf787b3f",
+  "verifiedMain": "0699e3a14fb16c9c6ffb0b4c1b98bb10cf787b3f",
+  "mergeTree": "6376faf7d38451a76836e29e9255c53b3718d64f",
+  "mergeParents": [
+    "a36f5f43935f88cca464242aa1bdcc5f3a5da11f",
+    "6ac9bce73fec8c6ca60c7bbff202bd66373f1d67"
+  ],
+  "integration": {
+    "matchedPRFileRecords": 6,
+    "expectedPRFileRecords": 6,
+    "interveningMainPaths": 22,
+    "overlap": 0,
+    "engineBlob": "93947e6850929259a588b766d98678a4e9dd42e3"
+  },
+  "qualification": {
+    "node": "22.16.0",
+    "assertions": 63121,
+    "completeRoundScenarios": 10000,
+    "initialTotalPairs": 100,
+    "bankerMatrixCases": 80,
+    "originalFixtures": 10,
+    "sharedParityFixtures": 190,
+    "docsRun": 53175172059,
+    "docsJob": 164666045250,
+    "conclusion": "success",
+    "archiveCommit": "fb5e4d8229ae60926e059cc2ab6277bbd5400a60",
+    "archiveFilesVerified": 6
+  },
+  "scope": "Standalone deterministic engine and language-neutral parity fixtures; cross-language backend runtime qualification at BAC-08. No shoe lifecycle, settlement implementation, UI, or production deployment.",
+  "roadmapStatus": "| BAC-03 | Deterministic engine | Card values, naturals, complete matrix, phase transitions, replay and shared JSON fixtures. | Qualified source; closure on verified integration — [evidence](https://github.com/abvhiael/420-integrated-v0.1/blob/d73c823956cc16f18679c2740a5673f2a43678fc/qualification/4dcfb060277939a1ac65493b6e58d85eb1d1ca38/bac03-local/receipt.json) |",
+  "administrativeReconciliation": "Closure receipt and exact-source Node evidence supersede pre-integration status and earlier module-entry limitation in canonical records; fold wording updates into next substantive milestone rather than trigger evidence-only CI.",
+  "ci": {
+    "manualDispatches": 0,
+    "prWorkflow": "420Docs Qualification passed",
+    "unrelatedResourceOrGameActionsRuns": 0,
+    "incidentalWorkersBuildFailures": [
+      "shutterbud",
+      "420-integrated-status",
+      "reeferreview",
+      "420-integrated-explorer"
+    ],
+    "postMergeObservedRuns": [
+      {
+        "id": 53176004913,
+        "name": "420Docs Qualification",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53176004751,
+        "name": "420Docs Pages",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}

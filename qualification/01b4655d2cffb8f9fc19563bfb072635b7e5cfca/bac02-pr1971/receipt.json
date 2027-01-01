@@ -1,0 +1,10 @@
+{
+  "head": "01b4655d2cffb8f9fc19563bfb072635b7e5cfca",
+  "pr": 1971,
+  "scope": "passed",
+  "docs": "passed",
+  "qualifiedBase": "b2f12612f29ba6eaf0be386ae6d6139a34c29aba",
+  "observedMain": "4fd4b40e3dfd4c812db30837569d79d2a2931d96",
+  "overlap": 0,
+  "blocker": "Main push verifier requires exact original base; intervening PuffBuddies commit invalidates that condition despite nonoverlapping files. Merge withheld to preserve CI behavior."
+}

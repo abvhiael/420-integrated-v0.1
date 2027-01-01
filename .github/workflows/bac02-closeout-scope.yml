@@ -33,7 +33,7 @@ jobs:
           ANCHOR = 'b2f12612f29ba6eaf0be386ae6d6139a34c29aba'
           QUALIFIED = 'de5873f5cc7e17071473c9a4d41bfee6987e2356'
           ARCHIVE = '10009e39cf83d7433ae7f326d96bdc372ad1d83f'
-          PIN = '70abb41bf9227dd62b00fb09b497c764cb200f41'
+          PIN = '__BAC02_PIN__'
           SELF = '.github/workflows/bac02-closeout-scope.yml'
           ART = 'bong-goggles/web/assets/games/baccarat'
           DIR = '.github/workflows/'
@@ -41,6 +41,7 @@ jobs:
           RESOURCE = ["resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml"]
           REUSABLE = ["tb01-closeout-scope.yml","hz-r02-resource-scope.yml"]
           TRIGGER = "((github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/bac-02-artwork' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'BAC-02:')))))"
+          RESOURCE_TRIGGER = "(github.event_name == 'pull_request' && github.head_ref == 'implementation/bac-02-artwork')"
           CONTROL = {DIR+n for n in WEB+RESOURCE+REUSABLE}|{SELF}
           DOCS = set(["docs/games/classics/BAC-ROADMAP.md","docs/games/classics/BAC-ACCEPTANCE.md","docs/games/classics/BAC-02-ARTWORK.md"])
           CODE = set(["bong-goggles/web/core/baccarat-art.js","bong-goggles/web/core/baccarat-art.json","bong-goggles/web/core/baccarat-artwork-preview.css","bong-goggles/web/core/baccarat-artwork-preview.html","bong-goggles/web/core/baccarat-artwork-preview.js","bong-goggles/web/scripts/baccarat-art-publish.mjs","bong-goggles/web/test/baccarat-art-browser.py"])
@@ -85,12 +86,13 @@ jobs:
                       if exp.startswith('\u0024{{ ') and exp.endswith(' }}'): exp=exp[4:-3]
                       if job==scope:
                           selected+=1
-                          line='    if: \u0024{{ '+TRIGGER+' || ('+exp+') }}'
-                      elif 'needs.'+scope+'.' in line:
+                          selector=TRIGGER if name in WEB else RESOURCE_TRIGGER
+                          line='    if: \u0024{{ '+selector+' || ('+exp+') }}'
+                      elif name in WEB and 'needs.'+scope+'.' in line:
                           guarded+=1
                           line='    if: \u0024{{ (!'+TRIGGER+' || needs.'+scope+".result == 'success') && ("+exp+') }}'
                   out.append(line)
-              assert selected==1 and guarded>0 and '\n'.join(out).encode()==read(head,DIR+name),name
+              assert selected==1 and (guarded>0 if name in WEB else guarded==0) and '\n'.join(out).encode()==read(head,DIR+name),name
           for name in REUSABLE:
               job='verify' if name=='tb01-closeout-scope.yml' else 'scope'
               old=read(ANCHOR,DIR+name).decode()

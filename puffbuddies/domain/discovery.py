@@ -99,17 +99,22 @@ class DiscoveryResult:
     presentation: Mapping[str, object]
 
 
-def _mode_accepts(preferences: DiscoveryPreferencesRecord, candidate_mode: IntentMode) -> bool:
-    if candidate_mode == IntentMode.BOTH:
-        return bool(preferences.modes)
-    return candidate_mode in preferences.modes or IntentMode.BOTH in preferences.modes
+def expanded_modes(modes):
+    out=set(modes)
+    if IntentMode.BOTH in out:
+        out.remove(IntentMode.BOTH)
+        out.update((IntentMode.DATING,IntentMode.BUDDY))
+    return out
+
+
+def common_modes(viewer_mode,viewer_preferences,candidate_mode,candidate_preferences):
+    # The same concrete intention must be acceptable to both sides.
+    return (expanded_modes({viewer_mode}) & expanded_modes(viewer_preferences.modes)
+            & expanded_modes({candidate_mode}) & expanded_modes(candidate_preferences.modes))
 
 
 def _mode_pair_compatible(viewer: DiscoverySubject, candidate: DiscoverySubject) -> bool:
-    return (
-        _mode_accepts(viewer.preferences, candidate.profile.mode)
-        and _mode_accepts(candidate.preferences, viewer.profile.mode)
-    )
+    return bool(common_modes(viewer.profile.mode,viewer.preferences,candidate.profile.mode,candidate.preferences))
 
 
 def _cannabis_compatible(preferences: DiscoveryPreferencesRecord, use: CannabisUse) -> bool:
@@ -124,7 +129,7 @@ def _hard_compatible(viewer: DiscoverySubject, candidate: DiscoveryCandidate) ->
         return False
     if not _mode_pair_compatible(viewer, c):
         return False
-    if candidate.distance_band_from_viewer > viewer.preferences.max_distance_band:
+    if candidate.distance_band_from_viewer > min(viewer.preferences.max_distance_band,c.preferences.max_distance_band):
         return False
     if not _cannabis_compatible(viewer.preferences, c.cannabis_use):
         return False
@@ -133,16 +138,14 @@ def _hard_compatible(viewer: DiscoverySubject, candidate: DiscoveryCandidate) ->
     return True
 
 
-def _rank_key(viewer: DiscoverySubject, candidate: DiscoveryCandidate) -> tuple[int, int, str]:
+def _rank_key(viewer: DiscoverySubject, candidate: DiscoveryCandidate) -> tuple[int, int, int, str]:
     # Ranking is deliberately simple, reproducible and based only on explicit allowed
     # inputs. Lower tuple sorts first. No wealth/payment, moderation counts, wallet
     # state, identity evidence, precise location or hidden sensitive inference.
-    mutual_mode_exact = int(
-        candidate.subject.profile.mode != viewer.profile.mode
-        and IntentMode.BOTH not in {candidate.subject.profile.mode, viewer.profile.mode}
-    )
+    mutual_modes=common_modes(viewer.profile.mode,viewer.preferences,candidate.subject.profile.mode,candidate.subject.preferences)
     return (
         int(candidate.distance_band_from_viewer),
+        -len(mutual_modes),
         -candidate.activity_bucket,
         str(candidate.subject.profile.profile_id),
     )

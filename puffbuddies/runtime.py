@@ -44,6 +44,7 @@ class RuntimeConfig:
     local_postgres_qualification: bool=False
     local_sqlite_qualification: bool=False
     wallet_control_key: str | None=field(default=None,repr=False)
+    area_links: tuple=()
 
     def __post_init__(self):
         ip=ipaddress.ip_address(self.bind)
@@ -68,6 +69,8 @@ class RuntimeConfig:
                 raise ValueError("approved owner route required")
         if type(self.worker_interval)is not int or not 10<=self.worker_interval<=300:
             raise ValueError("bounded worker interval required")
+        from puffbuddies.domain.discovery_paging import AreaPolicy
+        AreaPolicy(self.area_cells,self.area_links)
         if len(set(self.area_cells))!=len(self.area_cells):
             raise ValueError("duplicate area cell")
         if self.local_postgres_qualification or self.local_sqlite_qualification:
@@ -96,7 +99,7 @@ class RuntimeConfig:
         with open(config_file,"rb") as f:raw=f.read(65537)
         if len(raw)>65536:raise ValueError("runtime config too large")
         cfg=strict_object(raw)
-        if set(cfg)!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
+        if set(cfg)-{"area_links"}!={"schema","bind","port","allowed_hosts","state_directory","tls_certificate","tls_key",
                        "provider_config","private_bindings","eligibility_policy","premium_policy","area_cells","worker_interval"} or cfg["schema"]!="puffbuddies-runtime-v1":
             raise ValueError("invalid runtime configuration")
         if not isinstance(cfg["allowed_hosts"],list) or not all(isinstance(x,str) for x in cfg["allowed_hosts"]) or len(set(cfg["allowed_hosts"]))!=len(cfg["allowed_hosts"]):
@@ -110,7 +113,7 @@ class RuntimeConfig:
                    cfg["premium_policy"],tuple(cfg["area_cells"]),cfg["worker_interval"],
                    env.get("PB_DATABASE_URL"),env.get("PB_DATABASE_FENCE_DIR"),
                    env.get("PB_LOCAL_POSTGRES_QUALIFICATION")=="1",
-                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"))
+                   env.get("PB_LOCAL_SQLITE_QUALIFICATION")=="1",env.get("PB_WALLET_CONTROL_KEY"),cfg.get("area_links",()))
 
     def providers(self,*,clock=time.time):
         c=load_configuration(self.provider_path,private_bindings=self.private_bindings,
@@ -133,7 +136,7 @@ class Runtime:
             self.store=PostgresStore(config.database_url,config.database_fence_dir,
                                       allow_local=config.local_postgres_qualification)
         self.gateway=DomainGateway(self.store,self.providers,eligibility_policy=config.eligibility_policy,
-            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock)
+            premium_policy=config.premium_policy,area_cells=config.area_cells,ports=ports,clock=clock,area_links=config.area_links)
         self.transport=ApiTransport(authenticator=self.providers,gateway=self.gateway,
             rate_limiter=self.store,replay_guard=self.store,audit_sink=self.store,allowed_hosts=config.hosts,
             require_https=require_https)

@@ -1,0 +1,122 @@
+{
+  "status": "review-only",
+  "records": [
+    {
+      "cardId": "good-karma-013",
+      "face": "cards/good-karma/faces/abl-card-good-karma-013-face.png",
+      "sha256": "8860c922b0b5c67764e124c22ce514d1dca701828f7709e3a47f55c632c9e757",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 11350,
+          "medianContrast": 12.57
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 4684,
+          "medianContrast": 11.4
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-013/abl-history-card-good-karma-013-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-013/abl-history-card-good-karma-013-background.png",
+        "sha256": "c5644cc5ec2b7a1186617095e3bffe3e3a3a4ef573ded822850046fbe8570371"
+      }
+    },
+    {
+      "cardId": "good-karma-014",
+      "face": "cards/good-karma/faces/abl-card-good-karma-014-face.png",
+      "sha256": "7dae5684d843bf3bb209963bcb3515aed4c408510d9292434946e6adc3222599",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 11191,
+          "medianContrast": 12.56
+        },
+        "effect": {
+          "minimumContrast": 8.56,
+          "solidGlyphPixelsSampled": 4218,
+          "medianContrast": 11.44
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-014/abl-history-card-good-karma-014-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-014/abl-history-card-good-karma-014-background.png",
+        "sha256": "3530c9b7ed3d53be73b3c21709b33648b3e04c26af1507871a2dec0c654b6fe5"
+      }
+    },
+    {
+      "cardId": "good-karma-015",
+      "face": "cards/good-karma/faces/abl-card-good-karma-015-face.png",
+      "sha256": "49563a25391e17566cb95ea4bf48bfe60348a8a6835490bb600ff3423aed284a",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 13871,
+          "medianContrast": 12.55
+        },
+        "effect": {
+          "minimumContrast": 8.56,
+          "solidGlyphPixelsSampled": 4045,
+          "medianContrast": 11.41
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-015/abl-history-card-good-karma-015-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-015/abl-history-card-good-karma-015-background.png",
+        "sha256": "137d3534e2724cb20d0f41ffb9867abf5510a3f70df4008917c03257de44036b"
+      }
+    },
+    {
+      "cardId": "good-karma-016",
+      "face": "cards/good-karma/faces/abl-card-good-karma-016-face.png",
+      "sha256": "d910252f7eb908826f4e3ebe50a27698dd2e0529b6d37e8c22c7ef23e80a609a",
+      "window": [
+        132,
+        459,
+        886,
+        888
+      ],
+      "contrast": {
+        "narrative": {
+          "minimumContrast": 9.54,
+          "solidGlyphPixelsSampled": 12096,
+          "medianContrast": 12.56
+        },
+        "effect": {
+          "minimumContrast": 8.87,
+          "solidGlyphPixelsSampled": 3293,
+          "medianContrast": 11.6
+        }
+      },
+      "recipe": "history/scenes/card-good-karma-016/abl-history-card-good-karma-016-composition.json",
+      "background": {
+        "path": "history/scenes/card-good-karma-016/abl-history-card-good-karma-016-background.png",
+        "sha256": "457dba21b4006061b1c29ec6cfcbd0939949e4f8914a3d6c63a239ee540cc16f"
+      }
+    }
+  ],
+  "source": "Independent 832 \u00d7 468 crops enlarged to 1920 \u00d7 1080",
+  "reviewOnly": "qualification/abl-gfx10/review/",
+  "history": "Save the resolved plan at event time. Preserve pinned assets and event copy. Never substitute the current player on replay.",
+  "template": "CMP-13",
+  "qualification": "Scene-specific ground positions. One optional guest per scene."
+}

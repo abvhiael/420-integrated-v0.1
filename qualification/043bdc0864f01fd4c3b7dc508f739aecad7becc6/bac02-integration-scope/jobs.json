@@ -1,0 +1,78 @@
+[
+  {
+    "id": 164633042800,
+    "name": "tb01-scope / bac02 / verify",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 53164724809,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Verify unchanged qualified artwork, exact CI control changes and retained evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      }
+    ]
+  },
+  {
+    "id": 164633044828,
+    "name": "tb01-scope / verify",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53164724809,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164633202593,
+    "name": "ca07-scope",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53164724809,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164633202682,
+    "name": "ca08-scope",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53164724809,
+    "logs_url": null,
+    "steps": null
+  },
+  {
+    "id": 164633203668,
+    "name": "verify-bong-goggles-web",
+    "status": "completed",
+    "conclusion": "skipped",
+    "run_id": 53164724809,
+    "logs_url": null,
+    "steps": null
+  }
+]

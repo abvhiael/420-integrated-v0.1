@@ -1,0 +1,36 @@
+{
+  "head": "043bdc0864f01fd4c3b7dc508f739aecad7becc6",
+  "corrected": "01b4655d2cffb8f9fc19563bfb072635b7e5cfca",
+  "qualifiedArtworkHead": "de5873f5cc7e17071473c9a4d41bfee6987e2356",
+  "scopeRun": 53164724809,
+  "scopeJob": 164633042800,
+  "scopeProof": "passed",
+  "generalWebSuite": "skipped",
+  "resourceWorkflowValidationFailures": [
+    53164721672,
+    53164722931
+  ],
+  "resourceJobsExecuted": 0,
+  "qualificationArchive": "10009e39cf83d7433ae7f326d96bdc372ad1d83f",
+  "status": "integration correction pending qualification",
+  "runs": [
+    {
+      "id": 53164724809,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53164722931,
+      "name": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 53164721672,
+      "name": ".github/workflows/resource-protocol-audit.yml",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ]
+}

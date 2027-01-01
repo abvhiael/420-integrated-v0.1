@@ -1,0 +1,34 @@
+{
+  "schema": "puffbuddies-pb-r13-v1",
+  "status": "PASS_FOCUSED_DISABLED_COMMERCIAL_SLICE_PB_R13_OPEN",
+  "baseline": "79f5d95b61670ca5bfb542ab107f6d625052428c",
+  "qualified_head": "5ef4972dfcf1499213f244ca215fab404a4c7ae0",
+  "run": 53202122968,
+  "job": 164751445473,
+  "conclusion": "success",
+  "evidence": {
+    "path": "docs/puffbuddies/qualification/PB-R13-JOB-164751445473.log",
+    "git_blob_sha": "700c18c1ca6da520e3f279659d91366269d464ad",
+    "independent_readback_equal": true
+  },
+  "tests": {
+    "python_policy_and_authority": 19,
+    "actual_local_https": 1,
+    "web_targeted": 2,
+    "web_syntax": "PASS",
+    "total": 22
+  },
+  "ci": {
+    "manual_dispatches": 0,
+    "push_runs": 1,
+    "unrelated_runs_observed": 0,
+    "reruns": 0
+  },
+  "limits": [
+    "No approved commercial offer/price identified; checkout disabled.",
+    "No actual Pay owner checkout, immutable grant anchor, durable idempotent purchase recovery or renewal reconciliation qualified.",
+    "Local HTTPS journey uses existing qualification owner fixture; no live provider or deployment claim.",
+    "Existing premium entitlement owner reconciliation is not configured in runtime."
+  ],
+  "next": "PB-R13 remains open pending approved commercial purchase authority and actual end-to-end qualification."
+}

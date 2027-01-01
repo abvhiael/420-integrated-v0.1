@@ -831,4 +831,7 @@ class DomainGateway:
             items=self.ports.premium_reconcile(p,tuple(items))
         allowed=entitlement_features(items,profile_id=p,lifecycle=self._state(p),
                       now_epoch=int(self.clock()),current_policy_version=self.premium_policy)
-        return 200,{"features":sorted(x.value for x in allowed)}
+        return 200,{"features":sorted(x.value for x in allowed),
+                    "featureInventory":sorted(x.value for x in PremiumFeature),
+                    "offers":[], "checkoutAvailable":False,
+                    "checkoutReason":"NO_APPROVED_OFFERS"}

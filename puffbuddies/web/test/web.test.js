@@ -96,3 +96,12 @@ test("API action surface delegates protected decisions to server endpoints",()=>
     "/messenger/entry","/notifications","/safety/action","/profile/visibility","/lifecycle",
     "/deletion/status","/verification","/premium/entitlements"]) assert.ok(source.includes(route),route);
 });
+
+test("premium checkout is explicitly disabled until approved offers exist",()=>{
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const source=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(html,/id="premium-checkout-status"/);
+  assert.match(html,/Checkout is unavailable until approved offers are published/);
+  assert.match(source,/data\.checkoutAvailable===true/);
+  assert.match(source,/Checkout is unavailable until approved offers are published/);
+});

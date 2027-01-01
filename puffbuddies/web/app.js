@@ -455,4 +455,7 @@ $("refresh-premium").addEventListener("click",()=>guarded(async()=>{
   const root=$("premium-list");root.replaceChildren();
   for(const feature of clientState.premium){const span=document.createElement("span");span.className="chip";span.textContent=safeText(feature);root.append(span)}
   if(!root.children.length)root.textContent="No active premium features.";
+  $("premium-checkout-status").textContent=data.checkoutAvailable===true
+    ? "Approved offers may be available; no purchase is initiated by this screen."
+    : "Checkout is unavailable until approved offers are published. Core safety and consent controls remain free.";
 },"premium-list"));

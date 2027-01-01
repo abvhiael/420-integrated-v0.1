@@ -198,6 +198,19 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.ok("/lifecycle",token,"POST",{"action":"REACTIVATE"})["state"],"ACTIVE")
         return p,data
 
+    def test_unapproved_premium_checkout_is_explicitly_disabled(self):
+        self.start_process()
+        self.assertEqual(self.request("/premium/entitlements",token=None)[0],401)
+        p,_=self.onboard("alice-token","Alice")
+        premium=self.ok("/premium/entitlements")
+        self.assertEqual(premium["features"],[])
+        self.assertEqual(premium["offers"],[])
+        self.assertIs(premium["checkoutAvailable"],False)
+        self.assertEqual(premium["checkoutReason"],"NO_APPROVED_OFFERS")
+        self.assertEqual(set(premium["featureInventory"]),{"ADVANCED_FILTERS","LIKED_YOU","INCOGNITO","PROFILE_CUSTOMIZATION","UNDO_REWIND","COSMETIC"})
+        self.fixture.decisions[p]="INELIGIBLE"
+        self.assertEqual(self.request("/premium/entitlements")[0],403)
+
     def test_executable_backend_two_profiles_and_recovery(self):
         self.start_process()
         self.assertEqual(self.request("/healthz",token=None,raw_path=True)[0],200)

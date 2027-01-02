@@ -1,0 +1,17 @@
+{
+  "browser": {
+    "run": 53230505057,
+    "job": 164842231891,
+    "conclusion": "failure",
+    "artifact": 18438198276,
+    "diagnostic": "actual avatar revision conflict; frontend did not recover"
+  },
+  "docs": {
+    "run": 53230919679,
+    "job": 164843546541,
+    "conclusion": "failure",
+    "passed": "CI trigger preflight and pre-MkDocs documentation stages",
+    "diagnostic": "PB-R13 link target outside documentation tree"
+  },
+  "retainedForAudit": true
+}

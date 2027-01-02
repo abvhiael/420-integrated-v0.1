@@ -1,0 +1,28 @@
+{
+  "milestone": "BAC-09",
+  "status": "CLOSED",
+  "nextActive": "BAC-10 — History and tournaments",
+  "pullRequest": 1987,
+  "qualifiedBrowserSource": "623c41110969d9a472684c7a047cd71e55d6a7c2",
+  "qualifiedFinalRegister": "c35a1da0c67d5340cc8ba4fded2779f8fd2d415a",
+  "integrationHead": "f21a880d1d8f9b7165b57c2d41110ecc2f382799",
+  "mergedCommit": "cf98182050e6696b8e93f580562f7be927314c71",
+  "verifiedMain": "187a574619d810b4c0bb4b3b7b77f3c94fd68845",
+  "verifiedFiles": 23,
+  "allBlobsIdentical": true,
+  "retainedOriginalEvidence": "88fedef6a7e98a4e398fb7d6d950eab2756415e1",
+  "intermediateDiagnostics": "2b32d6d6b45c3876ea285623bb41f6e9b6244833",
+  "passingEvidence": "8e9b8fdd925116234eff150a485b6b5c96a5394f",
+  "finalRegisterEvidence": "4311c4a5a0823daa83312ce81f05db42e3d7dcfe",
+  "passingRuns": [
+    53249445553,
+    53249455930,
+    53252214916
+  ],
+  "retiredTriggers": [
+    "d2598897fdf142c9b95fc4f855e094526e254bf3",
+    "36422f14a449cca4c8969620c27a17f8883bba35"
+  ],
+  "ci": "skip-ci on evidence-qualified head and squash integration; no branch protection modifications; no workflow changes on main",
+  "productionActivation": false
+}

@@ -123,7 +123,7 @@ class MerchantExecutor:
         if not 0<amount<=self.limits.max_native_units or not 0<expiry<2**64-self.authority.refund_seconds:
             raise Denied("invoice amount/time outside approved bounds")
         block,stamp,_=self.authority._snapshot()
-        assets=self.authority._merchant_terms(block)
+        assets=self.authority._merchant_terms(block,stamp)
         target=self.authority._component("invoice",block)
         expected=(ref[2:],self.authority.merchant_id[2:],address_arg(self.authority.merchant),ZERO,
                   CURRENCY_420,_word(amount),_word(expiry),_word(expiry+self.authority.refund_seconds),

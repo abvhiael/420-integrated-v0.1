@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R13 canonical merchant execution (finalized merchant registration)
+name: PuffBuddies PB-R13 canonical merchant execution (finalized payout-profile reconciliation)
 on:
   push:
     branches: [puffbuddies-pb-r13-merchant-20270102]

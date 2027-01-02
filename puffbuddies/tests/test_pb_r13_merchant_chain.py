@@ -198,7 +198,10 @@ class ActualMerchantChain(unittest.TestCase):
         block,stamp=actual.finalized()
         print("LOCAL_FINALIZED_PAYOUT_CHECK",block["blockHash"],stamp,flush=True)
         self.assertEqual(address(actual._view(merchants,"20003022",merchant_id[2:],6,block)[0]),m)
-        self.assertEqual(address(actual._view(merchants,"10a76eda",merchant_id[2:],3,block)[0]),payout.lower())
+        profile_row=actual._view(merchants,"8cfecbee",merchant_id[2:]+word(1),4,block)
+        self.assertEqual(address(profile_row[0]),payout.lower())
+        self.assertEqual(int(profile_row[3],16),1)
+        self.assertLessEqual(int(profile_row[1],16),stamp)
         lost=LostAck(c.transport)
         executor_chain=ChainReader(chain_config,lost,clock=c.clock)
         profile=ProfileId("local-qualified-profile")
@@ -207,6 +210,7 @@ class ActualMerchantChain(unittest.TestCase):
         providers=SimpleNamespace(chain=actual,payment_account=bind)
         owner=CanonicalSubscriptionPay(SimpleNamespace(chain=executor_chain),merchant_id,m,payout.lower(),
             "https://pay.example.invalid",pins,None,PATH,30*86400)
+        self.assertTrue(owner.ready())
         limits=Limits(1000*10**18,1_500_000,10**11)
         with tempfile.TemporaryDirectory() as root:
             d=Path(root)/"owner";d.mkdir(mode=0o700)

@@ -18,8 +18,10 @@ from hashlib import sha256
 from http.server import HTTPServer
 from types import SimpleNamespace
 
-from eth_account import Account
-from eth_utils import keccak, to_checksum_address
+if os.environ.get("PB_R13_LOCAL_EVM")=="1":
+    from eth_account import Account
+    from eth_utils import keccak, to_checksum_address
+    from puffbuddies.merchant_owner.service import MerchantExecutor, Limits, PATH, handler
 from puffbuddies.domain.premium_entitlements import PaymentAccountBinding, PremiumDenied, load_entitlement, PremiumFeature, EntitlementState
 from puffbuddies.domain.subscription_billing import SubscriptionBilling, NATIVE_ASSET
 from puffbuddies.domain.subscriptions import Tier, PriceObservation, PLUS
@@ -27,7 +29,6 @@ from puffbuddies.domain.types import ProfileId
 from puffbuddies.integrations.chain_reader import ChainConfiguration, ChainReader, ContractPin, ServicePin, SERVICE_KEYS, words
 from puffbuddies.integrations.native_transport import NativeTransport, ProviderOrigin, ProviderUnavailable
 from puffbuddies.integrations.subscription_pay import CanonicalSubscriptionPay, COMPONENTS
-from puffbuddies.merchant_owner.service import MerchantExecutor, Limits, PATH, handler
 from puffbuddies.storage.runtime import RuntimeStore
 
 KEY="local-only-merchant-authentication-"*2

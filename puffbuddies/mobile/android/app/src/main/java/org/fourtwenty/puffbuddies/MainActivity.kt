@@ -52,6 +52,9 @@ class MainActivity: Activity() {
     private var dialog:AlertDialog?=null
     private var busy=false
     private var proof:NativeProof?=null
+    private var transactionPending:Pair<NativeProof,JSONObject>?=null
+    private var networkLost=false
+    private var networkCallback:android.net.ConnectivityManager.NetworkCallback?=null
     private var conversation:JSONObject?=null
     private var recipient:JSONObject?=null
     private val labels=linkedMapOf("entry" to "Home","profile" to "Profile","discovery" to "Discover","matches" to "Matches","messages" to "Messages","notifications" to "Activity","safety" to "Safety","settings" to "Settings","premium" to "Membership")
@@ -74,6 +77,12 @@ class MainActivity: Activity() {
         setContentView(root)
         wanted=link(intent)?:"entry"
         scaffold("entry");label(content,"Connecting securely…")
+        val cm=getSystemService(android.net.ConnectivityManager::class.java)
+        networkCallback=object:android.net.ConnectivityManager.NetworkCallback(){
+            override fun onLost(network:android.net.Network){runOnUiThread{if(cm.activeNetwork==null){networkLost=true;if(foreground){epoch++;busy=false;signed=false;eligible=false;recipient=null;conversation=null;proof=null;transactionPending=null;content.removeAllViews();scaffold("entry");showStatus("Offline. Private views cleared; reconnect to revalidate.")}}}}
+            override fun onAvailable(network:android.net.Network){runOnUiThread{if(networkLost){networkLost=false;if(foreground)resumeSession()}}}
+        }
+        runCatching{cm.registerDefaultNetworkCallback(networkCallback!!)}
     }
     private fun link(i:Intent?):String?=if(i?.action==Intent.ACTION_VIEW)PuffBuddiesAuthorityPolicy.routeLink(i.dataString?:"",linkHost)else null
     override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);link(intent)?.let{wanted=it;if(foreground)resumeSession()}}
@@ -134,7 +143,7 @@ class MainActivity: Activity() {
         if(!foreground)return
         wanted=r
         epoch++;busy=false;recipient=null
-        if(r!="messages"){conversation=null;proof=null}
+        if(r!="messages"){conversation=null;proof=null;transactionPending=null}
         route=if(allowed(r))r else "entry"
         scaffold(route)
         when(route){
@@ -159,7 +168,7 @@ class MainActivity: Activity() {
         else->"Connection or request unavailable. Reconnect and try again."
     }
     private fun invalidate(clearSession:Boolean){
-        epoch++;busy=false;conversation=null;recipient=null;proof=null;pendingPhoto=null;challenge=null;generation=0
+        epoch++;busy=false;conversation=null;recipient=null;proof=null;transactionPending=null;pendingPhoto=null;challenge=null;generation=0
         signed=false;eligible=false;state="";actor=""
         if(clearSession)runCatching{store.clear()}
         route="entry";wanted="entry";scaffold("entry");entry()
@@ -187,16 +196,20 @@ class MainActivity: Activity() {
                 if(!foreground||ticket!=epoch)return@runOnUiThread
                 busy=false
                 if(e is PbApiException&&e.status==401)invalidate(true)
-                else if(e is PbApiException&&e.status in setOf(403,409,410,503)){
-                    conversation=null;recipient=null;proof=null;pendingPhoto=null
-                    scaffold(route);button(content,"Refresh current screen"){resumeSession()}
+                else {
+                    conversation=null;recipient=null;proof=null;transactionPending=null;pendingPhoto=null
+                    scaffold(if(allowed(route))route else "entry");button(content,"Refresh current screen"){resumeSession()}
                 }
                 showStatus(errorMessage(e))
             }}
         }
     }
     private fun request(path:String,method:String="GET",body:JSONObject?=null,done:(JSONObject)->Unit){
-        runTask(work={a,t->a.request(path,method,body,t)},done={data->applyGeneration(data);done(data)})
+        runTask(work={a,t->a.request(path,method,body,t)},done={data->
+            val before=generation;applyGeneration(data)
+            if(generation>before&&path in setOf("/profile/media/read","/profile/preview","/messenger/context","/messenger/entry")&&before>0){resumeSession();return@runTask}
+            done(data)
+        })
     }
     private data class Resume(val session:JSONObject?,val eligibility:JSONObject?)
     private fun resumeSession(){
@@ -206,28 +219,26 @@ class MainActivity: Activity() {
         runTask(auth=false,work={a,_->
             val token=try{store.load()}catch(_:Exception){runCatching{store.clear()};null}
             if(token==null)Resume(null,null)else{
-                val s=a.request("/session",token=token)
+                var s=a.request("/session",token=token)
                 val e=if(s.optString("state") in setOf("DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE","RETAINED_EVIDENCE_ONLY"))null else a.request("/eligibility",token=token)
+                if(e!=null)s=a.request("/session",token=token)
                 Resume(s,e)
             }
         },done={result->
             val s=result.session
-            if(s==null){signed=false;route="entry";scaffold("entry");entry()}
+            if(s==null){signed=false;proof=null;transactionPending=null;pendingPhoto=null;route="entry";scaffold("entry");entry()}
             else{
                 actor=s.getString("profileId");require(actor.matches(Regex("^pb-[0-9a-f]{48}$")));signed=true;state=s.getString("state")
-                applyGeneration(s);result.eligibility?.let{applyGeneration(it)}
+                result.eligibility?.let{applyGeneration(it)};applyGeneration(s)
                 eligible=result.eligibility?.optString("state")=="ELIGIBLE"
-                if(result.eligibility!=null&&eligible){
-                    // Eligibility can advance lifecycle; obtain the current profile
-                    // state from the canonical session on explicit recheck.
-                    if(state in setOf("UNREGISTERED","ELIGIBILITY_PENDING","ELIGIBILITY_FAILED"))state="PROFILE_INCOMPLETE"
-                }
                 val next=when{allowed(wanted)&&wanted!="entry"->wanted;!eligible->"entry";state=="ACTIVE"->"discovery";allowed("profile")->"profile";else->"entry"}
                 val upload=pendingPhoto;pendingPhoto=null
-                val savedProof=proof
-                if(savedProof!=null&&savedProof.actor==actor&&state=="ACTIVE"&&eligible&&savedProof.expires>now()){
+                val savedProof=proof;val savedTx=transactionPending
+                if(savedTx!=null&&savedTx.first.actor==actor&&state=="ACTIVE"&&eligible){
+                    route="messages";wanted="messages";scaffold(route);request("/messenger/context","POST",savedTx.first.scope.apiScope()){ctx->require(messenger.sameContext(savedTx.first.context,ctx));transactionScreen(savedTx.first,savedTx.second)}
+                }else if(savedProof!=null&&savedProof.actor==actor&&state=="ACTIVE"&&eligible){
                     route="messages";wanted="messages";scaffold(route);resumeProof(savedProof)
-                }else{proof=null;navigate(next);if(upload!=null&&next=="profile"){epoch++;busy=false;uploadPhoto(upload)}}
+                }else{proof=null;transactionPending=null;if(upload!=null&&next=="profile"){route="profile";wanted=route;scaffold(route);uploadPhoto(upload)}else navigate(next)}
             }
         })
     }
@@ -289,7 +300,7 @@ class MainActivity: Activity() {
         val token=runCatching{store.load()}.getOrNull()
         invalidate(true)
         if(token==null){showStatus("Signed out locally.");return}
-        runTask(auth=false,work={a,_->a.request(if(all)"/native-auth/sign-out-all" else "/native-auth/sign-out","POST",obj(),token)},done={require(it.getBoolean("signedOut"));showStatus("Signed out. Server revocation confirmed.")})
+        runTask(auth=false,work={a,_->runCatching{a.request(if(all)"/native-auth/sign-out-all" else "/native-auth/sign-out","POST",obj(),token)}.getOrNull()},done={if(it?.optBoolean("signedOut")==true)showStatus("Signed out. Server revocation confirmed.")else showStatus("Signed out locally. Server revocation could not be confirmed; the owner grant is time-limited.")})
     }
     private fun loadProfile(){request("/profile"){renderProfile(it.optJSONObject("profile"))}}
     private fun renderProfile(p:JSONObject?){
@@ -352,6 +363,7 @@ class MainActivity: Activity() {
         runTask(work={a,t->
             val out=a.request("/profile/media/read","POST",obj("profileId" to id,"mediaRef" to ref),t)
             require(out.getString("mime")=="image/jpeg")
+            require(out.getLong("authorityGeneration")==generation)
             val raw=android.util.Base64.decode(out.getString("data"),android.util.Base64.DEFAULT)
             require(raw.size<=5*1024*1024)
             val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true}
@@ -422,12 +434,13 @@ class MainActivity: Activity() {
         if(item!=null){button(p,"Block"){confirm("Block this person?"){safety(id,"BLOCK",obj())}};button(p,"Report"){report(id,item.optString("displayName","Member"))}}
         button(p,"Back"){navigate(route)}
     }
-    private fun report(id:String,name:String){
+    private fun report(id:String,name:String,messageId:String?=null,consent:Long?=null){
         epoch++;busy=false;proof=null;conversation=null;recipient=null;route="safety";wanted="safety";scaffold(route)
         val p=section("Report "+name)
         val categories=listOf("HARASSMENT_THREATS","STALKING_DOXXING_LOCATION","IMPERSONATION_CATFISHING","MINOR_ELIGIBILITY","SEXUAL_EXPLOITATION","FRAUD_EXTORTION","HATE_ABUSE","SPAM_BOTTING_MANIPULATION","BLOCK_BAN_EVASION","DANGEROUS_UNLAWFUL","CANNABIS_COERCION_UNSAFE_TRANSACTION","OTHER")
         val category=select(p,"Category",categories,"OTHER");val note=edit(p,"Private statement","",600,true)
-        button(p,"Submit private report"){safety(id,"REPORT",obj("category" to selected(category),"note" to note.text.toString()))}
+        if(messageId!=null)label(p,"Only the message reference and your statement are sent; decrypted text stays private.",14)
+        button(p,"Submit private report"){val details=obj("category" to selected(category),"note" to note.text.toString());if(messageId!=null){details.put("messageId",messageId);details.put("consentEpoch",consent)};safety(id,"REPORT",details)}
     }
     private fun safety(id:String,action:String,details:JSONObject,consent:Long?=null){
         val data=obj("profileId" to id,"action" to action,"details" to details);if(consent!=null)data.put("consentEpoch",consent)
@@ -493,10 +506,15 @@ class MainActivity: Activity() {
         label(p,"Wallet approval is required for canonical Messenger operations. No plaintext is transmitted to PuffBuddies.")
         if(scope.device){
             button(p,"Register / retry encryption device"){runTask(work={_,_->messenger.registerPayload(scope)},done={beginProof(ctx,"register",it)})}
+            button(p,"Rotate / retry device key"){runTask(work={_,_->messenger.rotatePayload(scope)},done={beginProof(ctx,"rotate",it)})}
             button(p,"List encryption devices"){deviceOperation(ctx,"devices")}
+            val revoke=edit(p,"Registered device ID to revoke","",128)
+            button(p,"Revoke encryption device"){val id=revoke.text.toString().trim();if(id.matches(Regex("^[A-Za-z0-9._:-]{1,128}$")))confirm("Revoke the selected encryption device?"){beginProof(ctx,"revoke",obj("device" to id))}else showStatus("Select a valid registered device ID.")}
+            button(p,"Discard pending encrypted send"){confirm("Discard the local encrypted retry record? A submitted transaction may still settle."){runTask(work={_,_->messenger.discard(scope)},done={showStatus("Local encrypted retry record discarded.")})}}
         }else{
             for(op in listOf("request","accept","close","keys","inbox","history"))button(p,when(op){"keys"->"Load recipient encryption keys";"inbox"->"Incoming messages";"history"->"Sent messages";else->op.replaceFirstChar{it.uppercase()}+" conversation"}){deviceOperation(ctx,op)}
             button(p,"Retry pending encrypted message"){runTask(work={_,_->messenger.pending(scope)?:error("No pending send")},done={beginProof(ctx,"send",it)})}
+            button(p,"Discard pending encrypted message"){confirm("Discard the local encrypted retry record? A submitted transaction may still settle."){runTask(work={_,_->messenger.discard(scope)},done={showStatus("Local encrypted retry record discarded.")})}}
             button(p,"Block"){confirm("Block this person?"){safety(scope.peer,"BLOCK",obj())}}
             button(p,"Report"){report(scope.peer,"this member")}
         }
@@ -509,12 +527,12 @@ class MainActivity: Activity() {
     }
     private fun beginProof(ctx:JSONObject,operation:String,payload:JSONObject){
         val scope=NativeMessenger.validate(ctx,actor)
-        val pending=messenger.prepare(ctx,scope,operation,payload);proof=pending
+        val pending=messenger.prepare(ctx,scope,operation,payload);proof=pending;transactionPending=null
         route="messages";wanted=route;epoch++;busy=false;scaffold(route);proofScreen(pending)
     }
     private fun resumeProof(p:NativeProof){
         request("/messenger/context","POST",p.scope.apiScope()){ctx->
-            require(messenger.sameContext(p.context,ctx));conversation=ctx;proof=p;proofScreen(p)
+            require(messenger.sameContext(p.context,ctx));conversation=ctx;val current=if(p.expires<=now())messenger.prepare(ctx,p.scope,p.operation,p.payload)else p;proof=current;proofScreen(current)
         }
     }
     private fun proofScreen(p:NativeProof){
@@ -538,16 +556,7 @@ class MainActivity: Activity() {
     }
     private fun messengerResult(p:NativeProof,result:JSONObject){
         val scope=p.scope
-        if(result.optString("status")=="wallet_transaction"){
-            val tx=messenger.transaction(p,result)
-            epoch++;busy=false;scaffold(route);val panel=section("Wallet transaction required")
-            label(panel,"The owner requires a Wallet transaction. Nothing has been broadcast. Explicitly approve the validated request with a compatible Wallet, then reconcile after finalization. Automatic native Wallet transaction handoff is unavailable.")
-            label(panel,tx.toString(),13)
-            button(panel,"Copy validated transaction request"){copy("Wallet transaction",tx.toString())}
-            button(panel,"Reconcile operation"){beginProof(p.context,p.operation,p.payload)}
-            button(panel,"Back"){navigate("matches")}
-            return
-        }
+        if(result.optString("status")=="wallet_transaction"){transactionScreen(p,messenger.transaction(p,result));return}
         require(result.getString("status")=="accepted")
         runTask(work={_,_->messenger.accept(p,result)},done={messages->
             epoch++;busy=false;scaffold(route);renderConversation(p.context)
@@ -563,8 +572,23 @@ class MainActivity: Activity() {
                     }
                 }else label(panel,"Recipient has no active encryption device.")
             }
-            for(message in messages)label(panel,message)
+            if(messages.isEmpty()&&p.operation in setOf("inbox","history"))label(panel,"No current messages for this device.")
+            for(message in messages){
+                label(panel,message.text)
+                if(message.incoming&&message.messageId!=null){val mid=message.messageId
+                    button(panel,"Report message"){report(scope.peer,"this member",mid,scope.consent)}
+                    button(panel,"Acknowledge read"){runTask(work={_,_->messenger.devicePayload(scope).put("message_id",mid).put("read",true)},done={beginProof(p.context,"ack",it)})}
+                }
+            }
         })
+    }
+    private fun transactionScreen(p:NativeProof,tx:JSONObject){
+        transactionPending=Pair(p,tx);proof=null;epoch++;busy=false;scaffold(route);val panel=section("Wallet transaction required")
+        label(panel,"The owner requires a Wallet transaction. Nothing has been broadcast. Explicitly approve the validated request with a compatible Wallet, then reconcile after finalization. Automatic native Wallet transaction handoff is unavailable.")
+        label(panel,tx.toString(),13)
+        button(panel,"Copy validated transaction request"){copy("Wallet transaction",tx.toString())}
+        button(panel,"Reconcile operation"){beginProof(p.context,p.operation,p.payload)}
+        button(panel,"Back"){navigate("matches")}
     }
     private fun confirm(message:String,action:()->Unit){
         dialog=AlertDialog.Builder(this).setMessage(message).setNegativeButton("Cancel",null).setPositiveButton("Confirm"){_,_->action()}.create()
@@ -573,9 +597,9 @@ class MainActivity: Activity() {
     override fun onResume(){super.onResume();foreground=true;resumeSession()}
     override fun onPause(){
         foreground=false;epoch++;busy=false;generation=0;recipient=null;conversation=null;dialog?.dismiss();dialog=null
-        root.removeAllViews();root.addView(TextView(this).apply{text="PuffBuddies — private view cleared"})
+        content.removeAllViews();root.removeAllViews();root.addView(TextView(this).apply{text="PuffBuddies — private view cleared"})
         super.onPause()
     }
     override fun onBackPressed(){if(route!="entry"&&foreground)navigate(if(signed&&state=="ACTIVE")"discovery" else "entry")else super.onBackPressed()}
-    override fun onDestroy(){worker.shutdownNow();super.onDestroy()}
+    override fun onDestroy(){networkCallback?.let{runCatching{getSystemService(android.net.ConnectivityManager::class.java).unregisterNetworkCallback(it)}};worker.shutdownNow();super.onDestroy()}
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium,firefox,webkit} from 'playwright';
 const base=process.env.BAC09_BASE,root=base+'/games/baccarat/online/',api=base+'/social-api/v1/baccarat-tables',name=process.env.BAC09_COOKIE_NAME,cookies=process.env.BAC09_COOKIES.split(','),ids=process.env.BAC09_SUBJECTS.split(',');
 const browsers=[],contexts=[],errors=[];
-async function open(engine,i,viewport){let b=await engine.launch({headless:true});browsers.push(b);const c=await b.newContext({viewport,ignoreHTTPSErrors:true});contexts.push(c);if(i!==null)await c.addCookies([{name,value:cookies[i],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));return p;}
+async function open(engine,i,viewport){let b=await engine.launch({headless:true});browsers.push(b);const c=await b.newContext({viewport,ignoreHTTPSErrors:true});contexts.push(c);if(i!==null)await c.addCookies([{name,value:cookies[i],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',r=>console.log('BAC09 request failure',new URL(r.url()).pathname,r.failure()?.errorText));return p;}
 const ready=p=>p.getByText('Connected · server authoritative',{exact:true}).waitFor({timeout:30000});
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
 async function read(p,id){const r=await p.request.get(api+'/'+id);assert.equal(r.status(),200);return (await r.json()).table;}
@@ -28,4 +28,4 @@ try{
  id=await create(a,'public');await visit(c,id);await press(c,id,'Join table','join');await press(a,id,'Ready','ready');await press(c,id,'Ready','ready');await press(a,id,'Start synchronized round','start');await visit(b,id);await b.getByText('Spectator — shared results only',{exact:true}).waitFor();assert.equal(await b.locator('#selection').isVisible(),false);assert.equal(await b.locator('#chat').isVisible(),false);assert.equal((await b.request.get(api+'/'+id+'/chat?after=0')).status(),404);await expectTable(c,id,'open');
  for(const p of [a,b,c])assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
  assert.deepEqual(errors,[]);console.log('BAC09_BROWSER_PASS Chromium host, Firefox independent participant, WebKit mobile join/decline; authentication, invitation, ready, shared settlement, independent balances, chat, reconnect, leave, spectator and responsive layout');
-}finally{for(const b of browsers)await b.close();}
+}catch(e){for(const [i,c] of contexts.entries())for(const p of c.pages()){try{console.error('BAC09 browser '+i+' '+new URL(p.url()).pathname+' '+(await p.locator('body').innerText({timeout:1000})).slice(0,1800))}catch{}}throw e;}finally{for(const b of browsers)await b.close();}

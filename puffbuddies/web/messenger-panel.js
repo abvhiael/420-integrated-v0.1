@@ -32,8 +32,8 @@ export async function mountMessenger(root,api,initial,isCurrent){
  root.replaceChildren();
  const panel=document.createElement("section"),status=document.createElement("p"),messages=document.createElement("div"),controls=document.createElement("div");
  panel.setAttribute("aria-label",deviceMode?"Messenger device":"Encrypted private conversation");
- status.setAttribute("role","status");messages.setAttribute("aria-live","polite");
- root.append(panel);panel.append(status,controls,messages);
+ status.setAttribute("role","status");messages.setAttribute("aria-live","polite");messages.className="messenger-transcript";controls.className="messenger-controls";
+ root.append(panel);panel.append(status,messages,controls);
  const field=(label,type)=>{const l=document.createElement("label"),v=document.createElement(type==="textarea"?"textarea":"input");l.textContent=label;if(type!=="textarea")v.type=type;l.append(v);controls.append(l);return v;};
  const body=deviceMode?null:field("Encrypted message","textarea");
  if(body)body.maxLength=16000;
@@ -162,7 +162,7 @@ export async function mountMessenger(root,api,initial,isCurrent){
      await pbCrypto.store(deviceScope,old=>old?.pending?.envelope.message_id===pending.envelope.message_id?{...old,pending:null}:old);
      body.value="";file.value="";
    }
-   action("Send / reconcile encrypted message",send);
+   action("Send / retry message",send);
    action("Discard pending encrypted message",async()=>{const d=await device();if(d.pending?.context===scope.context_id)await pbCrypto.store(deviceScope,old=>({...old,pending:null}))});
    async function render(operation){
      const d=await device(),r=await op(operation,{device:d.id},d);messages.replaceChildren();
@@ -170,7 +170,7 @@ export async function mountMessenger(root,api,initial,isCurrent){
        check();const incoming=operation==="inbox",rev=incoming?m.recipient_revision:m.sender_revision;
        const privateKey=keyAt(d,rev);if(!privateKey)continue;
        const plain=await pbCrypto.decrypt(privateKey,incoming?m.sender_public_key:m.recipient_public_key,pairScope,m);check();
-       const p=document.createElement("p"),attachment=pbCrypto.parseAttachment(plain);
+       const p=document.createElement("p"),attachment=pbCrypto.parseAttachment(plain);p.dataset.direction=incoming?"received":"sent";
        if(attachment){
          p.textContent="Encrypted attachment: "+attachment.name+" ("+attachment.data.length+" bytes)";
          const b=document.createElement("button");b.type="button";b.textContent="Save attachment";b.addEventListener("click",async()=>{try{await current();const u=URL.createObjectURL(new Blob([attachment.data],{type:"application/octet-stream"}));const a=document.createElement("a");a.href=u;a.download=attachment.name;a.click();URL.revokeObjectURL(u)}catch{messages.replaceChildren()}});p.append(b);
@@ -185,8 +185,8 @@ export async function mountMessenger(root,api,initial,isCurrent){
      }
      if(!messages.children.length)messages.textContent="No current messages for this device.";
    }
-   action("Refresh incoming messages",()=>render("inbox"));
-   action("Refresh sent messages",()=>render("history"));
+   action("Incoming messages",()=>render("inbox"));
+   action("Sent messages",()=>render("history"));
  }
  status.textContent=deviceMode?"Register or manage your encrypted device.":"Request or accept the conversation, then exchange encrypted messages.";
 }

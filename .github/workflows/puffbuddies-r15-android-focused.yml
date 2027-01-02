@@ -56,7 +56,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           test -e /dev/kvm
-      - name: Actual Android emulator consumer journey
+      - name: Actual Android emulator consumer journey (picker fixture corrected)
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -67,7 +67,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb shell wm dismiss-keyguard
-            gradle -p puffbuddies/mobile/android --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true || { adb logcat -d -s AndroidRuntime > "$RUNNER_TEMP/pb-r15-evidence/android-runtime.log"; exit 1; }
+            gradle -p puffbuddies/mobile/android --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true || { adb logcat -d -s AndroidRuntime PB_R15_TEST > "$RUNNER_TEMP/pb-r15-evidence/android-runtime.log"; exit 1; }
       - if: always()
         name: Archive Android evidence
         run: |

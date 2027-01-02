@@ -29,7 +29,7 @@ class ConsumerJourney {
             runCatching{UiScrollable(UiSelector().description("PuffBuddies content")).setAsVerticalList().scrollIntoView(UiSelector().text(value))}
             device.wait(Until.findObject(By.text(value)),3000)?.let{return it}
         }
-        error("Missing UI text: "+value)
+        val dump=java.io.ByteArrayOutputStream();device.dumpWindowHierarchy(dump);android.util.Log.e("PB_R15_TEST","Missing UI text: "+value+"; visible text: "+Regex("text=\"([^\"]*)\"").findAll(dump.toString("UTF-8")).map{it.groupValues[1]}.filter{it.isNotBlank()}.joinToString(" | ").take(3000));error("Missing UI text: "+value)
     }
     private fun click(value:String){waitText(value).click();device.waitForIdle()}
     private fun field(name:String,value:String){
@@ -68,8 +68,9 @@ class ConsumerJourney {
             field("Display name","Test member");field("About","Private native profile");click("Save profile");waitText("Add photo")
             val uri=context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,ContentValues().apply{put(MediaStore.MediaColumns.DISPLAY_NAME,"pb-fixture-photo.png");put(MediaStore.MediaColumns.MIME_TYPE,"image/png")})!!
             context.contentResolver.openOutputStream(uri)!!.use{out->Bitmap.createBitmap(40,40,Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG,100,out)}
-            val monitor=inst.addMonitor(IntentFilter(Intent.ACTION_OPEN_DOCUMENT),Instrumentation.ActivityResult(Activity.RESULT_OK,Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)),true)
-            try{click("Add photo");waitText("View photo 1")}finally{inst.removeMonitor(monitor);context.contentResolver.delete(uri,null,null)}
+            val filter=IntentFilter(Intent.ACTION_OPEN_DOCUMENT).apply{addCategory(Intent.CATEGORY_OPENABLE);addDataType("image/*")}
+            val monitor=inst.addMonitor(filter,Instrumentation.ActivityResult(Activity.RESULT_OK,Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)),true)
+            try{click("Add photo");assertTrue("Photo-picker result interceptor was not hit",inst.checkMonitorHit(monitor,1));waitText("View photo 1")}finally{inst.removeMonitor(monitor);context.contentResolver.delete(uri,null,null)}
             click("View photo 1");assertNotNull(device.wait(Until.findObject(By.desc("Authorized profile photograph")),10000))
             click("Activate profile");waitText("View profile: Cedar")
             click("View profile: Cedar");waitText("Authorized bio");click("Back")
@@ -81,7 +82,7 @@ class ConsumerJourney {
             nav("Activity");click("Unread — You have a new match");waitText("Open conversation: Cedar")
             click("Report Cedar");field("Private statement","Fixture report");click("Submit private report");waitText("Report submitted privately.")
             nav("Membership");waitText("PLUS — USD 3.99 / 3.99 $420")
-            nav("Discover");fixture("deny");click("Refresh recommendations");waitText("This action is not currently available to your account.");click("Refresh current screen");waitText("Refresh recommendations")
+            nav("Discover");waitText("No current compatible recommendations.");fixture("deny");click("Refresh recommendations");waitText("This action is not currently available to your account.");click("Refresh current screen");waitText("Refresh recommendations")
             nav("Matches");click("Block Cedar");click("Confirm");waitText("Person blocked.")
             scenario.moveToState(Lifecycle.State.CREATED);scenario.moveToState(Lifecycle.State.RESUMED);waitText("No matches yet.")
             nav("Settings");click("Hide profile");waitText("Visibility updated.")

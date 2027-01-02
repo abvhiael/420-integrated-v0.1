@@ -1,0 +1,63 @@
+name: BAC-08 integration documentation and CI preflight
+on:
+  push:
+    branches: [qualification/bac-08-docs-closeout]
+    paths: ['.github/workflows/bac08-docs-closeout.yml']
+permissions:
+  contents: read
+jobs:
+  closeout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99111bc8d6bdf566bd8524d4aa5a1be0f3f3c339
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-docs.txt
+      - name: Verify exact qualified source and prospective CI triggers
+        run: |
+          python - <<'PY'
+          import subprocess as s, pathlib, re, yaml, json
+          def git(*a): return s.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD')=='99111bc8d6bdf566bd8524d4aa5a1be0f3f3c339'
+          assert '[skip ci]' in git('log','-1','--format=%B')
+          paths=git('diff','--name-only','3aed920399b08e765c5fbec937c9f3c5be365f52','HEAD').splitlines()
+          assert len(paths)==14 and not any(p.startswith('.github/') for p in paths),paths
+          print('Exact integration paths:',json.dumps(paths))
+          def match(p,v):
+              return re.fullmatch(re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]'),v) is not None
+          def selected(patterns,v):
+              state=False
+              for p in patterns:
+                  if match(p,v): state=not p.startswith('!')
+              return state
+          def active(c,event):
+              c=c or {}
+              if not isinstance(c,dict): return True
+              if 'types' in c and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(c['types']): return False
+              if 'branches' in c and not selected(c['branches'],'main'): return False
+              if 'branches-ignore' in c and selected(c['branches-ignore'],'main'): return False
+              if event=='push' and 'tags' in c and 'branches' not in c: return False
+              if 'paths' in c and not any(selected(c['paths'],p) for p in paths): return False
+              if 'paths-ignore' in c and all(selected(c['paths-ignore'],p) for p in paths): return False
+              return True
+          for p in sorted(pathlib.Path('.github/workflows').glob('*')):
+              if p.suffix not in ('.yaml','.yml'): continue
+              d=yaml.load(p.read_text(),Loader=yaml.BaseLoader)
+              if not isinstance(d,dict): continue
+              events=d.get('on',{})
+              if isinstance(events,str): events={events:{}}
+              if isinstance(events,list): events={x:{} for x in events}
+              if not isinstance(events,dict): continue
+              fired=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e)]
+              if fired: print(p, fired)
+              assert 'pull_request_target' not in fired, ('unprevented trigger',str(p))
+          print('No matching pull_request_target triggers. Existing push and pull_request jobs suppressed on exact qualified integration by skip-ci; normal GitHub required-check enforcement remains unchanged.')
+          PY
+      - name: Applicable documentation qualification
+        run: python scripts/qualify-documentation.py

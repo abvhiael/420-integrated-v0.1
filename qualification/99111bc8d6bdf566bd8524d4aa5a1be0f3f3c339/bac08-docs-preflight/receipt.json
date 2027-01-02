@@ -1,0 +1,11 @@
+{
+  "source": "99111bc8d6bdf566bd8524d4aa5a1be0f3f3c339",
+  "run": 53223550504,
+  "job": 164819692337,
+  "conclusion": "success",
+  "logBlob": "03ee5bf73ded8677093906c5160e1638db23ec7d",
+  "logCharacters": 303048,
+  "workflow": "50dab3ce1f4292c6481cb648da6578c7f58844ec",
+  "triggerPreflight": "passed; no matching pull_request_target",
+  "documentation": "all stages passed"
+}

@@ -1,0 +1,105 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 164819692337,
+      "run_id": 53223550504,
+      "workflow_name": "BAC-08 integration documentation and CI preflight",
+      "head_branch": "qualification/bac-08-docs-closeout",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/53223550504",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAmYATrMQ",
+      "head_sha": "50dab3ce1f4292c6481cb648da6578c7f58844ec",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/164819692337",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53223550504/job/164819692337",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-02T00:33:28Z",
+      "started_at": "2027-01-02T00:33:30Z",
+      "completed_at": "2027-01-02T00:37:37Z",
+      "name": "closeout",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2027-01-02T00:33:31Z",
+          "completed_at": "2027-01-02T00:33:32Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2027-01-02T00:33:32Z",
+          "completed_at": "2027-01-02T00:35:54Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2027-01-02T00:35:54Z",
+          "completed_at": "2027-01-02T00:35:55Z"
+        },
+        {
+          "name": "Run pip install -r requirements-docs.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2027-01-02T00:35:55Z",
+          "completed_at": "2027-01-02T00:36:04Z"
+        },
+        {
+          "name": "Verify exact qualified source and prospective CI triggers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2027-01-02T00:36:04Z",
+          "completed_at": "2027-01-02T00:36:08Z"
+        },
+        {
+          "name": "Applicable documentation qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2027-01-02T00:36:08Z",
+          "completed_at": "2027-01-02T00:37:33Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2027-01-02T00:37:33Z",
+          "completed_at": "2027-01-02T00:37:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2027-01-02T00:37:33Z",
+          "completed_at": "2027-01-02T00:37:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2027-01-02T00:37:33Z",
+          "completed_at": "2027-01-02T00:37:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/164819692337",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000223686,
+      "runner_name": "GitHub Actions 1000223686",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

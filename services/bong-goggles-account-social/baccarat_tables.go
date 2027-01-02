@@ -1,5 +1,5 @@
 package social
-import("bytes";"context";"crypto/sha256";"database/sql";"encoding/json";"errors";"time")
+import("bytes";"context";"crypto/sha256";"database/sql";"encoding/json";"errors";"time";"sort")
 const bacStarting int64=500000
 type BaccaratTables struct{Store *Store}
 type bacSeat struct{Subject string `json:"subject"`; Balance int64 `json:"balanceMinor"`; Selection string `json:"selection"`; Stake int64 `json:"stakeMinor"`; Seen int64 `json:"seen"`}
@@ -19,10 +19,15 @@ func bacRead(ctx context.Context,tx *sql.Tx,id string)(*bacState,error){
  e:=tx.QueryRowContext(ctx,"SELECT state,revision,host,visibility FROM bg_account_social.bac_tables WHERE id=$1 FOR UPDATE",id).Scan(&raw,&rev,&host,&visibility)
  if errors.Is(e,sql.ErrNoRows){return nil,ErrNotFound};if e!=nil{return nil,e};s:=&bacState{}
  if json.Unmarshal(raw,s)!=nil||s.Version!=1||s.ID!=id||s.Host!=host||s.Visibility!=visibility||s.Revision!=rev||s.Capacity<1||s.Capacity>7||len(s.Seats)<1||len(s.Seats)>s.Capacity||len(s.Shoe)!=416||s.Cursor<2||s.Cursor>416||bacIndex(s,host)<0{return nil,ErrUnavailable}
- return s,nil
+ if !bacValidState(s){return nil,ErrUnavailable};return s,nil
 }
 func bacNow(ctx context.Context,tx *sql.Tx)(int64,error){var now time.Time;e:=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);return now.UnixMilli(),e}
 func bacSave(ctx context.Context,tx *sql.Tx,s *bacState)error{var due any;if s.Phase=="OPEN"{due=time.UnixMilli(s.Deadline)};_,e:=tx.ExecContext(ctx,"UPDATE bg_account_social.bac_tables SET state=$2,revision=$3,due_at=$4 WHERE id=$1",s.ID,string(bacJSON(s)),s.Revision,due);return e}
+func bacLockMembers(ctx context.Context,tx *sql.Tx,s *bacState,viewer,target string)error{
+ ids:=map[string]bool{viewer:true};for _,p:=range s.Seats{ids[p.Subject]=true};if target!=""{ids[target]=true};keys:=[]string{};for id:=range ids{keys=append(keys,id)};sort.Strings(keys)
+ for _,id:=range keys{var sub string;e:=tx.QueryRowContext(ctx,"SELECT subject FROM bg_account_social.members WHERE subject=$1 FOR UPDATE",id).Scan(&sub);if errors.Is(e,sql.ErrNoRows){return ErrNotFound};if e!=nil{return e}}
+ return nil
+}
 func bacAccess(ctx context.Context,tx *sql.Tx,s *bacState,viewer string)error{
  if !uuid.MatchString(viewer){return ErrInvalid};if s.Visibility=="private"&&bacIndex(s,viewer)<0&&!bacInvited(s,viewer){return ErrNotFound}
  for _,p:=range s.Seats{if viewer==p.Subject{continue};b,e:=blockedBetween(ctx,tx,viewer,p.Subject);if e!=nil{return e};if b{return ErrNotFound}};return nil
@@ -35,13 +40,13 @@ func(b *BaccaratTables)Create(ctx context.Context,viewer,visibility string,capac
 }
 func bacSettle(ctx context.Context,tx *sql.Tx,s *bacState,now int64)error{
  if s.Phase!="OPEN"||now<s.Deadline{return nil}
- round,n,e:=bacDeal(s.Shoe[s.Cursor:]);if e!=nil{return e};for i,p:=range s.Seats{v,e:=bacCredit(p.Balance,p.Stake,p.Selection,round.Result.Outcome);if e!=nil{return e};s.Seats[i].Balance=v;s.Seats[i].Stake=0;s.Seats[i].Selection=""}
+ round,n,e:=bacDeal(s.Shoe[s.Cursor:]);if e!=nil{return e};before:=append([]bacSeat(nil),s.Seats...);for i,p:=range s.Seats{v,e:=bacCredit(p.Balance,p.Stake,p.Selection,round.Result.Outcome);if e!=nil{return e};s.Seats[i].Balance=v;s.Seats[i].Stake=0;s.Seats[i].Selection=""}
  s.Cursor+=n;if s.Final||416-s.Cursor<6{s.Replace=true}else if 416-s.Cursor<=14{s.Final=true}
  s.Last=&round;s.Phase="SETTLED";s.Deadline=0;s.Revision++
- if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_rounds(table_id,round_no,result) VALUES($1,$2,$3)",s.ID,s.Round,string(bacJSON(struct{Round bacRound;Seats []bacSeat}{round,s.Seats})));e!=nil{return e};return bacSave(ctx,tx,s)
+ if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_rounds(table_id,round_no,result) VALUES($1,$2,$3)",s.ID,s.Round,string(bacJSON(struct{Round bacRound;Before []bacSeat;After []bacSeat}{round,before,s.Seats})));e!=nil{return e};return bacSave(ctx,tx,s)
 }
 func(b *BaccaratTables)Get(ctx context.Context,viewer,id string)(map[string]any,error){
- tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()
+ tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacLockMembers(ctx,tx,s,viewer,"");e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()
 }
 func(b *BaccaratTables)List(ctx context.Context,viewer string)([]map[string]any,error){
  rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE visibility='public' AND state->>'phase' <> 'CLOSED' ORDER BY created_at DESC LIMIT 100");if e!=nil{return nil,e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
@@ -64,12 +69,14 @@ func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(ma
   for _,p:=range s.Seats{blocked,e:=blockedBetween(ctx,tx,c.Target,p.Subject);if e!=nil{return nil,e};if blocked{return nil,ErrForbidden}};s.Invited=append(s.Invited,c.Target)
  case "join":
   if i>=0||s.Phase!="LOBBY"||len(s.Seats)>=s.Capacity{return nil,ErrConflict};s.Seats=append(s.Seats,bacSeat{Subject:viewer,Balance:bacStarting,Seen:now})
+ case "leave":
+  if viewer==s.Host{return nil,ErrForbidden};if s.Phase!="LOBBY"{return nil,ErrConflict};s.Seats=append(s.Seats[:i],s.Seats[i+1:]...)
  case "start":
   if viewer!=s.Host{return nil,ErrForbidden};if s.Phase!="LOBBY"&&s.Phase!="SETTLED"{return nil,ErrConflict}
   if s.Replace{shoe,cursor,e:=bacNewShoe();if e!=nil{return nil,e};s.Shoe=shoe;s.Cursor=cursor;s.Generation++;s.Final=false;s.Replace=false}
   s.Round++;s.Phase="OPEN";s.Deadline=now+int64(s.Seconds)*1000;s.Last=nil
  case "select":
-  if s.Phase!="OPEN"||now>=s.Deadline{return nil,ErrConflict};p:=&s.Seats[i];if c.Stake<0||c.Stake%100!=0||c.Stake>p.Balance||(c.Stake>0&&c.Selection!="PLAYER"&&c.Selection!="BANKER"&&c.Selection!="TIE")||(c.Stake==0&&c.Selection!=""){return nil,ErrInvalid};p.Stake=c.Stake;p.Selection=c.Selection;p.Seen=now
+  if s.Phase!="OPEN"||now>=s.Deadline{return nil,ErrConflict};p:=&s.Seats[i];if c.Stake<0||c.Stake%100!=0||c.Stake>p.Balance||(c.Stake>0&&c.Selection!="PLAYER"&&c.Selection!="BANKER"&&c.Selection!="TIE")||(c.Stake==0&&c.Selection!=""){return nil,ErrInvalid};if c.Stake>0{if _,e=bacCredit(p.Balance,c.Stake,c.Selection,c.Selection);e!=nil{return nil,e}};p.Stake=c.Stake;p.Selection=c.Selection;p.Seen=now
  case "heartbeat","reconnect":s.Seats[i].Seen=now
  case "disconnect":s.Seats[i].Seen=0
  case "reset":if s.Phase=="OPEN"{return nil,ErrConflict};s.Seats[i].Balance=bacStarting
@@ -82,4 +89,12 @@ func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(ma
 func(b *BaccaratTables)Sweep(ctx context.Context)error{
  rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE due_at<=clock_timestamp() ORDER BY due_at LIMIT 32");if e!=nil{return e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return e}
  for _,id:=range ids{e=func()error{tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return e};now,e:=bacNow(ctx,tx);if e!=nil{return e};if e=bacSettle(ctx,tx,s,now);e!=nil{return e};return tx.Commit()}();if e!=nil{return e}};return nil
+}
+
+func bacValidState(s *bacState)bool{
+ if s.Seconds<10||s.Seconds>120||s.Generation<1||s.Round<0||s.Revision<1||s.Visibility!="private"&&s.Visibility!="public"{return false}
+ switch s.Phase{case "LOBBY":if s.Round!=0||s.Deadline!=0{return false};case "OPEN":if s.Round<1||s.Deadline<=0||416-s.Cursor<6||s.Last!=nil{return false};case "SETTLED":if s.Round<1||s.Deadline!=0||s.Last==nil{return false};case "CLOSED":if s.Deadline!=0{return false};default:return false}
+ ids:=map[string]bool{};for _,p:=range s.Seats{if !uuid.MatchString(p.Subject)||ids[p.Subject]||p.Balance<0||p.Balance>9000000000000||p.Stake<0||p.Stake>p.Balance||p.Stake%100!=0||p.Stake==0&&p.Selection!=""||p.Stake>0&&(s.Phase!="OPEN"||p.Selection!="PLAYER"&&p.Selection!="BANKER"&&p.Selection!="TIE"){return false};ids[p.Subject]=true}
+ cards:=map[bacCard]bool{};for _,c:=range s.Shoe{if c.Copy<0||c.Copy>7||bacValue(c)<0||c.Suit!="C"&&c.Suit!="D"&&c.Suit!="H"&&c.Suit!="S"||cards[c]{return false};cards[c]=true}
+ return true
 }

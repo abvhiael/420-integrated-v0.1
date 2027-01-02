@@ -5,6 +5,8 @@ func(h *Handler)EnableBaccarat(ctx context.Context)error{
  var ok bool
  for _,table:=range []string{"bac_tables","bac_requests","bac_rounds"}{if e:=h.Store.DB.QueryRowContext(ctx,"SELECT COALESCE(has_table_privilege(current_user,to_regclass($1),'SELECT'),false) AND COALESCE(has_table_privilege(current_user,to_regclass($1),'INSERT'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass($1),'DELETE'),false) AND NOT COALESCE(has_table_privilege(current_user,to_regclass($1),'TRUNCATE'),false)","bg_account_social."+table).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
  for _,column:=range []string{"state","revision","due_at"}{if e:=h.Store.DB.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,'bg_account_social.bac_tables',$1,'UPDATE')",column).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
+ for _,table:=range []string{"bac_requests","bac_rounds"}{if e:=h.Store.DB.QueryRowContext(ctx,"SELECT NOT COALESCE(has_any_column_privilege(current_user,to_regclass($1),'UPDATE'),false)","bg_account_social."+table).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
+ for _,column:=range []string{"id","host","visibility","created_at"}{if e:=h.Store.DB.QueryRowContext(ctx,"SELECT NOT has_column_privilege(current_user,'bg_account_social.bac_tables',$1,'UPDATE')",column).Scan(&ok);e!=nil{return e};if !ok{return ErrUnavailable}}
  h.Baccarat=&BaccaratTables{Store:h.Store};return nil
 }
 func(h *Handler)baccaratHTTP(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){

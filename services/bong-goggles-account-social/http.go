@@ -244,7 +244,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   r.Header.Get("Sec-Fetch-Site")!=""&&r.Header.Get("Sec-Fetch-Site")!="same-origin"{
    deny(w,403);return
   }
- }else if r.URL.RawQuery!=""&&r.URL.Path!="/v1/feed"&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-sessions/")&&(strings.HasSuffix(r.URL.Path,"/events")||strings.HasSuffix(r.URL.Path,"/backgammon-history")))&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat")){deny(w,400);return}
+ }else if r.URL.RawQuery!=""&&r.URL.Path!="/v1/feed"&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-sessions/")&&(strings.HasSuffix(r.URL.Path,"/events")||strings.HasSuffix(r.URL.Path,"/backgammon-history")))&&!((strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")||strings.HasPrefix(r.URL.Path,"/v1/baccarat-tables/"))&&strings.HasSuffix(r.URL.Path,"/chat")){deny(w,400);return}
  // Rollin Stoned history replays complete durable journals, including cold
  // process starts. Give this account-bound read a distinct bounded deadline;
  // preserve the standard eight-second deadline for all other requests.
@@ -325,7 +325,7 @@ func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,
  case path=="/v1/me"&&r.Method=="GET":
   m,e:=h.Store.MyProfile(ctx,viewer)
   if e!=nil{deny(w,503);return}
-  writeJSON(w,200,map[string]any{"profile":m,"walletRequired":false,"fortyFivesOnline":h.FortyFives!=nil});return
+  writeJSON(w,200,map[string]any{"profile":m,"walletRequired":false,"fortyFivesOnline":h.FortyFives!=nil,"baccaratOnline":h.Baccarat!=nil});return
  case path=="/v1/me"&&r.Method=="PUT":
   var x struct{DisplayName string `json:"displayName"`;Bio string `json:"bio"`}
   if strictJSON(r,&x)!=nil{deny(w,400);return}

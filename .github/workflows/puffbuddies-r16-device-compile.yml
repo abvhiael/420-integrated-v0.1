@@ -1,0 +1,27 @@
+name: PuffBuddies PB-R16 physical iOS SDK compile
+on:
+  push:
+    branches: [puffbuddies-pb-r16-ios-20270102]
+    paths: ['.github/workflows/puffbuddies-r16-device-compile.yml']
+permissions:
+  contents: read
+jobs:
+  physical-ios:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: puffbuddies/mobile/ios
+          sparse-checkout-cone-mode: true
+      - name: Compile physical-device-only Secure Enclave path without signing
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          command -v xcodegen || brew install xcodegen
+          cd puffbuddies/mobile/ios
+          xcodegen generate
+          xcodebuild -project PuffBuddies.xcodeproj -scheme PuffBuddies -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/pb-r16-device" CODE_SIGNING_ALLOWED=NO build
+          test -d "$RUNNER_TEMP/pb-r16-device/Build/Products/Debug-iphoneos/PuffBuddies.app"
+          echo PB_R16_PHYSICAL_SDK_COMPILE_PASS

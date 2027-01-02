@@ -1,10 +1,10 @@
 # PB-R14 — Complete web application and user experience
 
-Status: consumer application implemented; focused browser qualification in progress. Do not close until browser evidence and integration are verified.
+Status: complete consumer application implemented and locally qualified; formal closure upon verified integration.
 
 ## Scope and architectural decisions
 
-The original PB-11 single-page qualification client is now a routed, responsive consumer web experience. Existing PuffBuddies artwork is retained: the original `puffbuddies-logo.webp` and `puffbuddies-favicon.png` are included in the actual static build. The consumer shell uses a green/cream palette, desktop/sidebar navigation and mobile scrollable navigation. This is a repository design decision, not a claim of owner-approved final artwork or production publication.
+The original PB-11 single-page qualification client is now a routed, responsive consumer web experience. Existing PuffBuddies brand retained. The truncated original WebP (14,999 bytes, declared 17,690 bytes) and incomplete embedded PNG were replaced in the web build by the intact existing BongGoggles PuffBuddies app logo (blob `eb555c879241b6254c1134d5969a2973672dcecb`, 9,574 bytes). The original complete favicon is retained. Static RIFF/PNG integrity checks and actual browser image decoding qualify the artwork. The consumer shell uses a green/cream palette, desktop/sidebar navigation and mobile scrollable navigation. This is a repository design decision, not a claim of owner-approved final artwork or production publication.
 
 | Acceptance | Repository implementation |
 | --- | --- |
@@ -32,6 +32,6 @@ The browser fixture is synthetic: approved API-shaped replies and a test Wallet 
 
 ## Qualification
 
-The first scoped run 53225829515 passed static checks, production build and 26 web tests (job 164827098888). Browser jobs exposed an image-decode timing and initial deep-link focus assumption; corrective browser-only run 53226287395 targets actual built screens with explicit keyboard skip behavior and decode wait, preserving the 26 passing results. Additional corrective evidence, if needed, must be retained accurately.
+The first scoped run 53225829515 passed static checks, production build and 26 web tests (job 164827098888). Corrective browser-only runs addressed a keyboard/focus assumption, malformed artwork, stale auth-epoch resume handling, a native Wallet fetch receiver failure and HTML form method shadowing by the notification `matches` field. The original 26 passing web tests are preserved; a targeted Wallet run passed four tests including the new fetch receiver regression. Chromium run 53227414359 and Firefox/WebKit run 53227596957 passed all nine desktop/tablet/mobile journeys. The final two candidates differ only in temporary workflow engine selection. Each desktop journey passed automated WCAG 2.0/2.1 A/AA scans of welcome, profile, discovery, messages, membership and settings; tablet/mobile journeys exercised responsive layout and keyboard navigation. All logs, corrective and passing, screenshot hashes, run/job IDs and artifact links are recorded in [qualification evidence](qualification/PB-R14-QUALIFICATION-RECEIPT.json). The temporary workflow is retired. No live deployment, real Wallet signatures, actual purchase or live upstream authority is asserted by these fixture-backed browser tests.
 
 No unrelated game, ResourceProtocol, Resource 8A8, contract, infrastructure, Render or Neon qualification is authorized for this web-only milestone.

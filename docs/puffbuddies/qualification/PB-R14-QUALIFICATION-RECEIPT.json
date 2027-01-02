@@ -1,0 +1,257 @@
+{
+  "schema": "puffbuddies-pb-r14-qualification-v1",
+  "status": "PASS",
+  "qualified_source": "08efe1c2ecb9a6a8efec9e262e2aed7dd92ba21b",
+  "last_browser_candidate": "6306e65d975fdec9abda52dc250370c1348467d8",
+  "source_equivalence": "Last browser candidate differs from qualified source only in temporary workflow engine selection.",
+  "prior_web_tests": 26,
+  "new_wallet_receiver_test": 1,
+  "wallet_tests_requalified": 4,
+  "browser_journeys": [
+    {
+      "job": 164832232119,
+      "engine": "chromium",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "requests": 95,
+      "screen_sha256": "5037785d89376efd35fc5c969bfc4f62d3eeca13f20d6bcac6a18e3648b1bedf",
+      "axe": "welcome,profile,discovery,messages,membership,settings",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832232119,
+      "engine": "chromium",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "requests": 95,
+      "screen_sha256": "acff672f8dcacfa6e12f3b69a224dd888f10ae2ca1fe8315b9aecb3e4eeda9bd",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832232119,
+      "engine": "chromium",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "requests": 95,
+      "screen_sha256": "d9de9cab5fb3cff097e605e887476bbcbf28bdc198a7d5ab43b16be0db93bdfe",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832817919,
+      "engine": "firefox",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "requests": 95,
+      "screen_sha256": "d1490b21bd5ff7f343c15a9967a126550120bd5e1800dd0d0cf96acd6d26c07a",
+      "axe": "welcome,profile,discovery,messages,membership,settings",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832817919,
+      "engine": "firefox",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "requests": 95,
+      "screen_sha256": "681f233c5411f2781a630bbb8f3ddfa3f3fafd1090e27e1507f69da778813a9a",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832817919,
+      "engine": "firefox",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "requests": 95,
+      "screen_sha256": "ff9c3b07e6652405669f46fc63e5afb110dfa6f569a987aa5d80d0beb3f99e14",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832818299,
+      "engine": "webkit",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "requests": 95,
+      "screen_sha256": "678563cb4cef095162f3c359e19cf0167951c662fa8a970340bdf6ca4126373c",
+      "axe": "welcome,profile,discovery,messages,membership,settings",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832818299,
+      "engine": "webkit",
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "requests": 95,
+      "screen_sha256": "010b662071cee84d03e2daed80643c56d7899b2ac2c75bf7b60e02b73adf1543",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    },
+    {
+      "job": 164832818299,
+      "engine": "webkit",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "requests": 95,
+      "screen_sha256": "0adc4dcdac910a614086bd28b2bf073691ab6746510446a80729db8803305a41",
+      "axe": "responsive/keyboard journey",
+      "fixture": "controlled API/Wallet, actual browser crypto"
+    }
+  ],
+  "jobs": [
+    {
+      "run": 53225829515,
+      "id": 164827098888,
+      "name": "web-build",
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164827098888.log",
+      "bytes": 30822
+    },
+    {
+      "run": 53225829515,
+      "id": 164827099054,
+      "name": "browsers (firefox)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164827099054.log",
+      "bytes": 48742
+    },
+    {
+      "run": 53225829515,
+      "id": 164827099142,
+      "name": "browsers (webkit)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164827099142.log",
+      "bytes": 165485
+    },
+    {
+      "run": 53225829515,
+      "id": 164827099314,
+      "name": "browsers (chromium)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164827099314.log",
+      "bytes": 51469
+    },
+    {
+      "run": 53226287395,
+      "id": 164828593484,
+      "name": "browsers (chromium)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164828593484.log",
+      "bytes": 51778
+    },
+    {
+      "run": 53226287395,
+      "id": 164828593717,
+      "name": "browsers (webkit)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164828593717.log",
+      "bytes": 165728
+    },
+    {
+      "run": 53226287395,
+      "id": 164828593773,
+      "name": "browsers (firefox)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164828593773.log",
+      "bytes": 48800
+    },
+    {
+      "run": 53227099681,
+      "id": 164831189904,
+      "name": "browsers (chromium)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164831189904.log",
+      "bytes": 45547
+    },
+    {
+      "run": 53227261498,
+      "id": 164831725253,
+      "name": "browsers (chromium)",
+      "conclusion": "failure",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164831725253.log",
+      "bytes": 48524
+    },
+    {
+      "run": 53227414359,
+      "id": 164832232119,
+      "name": "browsers (chromium)",
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164832232119.log",
+      "bytes": 47205
+    },
+    {
+      "run": 53227596957,
+      "id": 164832817919,
+      "name": "browsers (firefox)",
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164832817919.log",
+      "bytes": 44565
+    },
+    {
+      "run": 53227596957,
+      "id": 164832818299,
+      "name": "browsers (webkit)",
+      "conclusion": "success",
+      "log": "docs/puffbuddies/qualification/PB-R14-JOB-164832818299.log",
+      "bytes": 159445
+    }
+  ],
+  "artifacts": [
+    {
+      "job": 164827099054,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53225829515/artifacts/18436043745"
+    },
+    {
+      "job": 164827099142,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53225829515/artifacts/18435637442"
+    },
+    {
+      "job": 164827099314,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53225829515/artifacts/18435417818"
+    },
+    {
+      "job": 164828593484,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53226287395/artifacts/18435549030"
+    },
+    {
+      "job": 164828593717,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53226287395/artifacts/18435982904"
+    },
+    {
+      "job": 164828593773,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53226287395/artifacts/18436092449"
+    },
+    {
+      "job": 164831189904,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53227099681/artifacts/18436357494"
+    },
+    {
+      "job": 164831725253,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53227261498/artifacts/18437245135"
+    },
+    {
+      "job": 164832232119,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53227414359/artifacts/18436183498"
+    },
+    {
+      "job": 164832817919,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53227596957/artifacts/18436536987"
+    },
+    {
+      "job": 164832818299,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53227596957/artifacts/18435804675"
+    }
+  ],
+  "scope": "Built web browser journeys with controlled API and Wallet fixture, actual WebCrypto and local HTTPS; no live testnet transactions or hosted deployment.",
+  "temporary_workflow_retired": true
+}

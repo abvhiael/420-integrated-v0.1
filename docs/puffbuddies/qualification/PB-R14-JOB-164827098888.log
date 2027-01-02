@@ -1,0 +1,445 @@
+﻿2027-01-02T00:53:59.0029276Z Current runner version: '2.338.2'
+2027-01-02T00:53:59.0045868Z ##[group]Runner Image Provisioner
+2027-01-02T00:53:59.0046485Z Hosted Compute Agent
+2027-01-02T00:53:59.0046880Z Version: 20261111.635
+2027-01-02T00:53:59.0047314Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T00:53:59.0047861Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T00:53:59.0048309Z Worker ID: {3f4dfa15-4f29-47ae-8982-a3a10221053d}
+2027-01-02T00:53:59.0048830Z Region: eastus
+2027-01-02T00:53:59.0049189Z Cloud: Azure
+2027-01-02T00:53:59.0049551Z ##[endgroup]
+2027-01-02T00:53:59.0050502Z ##[group]Operating System
+2027-01-02T00:53:59.0050933Z Ubuntu
+2027-01-02T00:53:59.0051321Z 24.04.5
+2027-01-02T00:53:59.0051658Z LTS
+2027-01-02T00:53:59.0052001Z ##[endgroup]
+2027-01-02T00:53:59.0052371Z ##[group]Runner Image
+2027-01-02T00:53:59.0053118Z Image: ubuntu-24.04
+2027-01-02T00:53:59.0053552Z Version: 20261129.29.1
+2027-01-02T00:53:59.0054405Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T00:53:59.0055429Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T00:53:59.0056057Z ##[endgroup]
+2027-01-02T00:53:59.0056831Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T00:53:59.0058577Z Contents: read
+2027-01-02T00:53:59.0059192Z Metadata: read
+2027-01-02T00:53:59.0059570Z ##[endgroup]
+2027-01-02T00:53:59.0061190Z Secret source: Actions
+2027-01-02T00:53:59.0061829Z Cache mode: write
+2027-01-02T00:53:59.0062462Z Prepare workflow directory
+2027-01-02T00:53:59.0284400Z Prepare all required actions
+2027-01-02T00:53:59.0332449Z Getting action download info
+2027-01-02T00:53:59.3033785Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T00:53:59.4462267Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T00:53:59.6462083Z Complete job name: web-build
+2027-01-02T00:53:59.7029240Z ##[group]Run actions/checkout@v4
+2027-01-02T00:53:59.7029839Z with:
+2027-01-02T00:53:59.7030192Z   persist-credentials: false
+2027-01-02T00:53:59.7030631Z   repository: abvhiael/420-integrated-v0.1
+2027-01-02T00:53:59.7033594Z   token: ***
+2027-01-02T00:53:59.7033950Z   ssh-strict: true
+2027-01-02T00:53:59.7034316Z   ssh-user: git
+2027-01-02T00:53:59.7034791Z   clean: true
+2027-01-02T00:53:59.7035174Z   sparse-checkout-cone-mode: true
+2027-01-02T00:53:59.7035640Z   fetch-depth: 1
+2027-01-02T00:53:59.7035973Z   fetch-tags: false
+2027-01-02T00:53:59.7036380Z   show-progress: true
+2027-01-02T00:53:59.7036743Z   lfs: false
+2027-01-02T00:53:59.7037086Z   submodules: false
+2027-01-02T00:53:59.7037458Z   set-safe-directory: true
+2027-01-02T00:53:59.7037849Z   allow-unsafe-pr-checkout: false
+2027-01-02T00:53:59.7038458Z ##[endgroup]
+2027-01-02T00:53:59.9390275Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-02T00:53:59.9392404Z ##[group]Getting Git version info
+2027-01-02T00:53:59.9393517Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T00:53:59.9395101Z [command]/usr/bin/git version
+2027-01-02T00:53:59.9464981Z git version 2.56.1
+2027-01-02T00:53:59.9478412Z ##[endgroup]
+2027-01-02T00:53:59.9491035Z Temporarily overriding HOME='/home/runner/work/_temp/8f6064c1-03ec-428f-b175-acd7752020a8' before making global git config changes
+2027-01-02T00:53:59.9492386Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T00:53:59.9496411Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:53:59.9538964Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T00:53:59.9543144Z ##[group]Initializing the repository
+2027-01-02T00:53:59.9546901Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:53:59.9641935Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T00:53:59.9644082Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T00:53:59.9645370Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T00:53:59.9646514Z hint: call:
+2027-01-02T00:53:59.9647184Z hint:
+2027-01-02T00:53:59.9647917Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T00:53:59.9648794Z hint:
+2027-01-02T00:53:59.9649735Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T00:53:59.9650924Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T00:53:59.9651950Z hint:
+2027-01-02T00:53:59.9652940Z hint: 	git branch -m <name>
+2027-01-02T00:53:59.9653722Z hint:
+2027-01-02T00:53:59.9654658Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T00:53:59.9656197Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-02T00:53:59.9664631Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T00:53:59.9721285Z ##[endgroup]
+2027-01-02T00:53:59.9722539Z ##[group]Disabling automatic garbage collection
+2027-01-02T00:53:59.9724988Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T00:53:59.9761171Z ##[endgroup]
+2027-01-02T00:53:59.9761824Z ##[group]Setting up auth
+2027-01-02T00:53:59.9769148Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:53:59.9802300Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:54:00.0092019Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:54:00.0110366Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:54:00.0316990Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:54:00.0344134Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:54:00.0494951Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T00:54:00.0536674Z ##[endgroup]
+2027-01-02T00:54:00.0538747Z ##[group]Fetching the repository
+2027-01-02T00:54:00.0547104Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +366dfc3598ea20b87374f96a9cb7548aa5274630:refs/remotes/origin/puffbuddies-pb-r14-web-20270102
+2027-01-02T00:55:26.6971135Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T00:55:26.6972125Z  * [new ref]           366dfc3598ea20b87374f96a9cb7548aa5274630 -> origin/puffbuddies-pb-r14-web-20270102
+2027-01-02T00:55:26.6975290Z ##[endgroup]
+2027-01-02T00:55:26.6975990Z ##[group]Determining the checkout info
+2027-01-02T00:55:26.6977567Z ##[endgroup]
+2027-01-02T00:55:26.6984068Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T00:55:26.7033939Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T00:55:26.7080766Z ##[group]Checking out the ref
+2027-01-02T00:55:26.7083449Z [command]/usr/bin/git checkout --progress --force -B puffbuddies-pb-r14-web-20270102 refs/remotes/origin/puffbuddies-pb-r14-web-20270102
+2027-01-02T00:55:28.1403398Z Updating files:  10% (3163/30805)
+2027-01-02T00:55:28.5029037Z Updating files:  11% (3389/30805)
+2027-01-02T00:55:28.7830968Z Updating files:  12% (3697/30805)
+2027-01-02T00:55:28.9718342Z Updating files:  12% (3916/30805)
+2027-01-02T00:55:29.5732213Z Updating files:  13% (4005/30805)
+2027-01-02T00:55:29.7307935Z Updating files:  14% (4313/30805)
+2027-01-02T00:55:29.7956495Z Updating files:  14% (4487/30805)
+2027-01-02T00:55:29.8900051Z Updating files:  15% (4621/30805)
+2027-01-02T00:55:30.0840812Z Updating files:  16% (4929/30805)
+2027-01-02T00:55:30.1842116Z Updating files:  17% (5237/30805)
+2027-01-02T00:55:30.2699013Z Updating files:  18% (5545/30805)
+2027-01-02T00:55:30.3909062Z Updating files:  19% (5853/30805)
+2027-01-02T00:55:30.4279615Z Updating files:  20% (6161/30805)
+2027-01-02T00:55:30.4857329Z Updating files:  21% (6470/30805)
+2027-01-02T00:55:30.5282734Z Updating files:  22% (6778/30805)
+2027-01-02T00:55:30.5396951Z Updating files:  23% (7086/30805)
+2027-01-02T00:55:30.5496831Z Updating files:  24% (7394/30805)
+2027-01-02T00:55:30.7390314Z Updating files:  25% (7702/30805)
+2027-01-02T00:55:31.0411117Z Updating files:  25% (7897/30805)
+2027-01-02T00:55:31.3517889Z Updating files:  26% (8010/30805)
+2027-01-02T00:55:31.6669049Z Updating files:  27% (8318/30805)
+2027-01-02T00:55:31.7550251Z Updating files:  28% (8626/30805)
+2027-01-02T00:55:31.7614268Z Updating files:  28% (8650/30805)
+2027-01-02T00:55:31.7691780Z Updating files:  29% (8934/30805)
+2027-01-02T00:55:31.8883824Z Updating files:  30% (9242/30805)
+2027-01-02T00:55:31.9145172Z Updating files:  31% (9550/30805)
+2027-01-02T00:55:31.9269314Z Updating files:  32% (9858/30805)
+2027-01-02T00:55:31.9393185Z Updating files:  33% (10166/30805)
+2027-01-02T00:55:31.9505064Z Updating files:  34% (10474/30805)
+2027-01-02T00:55:31.9586878Z Updating files:  35% (10782/30805)
+2027-01-02T00:55:31.9704348Z Updating files:  36% (11090/30805)
+2027-01-02T00:55:31.9847519Z Updating files:  37% (11398/30805)
+2027-01-02T00:55:32.0391036Z Updating files:  38% (11706/30805)
+2027-01-02T00:55:32.0633772Z Updating files:  39% (12014/30805)
+2027-01-02T00:55:32.1088762Z Updating files:  40% (12322/30805)
+2027-01-02T00:55:32.1322211Z Updating files:  41% (12631/30805)
+2027-01-02T00:55:32.1447055Z Updating files:  42% (12939/30805)
+2027-01-02T00:55:32.1519312Z Updating files:  43% (13247/30805)
+2027-01-02T00:55:32.1676219Z Updating files:  44% (13555/30805)
+2027-01-02T00:55:32.6909696Z Updating files:  45% (13863/30805)
+2027-01-02T00:55:32.8743687Z Updating files:  46% (14171/30805)
+2027-01-02T00:55:33.1657351Z Updating files:  46% (14298/30805)
+2027-01-02T00:55:33.1799064Z Updating files:  47% (14479/30805)
+2027-01-02T00:55:33.2008205Z Updating files:  48% (14787/30805)
+2027-01-02T00:55:33.4371713Z Updating files:  49% (15095/30805)
+2027-01-02T00:55:33.4583845Z Updating files:  50% (15403/30805)
+2027-01-02T00:55:33.4750173Z Updating files:  51% (15711/30805)
+2027-01-02T00:55:33.4892510Z Updating files:  52% (16019/30805)
+2027-01-02T00:55:33.5007360Z Updating files:  53% (16327/30805)
+2027-01-02T00:55:33.5906945Z Updating files:  54% (16635/30805)
+2027-01-02T00:55:33.6032014Z Updating files:  55% (16943/30805)
+2027-01-02T00:55:33.6253911Z Updating files:  56% (17251/30805)
+2027-01-02T00:55:33.7311672Z Updating files:  57% (17559/30805)
+2027-01-02T00:55:34.7386763Z Updating files:  58% (17867/30805)
+2027-01-02T00:55:35.7031290Z Updating files:  58% (17873/30805)
+2027-01-02T00:55:35.7666671Z Updating files:  59% (18175/30805)
+2027-01-02T00:55:35.7887371Z Updating files:  59% (18367/30805)
+2027-01-02T00:55:35.8223070Z Updating files:  60% (18483/30805)
+2027-01-02T00:55:35.9038614Z Updating files:  61% (18792/30805)
+2027-01-02T00:55:35.9121067Z Updating files:  62% (19100/30805)
+2027-01-02T00:55:35.9287381Z Updating files:  63% (19408/30805)
+2027-01-02T00:55:35.9802325Z Updating files:  64% (19716/30805)
+2027-01-02T00:55:35.9975935Z Updating files:  65% (20024/30805)
+2027-01-02T00:55:36.0178304Z Updating files:  66% (20332/30805)
+2027-01-02T00:55:36.0276488Z Updating files:  67% (20640/30805)
+2027-01-02T00:55:36.7406916Z Updating files:  68% (20948/30805)
+2027-01-02T00:55:37.0696025Z Updating files:  68% (21187/30805)
+2027-01-02T00:55:37.2350711Z Updating files:  69% (21256/30805)
+2027-01-02T00:55:37.4303485Z Updating files:  70% (21564/30805)
+2027-01-02T00:55:37.4812060Z Updating files:  71% (21872/30805)
+2027-01-02T00:55:37.7305232Z Updating files:  72% (22180/30805)
+2027-01-02T00:55:37.8566737Z Updating files:  72% (22417/30805)
+2027-01-02T00:55:38.4006879Z Updating files:  73% (22488/30805)
+2027-01-02T00:55:38.4808941Z Updating files:  74% (22796/30805)
+2027-01-02T00:55:38.5562819Z Updating files:  75% (23104/30805)
+2027-01-02T00:55:38.7845252Z Updating files:  76% (23412/30805)
+2027-01-02T00:55:39.5318939Z Updating files:  76% (23470/30805)
+2027-01-02T00:55:39.6611724Z Updating files:  77% (23720/30805)
+2027-01-02T00:55:39.6971033Z Updating files:  78% (24028/30805)
+2027-01-02T00:55:39.7309738Z Updating files:  79% (24336/30805)
+2027-01-02T00:55:39.8741491Z Updating files:  79% (24471/30805)
+2027-01-02T00:55:39.9461856Z Updating files:  80% (24644/30805)
+2027-01-02T00:55:40.3870815Z Updating files:  81% (24953/30805)
+2027-01-02T00:55:40.8931206Z Updating files:  82% (25261/30805)
+2027-01-02T00:55:41.4072577Z Updating files:  82% (25540/30805)
+2027-01-02T00:55:41.7570698Z Updating files:  83% (25569/30805)
+2027-01-02T00:55:41.8532877Z Updating files:  83% (25792/30805)
+2027-01-02T00:55:41.8613650Z Updating files:  84% (25877/30805)
+2027-01-02T00:55:41.9771690Z Updating files:  85% (26185/30805)
+2027-01-02T00:55:42.0247593Z Updating files:  86% (26493/30805)
+2027-01-02T00:55:42.0343284Z Updating files:  87% (26801/30805)
+2027-01-02T00:55:42.0441976Z Updating files:  88% (27109/30805)
+2027-01-02T00:55:42.0541715Z Updating files:  89% (27417/30805)
+2027-01-02T00:55:42.0634297Z Updating files:  90% (27725/30805)
+2027-01-02T00:55:42.0745861Z Updating files:  91% (28033/30805)
+2027-01-02T00:55:42.0908214Z Updating files:  92% (28341/30805)
+2027-01-02T00:55:42.1000248Z Updating files:  93% (28649/30805)
+2027-01-02T00:55:42.1102272Z Updating files:  94% (28957/30805)
+2027-01-02T00:55:42.2019541Z Updating files:  95% (29265/30805)
+2027-01-02T00:55:42.2282167Z Updating files:  96% (29573/30805)
+2027-01-02T00:55:42.2459537Z Updating files:  97% (29881/30805)
+2027-01-02T00:55:42.2890930Z Updating files:  98% (30189/30805)
+2027-01-02T00:55:42.3884008Z Updating files:  99% (30497/30805)
+2027-01-02T00:55:42.3884609Z Updating files: 100% (30805/30805)
+2027-01-02T00:55:42.3885004Z Updating files: 100% (30805/30805), done.
+2027-01-02T00:55:42.5629670Z Switched to a new branch 'puffbuddies-pb-r14-web-20270102'
+2027-01-02T00:55:42.5630720Z branch 'puffbuddies-pb-r14-web-20270102' set up to track 'origin/puffbuddies-pb-r14-web-20270102'.
+2027-01-02T00:55:42.5984151Z ##[endgroup]
+2027-01-02T00:55:42.6021329Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T00:55:42.6045844Z 366dfc3598ea20b87374f96a9cb7548aa5274630
+2027-01-02T00:55:42.6050763Z ##[group]Removing auth
+2027-01-02T00:55:42.6054502Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:55:42.6078217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:55:42.6267258Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:55:42.6283674Z http.https://github.com/.extraheader
+2027-01-02T00:55:42.6288160Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T00:55:42.6441207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:55:42.6613488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:55:42.6634712Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:55:42.6802037Z ##[endgroup]
+2027-01-02T00:55:42.8234622Z ##[group]Run actions/setup-node@v4
+2027-01-02T00:55:42.8234898Z with:
+2027-01-02T00:55:42.8235147Z   node-version: 22
+2027-01-02T00:55:42.8235370Z   always-auth: false
+2027-01-02T00:55:42.8235588Z   check-latest: false
+2027-01-02T00:55:42.8237378Z   token: ***
+2027-01-02T00:55:42.8237597Z ##[endgroup]
+2027-01-02T00:55:42.9946049Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2027-01-02T00:55:42.9949019Z (node:2190) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T00:55:42.9949687Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T00:55:42.9950641Z ##[group]Environment details
+2027-01-02T00:55:46.3424151Z node: v22.23.5
+2027-01-02T00:55:46.3424552Z npm: 10.9.9
+2027-01-02T00:55:46.3424768Z yarn: 1.22.22
+2027-01-02T00:55:46.3425977Z ##[endgroup]
+2027-01-02T00:55:46.3800878Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2027-01-02T00:55:46.3801281Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-02T00:55:46.3801580Z [36;1mnode --check app.js[0m
+2027-01-02T00:55:46.3801853Z [36;1mnode --check shell.js[0m
+2027-01-02T00:55:46.3802106Z [36;1mnode --check messenger-panel.js[0m
+2027-01-02T00:55:46.3802379Z [36;1mnpm run qualify[0m
+2027-01-02T00:55:46.4108418Z shell: /usr/bin/bash -e {0}
+2027-01-02T00:55:46.4108805Z ##[endgroup]
+2027-01-02T00:55:46.6452367Z 
+2027-01-02T00:55:46.6457406Z > @420integrated/puffbuddies-web@0.1.0 qualify
+2027-01-02T00:55:46.6457820Z > npm run check && npm test && npm run build
+2027-01-02T00:55:46.6458033Z 
+2027-01-02T00:55:46.8858029Z 
+2027-01-02T00:55:46.8858627Z > @420integrated/puffbuddies-web@0.1.0 check
+2027-01-02T00:55:46.8859343Z > node scripts/check.mjs
+2027-01-02T00:55:46.8859685Z 
+2027-01-02T00:55:46.9110073Z PB-11 web static checks: PASS
+2027-01-02T00:55:47.0129655Z 
+2027-01-02T00:55:47.0131323Z > @420integrated/puffbuddies-web@0.1.0 test
+2027-01-02T00:55:47.0131719Z > node --test test/*.test.js
+2027-01-02T00:55:47.0131858Z 
+2027-01-02T00:55:47.0913442Z TAP version 13
+2027-01-02T00:55:47.1255240Z # Subtest: relationship and unmatch requests carry the currently presented consent epoch
+2027-01-02T00:55:47.1256370Z ok 1 - relationship and unmatch requests carry the currently presented consent epoch
+2027-01-02T00:55:47.1257044Z   ---
+2027-01-02T00:55:47.1257678Z   duration_ms: 4.426368
+2027-01-02T00:55:47.1258144Z   type: 'test'
+2027-01-02T00:55:47.1258516Z   ...
+2027-01-02T00:55:47.1314120Z # Subtest: relationship presentation uses current consent and clears stale match views
+2027-01-02T00:55:47.1314982Z ok 2 - relationship presentation uses current consent and clears stale match views
+2027-01-02T00:55:47.1315585Z   ---
+2027-01-02T00:55:47.1315888Z   duration_ms: 0.52593
+2027-01-02T00:55:47.1316184Z   type: 'test'
+2027-01-02T00:55:47.1316456Z   ...
+2027-01-02T00:55:47.1353888Z # Subtest: recommendations and preferences use bounded same-origin server requests
+2027-01-02T00:55:47.1373665Z ok 3 - recommendations and preferences use bounded same-origin server requests
+2027-01-02T00:55:47.1377310Z   ---
+2027-01-02T00:55:47.1377930Z   duration_ms: 2.954908
+2027-01-02T00:55:47.1378850Z   type: 'test'
+2027-01-02T00:55:47.1379184Z   ...
+2027-01-02T00:55:47.1379884Z # Subtest: discovery controls expose preferences, refresh, continuation and empty status
+2027-01-02T00:55:47.1380631Z ok 4 - discovery controls expose preferences, refresh, continuation and empty status
+2027-01-02T00:55:47.1381116Z   ---
+2027-01-02T00:55:47.1381429Z   duration_ms: 0.55344
+2027-01-02T00:55:47.1381726Z   type: 'test'
+2027-01-02T00:55:47.1382038Z   ...
+2027-01-02T00:55:47.1905993Z # Subtest: encrypted text and bounded attachment round trip
+2027-01-02T00:55:47.1933887Z ok 5 - encrypted text and bounded attachment round trip
+2027-01-02T00:55:47.1946706Z   ---
+2027-01-02T00:55:47.1953616Z   duration_ms: 65.302848
+2027-01-02T00:55:47.1954305Z   type: 'test'
+2027-01-02T00:55:47.1954731Z   ...
+2027-01-02T00:55:47.1955306Z # Subtest: proof and Wallet intent bind exact scope, operation and approved target
+2027-01-02T00:55:47.1956139Z ok 6 - proof and Wallet intent bind exact scope, operation and approved target
+2027-01-02T00:55:47.1956853Z   ---
+2027-01-02T00:55:47.1957502Z   duration_ms: 1.080599
+2027-01-02T00:55:47.1957886Z   type: 'test'
+2027-01-02T00:55:47.1958304Z   ...
+2027-01-02T00:55:47.1959057Z # Subtest: Messenger operations stay same origin and do not carry an app bearer in the browser
+2027-01-02T00:55:47.1960341Z ok 7 - Messenger operations stay same origin and do not carry an app bearer in the browser
+2027-01-02T00:55:47.1961004Z   ---
+2027-01-02T00:55:47.1961392Z   duration_ms: 0.814635
+2027-01-02T00:55:47.1961834Z   type: 'test'
+2027-01-02T00:55:47.1962206Z   ...
+2027-01-02T00:55:47.1973745Z # Subtest: notification preferences and opening use current same-origin authority
+2027-01-02T00:55:47.1975131Z ok 8 - notification preferences and opening use current same-origin authority
+2027-01-02T00:55:47.1975798Z   ---
+2027-01-02T00:55:47.1976283Z   duration_ms: 2.709587
+2027-01-02T00:55:47.1976713Z   type: 'test'
+2027-01-02T00:55:47.1977163Z   ...
+2027-01-02T00:55:47.1977914Z # Subtest: browser renders current non-authoritative notification actions and clears hidden views
+2027-01-02T00:55:47.1978879Z ok 9 - browser renders current non-authoritative notification actions and clears hidden views
+2027-01-02T00:55:47.1979540Z   ---
+2027-01-02T00:55:47.1979960Z   duration_ms: 0.66353
+2027-01-02T00:55:47.1980429Z   type: 'test'
+2027-01-02T00:55:47.1980856Z   ...
+2027-01-02T00:55:47.1981517Z # Subtest: private photo, preview and visibility use same-origin authorized requests
+2027-01-02T00:55:47.1982382Z ok 10 - private photo, preview and visibility use same-origin authorized requests
+2027-01-02T00:55:47.1983316Z   ---
+2027-01-02T00:55:47.1983699Z   duration_ms: 3.256318
+2027-01-02T00:55:47.1984161Z   type: 'test'
+2027-01-02T00:55:47.1984600Z   ...
+2027-01-02T00:55:47.1985404Z # Subtest: profile editor includes complete management controls and no identity or exact location fields
+2027-01-02T00:55:47.1986447Z ok 11 - profile editor includes complete management controls and no identity or exact location fields
+2027-01-02T00:55:47.1987067Z   ---
+2027-01-02T00:55:47.1987539Z   duration_ms: 0.425493
+2027-01-02T00:55:47.1987967Z   type: 'test'
+2027-01-02T00:55:47.1988381Z   ...
+2027-01-02T00:55:47.1989031Z # Subtest: wallet login signs only canonical application message; no token entry
+2027-01-02T00:55:47.1989811Z ok 12 - wallet login signs only canonical application message; no token entry
+2027-01-02T00:55:47.1990457Z   ---
+2027-01-02T00:55:47.1990860Z   duration_ms: 3.366884
+2027-01-02T00:55:47.1991311Z   type: 'test'
+2027-01-02T00:55:47.1991735Z   ...
+2027-01-02T00:55:47.1992324Z # Subtest: wrong chain and altered challenge never reach signing
+2027-01-02T00:55:47.1993425Z ok 13 - wrong chain and altered challenge never reach signing
+2027-01-02T00:55:47.1993918Z   ---
+2027-01-02T00:55:47.1994367Z   duration_ms: 0.871022
+2027-01-02T00:55:47.1994791Z   type: 'test'
+2027-01-02T00:55:47.1995228Z   ...
+2027-01-02T00:55:47.1995908Z # Subtest: browser API uses cookie session without Authorization and drops stale response
+2027-01-02T00:55:47.2000755Z ok 14 - browser API uses cookie session without Authorization and drops stale response
+2027-01-02T00:55:47.2001475Z   ---
+2027-01-02T00:55:47.2001879Z   duration_ms: 3.464711
+2027-01-02T00:55:47.2002369Z   type: 'test'
+2027-01-02T00:55:47.2003473Z   ...
+2027-01-02T00:55:47.2678517Z # Subtest: authority generation invalidates all derived client state
+2027-01-02T00:55:47.2679271Z ok 15 - authority generation invalidates all derived client state
+2027-01-02T00:55:47.2679700Z   ---
+2027-01-02T00:55:47.2680043Z   duration_ms: 1.010606
+2027-01-02T00:55:47.2680348Z   type: 'test'
+2027-01-02T00:55:47.2680620Z   ...
+2027-01-02T00:55:47.2681297Z # Subtest: stale authority generation fails closed
+2027-01-02T00:55:47.2681870Z ok 16 - stale authority generation fails closed
+2027-01-02T00:55:47.2682437Z   ---
+2027-01-02T00:55:47.2682942Z   duration_ms: 0.329939
+2027-01-02T00:55:47.2683344Z   type: 'test'
+2027-01-02T00:55:47.2684140Z   ...
+2027-01-02T00:55:47.2684688Z # Subtest: sign out clears token and derived state
+2027-01-02T00:55:47.2685268Z ok 17 - sign out clears token and derived state
+2027-01-02T00:55:47.2685791Z   ---
+2027-01-02T00:55:47.2686205Z   duration_ms: 0.105067
+2027-01-02T00:55:47.2686839Z   type: 'test'
+2027-01-02T00:55:47.2688609Z   ...
+2027-01-02T00:55:47.2689116Z # Subtest: API client is same-origin, no-store, memory-token and fail-closed
+2027-01-02T00:55:47.2689738Z ok 18 - API client is same-origin, no-store, memory-token and fail-closed
+2027-01-02T00:55:47.2695513Z   ---
+2027-01-02T00:55:47.2696044Z   duration_ms: 0.389066
+2027-01-02T00:55:47.2696543Z   type: 'test'
+2027-01-02T00:55:47.2696950Z   ...
+2027-01-02T00:55:47.2697535Z # Subtest: API denial does not become successful client authority
+2027-01-02T00:55:47.2698340Z ok 19 - API denial does not become successful client authority
+2027-01-02T00:55:47.2698873Z   ---
+2027-01-02T00:55:47.2699204Z   duration_ms: 0.212586
+2027-01-02T00:55:47.2699574Z   type: 'test'
+2027-01-02T00:55:47.2700011Z   ...
+2027-01-02T00:55:47.2701339Z # Subtest: profile media handoff is bounded to supported image types and size
+2027-01-02T00:55:47.2702045Z ok 20 - profile media handoff is bounded to supported image types and size
+2027-01-02T00:55:47.2702525Z   ---
+2027-01-02T00:55:47.2703055Z   duration_ms: 60.489493
+2027-01-02T00:55:47.2703352Z   type: 'test'
+2027-01-02T00:55:47.2703668Z   ...
+2027-01-02T00:55:47.2704042Z # Subtest: core web MVP and baseline safety controls are always present
+2027-01-02T00:55:47.2704508Z ok 21 - core web MVP and baseline safety controls are always present
+2027-01-02T00:55:47.2704872Z   ---
+2027-01-02T00:55:47.2705130Z   duration_ms: 0.396746
+2027-01-02T00:55:47.2705458Z   type: 'test'
+2027-01-02T00:55:47.2705718Z   ...
+2027-01-02T00:55:47.2706099Z # Subtest: web surface includes basic accessibility and responsive requirements
+2027-01-02T00:55:47.2706788Z ok 22 - web surface includes basic accessibility and responsive requirements
+2027-01-02T00:55:47.2707305Z   ---
+2027-01-02T00:55:47.2707692Z   duration_ms: 0.188109
+2027-01-02T00:55:47.2712591Z   type: 'test'
+2027-01-02T00:55:47.2713167Z   ...
+2027-01-02T00:55:47.2713764Z # Subtest: runtime configuration never claims live deployment
+2027-01-02T00:55:47.2714406Z ok 23 - runtime configuration never claims live deployment
+2027-01-02T00:55:47.2714872Z   ---
+2027-01-02T00:55:47.2715297Z   duration_ms: 0.262965
+2027-01-02T00:55:47.2719372Z   type: 'test'
+2027-01-02T00:55:47.2720190Z   ...
+2027-01-02T00:55:47.2721005Z # Subtest: browser source contains no persistent-authority storage primitive
+2027-01-02T00:55:47.2721737Z ok 24 - browser source contains no persistent-authority storage primitive
+2027-01-02T00:55:47.2722241Z   ---
+2027-01-02T00:55:47.2722584Z   duration_ms: 0.492395
+2027-01-02T00:55:47.2723314Z   type: 'test'
+2027-01-02T00:55:47.2723683Z   ...
+2027-01-02T00:55:47.2724281Z # Subtest: API action surface delegates protected decisions to server endpoints
+2027-01-02T00:55:47.2725003Z ok 25 - API action surface delegates protected decisions to server endpoints
+2027-01-02T00:55:47.2725504Z   ---
+2027-01-02T00:55:47.2725943Z   duration_ms: 0.145956
+2027-01-02T00:55:47.2726315Z   type: 'test'
+2027-01-02T00:55:47.2726714Z   ...
+2027-01-02T00:55:47.2727350Z # Subtest: subscription pricing is displayed without unconfigured checkout
+2027-01-02T00:55:47.2728123Z ok 26 - subscription pricing is displayed without unconfigured checkout
+2027-01-02T00:55:47.2728723Z   ---
+2027-01-02T00:55:47.2729080Z   duration_ms: 0.324894
+2027-01-02T00:55:47.2729501Z   type: 'test'
+2027-01-02T00:55:47.2729854Z   ...
+2027-01-02T00:55:47.2779178Z 1..26
+2027-01-02T00:55:47.2779682Z # tests 26
+2027-01-02T00:55:47.2780066Z # suites 0
+2027-01-02T00:55:47.2780484Z # pass 26
+2027-01-02T00:55:47.2780825Z # fail 0
+2027-01-02T00:55:47.2781243Z # cancelled 0
+2027-01-02T00:55:47.2781627Z # skipped 0
+2027-01-02T00:55:47.2781967Z # todo 0
+2027-01-02T00:55:47.2782390Z # duration_ms 215.526998
+2027-01-02T00:55:47.3455185Z 
+2027-01-02T00:55:47.3455665Z > @420integrated/puffbuddies-web@0.1.0 build
+2027-01-02T00:55:47.3456455Z > node scripts/build.mjs
+2027-01-02T00:55:47.3456886Z 
+2027-01-02T00:55:47.4718372Z PB-11 static build: PASS
+2027-01-02T00:55:47.7246134Z Post job cleanup.
+2027-01-02T00:55:47.8100406Z (node:2368) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T00:55:47.8101302Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T00:55:47.8440698Z Post job cleanup.
+2027-01-02T00:55:47.9088840Z [command]/usr/bin/git version
+2027-01-02T00:55:47.9119854Z git version 2.56.1
+2027-01-02T00:55:47.9150171Z Temporarily overriding HOME='/home/runner/work/_temp/f15595a7-42e7-481e-9474-20f28d2c8b47' before making global git config changes
+2027-01-02T00:55:47.9151345Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T00:55:47.9153098Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:55:47.9615701Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:55:47.9654000Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:55:47.9910699Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:55:47.9936641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:55:48.0116549Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:55:48.0143827Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:55:48.0507112Z Cleaning up orphan processes
+2027-01-02T00:55:48.0745696Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

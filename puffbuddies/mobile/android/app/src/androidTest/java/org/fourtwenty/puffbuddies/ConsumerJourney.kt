@@ -35,8 +35,11 @@ class ConsumerJourney {
     private fun field(name:String,value:String){
         var item=device.findObject(By.desc(name).clazz("android.widget.EditText"))
         if(item==null){runCatching{UiScrollable(UiSelector().description("PuffBuddies content")).setAsVerticalList().scrollIntoView(UiSelector().description(name).className("android.widget.EditText"))};item=device.wait(Until.findObject(By.desc(name).clazz("android.widget.EditText")),8000)}
-        requireNotNull(item).text=value
-        device.pressBack();device.waitForIdle()
+        val input=requireNotNull(item);input.click();input.text=value
+        device.waitForIdle()
+        val ime=device.executeShellCommand("dumpsys input_method")
+        if(ime.contains("mInputShown=true")||ime.contains("isInputViewShown=true"))device.pressBack()
+        device.waitForIdle()
     }
     private fun nav(label:String){
         val desc="Navigate "+label

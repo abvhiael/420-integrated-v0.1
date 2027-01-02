@@ -1,0 +1,31 @@
+{
+  "milestone": "BAC-08",
+  "status": "CLOSED",
+  "nextActive": "BAC-09 — Multiplayer frontend",
+  "pullRequest": 1986,
+  "qualifiedHead": "bec6414270d4e395bdbd48c5d13d38e7fe95db7e",
+  "mergedCommit": "38a95dca8d6dbfdd9da40b8d8d5371441dec4f74",
+  "verifiedMain": "38a95dca8d6dbfdd9da40b8d8d5371441dec4f74",
+  "verifiedFiles": 14,
+  "allBlobsIdentical": true,
+  "qualifications": [
+    {
+      "run": 53221084066,
+      "evidenceCommit": "f0e03c3ec82ee8a38e9af7ab9c8d675bd2f7b6a8"
+    },
+    {
+      "run": 53222498024,
+      "evidenceCommit": "5143d28a7981948c002111418877a7c201ec31b8"
+    },
+    {
+      "run": 53223550504,
+      "evidenceCommit": "f2508de57e58e77d376dc13a024f0d7cb73440a1"
+    }
+  ],
+  "retiredTriggers": [
+    "541512b71922cb29422c4a9c9f819bf4fc6d3960",
+    "4663fa0504be8e7ffcedaba8f1da6ac5522bdfeb"
+  ],
+  "integrationCI": "exact-source preflight; skip-ci on qualified head and merge; no branch protection modifications",
+  "productionActivation": false
+}

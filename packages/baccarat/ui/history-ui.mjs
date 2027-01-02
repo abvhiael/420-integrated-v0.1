@@ -9,7 +9,7 @@ function drawRoad(key,name,marks){
  const section=el('section');section.append(el('h3',name));
  const scroll=el('div');scroll.className='bac-road-scroll';scroll.tabIndex=0;scroll.setAttribute('aria-label',name+' historical grid');
  const grid=el('div');grid.className='bac-road-grid';grid.setAttribute('role','img');grid.setAttribute('aria-label',name+': '+(marks.length?marks.map(x=>label[x.kind]+(x.ties?' with '+x.ties+' ties':'')).join(', '):'No marks yet'));
- const width=Math.max(12,...marks.map(x=>x.col+1)),cells=new Map(marks.map(x=>[x.col+':'+x.row,x]));grid.style.gridTemplateColumns='repeat('+width+',27px)';
+ const width=marks.reduce((w,m)=>Math.max(w,m.col+1),12),cells=new Map(marks.map(x=>[x.col+':'+x.row,x]));grid.style.gridTemplateColumns='repeat('+width+',27px)';
  for(let row=0;row<6;row++)for(let col=0;col<width;col++){const mark=cells.get(col+':'+row),cell=el('span',mark?symbols[key][mark.kind]:'');cell.className='bac-road-cell';cell.setAttribute('aria-hidden','true');if(mark){cell.dataset.kind=mark.kind;cell.title=label[mark.kind]+' · historical entry '+mark.round+(mark.ties?' · '+mark.ties+' ties':'');if(mark.ties){const tie=el('small','╱'+mark.ties);tie.className='tie';cell.append(tie);}}grid.append(cell);}
  scroll.append(grid);section.append(scroll);return section;
 }
@@ -34,7 +34,7 @@ export function mountHistory(dialog,{load}){
  dialog.replaceChildren(title,note,status,tools,el('h3','Session statistics (loaded history)'),stats,grids,el('h3','Settled rounds'),list,preview);
  function render(){
   const gens=[...new Set(rows.map(x=>x.generation))],selected=selector.value;selector.replaceChildren(...gens.map(g=>{const o=el('option',g?'Shoe '+g:'Legacy shoe boundary unknown');o.value=String(g);return o;}));if(gens.includes(Number(selected))&&selected!=='')selector.value=selected;else if(gens.length)selector.value=String(gens.at(-1));
-  const subset=rows.filter(x=>x.generation===Number(selector.value));stats.replaceChildren(statGrid(statistics(rows)));grids.replaceChildren(el('h3','Selected shoe statistics'),statGrid(statistics(subset)),...layouts.map(([key,name])=>drawRoad(key,name,roads(subset.map(x=>x.result.outcome))[key])));
+  const subset=rows.filter(x=>x.generation===Number(selector.value)),boards=roads(subset.map(x=>x.result.outcome));stats.replaceChildren(statGrid(statistics(rows)));grids.replaceChildren(el('h3',Number(selector.value)===0&&gens.length?'Legacy records — shoe boundaries unknown':'Selected shoe statistics'),statGrid(statistics(subset)),...layouts.map(([key,name])=>drawRoad(key,name,boards[key])));
   list.replaceChildren(...rows.slice().reverse().map(r=>{const li=el('li'),button=el('button','Replay round '+r.roundNo);button.type='button';button.onclick=()=>replay(preview,r);li.append(el('span','Round '+r.roundNo+' · '+label[r.result.outcome]+' '+r.result.playerTotal+'–'+r.result.bankerTotal+(r.result.natural?' · Natural':'')),button);return li;}));
   status.textContent=rows.length+' settled rounds loaded'+(hasMore?' — additional history available.':'.');more.hidden=!hasMore;
  }

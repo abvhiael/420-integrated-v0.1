@@ -15,11 +15,11 @@ func bacView(s *bacState,viewer string,now int64)map[string]any{
  return map[string]any{"id":s.ID,"host":s.Host,"visibility":s.Visibility,"capacity":s.Capacity,"revision":s.Revision,"round":s.Round,"phase":s.Phase,"deadlineMs":s.Deadline,"serverTimeMs":now,"seats":seats,"seat":bacIndex(s,viewer),"generation":s.Generation,"remaining":len(s.Shoe)-s.Cursor,"last":result,"walletRequired":false}
 }
 func bacRead(ctx context.Context,tx *sql.Tx,id string)(*bacState,error){
- if !uuid.MatchString(id){return nil,ErrInvalid};var raw []byte;var rev int64;var host,visibility string
- e:=tx.QueryRowContext(ctx,"SELECT state,revision,host,visibility FROM bg_account_social.bac_tables WHERE id=$1 FOR UPDATE",id).Scan(&raw,&rev,&host,&visibility)
+ if !uuid.MatchString(id){return nil,ErrInvalid};var raw []byte;var rev int64;var host,visibility string;var due sql.NullTime
+ e:=tx.QueryRowContext(ctx,"SELECT state,revision,host,visibility,due_at FROM bg_account_social.bac_tables WHERE id=$1 FOR UPDATE",id).Scan(&raw,&rev,&host,&visibility,&due)
  if errors.Is(e,sql.ErrNoRows){return nil,ErrNotFound};if e!=nil{return nil,e};s:=&bacState{}
  if json.Unmarshal(raw,s)!=nil||s.Version!=1||s.ID!=id||s.Host!=host||s.Visibility!=visibility||s.Revision!=rev||s.Capacity<1||s.Capacity>7||len(s.Seats)<1||len(s.Seats)>s.Capacity||len(s.Shoe)!=416||s.Cursor<2||s.Cursor>416||bacIndex(s,host)<0{return nil,ErrUnavailable}
- if !bacValidState(s){return nil,ErrUnavailable};return s,nil
+ if !bacValidState(s)||s.Phase=="OPEN"&&(!due.Valid||due.Time.UnixMilli()!=s.Deadline)||s.Phase!="OPEN"&&due.Valid{return nil,ErrUnavailable};return s,nil
 }
 func bacNow(ctx context.Context,tx *sql.Tx)(int64,error){var now time.Time;e:=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);return now.UnixMilli(),e}
 func bacSave(ctx context.Context,tx *sql.Tx,s *bacState)error{var due any;if s.Phase=="OPEN"{due=time.UnixMilli(s.Deadline)};_,e:=tx.ExecContext(ctx,"UPDATE bg_account_social.bac_tables SET state=$2,revision=$3,due_at=$4 WHERE id=$1",s.ID,string(bacJSON(s)),s.Revision,due);return e}
@@ -55,7 +55,7 @@ func(b *BaccaratTables)List(ctx context.Context,viewer string)([]map[string]any,
 func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(map[string]any,error){
  if !uuid.MatchString(c.RequestID)||c.ExpectedRevision<1{return nil,ErrInvalid}
  if (c.Type!="invite"&&c.Target!="")||(c.Type!="select"&&(c.Selection!=""||c.Stake!=0)){return nil,ErrInvalid}
- tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e}
+ tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if c.Target!=""&&!uuid.MatchString(c.Target){return nil,ErrInvalid};if !uuid.MatchString(viewer){return nil,ErrInvalid};if e=bacLockMembers(ctx,tx,s,viewer,c.Target);e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e}
  hash:=sha256.Sum256(bacJSON(c));var old []byte
  e=tx.QueryRowContext(ctx,"SELECT fingerprint FROM bg_account_social.bac_requests WHERE table_id=$1 AND subject=$2 AND request_id=$3",id,viewer,c.RequestID).Scan(&old)
  if e==nil{if !bytes.Equal(old,hash[:]){return nil,ErrConflict};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()};if !errors.Is(e,sql.ErrNoRows){return nil,e}

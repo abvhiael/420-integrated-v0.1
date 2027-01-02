@@ -2,6 +2,7 @@
 import * as E from './engine.mjs';
 import * as S from './shoe.mjs';
 import * as C from './chips.mjs';
+import {localHistory} from './history.mjs';
 export const STORAGE_KEY='bac07.session.v1';
 const visible=c=>({rank:c.rank,suit:c.suit});
 const projection=r=>({roundId:r.roundId,phase:r.phase,revision:r.revision,player:r.player.map(visible),banker:r.banker.map(visible),result:r.result});
@@ -46,7 +47,8 @@ export function createTable({shoe,storage=null,replace=false}={}){
  function voidActive(){if(stock.active===null)return view();const x=C.voidSelection(ledger,stock,ledger.revision,'Round interrupted');persist(x.shoe,x.session);return view();}
  function recover(){if(ledger.round?.phase==='LOCKED'){while(stock.active.phase!=='RESOLVED')advance();return settle();}return view();}
  function newGame(){if(ledger.round?.phase==='LOCKED')throw Error('ROUND_IN_PROGRESS');const s=S.beginRound(S.createShoe('back-alley'));persist(s,C.openSelection(C.newSession('local-player',s.tableId),s,0));return view();}
- return Object.freeze({view,edit,lock,advance,settle,next,reset,voidActive,recover,newGame});
+ function history(){return localHistory(ledger);}
+ return Object.freeze({view,edit,lock,advance,settle,next,reset,voidActive,recover,newGame,history});
 }
 // Dialogue deliberately takes no shoe, deck, result history or private authority state.
 export function participantDialogue(outcome){

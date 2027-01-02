@@ -6,7 +6,7 @@ const errors=[];
 const required=[
  "runtime-config.json","package.json",
  "core/state.js","core/api-client.js","core/platform-adapters.js","core/screen-model.js","core/app-shell.js",
- "ios/project.yml","ios/PuffBuddies/Info.plist","ios/PuffBuddies/PuffBuddies.entitlements",
+ "ios/PuffBuddies/API.swift","ios/PuffBuddies/Messenger.swift","ios/PuffBuddies/NotificationInbox.swift","ios/PuffBuddies/Assets.xcassets/Contents.json","ios/PuffBuddies/Assets.xcassets/PuffBuddiesLogo.imageset/Contents.json","ios/PuffBuddies/Assets.xcassets/PuffBuddiesLogo.imageset/logo.webp","ios/project.yml","ios/PuffBuddies/Info.plist","ios/PuffBuddies/PuffBuddies.entitlements",
  "ios/PuffBuddies/AuthorityPolicy.swift","ios/PuffBuddies/SecureSessionStore.swift",
  "ios/PuffBuddies/NativeBridge.swift","ios/PuffBuddies/PuffBuddiesApp.swift",
  "android/settings.gradle.kts","android/build.gradle.kts","android/app/build.gradle.kts",

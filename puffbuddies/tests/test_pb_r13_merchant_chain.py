@@ -42,10 +42,19 @@ def word(x):
 def data(sig,*args):return h(sig)[:10]+"".join(word(x) for x in args)
 def address(w):return "0x"+w[-40:]
 
+class DiagnosticTransport:
+    def __init__(self,transport):self.transport=transport
+    def request(self,method,path,body):
+        result=self.transport.request(method,path,body)
+        if "error" in result and body.get("method")=="eth_call":
+            print("LOCAL_RPC_CALL_ERROR",body["params"][0]["data"][:10],
+                  str(result["error"].get("message",""))[:300],flush=True)
+        return result
+
 class Local:
     def __init__(self):
         if os.environ.get("PB_R13_LOCAL_EVM")!="1":raise RuntimeError("explicit test-only local EVM required")
-        self.transport=NativeTransport(ProviderOrigin("http://127.0.0.1:8545",True))
+        self.transport=DiagnosticTransport(NativeTransport(ProviderOrigin("http://127.0.0.1:8545",True)))
         assert self.rpc("web3_clientVersion",[]).lower().startswith("anvil")
         assert int(self.rpc("eth_chainId",[]),16)==420
         self.gov,self.payer,self.payout,self.outsider=self.rpc("eth_accounts",[])[:4]
@@ -79,7 +88,13 @@ class Local:
         raw=bytes.fromhex(self.rpc("eth_getCode",[a,"latest"])[2:])
         return ContractPin(a.lower(),sha256(raw).hexdigest(),"0x"+keccak(raw).hex())
     def finalize(self):
-        self.rpc("anvil_mine",["0x40"])
+        target=self.rpc("eth_getBlockByNumber",["latest",False])
+        self.rpc("anvil_mine",["0x40","0x1"])
+        final=self.rpc("eth_getBlockByNumber",["finalized",False])
+        self.assert_finalized(target,final)
+    def assert_finalized(self,target,final):
+        assert int(final["number"],16)>=int(target["number"],16),(target["number"],final["number"])
+        assert int(final["timestamp"],16)>=int(target["timestamp"],16),(target["timestamp"],final["timestamp"])
     def clock(self):
         return int(self.rpc("eth_getBlockByNumber",["latest",False])["timestamp"],16)
     def balance(self,a):
@@ -169,7 +184,10 @@ class ActualMerchantChain(unittest.TestCase):
         c.invoke(gov,settlement,"setPaymentRouter(address)",router)
         c.invoke(gov,refunds,"setPaymentRegistry(address)",payments)
         merchant_id=h("PB-R13 isolated merchant")
-        c.signed(merchant,merchants,data("registerForController(bytes32,address,address)",merchant_id,m,payout))
+        registration=c.signed(merchant,merchants,data("registerForController(bytes32,address,address)",merchant_id,m,payout))
+        self.assertEqual(address(c.read(merchants,"merchants(bytes32)",merchant_id,n=6)[0]),m)
+        self.assertEqual(address(c.read(merchants,"currentPayout(bytes32)",merchant_id,n=3)[0]),payout.lower())
+        print("LOCAL_MERCHANT_REGISTERED",registration["transactionHash"],flush=True)
         c.invoke(gov,registry,"publishService(bytes32,address,bytes32,bytes32,uint32,bool)",
                  "0x"+SERVICE_KEYS["420Pay"],router,c.pin(router).code_hash,h("local release"),1,1)
         c.finalize()
@@ -177,6 +195,10 @@ class ActualMerchantChain(unittest.TestCase):
         chain_config=ChainConfiguration(420,c.rpc("eth_getBlockByNumber",["0x0",False])["hash"],
             c.pin(registry),{"420Pay":ServicePin(1,c.pin(router))},{"payment":c.pin(payments)})
         actual=ChainReader(chain_config,c.transport,clock=c.clock)
+        block,stamp=actual.finalized()
+        print("LOCAL_FINALIZED_PAYOUT_CHECK",block["blockHash"],stamp,flush=True)
+        self.assertEqual(address(actual._view(merchants,"20003022",merchant_id[2:],6,block)[0]),m)
+        self.assertEqual(address(actual._view(merchants,"10a76eda",merchant_id[2:],3,block)[0]),payout.lower())
         lost=LostAck(c.transport)
         executor_chain=ChainReader(chain_config,lost,clock=c.clock)
         profile=ProfileId("local-qualified-profile")

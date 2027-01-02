@@ -1,0 +1,80 @@
+name: BAC-10 focused history and tournament qualification
+on:
+  push:
+    branches: [qualification/bac-10-history]
+    paths: ['.github/workflows/bac10-history-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03cc2ef350a69c44c4c8a11337d08421df1f5660
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Exact source and affected JavaScript syntax
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 03cc2ef350a69c44c4c8a11337d08421df1f5660
+          mkdir -p "$RUNNER_TEMP/bac10"
+          git rev-parse HEAD > "$RUNNER_TEMP/bac10/SOURCE"
+          for f in packages/baccarat/history.mjs packages/baccarat/chips.mjs packages/baccarat/history.test.mjs packages/baccarat/table-controller.mjs packages/baccarat/ui/history-ui.mjs packages/baccarat/ui/table.mjs packages/baccarat/ui/online.mjs packages/baccarat/ui/online-protocol.mjs packages/baccarat/publish-table.mjs bong-goggles/web/core/account-social.js bong-goggles/web/test/bac10-browser.mjs; do node --check "$f"; done
+      - name: Road vectors, natural statistics and local replay
+        run: |
+          set -euo pipefail
+          node --test packages/baccarat/history.test.mjs packages/baccarat/table-controller.test.mjs | tee "$RUNNER_TEMP/bac10/history-unit.txt"
+      - name: Actual PostgreSQL history, tournament progression and affected authority regressions
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=7m -run '^(TestBAC10(TournamentHistory|HistoryPagination|CompetitionRanks)|TestBAC08(PostgresComposition|RuntimeSecurityRecovery))$' -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac10/backend.txt"
+          go build -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
+      - name: Stage restricted candidate and three browser engines
+        run: |
+          set -euo pipefail
+          npm install --prefix bong-goggles/web --no-save --package-lock=false --ignore-scripts sharp@0.35.6 playwright@1.58.2
+          cd bong-goggles/web
+          npx playwright install --with-deps chromium firefox webkit
+          cd ../..
+          BG_BAC09_RESTRICTED=1 node packages/baccarat/publish-online.mjs "$RUNNER_TEMP/bac10-web"
+          test -s "$RUNNER_TEMP/bac10-web/games/baccarat/history-ui.mjs"
+          test -s "$RUNNER_TEMP/bac10-web/games/baccarat/online/index.html"
+      - name: Actual local and authenticated cross-engine tournament and replay
+        run: |
+          set -euo pipefail
+          BAC10_WEB_ROOT="$RUNNER_TEMP/bac10-web" BAC10_BROWSER_SCRIPT="$PWD/bong-goggles/web/test/bac10-browser.mjs" go test -tags account420_integration -count=1 -timeout=10m -run '^TestBAC10BrowserParticipants$' -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac10/browser.txt"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/bac10"
+          cd "$RUNNER_TEMP/bac10"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bac10-history-tournament-evidence
+          path: ${{ runner.temp }}/bac10/

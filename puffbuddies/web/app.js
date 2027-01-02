@@ -201,7 +201,7 @@ async function showPreview(profileId,audience,rootId){
 
 function resetPresentation(){
   clearPrivateView();++authEpoch; clientState.clearSession();sessionLifecycle=null;entryLoaded=false;clearProfileMedia();clearDiscoveryView();clearMatchView();clearNotices();relationshipBusy=false;
-  shell.setAccess({signedIn:false,eligible:false,active:false});shell.go("entry",{focus:false,load:false,replace:true});
+  shell.setAccess({signedIn:false,eligible:false,active:false});shell.go("entry",{focus:false,load:false,replace:true});shell.feedback("");
   $("notification-preferences").reset();$("visibility-form").reset();$("lifecycle-form").reset();$("field-visibility-form").reset();$("photo-selection").textContent="";$("entry-output").textContent="Connect your wallet to get started.";
   $("discovery-preferences-form")?.reset();
   for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"]){$(id)?.replaceChildren()}
@@ -606,13 +606,17 @@ $("peer-dialog").addEventListener("close",()=>{previewRequest++});
 document.addEventListener("pb-route",event=>{
   if(!api||clientState.status!=="SIGNED_IN")return;
   const route=event.detail.route;routeRevision++;previewRequest++;shell.clearOverlay();
-  if(route==="discovery")loadDiscovery();
-  if(route==="matches")loadMatches();
-  if(route==="notifications")guarded(refreshNotices,"notification-list");
-  if(route==="premium")guarded(refreshPremium,"premium-list");
-  if(route==="profile"&&!entryLoaded)guarded(hydrateEntry,"profile-output");
+  if(event.detail.load){
+    if(route==="discovery")loadDiscovery();
+    if(route==="matches")loadMatches();
+    if(route==="notifications")guarded(refreshNotices,"notification-list");
+    if(route==="premium")guarded(refreshPremium,"premium-list");
+    if(route==="profile"&&!entryLoaded)guarded(hydrateEntry,"profile-output");
+  }
   if(route!=="messages"){$("messenger-panel").replaceChildren();$("conversation-safety").replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation."}
   if(route!=="safety")clearPrivateView();
 });
 window.addEventListener("offline",()=>{resetPresentation();shell.feedback("You’re offline. Private views are cleared until your session can be revalidated.",true)});
 window.addEventListener("online",()=>{shell.feedback("Connection restored. Checking your session.");guarded(enter,"entry-output")});
+
+document.addEventListener("click",event=>{if(event.target.closest?.("button,a,summary")){$("app-error").hidden=true;}} ,true);

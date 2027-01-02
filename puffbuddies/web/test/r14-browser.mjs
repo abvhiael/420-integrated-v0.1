@@ -150,7 +150,6 @@ function fixture(){
 
 const expectVisible=async(l)=>l.waitFor({state:"visible",timeout:12000});
 const expectHidden=async(l)=>l.waitFor({state:"hidden",timeout:12000});
-async function textContains(locator,phrase){await expectVisible(locator);await locator.page().waitForFunction(({selector,phrase})=>document.querySelector(selector)?.textContent.includes(phrase),{selector:locator._selector||"",phrase}).catch(async()=>{assert.ok((await locator.textContent()).includes(phrase),phrase)})}
 async function waitText(page,selector,part){await page.waitForFunction(({selector,part})=>document.querySelector(selector)?.textContent.includes(part),{selector,part})}
 async function routeTo(page,id){
  await page.locator("#app-nav [data-route="+id+"]").click();
@@ -255,6 +254,8 @@ async function journey(browser,engine,size){
   await page.getByRole("button",{name:"Sent messages",exact:true}).click();
   await waitText(page,"#messenger-panel .messenger-transcript","Hello Cedar");
   if(size.name==="desktop")await a11y(page,"messages");
+  await page.locator("#conversation-safety").getByRole("button",{name:"Report",exact:true}).click();
+  await expectVisible(page.locator("#safety"));assert.equal(await page.locator("#messenger-panel section").count(),0);
   await routeTo(page,"notifications");await waitText(page,"#notification-unread","1 unread");
   await page.locator("#notification-list button").click();
   await expectVisible(page.locator("#matches"));assert.ok(f.getState().notificationRead);
@@ -278,7 +279,7 @@ async function journey(browser,engine,size){
   await waitText(page,"#subscription-actions","No new checkout will be opened");
   if(size.name==="desktop")await a11y(page,"membership");
   await routeTo(page,"discovery");
-  await waitText(page,"#discovery-status","More recommendations");
+  await waitText(page,"#discovery-status","No compatible profiles in this batch");
   await page.locator("#discovery details summary").click();
   await page.locator("#discovery-preferences-form [name=coarseArea]").selectOption("AREA-A");
   await page.locator("#discovery-preferences-form button[type=submit]").click();
@@ -288,7 +289,7 @@ async function journey(browser,engine,size){
   await waitText(page,"#app-error","not currently available");
   assert.equal(await page.locator("#discovery-cards article").count(),0);
   await page.locator("#refresh-discovery").click();
-  await waitText(page,"#discovery-status","More recommendations");
+  await waitText(page,"#discovery-status","No compatible profiles in this batch");
   await page.locator("#next-discovery").click();
   await waitText(page,"#discovery-status","No more compatible profiles");
   await routeTo(page,"matches");await expectVisible(page.locator("#match-list article"));

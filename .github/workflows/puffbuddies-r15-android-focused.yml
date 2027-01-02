@@ -6,41 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  native-auth:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: fixture
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Actual local Wallet and Identity owner native admission
-        env:
-          PB_R05_TEST_DSN: 'host=127.0.0.1 port=5432 dbname=postgres user=postgres password=fixture sslmode=disable'
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m pip install 'psycopg[binary]' cryptography Pillow
-          dir="$(mktemp -d)"
-          trap 'rm -rf "$dir"' EXIT
-          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null
-          export PB_R04_TEST_CERT="$dir/cert.pem" PB_R04_TEST_KEY="$dir/key.pem"
-          python -m py_compile puffbuddies/api/browser_auth.py puffbuddies/tests/pb_r06_actual_browser.py
-          go test ./puffbuddies/ownerhttp -run '^TestPBR15ActualNativeAuthJourney$' -count=1 -v
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
@@ -57,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'

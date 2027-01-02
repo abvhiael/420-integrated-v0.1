@@ -13,8 +13,8 @@ extension Dictionary where Key==String,Value==Any {
     func strings(_ key:String)->[String] { self[key] as? [String] ?? [] }
 }
 struct PuffBuddiesAuthorityPolicy {
-    static let baselineActions:Set<String>=["BLOCK","REPORT","UNMATCH","DEACTIVATE","DELETE_REQUEST"]
-    static let forbiddenClientActions:Set<String>=["FORCE_MATCH","FORCE_UNBLOCK","ADMIN_MATCH","BLOCK_OVERRIDE","UNSUSPEND","UNBAN"]
+    static let baselineActions:Set<String> = ["BLOCK","REPORT","UNMATCH","DEACTIVATE","DELETE_REQUEST"]
+    static let forbiddenClientActions:Set<String> = ["FORCE_MATCH","FORCE_UNBLOCK","ADMIN_MATCH","BLOCK_OVERRIDE","UNSUSPEND","UNBAN"]
     static func validateGeneration(current:Int,next:Int)throws->Bool {
         guard next>=current else { throw PuffBuddiesAuthorityError.staleGeneration };return next>current
     }

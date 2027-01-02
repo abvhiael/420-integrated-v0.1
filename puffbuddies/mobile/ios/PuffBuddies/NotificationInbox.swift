@@ -1,4 +1,5 @@
 import SwiftUI
+@MainActor
 struct PBNotificationInbox:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var prefs:[String:Bool]=[:]

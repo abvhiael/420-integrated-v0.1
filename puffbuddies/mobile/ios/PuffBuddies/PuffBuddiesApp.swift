@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 import UIKit
 
 @main
+@MainActor
 struct PuffBuddiesApp: App {
     @StateObject private var model=PuffBuddiesNativeBridge()
     @Environment(\.scenePhase) private var phase
@@ -17,6 +18,7 @@ struct PuffBuddiesApp: App {
         }
     }
 }
+@MainActor
 struct PBHome:View {
     @ObservedObject var model:PuffBuddiesNativeBridge
     private let labels=[("entry","Home","house"),("profile","Profile","person.crop.circle"),("discovery","Discover","sparkles"),("matches","Matches","heart"),("messages","Messages","bubble.left.and.bubble.right"),("notifications","Activity","bell"),("safety","Safety","shield"),("settings","Settings","gearshape"),("premium","Membership","star")]
@@ -53,6 +55,7 @@ struct PBHome:View {
         }
     }
 }
+@MainActor
 struct PBEntry:View {
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var address="",kind="eoa",signature=""
@@ -84,6 +87,7 @@ struct PBEntry:View {
         }
     }
 }
+@MainActor
 struct PBProfile:View {
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var fields:[String:String]=[:]
@@ -139,6 +143,7 @@ struct PBProfile:View {
         }
     }
 }
+@MainActor
 struct PBPreview:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     var body:some View{
@@ -156,12 +161,13 @@ struct PBPreview:View{
         }
     }
 }
+@MainActor
 struct PBCards:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     let matched:Bool
     @State private var target:PBJSON=[:],action=""
     @State private var report:PBJSON=[:]
-    @State private var area="",distance="LOCAL",modes:Set<String>=["BOTH"]
+    @State private var area="",distance="LOCAL",modes:Set<String> = ["BOTH"]
     var body:some View{
         Form{
             Section(matched ? "Mutual connections":"Find your people"){
@@ -205,6 +211,7 @@ struct PBCards:View{
         .sheet(isPresented:Binding(get:{!report.isEmpty},set:{if !$0{report=[:]}})){PBReport(model:model,item:report){report=[:]}}
     }
 }
+@MainActor
 struct PBReport:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     let item:PBJSON;var message:PBMessage?=nil;let close:()->Void
@@ -221,6 +228,7 @@ struct PBReport:View{
         }
     }
 }
+@MainActor
 struct PBSettings:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var action=""
@@ -245,6 +253,7 @@ struct PBSettings:View{
         }
     }
 }
+@MainActor
 struct PBMembership:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     @Environment(\.openURL) private var openURL
@@ -271,6 +280,7 @@ struct PBMembership:View{
         return a+(b.isEmpty ? "":"."+b)
     }
 }
+@MainActor
 struct PBMessages:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var sig="",text="",deviceID="",report=false,block=false,discard=false

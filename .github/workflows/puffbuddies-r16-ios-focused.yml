@@ -1,0 +1,105 @@
+name: PuffBuddies PB-R16 iOS focused qualification
+on:
+  push:
+    branches: [puffbuddies-pb-r16-ios-20270102]
+    paths: ['.github/workflows/puffbuddies-r16-ios-focused.yml']
+permissions:
+  contents: read
+jobs:
+  native-ios-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual local Wallet and Identity owner iOS transport
+        env:
+          PB_R05_TEST_DSN: 'host=127.0.0.1 port=5432 dbname=postgres user=postgres password=fixture sslmode=disable'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install 'psycopg[binary]' cryptography Pillow
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$dir/cert.pem" PB_R04_TEST_KEY="$dir/key.pem"
+          python -m py_compile puffbuddies/api/browser_auth.py puffbuddies/tests/pb_r06_actual_browser.py
+          go test ./puffbuddies/ownerhttp -run '^TestPBR16ActualIOSAuthJourney$' -count=1 -v
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: puffbuddies/mobile
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: SDK, source manifest and unconfigured simulator build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+          cd puffbuddies/mobile
+          npm run check
+          npm run build
+          cd ios
+          xcodegen generate
+          mkdir -p "$RUNNER_TEMP/pb-r16-evidence"
+          xcodebuild -project PuffBuddies.xcodeproj -scheme PuffBuddies -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/pb-r16-unconfigured" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/pb-r16-evidence/build.log"
+          app="$RUNNER_TEMP/pb-r16-unconfigured/Build/Products/Debug-iphonesimulator/PuffBuddies.app"
+          test -d "$app"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/pb-r16-evidence/PuffBuddies-simulator.app.zip"
+      - name: Isolated simulator TLS and consumer qualification
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/pb-r16-venv"
+          "$RUNNER_TEMP/pb-r16-venv/bin/python" -m pip install cryptography Pillow
+          cd puffbuddies/mobile/ios
+          dir="$RUNNER_TEMP/pb-r16-tls"
+          mkdir -p "$dir"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -addext basicConstraints=critical,CA:TRUE -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null
+          "$RUNNER_TEMP/pb-r16-venv/bin/python" -u qualification/fixture.py "$dir/cert.pem" "$dir/key.pem" > "$RUNNER_TEMP/pb-r16-evidence/fixture.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 20); do grep -q PB_R16_FIXTURE_READY "$RUNNER_TEMP/pb-r16-evidence/fixture.log" && break; sleep 1; done
+          grep -q PB_R16_FIXTURE_READY "$RUNNER_TEMP/pb-r16-evidence/fixture.log"
+          udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in sorted(d.items(),reverse=True) if "iOS" in k for x in v if x["name"].startswith("iPhone")))' )"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl keychain "$udid" add-root-cert "$dir/cert.pem"
+          xcodebuild -project PuffBuddies.xcodeproj -scheme PuffBuddies -configuration Debug -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/pb-r16-test" -resultBundlePath "$RUNNER_TEMP/pb-r16-evidence/Consumer.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO PUFFBUDDIES_API_BASE=https://127.0.0.1:18766/api/puffbuddies/v1 PUFFBUDDIES_LINK_HOST=fixture.example test 2>&1 | tee "$RUNNER_TEMP/pb-r16-evidence/test.log"
+          grep -q PB_R16_SIMULATOR_JOURNEY_PASS "$RUNNER_TEMP/pb-r16-evidence/test.log"
+          ! grep -q PB_R16_FIXTURE_FAILURE "$RUNNER_TEMP/pb-r16-evidence/fixture.log"
+      - if: always()
+        name: Archive evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/pb-r16-evidence"
+          cd "$RUNNER_TEMP/pb-r16-evidence"
+          find . -type f ! -name SHA256SUMS -exec shasum -a 256 {} \; > SHA256SUMS
+          if test -s SHA256SUMS; then shasum -a 256 -c SHA256SUMS; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pb-r16-ios-candidate-evidence
+          path: ${{ runner.temp }}/pb-r16-evidence
+          if-no-files-found: warn

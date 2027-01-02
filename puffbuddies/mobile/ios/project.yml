@@ -20,7 +20,7 @@ targets:
       path: PuffBuddies/PuffBuddies.entitlements
     settings:
       base:
-        SWIFT_VERSION: "5.9"
+        SWIFT_VERSION: "5.0"
 
   PuffBuddiesTests:
     type: bundle.unit-test
@@ -32,7 +32,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.fourtwenty.puffbuddies.tests
         GENERATE_INFOPLIST_FILE: YES
-        SWIFT_VERSION: "5.9"
+        SWIFT_VERSION: "5.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PuffBuddies.app/PuffBuddies"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   PuffBuddiesUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -43,7 +45,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.fourtwenty.puffbuddies.uitests
         GENERATE_INFOPLIST_FILE: YES
-        SWIFT_VERSION: "5.9"
+        SWIFT_VERSION: "5.0"
 schemes:
   PuffBuddies:
     build:

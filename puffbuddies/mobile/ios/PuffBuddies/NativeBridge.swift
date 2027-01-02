@@ -75,11 +75,11 @@ final class PuffBuddiesNativeBridge: ObservableObject {
         if !keepProof{challenge=nil;proof=nil;txProof=nil;transaction=[:]}
         route="entry";revision+=1
     }
-    func suspend(){foreground=false;wanted=route;invalidate(keepProof:true);status="Private view cleared."}
+    func suspend(){guard foreground else{return};foreground=false;wanted=route;invalidate(keepProof:true);status="Private view cleared."}
     func resume()async{
         foreground=true;let oldProof=proof,oldTx=txProof,tx=transaction
         invalidate(keepProof:true)
-        guard online,let token=store.load(),api != nil else{return}
+        guard online,let token=store.load(),api != nil else{proof=nil;txProof=nil;transaction=[:];return}
         await perform(auth:false){api,_,ticket in
             var s=try await api.request("/session",token:token)
             var e:PBJSON=[:]
@@ -201,6 +201,7 @@ final class PuffBuddiesNativeBridge: ObservableObject {
         }
     }
     func upload(_ data:Data,mime:String)async{
+        guard route=="profile",allowed("profile"),!profile.isEmpty else{return}
         await perform{a,t,k in let d=try await a.photo(data,mime:mime,token:t!);try self.current(k);try pbRequire(self.store.load()==t);try self.apply(d);self.profile=try await self.call(a,t!,k,"/profile").dict("profile");self.status="Photo added."}
     }
     func order(_ refs:[String])async{

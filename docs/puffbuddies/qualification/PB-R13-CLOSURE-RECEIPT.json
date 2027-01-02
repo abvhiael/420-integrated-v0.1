@@ -1,0 +1,25 @@
+{
+  "schema": "puffbuddies-pb-r13-closure-v1",
+  "status": "CLOSED_PRE_TESTNET",
+  "date": "2027-01-02",
+  "qualified_candidate": "4c984fdfd9a60c45dd1ac91647ae96e231c20daf",
+  "evidence_head": "e6ebad4ea8e1828cdb14733ee147a0d3c0a63405",
+  "merge_commit": "de8eaf7b6569fb901d24f74c2b9d69b67a4342cd",
+  "verified_main": "de8eaf7b6569fb901d24f74c2b9d69b67a4342cd",
+  "integrated_blobs": 16,
+  "blob_match": true,
+  "focused_run": 53223867671,
+  "passing_job": 164820703479,
+  "previous_passing_tests_retained": 33,
+  "new_passing_integration_tests": 1,
+  "corrective_runs": [
+    53222654741,
+    53222958512,
+    53223408903
+  ],
+  "temporary_workflow_retired": true,
+  "unrelated_runs_observed": 0,
+  "merge_push_runs_observed": 0,
+  "live_requirements": "PB-17 item 17; owner-authorized deferral",
+  "next": "PB-R14 — Web application qualification"
+}

@@ -61,3 +61,12 @@ test("browser API uses cookie session without Authorization and drops stale resp
  const pending=api.session();await new Promise(resolve=>setImmediate(resolve));epoch++;release({state:"ACTIVE"});
  await assert.rejects(pending,/Session changed/);
 });
+
+test("default Wallet transport retains browser fetch receiver",async()=>{
+ const original=globalThis.fetch;
+ const {login:fixtureLogin}=fixture();
+ const mock=fixtureLogin.fetch;fixtureLogin.channel?.close();
+ globalThis.fetch=function(...args){assert.equal(this,globalThis,"fetch must retain its global receiver");return mock(...args)};
+ const login=new WalletLogin({apiBase:base,provider:fixtureLogin.provider,origin});
+ try{assert.match((await login.signIn()).profileId,/^pb-/)}finally{login.channel?.close();globalThis.fetch=original}
+});

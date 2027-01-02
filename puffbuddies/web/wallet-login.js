@@ -2,7 +2,7 @@
 const ADDRESS=/^0x[0-9a-f]{40}$/;
 const hex=s=>"0x"+Array.from(new TextEncoder().encode(s),x=>x.toString(16).padStart(2,"0")).join("");
 export class WalletLogin{
- constructor({apiBase,fetchImpl=globalThis.fetch,provider=globalThis.ethereum,onInvalidate=()=>{},origin=globalThis.location?.origin}){
+ constructor({apiBase,fetchImpl=(...args)=>globalThis.fetch(...args),provider=globalThis.ethereum,onInvalidate=()=>{},origin=globalThis.location?.origin}){
   if(apiBase!=="/api/puffbuddies/v1")throw Error("Canonical same-origin API required");
   this.base=apiBase+"/auth/";this.fetch=fetchImpl;this.provider=provider;this.invalidate=onInvalidate;
   this.origin=origin;this.epoch=0;this.busy=false;

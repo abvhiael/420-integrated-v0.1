@@ -2,8 +2,14 @@ import {clientState} from "./state.js";
 import {createApiClient,ApiError} from "./api-client.js";
 import {WalletLogin} from "./wallet-login.js";
 import {mountMessenger} from "./messenger-panel.js";
+import {createShell} from "./shell.js";
 
 const $=(id)=>document.getElementById(id);
+const shell=createShell();
+let sessionLifecycle=null,entryLoaded=false,entryTicket=null,pendingRequests=0,previewRequest=0,profileRequest=0,routeRevision=0;
+const empty=(root,message)=>{const p=document.createElement("p");p.className="empty-state";p.textContent=message;root.append(p)};
+const profileName=id=>[...clientState.discovery,...clientState.matches].find(x=>x.profileId===id)?.displayName||"Selected member";
+function syncAccess(){shell.setAccess({signedIn:clientState.status==="SIGNED_IN",eligible:clientState.eligibility?.state==="ELIGIBLE",active:sessionLifecycle==="ACTIVE"&&clientState.eligibility?.state==="ELIGIBLE"})}
 let runtime;
 let api;
 let login;
@@ -15,21 +21,23 @@ function addButton(parent,label,onClick){
 }
 function clearPrivateView(){
   reviewEpoch++;$("reviews").replaceChildren();messageReport=null;
-  $("safety-form").reset();$("report-context").textContent="";
+  $("safety-form").reset();$("report-context").textContent="";$("safety-target").textContent="Choose a person from a profile card or conversation first."
 }
 function prepareReport(item){
   clearPrivateView();
   const form=$("safety-form");
   form.elements.namedItem("profileId").value=item.profileId;
+  $("safety-target").textContent="Reporting: "+profileName(item.profileId);
+  shell.clearOverlay();shell.go("safety",{load:false});
   form.elements.namedItem("action").value="REPORT";
   if(item.messageId){
     messageReport=item;
     $("report-context").textContent="Reporting this message. Only a reference and your statement are shared. The encrypted text stays private.";
   }
-  form.scrollIntoView({block:"center"});form.elements.namedItem("category").focus();
+  form.elements.namedItem("category").focus();
 }
 function contextControls(root,profileId){
-  addButton(root,"Block",()=>safety(profileId,"BLOCK",{}));
+  addButton(root,"Block",()=>{if(confirm("Block this person? They will no longer be able to connect with you."))safety(profileId,"BLOCK",{})});
   addButton(root,"Report",()=>prepareReport({profileId}));
 }
 document.addEventListener("pb-report",e=>prepareReport(e.detail));
@@ -93,11 +101,11 @@ let discoveryRequest=0;
 let discoveryBusy=false;
 let matchRequest=0;
 let relationshipBusy=false;
-function clearMatchView(){matchRequest++;clientState.matches=[];$("match-list")?.replaceChildren();$("messenger-panel")?.replaceChildren();}
+function clearMatchView(){matchRequest++;previewRequest++;shell.clearOverlay();clientState.matches=[];$("match-list")?.replaceChildren();$("messenger-panel")?.replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation.";$("conversation-safety").replaceChildren();}
 function clearDiscoveryView(){
   discoveryRequest++;discoveryCursor=null;discoveryBusy=false;
   clientState.discovery=[];
-  $("discovery-cards")?.replaceChildren();$("peer-preview")?.replaceChildren();
+  previewRequest++;shell.clearOverlay();$("discovery-cards")?.replaceChildren();
   if($("next-discovery"))$("next-discovery").disabled=true;
   if($("refresh-discovery"))$("refresh-discovery").disabled=false;
   if($("discovery-status"))$("discovery-status").textContent="Refresh recommendations to see current results.";
@@ -107,6 +115,7 @@ function populateDiscoveryPreferences(data){
   const areas=form.elements.namedItem("coarseArea");areas.replaceChildren();
   for(const area of ["",...(data.availableAreas||[])]){const opt=document.createElement("option");opt.value=area;opt.textContent=area||"Disable geographic discovery";areas.append(opt)}
   areas.value=p.coarseArea||"";
+  const own=$("profile-form").elements.namedItem("coarseArea"),previous=own.value;own.replaceChildren(...Array.from(areas.options,x=>x.cloneNode(true)));own.value=previous||p.coarseArea||"";
   form.elements.namedItem("distanceBand").value=p.distanceBand;
   for(const [key,values] of [["discoveryModes",p.discoveryModes],["partnerCompatibility",p.cannabis?.partner_compatibility]]){
     for(const opt of form.elements.namedItem(key).options)opt.selected=(values||[]).includes(opt.value);
@@ -115,7 +124,7 @@ function populateDiscoveryPreferences(data){
 
 const profileFields=["displayName","about","prompt","prompt2","prompt3","pronouns","relationshipIntent","lifestyle","interests"];
 const cannabisFields=["use_status","methods","contexts","boundaries","partner_compatibility"];
-function clearProfileMedia(){for(const id of ["profile-photo-list","profile-preview","peer-preview","profile-visibility-summary"])$(id)?.replaceChildren()}
+function clearProfileMedia(){previewRequest++;profileRequest++;shell.clearOverlay();for(const id of ["profile-photo-list","profile-preview","profile-visibility-summary"])$(id)?.replaceChildren()}
 function readProfileForm(form){
  const data=new FormData(form),out={};
  for(const k of [...profileFields,"intent","coarseArea","distanceBand"])out[k]=String(data.get(k)??"");
@@ -129,7 +138,7 @@ function setProfileForm(profile){
  for(const k of [...profileFields,"intent","coarseArea","distanceBand","discoveryModes"]){
   const input=form.elements.namedItem(k);if(!input)continue;
   if(input.multiple){for(const opt of input.options)opt.selected=(profile[k]||[]).includes(opt.value)}
-  else input.value=profile[k]??"";
+  else {if(k==="coarseArea"&&profile[k]&&!Array.from(input.options).some(o=>o.value===profile[k])){const opt=document.createElement("option");opt.value=profile[k];opt.textContent=profile[k];input.append(opt)}input.value=profile[k]??"";}
  }
  for(const k of cannabisFields){
   const input=form.elements.namedItem(k),value=profile.cannabis?.[k];
@@ -138,44 +147,62 @@ function setProfileForm(profile){
  }
 }
 async function photoElement(profileId,ref){
- const data=await api.readMedia(profileId,ref);clientState.applyAuthorityGeneration(generationOf(data));
+ const generation=clientState.authorityGeneration;
+ const data=await api.readMedia(profileId,ref);
+ if(generationOf(data)!==generation||clientState.authorityGeneration!==generation)throw new ApiError("Profile authority changed",409);
  if(data.mime!=="image/jpeg"||typeof data.data!=="string"||data.data.length>7000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(data.data))throw Error("Invalid photo response");
  const img=document.createElement("img");img.alt="Authorized profile photograph";img.src="data:image/jpeg;base64,"+data.data;return img;
 }
 async function displayProfile(profile,{populate=true}={}){
- const epoch=authEpoch;clientState.profile=profile;clearProfileMedia();
- if(!profile)return;
+ const epoch=authEpoch;clientState.profile=profile;clearProfileMedia();const serial=profileRequest;
+ $("upload-media").disabled=!profile;$("preview-profile").disabled=!profile;$("activate-profile").disabled=true;
+ $("field-visibility-form").querySelectorAll("input,select,button").forEach(el=>el.disabled=!profile);
+ $("profile-progress").textContent=profile?(profile.state==="ACTIVE"?"Your profile is active. You can update it at any time.":profile.complete?"Your profile is ready. Activate when you want to meet people.":"Complete your profile, including a photo and the required details."):"Create your profile and choose what others can see.";
+ if(!profile){empty($("profile-photo-list"),"No photos yet. Save your profile to add your first photo.");return;}
+ sessionLifecycle=profile.state;syncAccess();
  if(populate)setProfileForm(profile);
  $("activate-profile").disabled=!profile.complete||!["PROFILE_INCOMPLETE","DEACTIVATED"].includes(profile.state);
  $("profile-visibility-summary").textContent=Object.entries(profile.visibility||{}).map(([k,v])=>k.replaceAll("_"," ")+": "+v).join(" · ");
  const refs=profile.mediaRefs||[],root=$("profile-photo-list");
+ if(!refs.length)empty(root,"No photos yet. Add a photo to complete your profile.");
  for(const [i,ref] of refs.entries()){
-  const card=document.createElement("article");const img=await photoElement(profile.profileId,ref);if(epoch!==authEpoch)return;
-  card.append(img);
+  const card=document.createElement("article");const img=await photoElement(profile.profileId,ref);if(epoch!==authEpoch||serial!==profileRequest)return;
+  const caption=document.createElement("p");caption.textContent=i===0?"First photo":"Photo "+(i+1);card.append(img,caption);
   for(const [label,action] of [["Earlier",()=>{const a=[...refs];[a[i-1],a[i]]=[a[i],a[i-1]];return a}],["Later",()=>{const a=[...refs];[a[i],a[i+1]]=[a[i+1],a[i]];return a}],["Remove",()=>refs.filter(x=>x!==ref)]]){
    const button=document.createElement("button");button.type="button";button.textContent=label;
    button.disabled=(label==="Earlier"&&i===0)||(label==="Later"&&i===refs.length-1)||(label==="Remove"&&refs.length===1&&profile.state==="ACTIVE");
-   button.addEventListener("click",()=>guarded(async()=>{const out=await api.manageMedia(action());clientState.applyAuthorityGeneration(generationOf(out));await displayProfile(out.profile);},"profile-output"));card.append(button);
+   button.addEventListener("click",()=>guarded(async()=>{if(label==="Remove"&&!confirm("Remove this photo?"))return;button.disabled=true;try{const out=await api.manageMedia(action());clientState.applyAuthorityGeneration(generationOf(out));await displayProfile(out.profile);setOutput("profile-output","Photo gallery updated.");}finally{if(button.isConnected)button.disabled=false}},"profile-output"));card.append(button);
   }
   root.append(card);
  }
 }
 async function showPreview(profileId,audience,rootId){
- const epoch=authEpoch,root=$(rootId);root.replaceChildren();
- const out=await api.preview(profileId,audience);clientState.applyAuthorityGeneration(generationOf(out));
- if(epoch!==authEpoch)return;
- if(profileId)contextControls(root,profileId);
- for(const label of out.indicators||[])root.append(document.createTextNode(label.replaceAll("_"," ")));
- const fields=out.fields||{};for(const [key,value] of Object.entries(fields)){
-  if(key==="media_refs")continue;
-  const el=document.createElement("p");el.textContent=key.replaceAll("_"," ")+": "+String(value);root.append(el);
+ const epoch=authEpoch,serial=++previewRequest,root=$(rootId);root.replaceChildren();
+ const current=()=>epoch===authEpoch&&serial===previewRequest;
+ const generation=clientState.authorityGeneration;
+ const out=await api.preview(profileId,audience);if(!current())return;
+ if(generationOf(out)!==generation||clientState.authorityGeneration!==generation)throw new ApiError("Profile authority changed",409);
+ const fields=out.fields||{};
+ if(profileId){$("peer-dialog-title").textContent=safeText(fields.display_name||profileName(profileId));const dialog=$("peer-dialog");if(!dialog.open)dialog.showModal()}
+ const indicators=document.createElement("div");indicators.className="chips";
+ for(const label of out.indicators||[]){const item=document.createElement("span");item.className="chip";item.textContent=safeText(label).replaceAll("_"," ");indicators.append(item)}
+ if(indicators.children.length)root.append(indicators);
+ const photos=document.createElement("div");photos.className="preview-photos";root.append(photos);
+ for(const ref of fields.media_refs||[]){const img=await photoElement(out.profileId,ref);if(!current())return;photos.append(img)}
+ const labels={display_name:"Name",bio:"About",prompt_1:"A little more about me",prompt_2:"Another thing to know",prompt_3:"Something I enjoy",pronouns:"Pronouns",relationship_intent:"Looking for",lifestyle:"Lifestyle",interests:"Interests",mode:"Connection type"};
+ for(const [key,value] of Object.entries(fields)){
+  if(!labels[key]||typeof value!=="string"||!value)continue;
+  const el=document.createElement("div"),label=document.createElement("strong"),body=document.createElement("p");
+  el.className="preview-field";label.textContent=labels[key];body.textContent=key==="mode"?({DATING:"Dating",BUDDY:"Friendship",BOTH:"Dating and friendship"}[value]||value):value;el.append(label,body);root.append(el);
  }
- for(const ref of fields.media_refs||[]){const img=await photoElement(out.profileId,ref);if(epoch!==authEpoch)return;root.append(img)}
- if(!root.children.length)root.textContent="No fields are visible to this audience.";
+ if(!Object.keys(fields).length)empty(root,"No profile fields are visible to this audience.");
+ if(profileId){const actions=document.createElement("div");actions.className="toolbar context-actions";contextControls(actions,profileId);root.append(actions)}
 }
 
 function resetPresentation(){
-  clearPrivateView();++authEpoch; clientState.clearSession();clearProfileMedia();clearDiscoveryView();clearMatchView();relationshipBusy=false;
+  clearPrivateView();++authEpoch; clientState.clearSession();sessionLifecycle=null;entryLoaded=false;clearProfileMedia();clearDiscoveryView();clearMatchView();clearNotices();relationshipBusy=false;
+  shell.setAccess({signedIn:false,eligible:false,active:false});shell.go("entry",{focus:false,load:false,replace:true});shell.feedback("");
+  $("notification-preferences").reset();$("visibility-form").reset();$("lifecycle-form").reset();$("field-visibility-form").reset();$("photo-selection").textContent="";$("entry-output").textContent="Connect your wallet to get started.";
   $("discovery-preferences-form")?.reset();
   for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"]){$(id)?.replaceChildren()}
   $("profile-form")?.reset();
@@ -184,19 +211,39 @@ function resetPresentation(){
 function entryState(data){
   const prior=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(data));
   if(prior!==clientState.authorityGeneration){clearDiscoveryView();clearMatchView();clearNotices();}
-  clientState.eligibility=data;
-  if(data.state!=="ELIGIBLE"){clearProfileMedia();clearDiscoveryView();clearMatchView();}
+  clientState.eligibility=data;syncAccess();
+  if(data.state!=="ELIGIBLE"){entryLoaded=false;clientState.profile=null;clearProfileMedia();clearDiscoveryView();clearMatchView();$("profile-form").reset();}
   $("profile-form")?.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=data.state!=="ELIGIBLE");
+  if(data.state==="ELIGIBLE")$("upload-media").disabled=!clientState.profile;
   setOutput("entry-output",data.state==="ELIGIBLE"?"Adult eligibility verified. You can create or update your profile.":"Adult eligibility is not established. Complete verification with the approved Identity authority and recheck.");
 }
+async function hydrateEntry(){
+ if(entryLoaded||clientState.eligibility?.state!=="ELIGIBLE")return;
+ const epoch=authEpoch;
+ const data=await api.profile();if(epoch!==authEpoch)return;
+ clientState.applyAuthorityGeneration(generationOf(data));await displayProfile(data.profile||null);
+ if(epoch!==authEpoch)return;
+ if(data.profile){const prefs=await api.discoveryPreferences();if(epoch!==authEpoch)return;populateDiscoveryPreferences(prefs)}
+ entryLoaded=true;
+ if(shell.route()==="entry")shell.go(sessionLifecycle==="ACTIVE"?"discovery":"profile",{focus:false,replace:true});
+}
 async function enter(){
-  if(suppressResume)return;
-  const epoch=authEpoch;
-  const session=await api.session();if(epoch!==authEpoch)return;
-  clientState.status="SIGNED_IN";const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
-  if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();}
-  if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){setOutput("entry-output",session.state==="DELETION_COMPLETE"?"Account deletion complete.":"Account deletion pending.");return;}
-  const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
+  if(suppressResume||navigator.onLine===false)return;
+  const epoch=authEpoch;if(entryTicket?.epoch===epoch)return;
+  const ticket={epoch};entryTicket=ticket;
+  try{
+    const session=await api.session();if(epoch!==authEpoch)return;
+    clientState.status="SIGNED_IN";sessionLifecycle=session.state;
+    const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
+    if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();if(previousGeneration!==clientState.authorityGeneration){entryLoaded=false;clearProfileMedia();}}
+    syncAccess();
+    if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){
+      clientState.eligibility=null;syncAccess();setOutput("entry-output",session.state==="DELETION_COMPLETE"?"Account deletion complete.":"Account deletion pending.");return;
+    }
+    const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
+    if(["PROFILE_INCOMPLETE","ACTIVE","DEACTIVATED"].includes(session.state))await hydrateEntry();
+    else if(clientState.eligibility?.state==="ELIGIBLE")await hydrateEntry();
+  }finally{if(entryTicket===ticket)entryTicket=null}
 }
 
 
@@ -205,50 +252,73 @@ const setOutput=(id,message,error=false)=>{
   const el=$(id); if(!el)return;
   el.textContent=safeText(message);
   el.classList.toggle("error",Boolean(error));
+  if(error)shell.feedback(message,true);
 };
 const generationOf=(data)=>Number.isSafeInteger(data?.authorityGeneration)?data.authorityGeneration:clientState.authorityGeneration;
 
 async function guarded(action,outputId){
+  if(navigator.onLine===false){shell.feedback("You are offline. Reconnect to refresh your account.",true);return null}
+  pendingRequests++;shell.busy(true);
   try{return await action();}
   catch(error){
+    if(error instanceof ApiError&&error.message==="Session changed")return null;
     if(error instanceof ApiError && error.status===401)resetPresentation();
     else if(error instanceof ApiError && [403,409,410,503].includes(error.status)){
-      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"])$(id)?.replaceChildren();
+      clearPrivateView();clientState.clearDerived();clearProfileMedia();clearDiscoveryView();clearMatchView();clearNotices();for(const id of ["discovery-cards","match-list","verification-badges","premium-list","subscription-offers","subscription-actions","notification-list"])$(id)?.replaceChildren();
     }
-    setOutput(outputId,error?.message||"Request denied",true);
+    const messages={401:"Sign in again to continue.",403:"This action is not currently available to your account.",409:"Your account or recommendations changed. Refresh and try again.",410:"This content is no longer available.",429:"Too many requests. Try again shortly.",503:"A required service is temporarily unavailable. Try again later.",0:"Unable to connect. Check your connection and try again."};
+    const message=error instanceof ApiError?(messages[error.status]||"The request could not be completed."):(error?.message||"Request denied");
+    if(!(error instanceof ApiError&&error.status===401&&outputId==="entry-output"))setOutput(outputId,message,true);
+    else $("entry-output").textContent="Sign in to continue.";
     return null;
-  }
+  }finally{pendingRequests=Math.max(0,pendingRequests-1);shell.busy(pendingRequests>0)}
 }
 
+// Only the first four current recommendations request authorized photos, serially.
+let photoQueue=Promise.resolve();
+function queueCardPhoto(avatar,profileId,request){
+ const epoch=authEpoch,generation=clientState.authorityGeneration;
+ const current=()=>epoch===authEpoch&&generation===clientState.authorityGeneration&&request===discoveryRequest&&avatar.isConnected&&shell.route()==="discovery";
+ photoQueue=photoQueue.catch(()=>{}).then(async()=>{
+  if(!current())return;
+  try{
+   const result=await api.preview(profileId);
+   if(!current()||result.profileId!==profileId)return;
+   if(generationOf(result)!==generation)throw new ApiError("Profile authority changed",409);
+   const ref=result.fields?.media_refs?.[0];if(!ref)return;
+   const img=await photoElement(profileId,ref);
+   if(current()){img.alt="";avatar.replaceChildren(img)}
+  }catch(error){
+   if(epoch!==authEpoch||request!==discoveryRequest)return;
+   if(error instanceof ApiError&&error.status===401)resetPresentation();
+   else if(error instanceof ApiError&&[403,409,410].includes(error.status)){clearDiscoveryView();shell.feedback("Recommendations changed. Refresh to continue.",true)}
+   // Other photo errors leave the initials; the user can explicitly open the profile.
+  }
+ });
+}
 function renderCards(id,items,kind){
   const root=$(id);root.replaceChildren();
   for(const item of items||[]){
     const card=document.createElement("article");card.className="card";
-    const h=document.createElement("h3");h.textContent=safeText(item.displayName||item.label||"Profile");
-    card.append(h);
+    const name=safeText(item.displayName||item.label||"Profile");
+    const avatar=document.createElement("div");avatar.className="card-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent=Array.from(name.trim())[0]?.toUpperCase()||"♡";card.append(avatar);
+    const h=document.createElement("h3");h.textContent=name;card.append(h);
     if(item.summary){const p=document.createElement("p");p.textContent=safeText(item.summary);card.append(p)}
-    const preview=document.createElement("button");preview.type="button";preview.textContent="View profile";preview.addEventListener("click",()=>guarded(()=>showPreview(item.profileId,undefined,"peer-preview"),"profile-output"));card.append(preview);
+    const preview=addButton(card,"View profile",()=>guarded(()=>showPreview(item.profileId,undefined,"peer-preview"),kind==="discovery"?"discovery-status":"entry-output"));preview.className="view-profile secondary";
+    const actions=document.createElement("div");actions.className="card-actions";card.append(actions);
     if(kind==="discovery"){
-
-      for(const [key,val] of Object.entries(item.presentation||{})){if(typeof val!=="string"||!val)continue;const detail=document.createElement("p");detail.textContent=(key==="mode"?{DATING:"Dating",BUDDY:"Friendship",BOTH:"Dating and friendship"}[val]||val:val);card.append(detail)}
-      for(const action of ["LIKE","PASS"]){
-        const b=document.createElement("button");b.type="button";b.textContent=action==="LIKE"?"Like":"Pass";
-        b.addEventListener("click",()=>relationship(item.profileId,action,item.consentEpoch));
-        card.append(b);
-      }
+      for(const [key,val] of Object.entries(item.presentation||{})){if(typeof val!=="string"||!val)continue;const detail=document.createElement("p");detail.textContent=(key==="mode"?{DATING:"Dating",BUDDY:"Friendship",BOTH:"Dating and friendship"}[val]||val:val);card.insertBefore(detail,preview)}
+      const pass=addButton(actions,"Pass",()=>relationship(item.profileId,"PASS",item.consentEpoch));pass.className="secondary";
+      addButton(actions,"Like",()=>relationship(item.profileId,"LIKE",item.consentEpoch));
     }
     if(kind==="match"){
-      const msg=document.createElement("button");msg.type="button";msg.textContent="Open messaging";
-      msg.addEventListener("click",()=>openMessenger(item.profileId,item.consentEpoch));card.append(msg);
-      const unmatch=document.createElement("button");unmatch.type="button";unmatch.textContent="Unmatch";
-      unmatch.addEventListener("click",()=>safety(item.profileId,"UNMATCH",{},item.consentEpoch));card.append(unmatch);
+      addButton(actions,"Open messaging",()=>openMessenger(item.profileId,item.consentEpoch));
+      const unmatch=addButton(actions,"Unmatch",()=>{if(confirm("Unmatch this person? A future connection requires new mutual consent."))safety(item.profileId,"UNMATCH",{},item.consentEpoch)});unmatch.className="secondary";
     }
-    if(kind==="match"||kind==="discovery"){
-      contextControls(card,item.profileId);
-    }
-    root.append(card);
+    const controls=document.createElement("div");controls.className="context-actions";contextControls(controls,item.profileId);card.append(controls);root.append(card);
+    if(kind==="discovery"&&root.children.length<=4)queueCardPhoto(avatar,item.profileId,discoveryRequest);
   }
-  if(!root.children.length){const p=document.createElement("p");p.textContent="No current results.";root.append(p)}
+  if(!root.children.length)empty(root,kind==="match"?"No matches yet. Mutual likes will appear here.":"No compatible profiles in this batch. Try refreshing or updating your preferences.");
 }
 
 async function relationship(profileId,action,consentEpoch){
@@ -259,7 +329,8 @@ async function relationship(profileId,action,consentEpoch){
     const data=await guarded(()=>api.relationshipAction(profileId,action,consentEpoch),"entry-output");
     if(!data||epoch!==authEpoch)return;
     clientState.applyAuthorityGeneration(generationOf(data));
-    setOutput("entry-output",safeText(data.message||action+" recorded."));
+    const message=data.matched?"It’s a match! You can now open a private conversation.":action==="LIKE"?"Like sent privately.":"Profile passed.";
+    shell.feedback(message);setOutput("entry-output",message);
     clearDiscoveryView();clearMatchView();
     if(data.matched)await loadMatches();
     await loadDiscovery();
@@ -267,6 +338,7 @@ async function relationship(profileId,action,consentEpoch){
 }
 
 async function safety(profileId,action,details,consentEpoch){
+  if(!profileId){shell.feedback("Choose a person from a profile card or conversation first.",true);return;}
   if(action==="UNMATCH"&&!Number.isSafeInteger(consentEpoch)){
     const current=clientState.matches.find(x=>x.profileId===profileId);
     if(!current){setOutput("safety-output","Refresh matches before unmatching; block and report remain available.",true);return;}
@@ -276,21 +348,26 @@ async function safety(profileId,action,details,consentEpoch){
   if(!data)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   clearDiscoveryView();clearMatchView();
-  clearPrivateView();setOutput("safety-output",safeText(data.message||action+" accepted."));
+  clearPrivateView();setOutput("safety-output",safeText(data.message||action+" accepted."));shell.feedback(action==="REPORT"?"Report submitted privately.":action==="BLOCK"?"Person blocked.":"Match ended.");
+  if(shell.route()==="discovery")await loadDiscovery();else if(shell.route()==="matches")await loadMatches();
 }
 
 async function openMessenger(profileId,consentEpoch){
-  const epoch=authEpoch,revision=matchRequest;
+  const epoch=authEpoch,revision=matchRequest,routeAt=routeRevision;
   const data=await guarded(()=>api.messengerEntry(profileId,consentEpoch),"entry-output");
-  if(!data||epoch!==authEpoch||revision!==matchRequest)return;
+  if(!data||epoch!==authEpoch||revision!==matchRequest||routeAt!==routeRevision)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   if(data.allowed!==true||!data.context){setOutput("entry-output","Canonical Messenger entry unavailable.",true);return;}
-  await guarded(()=>mountMessenger($("messenger-panel"),api,data.context,()=>epoch===authEpoch&&revision===matchRequest),"entry-output");
+  $("conversation-title").textContent="Conversation with "+profileName(profileId);
+  shell.go("messages",{load:false});
+  $("conversation-safety").replaceChildren();contextControls($("conversation-safety"),profileId);
+  await guarded(()=>mountMessenger($("messenger-panel"),api,data.context,()=>epoch===authEpoch&&revision===matchRequest&&shell.route()==="messages"),"entry-output");
 }
 $("messenger-device").addEventListener("click",()=>guarded(async()=>{
   const epoch=authEpoch,revision=matchRequest;
   const ctx=await api.messengerContext({});
   if(epoch!==authEpoch||revision!==matchRequest)return;
+  $("conversation-title").textContent="Manage your encrypted messaging device.";$("conversation-safety").replaceChildren();
   await mountMessenger($("messenger-panel"),api,ctx,()=>epoch===authEpoch&&revision===matchRequest);
 },"entry-output"));
 
@@ -312,7 +389,7 @@ async function loadDiscovery({next=false}={}){
   const epoch=authEpoch,request=++discoveryRequest;
   discoveryBusy=true;
   $("refresh-discovery").disabled=true;$("next-discovery").disabled=true;
-  $("peer-preview").replaceChildren();$("discovery-cards").replaceChildren();
+  previewRequest++;shell.clearOverlay();$("discovery-cards").replaceChildren();
   setOutput("discovery-status","Checking current recommendations…");
   try{
     const data=await guarded(()=>api.discoveryPage(cursor),"discovery-status");
@@ -328,7 +405,7 @@ async function loadDiscovery({next=false}={}){
 }
 async function loadMatches(){
   const epoch=authEpoch,request=++matchRequest;
-  $("match-list").replaceChildren();$("messenger-panel")?.replaceChildren();
+  $("match-list").replaceChildren();empty($("match-list"),"Loading your matches…");$("messenger-panel")?.replaceChildren();$("conversation-safety").replaceChildren();
   const data=await guarded(()=>api.matches(),"entry-output");if(!data||epoch!==authEpoch||request!==matchRequest)return;
   clientState.cacheMatches(data.items||[],generationOf(data));
   renderCards("match-list",clientState.matches,"match");
@@ -343,42 +420,43 @@ async function boot(){
   await guarded(enter,"entry-output");
   window.addEventListener("focus",()=>guarded(enter,"entry-output"));
   setInterval(()=>{if(clientState.status==="SIGNED_IN"&&!document.hidden)guarded(async()=>{await enter();await refreshNotices()},"notification-list")},30000);
-  setOutput("runtime-status","Repository-qualified client loaded. No live deployment is claimed.");
+  setOutput("runtime-status","");
 }
-boot().catch(e=>setOutput("runtime-status",e.message,true));
+boot().catch(e=>setOutput("runtime-status","PuffBuddies could not start. Reload to retry.",true));
 
-$("connect-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");resetPresentation();suppressResume=true;await login.signIn();suppressResume=false;await enter()},"entry-output"));
-$("clear-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(false);setOutput("entry-output","Signed out of this browser.")},"entry-output"));
-$("clear-all-sessions").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(true);setOutput("entry-output","Signed out of all current PuffBuddies sessions.")},"entry-output"));
+$("connect-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");if(login.busy)return;const button=$("connect-session");button.disabled=true;resetPresentation();suppressResume=true;try{await login.signIn();suppressResume=false;await enter()}finally{suppressResume=false;button.disabled=false}},"entry-output"));
+$("clear-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(false);setOutput("entry-output","Signed out of this browser.");shell.feedback("Signed out of this browser.")},"entry-output"));
+$("clear-all-sessions").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(true);setOutput("entry-output","Signed out of all current PuffBuddies sessions.");shell.feedback("Signed out of all devices.")},"entry-output"));
 
 $("check-session").addEventListener("click",()=>guarded(async()=>{
   const data=await api.session();clientState.applyAuthorityGeneration(generationOf(data));setOutput("entry-output",safeText(data.status||"Session current."));
 },"entry-output"));
 
 $("check-eligibility").addEventListener("click",()=>guarded(async()=>{
-  const data=await api.eligibility();entryState(data);
+  const data=await api.eligibility();entryState(data);await hydrateEntry();
 },"entry-output"));
 
 $("load-profile").addEventListener("click",()=>guarded(async()=>{
   const data=await api.profile();clientState.applyAuthorityGeneration(generationOf(data));await displayProfile(data.profile||null);
-  setOutput("profile-output",clientState.profile?"Profile loaded.":"No profile returned.");
+  if(data.profile){const prefs=await api.discoveryPreferences();populateDiscoveryPreferences(prefs)}
+  setOutput("profile-output",clientState.profile?"Profile loaded.":"Create your profile to get started.");
   await loadVerification();
 },"profile-output"));
 
 $("profile-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
   const data=readProfileForm(ev.currentTarget);
   const out=await api.saveProfile(data);clientState.applyAuthorityGeneration(generationOf(out));
-  clearDiscoveryView();await displayProfile(out.profile);setOutput("profile-output","Profile saved after server authorization.");
+  clearDiscoveryView();await displayProfile(out.profile);const prefs=await api.discoveryPreferences();populateDiscoveryPreferences(prefs);setOutput("profile-output","Profile saved.");shell.feedback("Profile saved.");
 },"profile-output")});
 
 $("upload-media").addEventListener("click",()=>guarded(async()=>{
   const file=$("profile-media").files?.[0];
   if(!file) throw new Error("Choose a JPEG, PNG or WebP profile photo first.");
   const data=await api.uploadMedia(file);clientState.applyAuthorityGeneration(generationOf(data));
-  $("profile-media").value="";const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile photo uploaded after server authorization.");
+  $("profile-media").value="";$("photo-selection").textContent="";const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile photo added.");shell.feedback("Profile photo added.");
 },"profile-output"));
 
-$("activate-profile").addEventListener("click",()=>guarded(async()=>{const out=await api.lifecycle("REACTIVATE");clientState.applyAuthorityGeneration(generationOf(out));const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile activated.");},"profile-output"));
+$("activate-profile").addEventListener("click",()=>guarded(async()=>{const out=await api.lifecycle("REACTIVATE");clientState.applyAuthorityGeneration(generationOf(out));const profile=await api.profile();clientState.applyAuthorityGeneration(generationOf(profile));await displayProfile(profile.profile);setOutput("profile-output","Profile activated.");shell.feedback("Your profile is active. You can now discover people.");shell.go("discovery");},"profile-output"));
 $("preview-profile").addEventListener("click",()=>guarded(()=>showPreview(undefined,$("preview-audience").value,"profile-preview"),"profile-output"));
 $("field-visibility-form").addEventListener("submit",ev=>{ev.preventDefault();guarded(async()=>{const f=new FormData(ev.currentTarget);const out=await api.fieldVisibility(f.get("field"),f.get("visibility"));clientState.applyAuthorityGeneration(generationOf(out));await displayProfile(out.profile);},"profile-output")});
 $("refresh-discovery").addEventListener("click",()=>loadDiscovery());
@@ -391,7 +469,7 @@ $("discovery-preferences-form").addEventListener("submit",ev=>{ev.preventDefault
 $("refresh-matches").addEventListener("click",loadMatches);
 
 let notificationRequest=0;
-function clearNotices(){notificationRequest++;clientState.notifications=[];$("notification-list")?.replaceChildren();if($("notification-unread"))$("notification-unread").textContent="";}
+function clearNotices(){notificationRequest++;clientState.notifications=[];$("notification-list")?.replaceChildren();shell.unread(0);if($("notification-unread"))$("notification-unread").textContent="";}
 async function refreshNotices(){
   const epoch=authEpoch,serial=++notificationRequest;
   const data=await api.notifications();
@@ -401,28 +479,28 @@ async function refreshNotices(){
   const allowed=new Set(["MATCHED","MESSAGE_AVAILABLE","ACCOUNT_UPDATE","ELIGIBILITY_UPDATE","SAFETY_UPDATE"]);
   for(const item of clientState.notifications){
     if(!allowed.has(item.kind)||item.authoritative!==false||!/^[0-9a-f]{64}$/.test(item.notificationId)||typeof item.read!=="boolean")continue;
-    const b=document.createElement("button");b.type="button";b.textContent=(item.read?"":"Unread — ")+item.label;
+    const b=document.createElement("button");b.type="button";b.textContent=(item.read?"":"Unread — ")+item.label;b.dataset.unread=String(!item.read);
     b.addEventListener("click",()=>guarded(async()=>{
       const prior=authEpoch;
       const result=await api.openNotification(item.notificationId);
       if(prior!==authEpoch||result.authoritative!==false||!["matches","settings","entry","safety"].includes(result.route))return;
       clientState.applyAuthorityGeneration(generationOf(result));
       clearNotices();
-      document.getElementById(result.route)?.scrollIntoView({block:"start"});
+      shell.go(result.route);
       await refreshNotices();
     },"notification-list"));root.append(b);
   }
-  $("notification-unread").textContent=String(data.unread??0)+" unread";
-  if(!root.children.length)root.textContent="No current notifications.";
+  $("notification-unread").textContent=String(data.unread??0)+" unread";shell.unread(Number.isSafeInteger(data.unread)?data.unread:0);
+  if(!root.children.length)empty(root,"You’re all caught up. New activity will appear here.");
 }
 $("refresh-notifications").addEventListener("click",()=>guarded(refreshNotices,"notification-list"));
 $("load-notification-preferences").addEventListener("click",()=>guarded(async()=>{
   const data=await api.notificationPreferences();
   clientState.applyAuthorityGeneration(generationOf(data));
-  for(const k of ["matches","messages","account","safety"])$("notification-preferences").elements.namedItem(k).checked=data.preferences[k]===true;
+  for(const k of ["matches","messages","account","safety"])$("notification-preferences").elements.namedItem("notify-"+k).checked=data.preferences[k]===true;
 },"notification-list"));
 $("notification-preferences").addEventListener("submit",ev=>{
-  ev.preventDefault();const values={};for(const k of ["matches","messages","account","safety"])values[k]=ev.currentTarget.elements.namedItem(k).checked;
+  ev.preventDefault();const values={};for(const k of ["matches","messages","account","safety"])values[k]=ev.currentTarget.elements.namedItem("notify-"+k).checked;
   guarded(async()=>{await api.saveNotificationPreferences(values);clearNotices();await refreshNotices()},"notification-list");
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearNotices();else if(clientState.status==="SIGNED_IN")guarded(refreshNotices,"notification-list")});
@@ -432,6 +510,7 @@ $("safety-form").addEventListener("submit",(ev)=>{ev.preventDefault();const f=ne
   if(messageReport&&f.get("profileId")===messageReport.profileId&&f.get("action")==="REPORT"){
     details.messageId=messageReport.messageId;details.consentEpoch=messageReport.consentEpoch;
   }
+  if(f.get("action")!=="REPORT"&&!confirm("Confirm this safety action?"))return;
   safety(f.get("profileId"),f.get("action"),details);
 });
 $("visibility-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded(async()=>{
@@ -443,7 +522,7 @@ $("lifecycle-form").addEventListener("submit",(ev)=>{ev.preventDefault();guarded
   if(f.get("action")==="DELETE_REQUEST"&&!confirm("Permanently delete your account? Safety records may be retained for case review."))return;
   const data=await api.lifecycle(f.get("action"));
   clearPrivateView();clearMatchView();clearProfileMedia();clearNotices();clientState.clearDerived();
-  clientState.applyAuthorityGeneration(generationOf(data));clearDiscoveryView();setOutput("settings-output",safeText(data.state||"Lifecycle updated."));
+  clientState.applyAuthorityGeneration(generationOf(data));sessionLifecycle=data.state||null;entryLoaded=false;syncAccess();clearDiscoveryView();setOutput("settings-output",safeText(data.state||"Lifecycle updated."));shell.feedback("Account participation updated.");
 },"settings-output")});
 $("check-deletion").addEventListener("click",()=>guarded(async()=>{
   const data=await api.deletionStatus();clientState.applyAuthorityGeneration(generationOf(data));
@@ -464,11 +543,13 @@ async function refreshPremium(){
   for(const offer of data.offers||[]){
     if(!["FREE","PLUS","PREMIUM"].includes(offer.tier)||!Number.isSafeInteger(offer.usdCents)||offer.usdCents<0)continue;
     const card=document.createElement("article"),name=document.createElement("h3"),price=document.createElement("p"),features=document.createElement("p");
+    card.dataset.tier=offer.tier;price.className="plan-price";
     name.textContent="PuffBuddies "+({FREE:"Free",PLUS:"Plus",PREMIUM:"Premium"})[offer.tier];
     const usd=(offer.usdCents/100).toFixed(2);
     const native=subscriptionNative(offer.nativeUnits);
     price.textContent="$"+usd+" USD / "+native+(offer.tier==="FREE"?"":" per month (estimate)");
-    features.textContent=(offer.features||[]).map(safeText).join(" · ")||"All core features and safety controls";
+    const names={ADVANCED_FILTERS:"Advanced filters",LIKED_YOU:"See who liked you",INCOGNITO:"Incognito mode",PROFILE_CUSTOMIZATION:"Profile customization",UNDO_REWIND:"Undo / rewind",COSMETIC:"Cosmetic items"};
+    features.textContent=(offer.features||[]).map(x=>names[x]||safeText(x)).join(" · ")||"All core features and safety controls";
     card.append(name,price,features);
     if(data.checkoutAvailable===true&&offer.tier!=="FREE"){
       const button=document.createElement("button");button.type="button";button.textContent="Select "+name.textContent;
@@ -477,6 +558,7 @@ async function refreshPremium(){
     }
     offers.append(card);
   }
+  if(!offers.children.length)empty(offers,"Membership offers are not currently available.");
   $("premium-checkout-status").textContent=data.checkoutAvailable===true
     ? "Review the current 420Pay quote before approving payment. Renewal is manual; no automatic charges."
     : "Checkout is unavailable until current pricing and 420Pay are verified. Core safety and consent controls remain free.";
@@ -519,3 +601,23 @@ async function refreshPremium(){
   }
 }
 $("refresh-premium").addEventListener("click",()=>guarded(refreshPremium,"premium-list"));
+
+$("profile-media").addEventListener("change",()=>{const file=$("profile-media").files?.[0];$("photo-selection").textContent=file?"Selected: "+file.name+" · "+Math.ceil(file.size/1024)+" KB":""});
+$("peer-dialog").addEventListener("close",()=>{previewRequest++});
+document.addEventListener("pb-route",event=>{
+  if(!api||clientState.status!=="SIGNED_IN")return;
+  const route=event.detail.route;routeRevision++;previewRequest++;shell.clearOverlay();
+  if(event.detail.load){
+    if(route==="discovery")loadDiscovery();
+    if(route==="matches")loadMatches();
+    if(route==="notifications")guarded(refreshNotices,"notification-list");
+    if(route==="premium")guarded(refreshPremium,"premium-list");
+    if(route==="profile"&&!entryLoaded)guarded(hydrateEntry,"profile-output");
+  }
+  if(route!=="messages"){$("messenger-panel").replaceChildren();$("conversation-safety").replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation."}
+  if(route!=="safety")clearPrivateView();
+});
+window.addEventListener("offline",()=>{resetPresentation();shell.feedback("You’re offline. Private views are cleared until your session can be revalidated.",true)});
+window.addEventListener("online",()=>{shell.feedback("Connection restored. Checking your session.");guarded(enter,"entry-output")});
+
+document.addEventListener("click",event=>{if(event.target.closest?.("button,a,summary")){$("app-error").hidden=true;}} ,true);

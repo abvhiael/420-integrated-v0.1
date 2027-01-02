@@ -57,13 +57,20 @@ func (c *ClassicRooms) Chat(ctx context.Context,viewer,id string,after int64,req
  // Spades uses its dedicated moderated chat; the legacy room message API
  // must not expose an alternate unmoderated channel for that game.
  var game string;if e=tx.QueryRowContext(ctx,"SELECT game_id FROM bg_account_social.classic_rooms WHERE id=$1",id).Scan(&game);e!=nil{return out,e};if game=="spades"{return out,ErrNotFound}
+ return classicChatTransaction(ctx,tx,viewer,id,after,requestID,body,game,"bg_account_social.classic_room_messages")
+}
+
+// Shared immutable, cursor-based classic communication protocol. Relation is a server-owned constant.
+func classicChatTransaction(ctx context.Context,tx *sql.Tx,viewer,id string,after int64,requestID,body,game,relation string)(ClassicRoomChat,error){
+ out:=ClassicRoomChat{RoomID:id,Messages:[]ClassicRoomMessage{}};var e error
+ if relation!="bg_account_social.classic_room_messages"&&relation!="bg_account_social.classic_table_messages"{return out,ErrInvalid}
  if requestID!=""{
   var existing string
-  e=tx.QueryRowContext(ctx,"SELECT body FROM bg_account_social.classic_room_messages WHERE room_id=$1 AND sender=$2 AND request_id=$3",id,viewer,requestID).Scan(&existing)
+  e=tx.QueryRowContext(ctx,"SELECT body FROM "+relation+" WHERE room_id=$1 AND sender=$2 AND request_id=$3",id,viewer,requestID).Scan(&existing)
   if e==nil&&existing!=body{return out,ErrConflict}
   if errors.Is(e,sql.ErrNoRows){
-   _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.classic_room_messages(room_id,sequence,sender,request_id,body)
-    SELECT $1,COALESCE(MAX(sequence),0)+1,$2,$3,$4 FROM bg_account_social.classic_room_messages WHERE room_id=$1`,id,viewer,requestID,body)
+   _,e=tx.ExecContext(ctx,`INSERT INTO `+relation+`(room_id,sequence,sender,request_id,body)
+    SELECT $1,COALESCE(MAX(sequence),0)+1,$2,$3,$4 FROM `+relation+` WHERE room_id=$1`,id,viewer,requestID,body)
   }
   if e!=nil{return out,e}
  }
@@ -72,7 +79,7 @@ func (c *ClassicRooms) Chat(ctx context.Context,viewer,id string,after int64,req
  muteFilter:=""
  if game==TarabishGameID{muteFilter=` AND NOT EXISTS(SELECT 1 FROM bg_account_social.tarabish_chat_mutes m0 WHERE m0.room_id=m.room_id AND m0.actor=$3 AND m0.target=m.sender AND m0.muted AND m0.sequence=(SELECT MAX(m1.sequence) FROM bg_account_social.tarabish_chat_mutes m1 WHERE m1.room_id=m0.room_id AND m1.actor=m0.actor AND m1.target=m0.target))`}
  rows,e:=tx.QueryContext(ctx,`SELECT m.sequence,m.sender,m.request_id,m.body,m.created_at,p.display_name
- FROM bg_account_social.classic_room_messages m JOIN bg_account_social.members p ON p.subject=m.sender
+ FROM `+relation+` m JOIN bg_account_social.members p ON p.subject=m.sender
  WHERE m.room_id=$1 AND m.sequence>$2
  AND NOT EXISTS(SELECT 1 FROM bg_account_social.blocks b WHERE (b.blocker=$3 AND b.blocked=m.sender) OR (b.blocked=$3 AND b.blocker=m.sender))
  `+muteFilter+` ORDER BY m.sequence LIMIT 51`,id,after,viewer)

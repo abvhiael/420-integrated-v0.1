@@ -10,6 +10,7 @@ from pathlib import Path
 import sqlite3
 import ssl
 import tempfile
+import time
 import threading
 import unittest
 from contextlib import contextmanager
@@ -52,11 +53,17 @@ class Local:
         result=self.transport.request("POST","/",{"jsonrpc":"2.0","id":1,"method":m,"params":p})
         if "error" in result:raise ProviderUnavailable(str(result["error"].get("message","local RPC failure")))
         return result["result"]
+    def receipt(self,txid):
+        for _ in range(100):
+            result=self.rpc("eth_getTransactionReceipt",[txid])
+            if result is not None:return result
+            time.sleep(.1)
+        raise AssertionError("local transaction receipt unavailable: "+txid)
     def send(self,actor,target,calldata,value=0,ok=True):
         tx={"from":actor,"data":calldata,"gas":hex(25_000_000),"value":hex(value)}
         if target:tx["to"]=target
         txid=self.rpc("eth_sendTransaction",[tx])
-        receipt=self.rpc("eth_getTransactionReceipt",[txid])
+        receipt=self.receipt(txid)
         assert int(receipt["status"],16)==int(ok),receipt
         return receipt
     def invoke(self,actor,target,sig,*args,value=0,ok=True):
@@ -82,7 +89,7 @@ class Local:
             "to":to_checksum_address(target),"data":calldata,"value":value,"gas":2_000_000,
             "gasPrice":int(self.rpc("eth_gasPrice",[]),16)})
         tid=self.rpc("eth_sendRawTransaction",["0x"+bytes(tx.raw_transaction).hex()])
-        result=self.rpc("eth_getTransactionReceipt",[tid])
+        result=self.receipt(tid)
         assert int(result["status"],16)==1,result
         return result
 
@@ -201,7 +208,7 @@ class ActualMerchantChain(unittest.TestCase):
                     ref=b._invoice(profile,period)
                     with sqlite3.connect(d/"merchant-commands.sqlite3") as journal:
                         txid=journal.execute("SELECT txhash FROM commands WHERE id=?",(ref,)).fetchone()[0]
-                    receipt=c.rpc("eth_getTransactionReceipt",[txid])
+                    receipt=c.receipt(txid)
                     self.assertEqual(int(receipt["status"],16),1)
                     self.assertEqual(c.rpc("eth_getTransactionByHash",[txid])["from"].lower(),m)
                     self.assertEqual(c.rpc("eth_getTransactionByHash",[txid])["value"],"0x0")

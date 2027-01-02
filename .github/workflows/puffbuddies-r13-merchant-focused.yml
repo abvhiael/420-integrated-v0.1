@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R13 canonical merchant execution
+name: PuffBuddies PB-R13 canonical merchant execution (receipt recovery)
 on:
   push:
     branches: [puffbuddies-pb-r13-merchant-20270102]

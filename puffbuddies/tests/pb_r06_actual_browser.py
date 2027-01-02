@@ -62,7 +62,7 @@ class NativeClient:
         self.token=None
     def req(self,path,method="GET",body=None,extra=None,status=200,authorize=True):
         import secrets
-        headers={"Host":self.host,"X-PuffBuddies-Client":"android-v1","Accept":"application/json"}
+        headers={"Host":self.host,"X-PuffBuddies-Client":os.environ.get("PB_NATIVE_CLIENT","android-v1"),"Accept":"application/json"}
         if authorize and self.token:headers["Authorization"]="Bearer "+self.token
         if method!="GET":headers.update({"Content-Type":"application/json","Idempotency-Key":secrets.token_hex(20)})
         headers.update(extra or {})

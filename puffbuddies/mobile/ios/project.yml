@@ -5,6 +5,9 @@ settings:
   base:
     PRODUCT_BUNDLE_IDENTIFIER: org.fourtwenty.puffbuddies
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    PUFFBUDDIES_API_BASE: ""
+    PUFFBUDDIES_LINK_HOST: invalid.example
+    TARGETED_DEVICE_FAMILY: "1,2"
 targets:
   PuffBuddies:
     type: application
@@ -18,3 +21,33 @@ targets:
     settings:
       base:
         SWIFT_VERSION: "5.9"
+
+  PuffBuddiesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [PuffBuddiesTests]
+    dependencies:
+      - target: PuffBuddies
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.fourtwenty.puffbuddies.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+  PuffBuddiesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PuffBuddiesUITests]
+    dependencies:
+      - target: PuffBuddies
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.fourtwenty.puffbuddies.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+schemes:
+  PuffBuddies:
+    build:
+      targets:
+        PuffBuddies: all
+    test:
+      targets: [PuffBuddiesTests, PuffBuddiesUITests]

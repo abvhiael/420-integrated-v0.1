@@ -112,7 +112,7 @@ class AuthEdge:
         try:
             host=e.get("HTTP_HOST")
             if (host not in self.hosts or e.get("wsgi.url_scheme")!="https"
-                or e.get("HTTP_X_PUFFBUDDIES_CLIENT")!="android-v1"
+                or e.get("HTTP_X_PUFFBUDDIES_CLIENT") not in ("android-v1","ios-v1")
                 or e.get("HTTP_COOKIE") or e.get("HTTP_ORIGIN")
                 or e.get("HTTP_SEC_FETCH_SITE") or e.get("QUERY_STRING")):
                 raise Denied("native transport")

@@ -13,9 +13,10 @@ import (
  account "github.com/420integrated/420-integrated/services/420id"
 )
 
-func TestPBR06ActualBrowserAuthJourney(t *testing.T) { runAuthJourney(t,false) }
-func TestPBR15ActualNativeAuthJourney(t *testing.T) { runAuthJourney(t,true) }
-func runAuthJourney(t *testing.T,native bool) {
+func TestPBR06ActualBrowserAuthJourney(t *testing.T) { runAuthJourney(t,false,"") }
+func TestPBR15ActualNativeAuthJourney(t *testing.T) { runAuthJourney(t,true,"android-v1") }
+func TestPBR16ActualIOSAuthJourney(t *testing.T) { runAuthJourney(t,true,"ios-v1") }
+func runAuthJourney(t *testing.T,native bool,client string) {
  x:=setup(t)
  cert:=pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:x.server.Certificate().Raw})
  file:=filepath.Join(t.TempDir(),"ca.pem");if e:=os.WriteFile(file,cert,0600);e!=nil{t.Fatal(e)}
@@ -25,7 +26,7 @@ func runAuthJourney(t *testing.T,native bool) {
   "PB_R06_ADDRESS="+x.walletKey.Address(),"PB_R06_WALLET_READ="+x.cfg.ReadCredentials["420Wallet"],
   "PB_R06_IDENTITY_READ="+x.cfg.ReadCredentials["420Identity"],"PB_R06_NOTIFICATIONS_READ="+x.cfg.ReadCredentials["420Notifications"],
   "PB_R06_WALLET_CONTROL="+x.cfg.ControlCredentials["420Wallet"])
- if native { cmd.Env=append(cmd.Env,"PB_R15_NATIVE_ONLY=1") }
+ if native { cmd.Env=append(cmd.Env,"PB_R15_NATIVE_ONLY=1","PB_NATIVE_CLIENT="+client) }
  cmd.Stderr=os.Stderr
  out,e:=cmd.StdoutPipe();if e!=nil{t.Fatal(e)}
  in,e:=cmd.StdinPipe();if e!=nil{t.Fatal(e)}

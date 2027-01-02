@@ -53,15 +53,31 @@ class ConsumerJourney {
     }
     private fun waitText(value:String)=useView(value,{it is android.widget.TextView&&it.text.toString()==value})
     private fun click(value:String){
-        if(value=="Confirm"){
-            val deadline=android.os.SystemClock.elapsedRealtime()+15000
-            do{
-                try{val item=device.findObject(By.text(value));if(item!=null){item.click();device.waitForIdle();println("PB_R15_STAGE Confirm");return}}catch(_:StaleObjectException){}
-                android.os.SystemClock.sleep(150)
-            }while(android.os.SystemClock.elapsedRealtime()<deadline)
-            error("Missing confirmation dialog")
-        }
         useView(value,{it is android.widget.Button&&it.text.toString()==value&&it.isEnabled}){assertTrue("Click did not invoke listener: "+value,it.performClick())}
+    }
+    // A platform AlertDialog owns a separate Window; the Activity decor alone
+    // cannot find its buttons. Inspect current attached process windows on the
+    // main thread, and activate the actual displayed Android dialog button.
+    private fun dialogAction(message:String,positive:Boolean){
+        val deadline=android.os.SystemClock.elapsedRealtime()+15000
+        val id=if(positive)android.R.id.button1 else android.R.id.button2
+        val expected=if(positive)"Confirm" else "Cancel"
+        var snapshot=""
+        do{
+            var clicked=false
+            scenario.onActivity{
+                val roots=android.view.inspector.WindowInspector.getGlobalWindowViews()
+                val visible=roots.filter{it.isAttachedToWindow&&it.isShown}.map{root->views(root).filter{it.isShown}.toList()}
+                snapshot=visible.flatten().filterIsInstance<android.widget.TextView>().map{it.text.toString()}.filter{it.isNotBlank()}.joinToString(" | ").take(2500)
+                val window=visible.firstOrNull{nodes->nodes.any{it is android.widget.TextView&&it.text.toString()==message}}
+                val target=window?.firstOrNull{it is android.widget.Button&&it.id==id&&it.isEnabled&&it.text.toString().equals(expected,true)}
+                if(target!=null){assertTrue(target.performClick());clicked=true}
+            }
+            if(clicked){inst.waitForIdleSync();println("PB_R15_STAGE dialog "+expected);return}
+            android.os.SystemClock.sleep(150)
+        }while(android.os.SystemClock.elapsedRealtime()<deadline)
+        android.util.Log.e("PB_R15_TEST","Confirmation window missing: "+snapshot)
+        error("Missing dialog "+expected)
     }
     private fun field(name:String,value:String)=useView(name,{it is android.widget.EditText&&it.contentDescription?.toString()==name}){(it as android.widget.EditText).setText(value)}
     private fun nav(label:String)=useView("Navigate "+label,{it is android.widget.Button&&it.contentDescription?.toString()=="Navigate "+label&&it.isEnabled}){assertTrue(it.performClick())}
@@ -102,11 +118,21 @@ class ConsumerJourney {
             click("Report Cedar");field("Private statement","Fixture report");click("Submit private report");waitText("Report submitted privately.")
             nav("Membership");waitText("PLUS — USD 3.99 / 3.99 $420")
             nav("Discover");waitText("No current compatible recommendations.");fixture("deny");click("Refresh recommendations");waitText("This action is not currently available to your account.");click("Refresh current screen");waitText("Refresh recommendations")
-            nav("Matches");click("Block Cedar");click("Confirm");waitText("Person blocked.")
-            scenario.moveToState(Lifecycle.State.CREATED);scenario.moveToState(Lifecycle.State.RESUMED);waitText("No matches yet.")
-            nav("Settings");click("Hide profile");waitText("Visibility updated.")
+            nav("Matches");click("Block Cedar");dialogAction("Block this person?",false)
+            waitText("Open conversation: Cedar");fixture("before-block")
+            click("Block Cedar");dialogAction("Block this person?",true)
+            waitText("No matches yet.");fixture("blocked")
+            scenario.moveToState(Lifecycle.State.CREATED)
+            scenario.moveToState(Lifecycle.State.RESUMED);waitText("No matches yet.");fixture("resumed")
+            assertFalse(hasDesc("Open conversation: Cedar"))
+            nav("Settings");click("Hide profile");waitText("Visibility updated.");fixture("hidden")
+            val revoked=store.load()?:error("Missing session before sign-out")
             click("Sign out");waitText("Signed out. Server revocation confirmed.");assertNull(store.load())
             assertFalse(hasDesc("Navigate Matches"))
+            try{
+                PuffBuddiesApi("https://10.0.2.2:18765/api/puffbuddies/v1").request("/session",token=revoked)
+                fail("Revoked bearer was accepted")
+            }catch(e:PbApiException){assertEquals(401,e.status)}
             fixture("assert")
         }
         println("PB_R15_ANDROID_JOURNEY_PASS actual Android UI, HTTPS, Keystore, media multipart, Messenger ECDH/AES-GCM and lifecycle")

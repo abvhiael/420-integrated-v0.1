@@ -26,7 +26,7 @@ def hkdf(secret,salt,info):return HKDF(algorithm=hashes.SHA256(),length=32,salt=
 def aad(e):return enc(["pb-messenger-v1",enc([CONTEXT,A,B]).decode(),e["device"],e["recipient_device"],e["message_id"],e["sender_revision"],e["recipient_revision"]])
 def context(device):return {"scope":{"actor":A,"peer":A if device else B,"context_id":"device" if device else CONTEXT},"consentEpoch":None if device else 2,"chain_id":420,"manifest_sha256":"f"*64,"device_proof_key":pub(server_key),"targets":TARGETS}
 def card(pid,name):return {"profileId":pid,"displayName":name,"summary":"Music and gardening","consentEpoch":2,"presentation":{"mode":"BOTH"}}
-state={"signed":False,"eligible":False,"lifecycle":"ELIGIBILITY_PENDING","generation":1,"profile":None,"liked":False,"passed":False,"matched":False,"blocked":False,"read":False,"device":None,"sent":None,"reported":False,"denied":False}
+state={"block_count":0,"post_block_sessions":0,"post_block_match_reads":0,"visibility":None,"signed":False,"eligible":False,"lifecycle":"ELIGIBILITY_PENDING","generation":1,"profile":None,"liked":False,"passed":False,"matched":False,"blocked":False,"read":False,"device":None,"sent":None,"reported":False,"denied":False}
 pic=io.BytesIO();Image.new("RGB",(40,40),(80,130,95)).save(pic,"JPEG");photo=b64(pic.getvalue())
 def mutate():state["generation"]+=1
 class Handler(BaseHTTPRequestHandler):
@@ -44,8 +44,20 @@ class Handler(BaseHTTPRequestHandler):
                 state["eligible"]=True;state["lifecycle"]="PROFILE_INCOMPLETE";mutate();return self.reply({"ok":True})
             if path=="/__fixture/deny":
                 state["denied"]=True;return self.reply({"ok":True})
+            if path=="/__fixture/before-block":
+                assert state["matched"] and not state["blocked"] and state["block_count"]==0
+                return self.reply({"ok":True})
+            if path=="/__fixture/blocked":
+                assert state["blocked"] and not state["matched"] and state["block_count"]==1 and state["post_block_match_reads"]>=1
+                return self.reply({"ok":True})
+            if path=="/__fixture/resumed":
+                assert state["blocked"] and not state["matched"] and state["post_block_sessions"]>=2 and state["post_block_match_reads"]>=2
+                return self.reply({"ok":True})
+            if path=="/__fixture/hidden":
+                assert state["visibility"]=="HIDDEN"
+                return self.reply({"ok":True})
             if path=="/__fixture/assert":
-                assert state["profile"]["displayName"]=="Test member" and state["profile"]["mediaRefs"] and state["passed"] and state["liked"] and state["sent"] and state["reported"] and state["blocked"] and state["read"] and not state["signed"]
+                assert state["profile"]["displayName"]=="Test member" and state["profile"]["mediaRefs"] and state["passed"] and state["liked"] and state["sent"] and state["reported"] and state["blocked"] and state["read"] and state["visibility"]=="HIDDEN" and state["block_count"]==1 and state["post_block_sessions"]>=2 and not state["signed"]
                 return self.reply({"ok":True})
             assert path.startswith("/api/puffbuddies/v1/")
             path=path.removeprefix("/api/puffbuddies/v1")
@@ -68,7 +80,9 @@ class Handler(BaseHTTPRequestHandler):
             if not state["signed"] or self.headers.get("Authorization")!="Bearer "+TOKEN:return self.reply({"error":"denied"},401)
             if path in ("/native-auth/sign-out","/native-auth/sign-out-all"):
                 state["signed"]=False;return self.reply({"signedOut":True})
-            if path=="/session":return self.reply({"profileId":A,"state":state["lifecycle"]})
+            if path=="/session":
+                if state["blocked"]:state["post_block_sessions"]+=1
+                return self.reply({"profileId":A,"state":state["lifecycle"]})
             if path=="/eligibility":return self.reply({"state":"ELIGIBLE" if state["eligible"] else "UNKNOWN"})
             if path=="/profile":
                 if method=="PUT":
@@ -88,7 +102,9 @@ class Handler(BaseHTTPRequestHandler):
             if path=="/profile/preview":
                 target=d.get("profileId",A)
                 return self.reply({"profileId":target,"fields":{"display_name":"Cedar" if target==B else state["profile"]["displayName"],"bio":"Authorized bio","media_refs":["photo-1"]},"indicators":["ADULT_VERIFIED"]})
-            if path=="/profile/visibility":mutate();return self.reply({"visibility":d["visibility"],"profile":state["profile"]})
+            if path=="/profile/visibility":
+                if "field" not in d:state["visibility"]=d["visibility"]
+                mutate();return self.reply({"visibility":d["visibility"],"profile":state["profile"]})
             if path=="/verification":return self.reply({"indicators":["ADULT_VERIFIED"],"controls":[]})
             if path=="/lifecycle":
                 state["lifecycle"]={"REACTIVATE":"ACTIVE","DEACTIVATE":"DEACTIVATED","DELETE_REQUEST":"DELETE_REQUESTED"}[d["action"]]
@@ -104,7 +120,9 @@ class Handler(BaseHTTPRequestHandler):
                 if d["action"]=="PASS":assert d["profileId"]==C;state["passed"]=True
                 else:assert d["action"]=="LIKE" and d["profileId"]==B;state["liked"]=True;state["matched"]=True
                 mutate();return self.reply({"matched":d["action"]=="LIKE"})
-            if path=="/matches":return self.reply({"items":[card(B,"Cedar")] if state["matched"] and not state["blocked"] else []})
+            if path=="/matches":
+                if state["blocked"]:state["post_block_match_reads"]+=1
+                return self.reply({"items":[card(B,"Cedar")] if state["matched"] and not state["blocked"] else []})
             if path=="/messenger/entry":
                 assert state["matched"] and not state["blocked"] and d=={"profileId":B,"consentEpoch":2}
                 return self.reply({"allowed":True,"context":context(False)})
@@ -137,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=="/safety/action":
                 assert d["profileId"]==B
                 if d["action"]=="REPORT":assert d["details"]["note"]=="Fixture report";state["reported"]=True
-                elif d["action"]=="BLOCK":state["blocked"]=True;state["matched"]=False;mutate()
+                elif d["action"]=="BLOCK":state["blocked"]=True;state["matched"]=False;state["block_count"]+=1;mutate()
                 else:raise AssertionError("unexpected safety operation")
                 return self.reply({"message":"Accepted"})
             if path=="/premium/entitlements":return self.reply({"features":[],"offers":[{"tier":"FREE","usdCents":0,"nativeUnits":"0","features":[]},{"tier":"PLUS","usdCents":399,"nativeUnits":"3990000000000000000","features":["ADVANCED_FILTERS"]},{"tier":"PREMIUM","usdCents":599,"nativeUnits":"5990000000000000000","features":["INCOGNITO"]}],"checkoutAvailable":False})

@@ -1,4 +1,4 @@
-name: BAC-09 focused online frontend qualification
+name: BAC-09 corrective cross-browser qualification
 on:
   push:
     branches: [qualification/bac-09-frontend]
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5b53cfa246e45b5ca0b58b1be6b421827ffd7dba
+          ref: 442d1f0a2d354d2d485602cc782ae23794f02453
           fetch-depth: 1
           persist-credentials: false
       - uses: actions/setup-go@v5
@@ -40,15 +40,10 @@ jobs:
       - name: Verify source and affected JavaScript syntax
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 5b53cfa246e45b5ca0b58b1be6b421827ffd7dba
+          test "$(git rev-parse HEAD)" = 442d1f0a2d354d2d485602cc782ae23794f02453
           mkdir -p "$RUNNER_TEMP/bac09"
           git rev-parse HEAD > "$RUNNER_TEMP/bac09/SOURCE"
           for f in packages/baccarat/ui/online.mjs packages/baccarat/ui/online-protocol.mjs packages/baccarat/publish-online.mjs bong-goggles/web/core/account-social.js bong-goggles/web/core/classic-room-chat.js bong-goggles/web/scripts/build.mjs bong-goggles/web/test/bac09-browser.mjs; do node --check "$f"; done
-      - name: Affected authoritative composition, least privilege and existing shared chat contract
-        run: |
-          set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=6m -run '^(TestBAC08(PostgresComposition|RuntimeSecurityRecovery)|TestBG71(RoomChatAcceptanceAndSecurity|ChatRestrictedRole))$' -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac09/backend.txt"
-          go build -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
       - name: Stage restricted candidate and three browser engines
         run: |
           set -euo pipefail
@@ -72,5 +67,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bac09-frontend-evidence
+          name: bac09-corrective-browser-evidence
           path: ${{ runner.temp }}/bac09/

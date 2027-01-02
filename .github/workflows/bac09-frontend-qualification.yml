@@ -1,4 +1,4 @@
-name: BAC-09 authoritative settlement and cross-browser qualification
+name: BAC-09 avatar conflict and cross-browser qualification
 on:
   push:
     branches: [qualification/bac-09-frontend]
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c4c8ecdf100498601c1ea8d39a0c3685cd894e9c
+          ref: 623c41110969d9a472684c7a047cd71e55d6a7c2
           fetch-depth: 1
           persist-credentials: false
       - uses: actions/setup-go@v5
@@ -40,7 +40,7 @@ jobs:
       - name: Verify source and affected JavaScript syntax
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = c4c8ecdf100498601c1ea8d39a0c3685cd894e9c
+          test "$(git rev-parse HEAD)" = 623c41110969d9a472684c7a047cd71e55d6a7c2
           mkdir -p "$RUNNER_TEMP/bac09"
           git rev-parse HEAD > "$RUNNER_TEMP/bac09/SOURCE"
           for f in packages/baccarat/ui/online.mjs packages/baccarat/ui/online-protocol.mjs packages/baccarat/publish-online.mjs bong-goggles/web/core/account-social.js bong-goggles/web/core/classic-room-chat.js bong-goggles/web/scripts/build.mjs bong-goggles/web/test/bac09-browser.mjs; do node --check "$f"; done
@@ -67,5 +67,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bac09-authoritative-browser-evidence
+          name: bac09-avatar-recovery-browser-evidence
           path: ${{ runner.temp }}/bac09/

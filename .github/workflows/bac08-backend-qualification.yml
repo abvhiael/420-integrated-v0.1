@@ -1,4 +1,4 @@
-name: BAC-08 focused backend qualification
+name: BAC-08 security and recovery closeout
 on:
   push:
     branches: [qualification/bac-08-backend]
@@ -28,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          ref: dd61024b7e220b7d3af8fefd99a53a52fb4b3e44
+          fetch-depth: 1
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
@@ -37,15 +38,30 @@ jobs:
       - name: Verify exact candidate and record environment
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = bba360610f14c609c48c167ac04703c2ad927f19
-          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/bac08-backend-qualification.yml
+          test "$(git rev-parse HEAD)" = dd61024b7e220b7d3af8fefd99a53a52fb4b3e44
           mkdir -p "$RUNNER_TEMP/bac08"
-          git rev-parse HEAD^ > "$RUNNER_TEMP/bac08/SOURCE"
+          git rev-parse HEAD > "$RUNNER_TEMP/bac08/SOURCE"
           go version > "$RUNNER_TEMP/bac08/go-version.txt"
-      - name: Baccarat rules parity, authenticated composition and PostgreSQL concurrency only
+      - name: Affected composition, least privilege and cold recovery only
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=5m -run '^TestBAC08' -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac08/backend.txt"
+          go test -race -tags account420_integration -count=1 -timeout=5m -run '^TestBAC08(PostgresComposition|RuntimeSecurityRecovery) -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac08/backend.txt"
+      - name: Compile affected social server
+        run: |
+          set -euo pipefail
+          go build -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
+          echo 'Existing social service composition compiled' > "$RUNNER_TEMP/bac08/build.txt"
+      - name: Evidence checksums
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/bac08"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bac08-security-recovery-evidence
+          path: ${{ runner.temp }}/bac08/
+ -v ./services/bong-goggles-account-social | tee "$RUNNER_TEMP/bac08/backend.txt"
       - name: Compile affected social server
         run: |
           set -euo pipefail

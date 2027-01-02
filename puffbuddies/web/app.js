@@ -6,7 +6,7 @@ import {createShell} from "./shell.js";
 
 const $=(id)=>document.getElementById(id);
 const shell=createShell();
-let sessionLifecycle=null,entryLoaded=false,entryBusy=false,pendingRequests=0,previewRequest=0;
+let sessionLifecycle=null,entryLoaded=false,entryBusy=false,pendingRequests=0,previewRequest=0,profileRequest=0,routeRevision=0;
 const empty=(root,message)=>{const p=document.createElement("p");p.className="empty-state";p.textContent=message;root.append(p)};
 const profileName=id=>[...clientState.discovery,...clientState.matches].find(x=>x.profileId===id)?.displayName||"Selected member";
 function syncAccess(){shell.setAccess({signedIn:clientState.status==="SIGNED_IN",eligible:clientState.eligibility?.state==="ELIGIBLE",active:sessionLifecycle==="ACTIVE"&&clientState.eligibility?.state==="ELIGIBLE"})}
@@ -101,7 +101,7 @@ let discoveryRequest=0;
 let discoveryBusy=false;
 let matchRequest=0;
 let relationshipBusy=false;
-function clearMatchView(){matchRequest++;previewRequest++;shell.clearOverlay();clientState.matches=[];$("match-list")?.replaceChildren();$("messenger-panel")?.replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation.";}
+function clearMatchView(){matchRequest++;previewRequest++;shell.clearOverlay();clientState.matches=[];$("match-list")?.replaceChildren();$("messenger-panel")?.replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation.";$("conversation-safety").replaceChildren();}
 function clearDiscoveryView(){
   discoveryRequest++;discoveryCursor=null;discoveryBusy=false;
   clientState.discovery=[];
@@ -124,7 +124,7 @@ function populateDiscoveryPreferences(data){
 
 const profileFields=["displayName","about","prompt","prompt2","prompt3","pronouns","relationshipIntent","lifestyle","interests"];
 const cannabisFields=["use_status","methods","contexts","boundaries","partner_compatibility"];
-function clearProfileMedia(){previewRequest++;shell.clearOverlay();for(const id of ["profile-photo-list","profile-preview","profile-visibility-summary"])$(id)?.replaceChildren()}
+function clearProfileMedia(){previewRequest++;profileRequest++;shell.clearOverlay();for(const id of ["profile-photo-list","profile-preview","profile-visibility-summary"])$(id)?.replaceChildren()}
 function readProfileForm(form){
  const data=new FormData(form),out={};
  for(const k of [...profileFields,"intent","coarseArea","distanceBand"])out[k]=String(data.get(k)??"");
@@ -147,13 +147,16 @@ function setProfileForm(profile){
  }
 }
 async function photoElement(profileId,ref){
- const data=await api.readMedia(profileId,ref);clientState.applyAuthorityGeneration(generationOf(data));
+ const generation=clientState.authorityGeneration;
+ const data=await api.readMedia(profileId,ref);
+ if(generationOf(data)!==generation||clientState.authorityGeneration!==generation)throw new ApiError("Profile authority changed",409);
  if(data.mime!=="image/jpeg"||typeof data.data!=="string"||data.data.length>7000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(data.data))throw Error("Invalid photo response");
  const img=document.createElement("img");img.alt="Authorized profile photograph";img.src="data:image/jpeg;base64,"+data.data;return img;
 }
 async function displayProfile(profile,{populate=true}={}){
- const epoch=authEpoch;clientState.profile=profile;clearProfileMedia();
+ const epoch=authEpoch;clientState.profile=profile;clearProfileMedia();const serial=profileRequest;
  $("upload-media").disabled=!profile;$("preview-profile").disabled=!profile;$("activate-profile").disabled=true;
+ $("field-visibility-form").querySelectorAll("input,select,button").forEach(el=>el.disabled=!profile);
  $("profile-progress").textContent=profile?(profile.state==="ACTIVE"?"Your profile is active. You can update it at any time.":profile.complete?"Your profile is ready. Activate when you want to meet people.":"Complete your profile, including a photo and the required details."):"Create your profile and choose what others can see.";
  if(!profile){empty($("profile-photo-list"),"No photos yet. Save your profile to add your first photo.");return;}
  sessionLifecycle=profile.state;syncAccess();
@@ -163,7 +166,7 @@ async function displayProfile(profile,{populate=true}={}){
  const refs=profile.mediaRefs||[],root=$("profile-photo-list");
  if(!refs.length)empty(root,"No photos yet. Add a photo to complete your profile.");
  for(const [i,ref] of refs.entries()){
-  const card=document.createElement("article");const img=await photoElement(profile.profileId,ref);if(epoch!==authEpoch)return;
+  const card=document.createElement("article");const img=await photoElement(profile.profileId,ref);if(epoch!==authEpoch||serial!==profileRequest)return;
   const caption=document.createElement("p");caption.textContent=i===0?"First photo":"Photo "+(i+1);card.append(img,caption);
   for(const [label,action] of [["Earlier",()=>{const a=[...refs];[a[i-1],a[i]]=[a[i],a[i-1]];return a}],["Later",()=>{const a=[...refs];[a[i],a[i+1]]=[a[i+1],a[i]];return a}],["Remove",()=>refs.filter(x=>x!==ref)]]){
    const button=document.createElement("button");button.type="button";button.textContent=label;
@@ -176,8 +179,9 @@ async function displayProfile(profile,{populate=true}={}){
 async function showPreview(profileId,audience,rootId){
  const epoch=authEpoch,serial=++previewRequest,root=$(rootId);root.replaceChildren();
  const current=()=>epoch===authEpoch&&serial===previewRequest;
+ const generation=clientState.authorityGeneration;
  const out=await api.preview(profileId,audience);if(!current())return;
- clientState.applyAuthorityGeneration(generationOf(out));
+ if(generationOf(out)!==generation||clientState.authorityGeneration!==generation)throw new ApiError("Profile authority changed",409);
  const fields=out.fields||{};
  if(profileId){$("peer-dialog-title").textContent=safeText(fields.display_name||profileName(profileId));const dialog=$("peer-dialog");if(!dialog.open)dialog.showModal()}
  const indicators=document.createElement("div");indicators.className="chips";
@@ -230,13 +234,14 @@ async function enter(){
     const session=await api.session();if(epoch!==authEpoch)return;
     clientState.status="SIGNED_IN";sessionLifecycle=session.state;
     const previousGeneration=clientState.authorityGeneration;clientState.applyAuthorityGeneration(generationOf(session));
-    if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();}
+    if(previousGeneration!==clientState.authorityGeneration||session.state!=="ACTIVE"){clearDiscoveryView();clearMatchView();clearNotices();if(previousGeneration!==clientState.authorityGeneration){entryLoaded=false;clearProfileMedia();}}
     syncAccess();
     if(["DELETE_REQUESTED","DELETION_IN_PROGRESS","DELETION_COMPLETE"].includes(session.state)){
       clientState.eligibility=null;syncAccess();setOutput("entry-output",session.state==="DELETION_COMPLETE"?"Account deletion complete.":"Account deletion pending.");return;
     }
     const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
-    await hydrateEntry();
+    if(["PROFILE_INCOMPLETE","ACTIVE","DEACTIVATED"].includes(session.state))await hydrateEntry();
+    else if(clientState.eligibility?.state==="ELIGIBLE")await hydrateEntry();
   }finally{entryBusy=false}
 }
 
@@ -268,6 +273,28 @@ async function guarded(action,outputId){
   }finally{pendingRequests=Math.max(0,pendingRequests-1);shell.busy(pendingRequests>0)}
 }
 
+// Only the first four current recommendations request authorized photos, serially.
+let photoQueue=Promise.resolve();
+function queueCardPhoto(avatar,profileId,request){
+ const epoch=authEpoch,generation=clientState.authorityGeneration;
+ const current=()=>epoch===authEpoch&&generation===clientState.authorityGeneration&&request===discoveryRequest&&avatar.isConnected&&shell.route()==="discovery";
+ photoQueue=photoQueue.catch(()=>{}).then(async()=>{
+  if(!current())return;
+  try{
+   const result=await api.preview(profileId);
+   if(!current()||result.profileId!==profileId)return;
+   if(generationOf(result)!==generation)throw new ApiError("Profile authority changed",409);
+   const ref=result.fields?.media_refs?.[0];if(!ref)return;
+   const img=await photoElement(profileId,ref);
+   if(current()){img.alt="";avatar.replaceChildren(img)}
+  }catch(error){
+   if(epoch!==authEpoch||request!==discoveryRequest)return;
+   if(error instanceof ApiError&&error.status===401)resetPresentation();
+   else if(error instanceof ApiError&&[403,409,410].includes(error.status)){clearDiscoveryView();shell.feedback("Recommendations changed. Refresh to continue.",true)}
+   // Other photo errors leave the initials; the user can explicitly open the profile.
+  }
+ });
+}
 function renderCards(id,items,kind){
   const root=$(id);root.replaceChildren();
   for(const item of items||[]){
@@ -288,6 +315,7 @@ function renderCards(id,items,kind){
       const unmatch=addButton(actions,"Unmatch",()=>{if(confirm("Unmatch this person? A future connection requires new mutual consent."))safety(item.profileId,"UNMATCH",{},item.consentEpoch)});unmatch.className="secondary";
     }
     const controls=document.createElement("div");controls.className="context-actions";contextControls(controls,item.profileId);card.append(controls);root.append(card);
+    if(kind==="discovery"&&root.children.length<=4)queueCardPhoto(avatar,item.profileId,discoveryRequest);
   }
   if(!root.children.length)empty(root,kind==="match"?"No matches yet. Mutual likes will appear here.":"No compatible profiles in this batch. Try refreshing or updating your preferences.");
 }
@@ -324,20 +352,21 @@ async function safety(profileId,action,details,consentEpoch){
 }
 
 async function openMessenger(profileId,consentEpoch){
-  const epoch=authEpoch,revision=matchRequest;
+  const epoch=authEpoch,revision=matchRequest,routeAt=routeRevision;
   const data=await guarded(()=>api.messengerEntry(profileId,consentEpoch),"entry-output");
-  if(!data||epoch!==authEpoch||revision!==matchRequest)return;
+  if(!data||epoch!==authEpoch||revision!==matchRequest||routeAt!==routeRevision)return;
   clientState.applyAuthorityGeneration(generationOf(data));
   if(data.allowed!==true||!data.context){setOutput("entry-output","Canonical Messenger entry unavailable.",true);return;}
   $("conversation-title").textContent="Conversation with "+profileName(profileId);
   shell.go("messages",{load:false});
-  await guarded(()=>mountMessenger($("messenger-panel"),api,data.context,()=>epoch===authEpoch&&revision===matchRequest),"entry-output");
+  $("conversation-safety").replaceChildren();contextControls($("conversation-safety"),profileId);
+  await guarded(()=>mountMessenger($("messenger-panel"),api,data.context,()=>epoch===authEpoch&&revision===matchRequest&&shell.route()==="messages"),"entry-output");
 }
 $("messenger-device").addEventListener("click",()=>guarded(async()=>{
   const epoch=authEpoch,revision=matchRequest;
   const ctx=await api.messengerContext({});
   if(epoch!==authEpoch||revision!==matchRequest)return;
-  $("conversation-title").textContent="Manage your encrypted messaging device.";
+  $("conversation-title").textContent="Manage your encrypted messaging device.";$("conversation-safety").replaceChildren();
   await mountMessenger($("messenger-panel"),api,ctx,()=>epoch===authEpoch&&revision===matchRequest);
 },"entry-output"));
 
@@ -375,7 +404,7 @@ async function loadDiscovery({next=false}={}){
 }
 async function loadMatches(){
   const epoch=authEpoch,request=++matchRequest;
-  $("match-list").replaceChildren();$("messenger-panel")?.replaceChildren();
+  $("match-list").replaceChildren();empty($("match-list"),"Loading your matches…");$("messenger-panel")?.replaceChildren();$("conversation-safety").replaceChildren();
   const data=await guarded(()=>api.matches(),"entry-output");if(!data||epoch!==authEpoch||request!==matchRequest)return;
   clientState.cacheMatches(data.items||[],generationOf(data));
   renderCards("match-list",clientState.matches,"match");
@@ -576,13 +605,14 @@ $("profile-media").addEventListener("change",()=>{const file=$("profile-media").
 $("peer-dialog").addEventListener("close",()=>{previewRequest++});
 document.addEventListener("pb-route",event=>{
   if(!api||clientState.status!=="SIGNED_IN")return;
-  const route=event.detail.route;
+  const route=event.detail.route;routeRevision++;previewRequest++;shell.clearOverlay();
   if(route==="discovery")loadDiscovery();
   if(route==="matches")loadMatches();
   if(route==="notifications")guarded(refreshNotices,"notification-list");
   if(route==="premium")guarded(refreshPremium,"premium-list");
   if(route==="profile"&&!entryLoaded)guarded(hydrateEntry,"profile-output");
-  if(route!=="messages"){$("messenger-panel").replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation."}
+  if(route!=="messages"){$("messenger-panel").replaceChildren();$("conversation-safety").replaceChildren();$("conversation-title").textContent="Choose a mutual match to open a conversation."}
+  if(route!=="safety")clearPrivateView();
 });
 window.addEventListener("offline",()=>{resetPresentation();shell.feedback("You’re offline. Private views are cleared until your session can be revalidated.",true)});
 window.addEventListener("online",()=>{shell.feedback("Connection restored. Checking your session.");guarded(enter,"entry-output")});

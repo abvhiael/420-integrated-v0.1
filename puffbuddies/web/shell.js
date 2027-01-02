@@ -16,7 +16,7 @@ export function createShell(doc=document,win=window){
     if(!routes.includes(id)||!allowed(id))id="entry";
     const changed=id!==route;route=id;sync();
     if(win.location.hash!=="#"+id){const method=replace?"replaceState":"pushState";win.history[method](null,"","#"+id)}
-    if(changed&&focus){byId(id+"-title")?.focus({preventScroll:true});win.scrollTo(0,0)}
+    if(changed&&focus){byId(id+"-title")?.focus({preventScroll:true});win.scrollTo(0,0);doc.querySelector("#app-nav [data-route="+id+"]")?.scrollIntoView({block:"nearest",inline:"nearest"})}
     if(changed&&load)doc.dispatchEvent(new CustomEvent("pb-route",{detail:{route:id}}));
     return route;
   }

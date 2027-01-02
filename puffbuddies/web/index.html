@@ -88,7 +88,7 @@
     </form>
     <div id="profile-photo-list" class="profile-photo-list" aria-live="polite"></div>
 <div class="surface"><h2>Make your profile discoverable</h2><p class="muted">Complete your profile, set your visibility, and activate when you are ready.</p><div class="toolbar"><button id="activate-profile" type="button" disabled>Activate profile</button><button id="preview-profile" type="button">Preview profile</button><label>Preview as<select id="preview-audience"><option>DISCOVERABLE</option><option>MATCHED</option><option>PRIVATE_SELF</option></select></label></div>
-<form id="field-visibility-form" class="toolbar"><label>Field<select name="field"><option value="display_name">Display name</option><option value="bio">Bio</option><option value="prompt_1">Prompt 1</option><option value="prompt_2">Prompt 2</option><option value="prompt_3">Prompt 3</option><option value="pronouns">Pronouns</option><option value="relationship_intent">Relationship intent</option><option value="lifestyle">Lifestyle</option><option value="interests">Interests</option><option value="mode">Mode</option><option value="media_refs">Media refs</option></select></label><label>Audience<select name="visibility"><option>PRIVATE_SELF</option><option>DISCOVERABLE</option><option>MATCHED</option></select></label><button type="submit">Save field visibility</button></form>
+<form id="field-visibility-form" class="toolbar"><label>Field<select name="field"><option value="display_name">Display name</option><option value="bio">Bio</option><option value="prompt_1">Prompt 1</option><option value="prompt_2">Prompt 2</option><option value="prompt_3">Prompt 3</option><option value="pronouns">Pronouns</option><option value="relationship_intent">Relationship intent</option><option value="lifestyle">Lifestyle</option><option value="interests">Interests</option><option value="mode">Mode</option><option value="media_refs">Photos</option></select></label><label>Audience<select name="visibility"><option>PRIVATE_SELF</option><option>DISCOVERABLE</option><option>MATCHED</option></select></label><button type="submit">Save field visibility</button></form>
 <div id="profile-visibility-summary"></div><div id="profile-preview" aria-live="polite"></div></div>
 <div id="verification-badges" class="chips" aria-live="polite"></div>
     <div id="profile-output" class="panel" aria-live="polite"></div>
@@ -121,7 +121,7 @@
 
   <section id="messages" aria-labelledby="messages-title" class="screen" hidden>
     <div class="screen-heading"><div><p class="eyebrow">Private and encrypted</p><h1 id="messages-title" tabindex="-1">Messages</h1><p id="conversation-title">Choose a mutual match to open a conversation.</p></div><a class="button-link" href="#matches" data-route="matches">Choose a match</a></div>
-    <div class="surface messenger-workspace"><div id="messenger-panel" aria-live="polite"></div><button id="messenger-device" type="button" class="secondary">Manage encrypted messaging device</button></div>
+    <div class="surface messenger-workspace"><div id="messenger-panel" aria-live="polite"></div><div id="conversation-safety" class="toolbar context-actions"></div><button id="messenger-device" type="button" class="secondary">Manage encrypted messaging device</button></div>
   </section>
 
   <section id="notifications" aria-labelledby="notifications-title" class="screen" hidden>
@@ -169,14 +169,14 @@
   <section id="settings" aria-labelledby="settings-title" class="screen" hidden>
     <div class="screen-heading"><div><p class="eyebrow">Account & privacy</p><h1 id="settings-title" tabindex="-1">Settings</h1><p>Control your visibility, participation and signed-in devices.</p></div></div><div class="surface"><h2>Sessions</h2><div class="toolbar"><button id="clear-session" type="button">Sign out</button><button id="clear-all-sessions" type="button" class="secondary">Sign out all devices</button></div></div>
     <div class="grid two">
-      <form id="visibility-form">
+      <form id="visibility-form" class="surface">
         <h3>Profile visibility</h3>
         <label>Visibility
           <select name="visibility"><option>DISCOVERABLE</option><option>HIDDEN</option></select>
         </label>
         <button>Update visibility</button>
       </form>
-      <form id="lifecycle-form">
+      <form id="lifecycle-form" class="surface">
         <h3>Participation</h3>
         <label>Action
           <select name="action"><option value="DEACTIVATE">Deactivate</option><option value="REACTIVATE">Reactivate</option><option value="DELETE_REQUEST">Request deletion</option></select>

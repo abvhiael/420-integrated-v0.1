@@ -96,3 +96,19 @@ The isolated wallet-free route requires no authentication, backend connection, w
 | BAC-07.15 | 250-round persistent endurance, 120-round controller regression and three 250-round retained-heap cycles | Passed at controller boundary |
 
 [Browser and Node run 53202111030](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53202111030): five passing Node tests, 177 published artwork assets, nine passing Chromium/Firefox/WebKit viewport combinations. [Focused memory run 53203346466](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53203346466): maximum snapshot 858,702 bytes, peak retained heap growth 3,264,600 bytes, maximum post-reset heap growth 1,498,856 bytes; all acceptance budgets passed. No indefinite browser storage or renderer heap guarantee is asserted. Original archives permanently retained, including all 18 screenshots; independent local ZIP/member verification and repository blob identity/readback passed (25 member hashes and two ZIP hashes). [Evidence archive](https://github.com/abvhiael/420-integrated-v0.1/tree/155f583f6b92552489ecdce34cfb14c0b826b313/qualification/db914437a5d6a7c01351fa6ffb86dc640ecf6fc2/bac07-original). The isolated qualification trigger has been retired. Closure effective upon applicable documentation qualification and verified integration. No redundant browser or unrelated application qualification initiated.
+
+BAC-07 formal integration closure: [receipt](https://github.com/abvhiael/420-integrated-v0.1/blob/5230efbd65343c6fc92a378635a8955e870ff054/qualification/db914437a5d6a7c01351fa6ffb86dc640ecf6fc2/bac07-closure/receipt.json).
+
+## BAC-08 — Multiplayer backend
+
+The restricted candidate reuses the authenticated account-social HTTP server and PostgreSQL store, with a dedicated migration 037, runtime grants and bounded settlement worker. The Go rules port uses the unchanged canonical BAC-03 vectors and BAC-04 eight-deck burn/cut semantics. All participants share a single server-authoritative round; chip balances, drafts and stakes are participant-specific and nonredeemable. Private invitations, blocked-peer checks, row-lock serialization, server time, command fingerprints and unique round records constrain the authority. Production activation remains gated; no Render or Neon deployment is claimed.
+
+| Criterion | Acceptance evidence | Status |
+| --- | --- | --- |
+| BAC-08.01–04 | Authenticated composition, public/private table admission, seven seats | Initial qualification passed; affected composition requalification pending |
+| BAC-08.05–06 | 190 canonical vectors, 25 secure shoes, 36 settlement cases | Passed; unchanged rules source |
+| BAC-08.07–10 | Database-clock deadlines, one shared outcome and transactional duplicate prevention | Initial qualification passed; affected composition requalification pending |
+| BAC-08.11–13 | Persistent state, reconnect, deadline recovery and actual restricted runtime role | Closeout qualification pending |
+| BAC-08.14–15 | Rules parity and concurrent PostgreSQL integration | Initial qualification passed; affected composition requalification pending |
+
+Original run [53221084066](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53221084066), [independently verified original artifact](https://github.com/abvhiael/420-integrated-v0.1/tree/f0e03c3ec82ee8a38e9af7ab9c8d675bd2f7b6a8/qualification/bba360610f14c609c48c167ac04703c2ad927f19/bac08-original). Command locking and persisted deadline validation correction `dd61024b7e220b7d3af8fefd99a53a52fb4b3e44`; focused closeout [53222498024](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53222498024). Closure requires passing closeout, permanent evidence, trigger retirement, applicable documentation validation and verified integration. BAC-09 owns frontend presentation and BAC-12 owns production publication.

@@ -55,6 +55,8 @@ func TestBAC08RuntimeSecurityRecovery(t *testing.T){
  tx,e:=store.DB.BeginTx(ctx,nil);if e!=nil{t.Fatal(e)};s,e:=bacRead(ctx,tx,id);if e!=nil{t.Fatal(e)};s.Deadline=time.Now().Add(-time.Second).UnixMilli();if e=bacSave(ctx,tx,s);e!=nil{t.Fatal(e)};if e=tx.Commit();e!=nil{t.Fatal(e)}
  if e=svc.Sweep(ctx);e!=nil{t.Fatal("runtime worker",e)}
  v,e=svc.Get(ctx,ids[0],id);if e!=nil||v["phase"]!="SETTLED"{t.Fatal("recovery",e)}
+ history,e:=svc.History(ctx,ids[0],id,0);if e!=nil||len(history["rows"].([]bacHistoryRow))!=1||history["rows"].([]bacHistoryRow)[0].Own==nil{t.Fatal("restricted runtime history",history,e)}
+
  // Independent process and connection, no shared authority memory.
  raw:=bacJSON(v["last"]);proc:=exec.Command(os.Args[0],"-test.run=^TestBAC08ColdRecoveryHelper$","-test.v")
  proc.Env=append(os.Environ(),"BAC08_COLD_ID="+id,"BAC08_COLD_VIEWER="+ids[0],"BAC08_COLD_RESULT="+string(raw))

@@ -48,3 +48,23 @@ func TestBAC10TournamentHistory(t *testing.T){
  if _,e=cold.History(ctx,ids[1],id,0);!errors.Is(e,ErrNotFound){t.Fatal("blocked history leak",e)}
  t.Log("BAC10_TOURNAMENT_PASS actual PostgreSQL fixed rounds, equal starting balances, no reset/late join/early close, disconnected abstention, persisted tie ranks, cursor and access boundaries")
 }
+
+func TestBAC10HistoryPagination(t *testing.T){
+ ctx:=context.Background();store,broker,_,h:=fixture(t);svc:=&BaccaratTables{Store:store};h.Baccarat=svc
+ viewer,e:=newID();if e!=nil{t.Fatal(e)};bc05Login(t,h,broker,viewer,"198.51.100.187")
+ v,e:=svc.Create(ctx,viewer,"public",1,10);if e!=nil{t.Fatal(e)};id:=v["id"].(string);rev:=int64(1)
+ for i:=0;i<101;i++{
+  for _,kind:=range []string{"ready","start"}{rq,_:=newID();v,e=svc.Act(ctx,viewer,id,BACCommand{rq,rev,kind,"","",0});if e!=nil{t.Fatal(i,kind,e)};rev=v["revision"].(int64)}
+  tx,e:=store.DB.BeginTx(ctx,nil);if e!=nil{t.Fatal(e)};s,e:=bacRead(ctx,tx,id);if e!=nil{tx.Rollback();t.Fatal(e)};s.Deadline=time.Now().Add(-time.Second).UnixMilli();if e=bacSave(ctx,tx,s);e!=nil{tx.Rollback();t.Fatal(e)};if e=tx.Commit();e!=nil{t.Fatal(e)}
+  if e=svc.Sweep(ctx);e!=nil{t.Fatal(e)};v,e=svc.Get(ctx,viewer,id);if e!=nil{t.Fatal(e)};rev=v["revision"].(int64)
+ }
+ first,e:=svc.History(ctx,viewer,id,0);if e!=nil{t.Fatal(e)};rows:=first["rows"].([]bacHistoryRow);if len(rows)!=100||first["hasMore"]!=true||first["nextAfter"]!=int64(100){t.Fatal("first page",len(rows),first["hasMore"],first["nextAfter"])}
+ for i,row:=range rows{if row.RoundNo!=int64(i+1)||row.Own==nil||row.Own.Balance!=bacStarting||row.Own.Net!=0||row.Generation<1{t.Fatal("history continuity",row)}}
+ second,e:=svc.History(ctx,viewer,id,100);if e!=nil{t.Fatal(e)};last:=second["rows"].([]bacHistoryRow);if len(last)!=1||last[0].RoundNo!=101||last[0].Generation<2||second["hasMore"]!=false{t.Fatal("next page and replacement",second)}
+ t.Log("BAC10_HISTORY_PAGINATION_PASS 101 actual rounds, shoe replacement, exact cursor, no duplicate settlement")
+}
+func TestBAC10CompetitionRanks(t *testing.T){
+ s:=&bacState{TournamentRounds:2,Round:2,Phase:"SETTLED",Seats:[]bacSeat{{Subject:"a",Balance:500100},{Subject:"b",Balance:500100},{Subject:"c",Balance:499900}}}
+ rows:=bacTournamentView(s,"a")["standings"].([]bacStanding);if len(rows)!=3||rows[0].Rank!=1||rows[1].Rank!=1||rows[2].Rank!=3||rows[2].Balance==nil||*rows[2].Balance!=499900{t.Fatal(rows)}
+ for _,row:=range bacTournamentView(s,"spectator")["standings"].([]bacStanding){if row.Balance!=nil{t.Fatal("spectator balance")}}
+}

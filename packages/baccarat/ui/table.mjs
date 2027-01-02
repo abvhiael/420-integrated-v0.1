@@ -1,9 +1,12 @@
+import {mountHistory} from './history-ui.mjs';
 import {createTable,points,chips,denominations,route,participantDialogue,STORAGE_KEY} from './table-controller.mjs';
 import {baccaratArt,baccaratCardPath,baccaratBackPath,baccaratAvatarPath,baccaratTablePath,BAC_AVATARS,BAC_BACKS,BAC_TABLES} from './art.js';
 const $=id=>document.getElementById(id),make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
 let table,storage=null,storageWarning='';
 try{storage=window.localStorage;table=createTable({storage});}catch(e){storageWarning='Saved session unavailable: '+e.message+'. Playing in memory. New game replaces the saved session only with your confirmation.';table=createTable();}
 const suits={C:'clubs',D:'diamonds',H:'hearts',S:'spades'},defaults={avatar:1,back:'green',felt:'green',sound:false,animation:true,participants:true};
+const history=mountHistory($('history-dialog'),{load:async after=>{const rows=table.history().filter(r=>r.roundNo>after);return {rows,nextAfter:rows.at(-1)?.roundNo??after,hasMore:false};}});
+$('open-history').onclick=()=>history.open();
 let prefs={...defaults},busy=false,displayed={player:[],banker:[]},audio=null,faceDown=null,view=table.view();
 try{const p=JSON.parse(localStorage.getItem('bac06.preferences')||'{}');if(Number.isInteger(p.avatar)&&p.avatar>=1&&p.avatar<=25)prefs.avatar=p.avatar;if(BAC_BACKS.includes(p.back))prefs.back=p.back;if(BAC_TABLES.includes(p.felt))prefs.felt=p.felt;for(const k of ['sound','animation','participants'])if(typeof p[k]==='boolean')prefs[k]=p[k];}catch{}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

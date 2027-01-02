@@ -1,5 +1,6 @@
 // BAC-10: pure retrospective projections, never a selection or dealing authority.
 import {cardValue,bankerDraws} from './engine.mjs';
+import {historyReceipts,quote} from './chips.mjs';
 const outcomes=['PLAYER','BANKER','TIE'],safe=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const sum=cs=>cs.reduce((n,c)=>n+cardValue(c.rank),0)%10;
 const validCard=c=>c&&Object.keys(c).length===2&&['C','D','H','S'].includes(c.suit)&&['A','2','3','4','5','6','7','8','9','10','J','Q','K'].includes(c.rank);
@@ -13,7 +14,7 @@ export function validateHistory(rows){
   const pt=sum(x.player),bt=sum(x.banker),outcome=pt===bt?'TIE':pt>bt?'PLAYER':'BANKER',r=x.result;
   if(x.player.length!==(pdraw?3:2)||x.banker.length!==(bdraw?3:2)||!r||r.playerTotal!==pt||r.bankerTotal!==bt||r.outcome!==outcome||r.natural!==natural||r.cardsDealt!==x.player.length+x.banker.length)throw Error('Invalid historical result');
   let own;
-  if(x.own!==undefined){const o=x.own;if(!o||!safe(o.stakeMinor)||o.stakeMinor%100||!safe(o.balanceMinor)||!Number.isSafeInteger(o.netMinor)||!(o.stakeMinor?outcomes.includes(o.selection):o.selection===''))throw Error('Invalid historical accounting');const net=!o.stakeMinor?0:o.selection===outcome?o.stakeMinor*(outcome==='BANKER'?19/20:outcome==='TIE'?8:1):outcome==='TIE'?0:-o.stakeMinor;if(net!==o.netMinor||!safe(o.balanceMinor-net)||o.balanceMinor-net<o.stakeMinor)throw Error('Invalid historical net');own={selection:o.selection,stakeMinor:o.stakeMinor,netMinor:o.netMinor,balanceMinor:o.balanceMinor};}
+  if(x.own!==undefined){const o=x.own;if(!o||!safe(o.stakeMinor)||o.stakeMinor%100||!safe(o.balanceMinor)||!Number.isSafeInteger(o.netMinor)||!(o.stakeMinor?outcomes.includes(o.selection):o.selection===''))throw Error('Invalid historical accounting');const net=quote(o.stakeMinor?o.selection:null,outcome,o.stakeMinor).netMinor;if(net!==o.netMinor||!safe(o.balanceMinor-net)||o.balanceMinor-net<o.stakeMinor)throw Error('Invalid historical net');own={selection:o.selection,stakeMinor:o.stakeMinor,netMinor:o.netMinor,balanceMinor:o.balanceMinor};}
   return {roundNo:x.roundNo,generation:x.generation,player:x.player.map(c=>({...c})),banker:x.banker.map(c=>({...c})),result:{playerTotal:pt,bankerTotal:bt,outcome,natural,cardsDealt:r.cardsDealt},...(own?{own}:{}),...(safe(x.settledAtMs,1)?{settledAtMs:x.settledAtMs}:{})};
  });
 }
@@ -55,12 +56,10 @@ export function statistics(rows){
 // Local history is reconstructed from the already-validated ledger, including
 // all completed shoes; never persist a second independent round authority.
 export function localHistory(ledger){
- let selection='',stake=0,balance=500000,denomination=1,undo=[],previous=null;const out=[];
- // Use original proof and event replay via the qualified accounting engine in
- // the controller for the private receipt. This helper only projects cards.
+ const receipts=historyReceipts(ledger),out=[];let i=0;
  for(const a of ledger.events)if(a.type==='SETTLE'){
-  const p=a.proof;
-  out.push({roundNo:Number(p.roundId.split(':').at(-1)),generation:Number(p.shoeId.split(':').at(-1)),player:p.player.map(({rank,suit})=>({rank,suit})),banker:p.banker.map(({rank,suit})=>({rank,suit})),result:p.result});
+  const p=a.proof,receipt=receipts[i++];if(receipt.roundId!==p.roundId)throw Error('History receipt mismatch');
+  out.push({roundNo:Number(p.roundId.split(':').at(-1)),generation:Number(p.shoeId.split(':').at(-1)),player:p.player.map(({rank,suit})=>({rank,suit})),banker:p.banker.map(({rank,suit})=>({rank,suit})),result:p.result,own:{selection:receipt.selection??'',stakeMinor:receipt.stakeMinor,netMinor:receipt.netMinor,balanceMinor:receipt.balanceMinor}});
  }
- return out;
+ return validateHistory(out);
 }

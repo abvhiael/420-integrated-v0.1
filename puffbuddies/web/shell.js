@@ -21,6 +21,7 @@ export function createShell(doc=document,win=window){
     return route;
   }
   for(const link of links)link.addEventListener("click",e=>{e.preventDefault();go(link.dataset.route)});
+  doc.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();byId("main").focus();byId("main").scrollIntoView({block:"start"})});
   win.addEventListener("hashchange",()=>go(win.location.hash.slice(1),{replace:true}));
   win.addEventListener("popstate",()=>go(win.location.hash.slice(1),{replace:true}));
   byId("close-peer").addEventListener("click",()=>byId("peer-dialog").close());

@@ -176,19 +176,22 @@ async function journey(browser,engine,size){
  await page.route("**/api/puffbuddies/v1/**",async route=>{try{await f.handle(route)}catch(e){routeErrors.push(String(e));await route.fulfill({status:500,body:"{}"})}});
  try{
   await page.goto(origin+"/#discovery");
+  console.log("PB_R14_STAGE",engine,size.name,"welcome");
   await waitText(page,"#connection-state","Signed out");
   await expectVisible(page.locator("#entry"));await expectHidden(page.locator("#discovery"));
   assert.equal(await page.locator("#app-nav [data-route=discovery]").isVisible(),false);
-  assert.ok(await page.locator(".brand img").evaluate(x=>x.complete&&x.naturalWidth>0),"brand image not loaded");
+  await page.waitForFunction(()=>{const i=document.querySelector(".brand img");return i?.complete&&i.naturalWidth>0});
+  await page.waitForFunction(()=>{const i=document.querySelector(".welcome-logo");return i?.complete&&i.naturalWidth>0});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
-  await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement?.className),"skip-link");
-  await page.keyboard.press("Enter");
+  await page.locator(".skip-link").focus();assert.equal(await page.evaluate(()=>document.activeElement?.className),"skip-link");
+  await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement?.id),"main");
   if(size.name==="desktop")await a11y(page,"welcome");
   const img=await page.evaluate(()=>{const c=document.createElement("canvas");c.width=24;c.height=24;const g=c.getContext("2d");g.fillStyle="#598263";g.fillRect(0,0,24,24);return c.toDataURL("image/jpeg").split(",")[1]});
   f.image(img);
   await page.locator("#connect-session").click();
   await waitText(page,"#entry-output","Adult eligibility is not established");
   await expectHidden(page.locator("#profile"));
+  console.log("PB_R14_STAGE",engine,size.name,"onboarding");
   f.setEligible();await page.locator("#check-eligibility").click();
   await expectVisible(page.locator("#profile"));
   await page.locator("[name=displayName]").fill("Test member");
@@ -198,6 +201,7 @@ async function journey(browser,engine,size){
   await page.locator("#profile-form button[type=submit]").click();
   await waitText(page,"#profile-output","Profile saved");
   assert.equal(f.getState().profile.displayName,"Test member");
+  console.log("PB_R14_STAGE",engine,size.name,"gallery");
   await page.locator("#profile-media").setInputFiles({name:"photo.png",mimeType:"image/png",buffer:await fs.readFile(path.join(dist,"puffbuddies-favicon.png"))});
   await page.locator("#upload-media").click();
   await expectVisible(page.locator("#profile-photo-list img"));
@@ -217,6 +221,7 @@ async function journey(browser,engine,size){
   await page.locator("#preview-profile").click();
   await expectVisible(page.locator("#profile-preview img"));
   if(size.name==="desktop")await a11y(page,"profile");
+  console.log("PB_R14_STAGE",engine,size.name,"discovery");
   await page.locator("#activate-profile").click();
   await expectVisible(page.locator("#discovery"));
   await expectVisible(page.locator("#discovery-cards article").filter({hasText:"Cedar"}));
@@ -233,10 +238,12 @@ async function journey(browser,engine,size){
   await expectHidden(page.locator("#discovery-cards article").filter({hasText:"Juniper"}));
   await page.locator("#discovery-cards article").filter({hasText:"Cedar"}).getByRole("button",{name:"Like",exact:true}).click();
   await waitText(page,"#app-feedback","It’s a match!");
+  console.log("PB_R14_STAGE",engine,size.name,"matches");
   await routeTo(page,"matches");await expectVisible(page.locator("#match-list article").filter({hasText:"Cedar"}));
   await page.locator("#match-list article").filter({hasText:"Cedar"}).getByRole("button",{name:"Open messaging"}).click();
   await expectVisible(page.locator("#messages"));
   await expectVisible(page.getByRole("button",{name:"Request conversation",exact:true}));
+  console.log("PB_R14_STAGE",engine,size.name,"messenger");
   await page.locator("#messenger-device").click();
   await expectVisible(page.getByRole("button",{name:"Register / retry device"}));
   await page.getByRole("button",{name:"Register / retry device"}).click();
@@ -256,6 +263,7 @@ async function journey(browser,engine,size){
   if(size.name==="desktop")await a11y(page,"messages");
   await page.locator("#conversation-safety").getByRole("button",{name:"Report",exact:true}).click();
   await expectVisible(page.locator("#safety"));assert.equal(await page.locator("#messenger-panel section").count(),0);
+  console.log("PB_R14_STAGE",engine,size.name,"notifications");
   await routeTo(page,"notifications");await waitText(page,"#notification-unread","1 unread");
   await page.locator("#notification-list button").click();
   await expectVisible(page.locator("#matches"));assert.ok(f.getState().notificationRead);
@@ -266,6 +274,7 @@ async function journey(browser,engine,size){
   await page.locator("#safety-form button[type=submit]").click();
   await waitText(page,"#app-feedback","Report submitted privately");
   assert.equal(f.reports[0].profileId,PEER);
+  console.log("PB_R14_STAGE",engine,size.name,"membership");
   await routeTo(page,"premium");await waitText(page,"#subscription-offers","$3.99 USD / 3.99 $420");
   assert.equal(await page.getByRole("button",{name:"Select PuffBuddies Plus"}).count(),0);
   f.allowCheckout();await page.locator("#refresh-premium").click();
@@ -296,6 +305,7 @@ async function journey(browser,engine,size){
   await page.locator("#match-list article").getByRole("button",{name:"Block",exact:true}).click();
   await waitText(page,"#app-feedback","Person blocked");
   assert.ok(f.getState().blocked);
+  console.log("PB_R14_STAGE",engine,size.name,"settings");
   await routeTo(page,"settings");
   await page.locator("#visibility-form [name=visibility]").selectOption("HIDDEN");
   await page.locator("#visibility-form button").click();

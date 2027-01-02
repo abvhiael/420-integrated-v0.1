@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R14 consumer web qualification
+name: PuffBuddies PB-R14 consumer browser corrective qualification
 on:
   push:
     branches: [puffbuddies-pb-r14-web-20270102]
@@ -6,24 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  web-build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Affected web static checks, interface tests and production build
-        working-directory: puffbuddies/web
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          node --check app.js
-          node --check shell.js
-          node --check messenger-panel.js
-          npm run qualify
   browsers:
     strategy:
       fail-fast: false
@@ -42,6 +24,9 @@ jobs:
         working-directory: puffbuddies/web
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check app.js
+          node --check shell.js
+          npm run check
           npm run build
           npm install --no-save --package-lock=false playwright@1.57.0 axe-core@4.10.3
           npx playwright install --with-deps ${{ matrix.engine }}

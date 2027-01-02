@@ -1,0 +1,9 @@
+{
+  "run": 53252214916,
+  "job": 164911877536,
+  "source": "c35a1da0c67d5340cc8ba4fded2779f8fd2d415a",
+  "conclusion": "success",
+  "documentation": "all stages passed",
+  "ci": "exact source and CI trigger preflight passed; no matching pull_request_target",
+  "logBlob": "a7207e5b98dd588c151a45411538d32476387f9a"
+}

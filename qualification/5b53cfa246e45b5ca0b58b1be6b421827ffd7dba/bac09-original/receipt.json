@@ -1,0 +1,64 @@
+{
+  "source": "5b53cfa246e45b5ca0b58b1be6b421827ffd7dba",
+  "original": {
+    "run": 53226604745,
+    "job": 164829597248,
+    "conclusion": "failure",
+    "retainedPassingTests": [
+      "TestBAC08PostgresComposition",
+      "TestBAC08RuntimeSecurityRecovery",
+      "TestBG71RoomChatAcceptanceAndSecurity",
+      "TestBG71ChatRestrictedRole"
+    ],
+    "staging": "pass",
+    "browser": "failed accessible label lookup",
+    "artifact": {
+      "id": 18436652386,
+      "name": "bac09-frontend-evidence",
+      "size_in_bytes": 1644,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18436652386",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18436652386/zip",
+      "expired": false,
+      "created_at": "2027-01-02T01:06:06Z",
+      "expires_at": "2027-01-09T01:01:16Z",
+      "updated_at": "2027-01-02T01:06:06Z",
+      "digest": "sha256:d8ef99130256eed5cda749e56f8cddc788886225d8a6b13924c712fef9943195",
+      "workflow_run": {
+        "id": 53226604745,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "qualification/bac-09-frontend",
+        "head_sha": "fcbe4d87f675afd1fe4e40e347b1f71bd040f0f0"
+      }
+    },
+    "logBlob": "62c4ef7cb96a61749b7d82efb1d40233676fa2a1"
+  },
+  "corrective": {
+    "run": 53229398683,
+    "job": 164838630180,
+    "source": "442d1f0a2d354d2d485602cc782ae23794f02453",
+    "conclusion": "failure",
+    "browser": "settlement predicate returned before phase settled",
+    "artifact": {
+      "id": 18437986235,
+      "name": "bac09-corrective-browser-evidence",
+      "size_in_bytes": 2045,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18437986235",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/18437986235/zip",
+      "expired": false,
+      "created_at": "2027-01-02T01:31:37Z",
+      "expires_at": "2027-01-09T01:26:51Z",
+      "updated_at": "2027-01-02T01:31:37Z",
+      "digest": "sha256:be21616c6f1e9adb6c03c597760bbd67b18231c107b3c51561a9784401d9f689",
+      "workflow_run": {
+        "id": 53229398683,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "qualification/bac-09-frontend",
+        "head_sha": "f9d936815ec287d3eef18e06e000b2609f1a4f1d"
+      }
+    },
+    "logBlob": "5788b717f03cb3983cf1ede82b618b307885ce04"
+  },
+  "status": "partial evidence; not a closure receipt"
+}

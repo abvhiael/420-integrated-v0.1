@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a50ae3089634de2800cdf7be7bc079613c0ddfed
+          ref: 623c41110969d9a472684c7a047cd71e55d6a7c2
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -24,10 +24,10 @@ jobs:
           python - <<'PY'
           import subprocess as s, pathlib, re, yaml, json
           def git(*a): return s.check_output(['git',*a],text=True).strip()
-          assert git('rev-parse','HEAD')=='a50ae3089634de2800cdf7be7bc079613c0ddfed'
+          assert git('rev-parse','HEAD')=='623c41110969d9a472684c7a047cd71e55d6a7c2'
           assert '[skip ci]' in git('log','-1','--format=%B')
-          paths=git('diff','--name-only','575b51d9d2c1afe202d8b7ac5aecb901b6a98bf7','HEAD').splitlines()
-          assert len(paths)==22 and not any(p.startswith('.github/') for p in paths),paths
+          paths=git('diff','--name-only','835973f2664c18eba734ff69ad802abcaea65d54','HEAD').splitlines()
+          assert len(paths)==23 and not any(p.startswith('.github/') for p in paths),paths
           print('Exact integration paths:',json.dumps(paths))
           def match(p,v):
               return re.fullmatch(re.escape(p.lstrip('!')).replace(r'\*\*/','(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]'),v) is not None

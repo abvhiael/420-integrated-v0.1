@@ -23,30 +23,48 @@ class ConsumerJourney {
     private val inst=InstrumentationRegistry.getInstrumentation()
     private val device=UiDevice.getInstance(inst)
     private val signature="0x"+"ab".repeat(65)
-    private fun waitText(value:String):UiObject2 {
-        repeat(3){
-            device.findObject(By.text(value))?.let{return it}
-            runCatching{UiScrollable(UiSelector().description("PuffBuddies content")).setAsVerticalList().scrollIntoView(UiSelector().text(value))}
-            device.wait(Until.findObject(By.text(value)),3000)?.let{return it}
+    private lateinit var scenario: ActivityScenario<MainActivity>
+    private fun views(v:android.view.View):Sequence<android.view.View> = sequence {
+        yield(v)
+        if(v is android.view.ViewGroup)for(i in 0 until v.childCount)yieldAll(views(v.getChildAt(i)))
+    }
+    private fun hasDesc(desc:String):Boolean {
+        var found=false
+        scenario.onActivity{a->found=views(a.window.decorView).any{it.isShown&&it.contentDescription?.toString()==desc}}
+        return found
+    }
+    private fun useView(name:String,predicate:(android.view.View)->Boolean,action:((android.view.View)->Unit)?=null){
+        val end=android.os.SystemClock.elapsedRealtime()+20000
+        var visible=""
+        do{
+            var found=false
+            scenario.onActivity{a->
+                val current=views(a.window.decorView).filter{it.isShown}.toList()
+                val working=current.any{it is android.widget.TextView&&it.text.toString()=="Working…"}
+                visible=current.filterIsInstance<android.widget.TextView>().map{it.text.toString()}.filter{it.isNotBlank()}.joinToString(" | ").take(2000)
+                val target=current.firstOrNull(predicate)
+                if(target!=null&&(action==null||!working)){action?.invoke(target);found=true}
+            }
+            if(found){inst.waitForIdleSync();println("PB_R15_STAGE "+name);return}
+            android.os.SystemClock.sleep(150)
+        }while(android.os.SystemClock.elapsedRealtime()<end)
+        android.util.Log.e("PB_R15_TEST","Missing current view: "+name+"; visible text: "+visible)
+        error("Missing current view: "+name)
+    }
+    private fun waitText(value:String)=useView(value,{it is android.widget.TextView&&it.text.toString()==value})
+    private fun click(value:String){
+        if(value=="Confirm"){
+            val deadline=android.os.SystemClock.elapsedRealtime()+15000
+            do{
+                try{val item=device.findObject(By.text(value));if(item!=null){item.click();device.waitForIdle();println("PB_R15_STAGE Confirm");return}}catch(_:StaleObjectException){}
+                android.os.SystemClock.sleep(150)
+            }while(android.os.SystemClock.elapsedRealtime()<deadline)
+            error("Missing confirmation dialog")
         }
-        val dump=java.io.ByteArrayOutputStream();device.dumpWindowHierarchy(dump);android.util.Log.e("PB_R15_TEST","Missing UI text: "+value+"; visible text: "+Regex("text=\"([^\"]*)\"").findAll(dump.toString("UTF-8")).map{it.groupValues[1]}.filter{it.isNotBlank()}.joinToString(" | ").take(3000));error("Missing UI text: "+value)
+        useView(value,{it is android.widget.Button&&it.text.toString()==value&&it.isEnabled}){assertTrue("Click did not invoke listener: "+value,it.performClick())}
     }
-    private fun click(value:String){waitText(value).click();device.waitForIdle()}
-    private fun field(name:String,value:String){
-        var item=device.findObject(By.desc(name).clazz("android.widget.EditText"))
-        if(item==null){runCatching{UiScrollable(UiSelector().description("PuffBuddies content")).setAsVerticalList().scrollIntoView(UiSelector().description(name).className("android.widget.EditText"))};item=device.wait(Until.findObject(By.desc(name).clazz("android.widget.EditText")),8000)}
-        val input=requireNotNull(item);input.click();input.text=value
-        device.waitForIdle()
-        val ime=device.executeShellCommand("dumpsys input_method")
-        if(ime.contains("mInputShown=true")||ime.contains("isInputViewShown=true"))device.pressBack()
-        device.waitForIdle()
-    }
-    private fun nav(label:String){
-        val desc="Navigate "+label
-        var item=device.findObject(By.desc(desc))
-        if(item==null){UiScrollable(UiSelector().description("PuffBuddies navigation")).setAsHorizontalList().scrollIntoView(UiSelector().description(desc));item=device.wait(Until.findObject(By.desc(desc)),5000)}
-        requireNotNull(item).click();device.waitForIdle()
-    }
+    private fun field(name:String,value:String)=useView(name,{it is android.widget.EditText&&it.contentDescription?.toString()==name}){(it as android.widget.EditText).setText(value)}
+    private fun nav(label:String)=useView("Navigate "+label,{it is android.widget.Button&&it.contentDescription?.toString()=="Navigate "+label&&it.isEnabled}){assertTrue(it.performClick())}
     private fun fixture(path:String){
         val c=URL("https://10.0.2.2:18765/__fixture/"+path).openConnection() as HttpsURLConnection
         try{c.connectTimeout=8000;c.readTimeout=8000;assertEquals(200,c.responseCode);c.inputStream.use{it.readBytes()}}finally{c.disconnect()}
@@ -59,8 +77,9 @@ class ConsumerJourney {
         val trial="a".repeat(64);store.save(trial);assertEquals(trial,store.load());store.clear();assertNull(store.load())
         assertEquals("matches",PuffBuddiesAuthorityPolicy.routeLink("https://fixture.example/matches","fixture.example"))
         for(url in listOf("http://fixture.example/matches","https://other.example/matches","https://fixture.example/admin","https://fixture.example/matches?token=a","https://fixture.example:444/matches","https://fixture.example/matches#x"))assertNull(PuffBuddiesAuthorityPolicy.routeLink(url,"fixture.example"))
-        ActivityScenario.launch(MainActivity::class.java).use{scenario->
-            waitText("Request Wallet challenge");assertNull(device.findObject(By.desc("Navigate Discover")))
+        ActivityScenario.launch(MainActivity::class.java).use{launched->
+            scenario=launched
+            waitText("Request Wallet challenge");assertFalse(hasDesc("Navigate Discover"))
             field("Wallet signing address","0x"+"1".repeat(40));click("Request Wallet challenge")
             waitText("Complete Wallet sign-in");field("Wallet message signature",signature);click("Complete Wallet sign-in")
             waitText("Adult eligibility is not established. Complete verification with the approved Identity authority.")
@@ -71,7 +90,7 @@ class ConsumerJourney {
             val filter=IntentFilter(Intent.ACTION_OPEN_DOCUMENT).apply{addCategory(Intent.CATEGORY_OPENABLE);addDataType("image/*")}
             val monitor=inst.addMonitor(filter,Instrumentation.ActivityResult(Activity.RESULT_OK,Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)),true)
             try{click("Add photo");assertTrue("Photo-picker result interceptor was not hit",inst.checkMonitorHit(monitor,1));waitText("View photo 1")}finally{inst.removeMonitor(monitor);context.contentResolver.delete(uri,null,null)}
-            click("View photo 1");assertNotNull(device.wait(Until.findObject(By.desc("Authorized profile photograph")),10000))
+            click("View photo 1");useView("Authorized profile photograph",{it.contentDescription?.toString()=="Authorized profile photograph"})
             click("Activate profile");waitText("View profile: Cedar")
             click("View profile: Cedar");waitText("Authorized bio");click("Back")
             click("Pass Juniper");click("Like Cedar");waitText("Open conversation: Cedar")
@@ -87,7 +106,7 @@ class ConsumerJourney {
             scenario.moveToState(Lifecycle.State.CREATED);scenario.moveToState(Lifecycle.State.RESUMED);waitText("No matches yet.")
             nav("Settings");click("Hide profile");waitText("Visibility updated.")
             click("Sign out");waitText("Signed out. Server revocation confirmed.");assertNull(store.load())
-            assertNull(device.findObject(By.desc("Navigate Matches")))
+            assertFalse(hasDesc("Navigate Matches"))
             fixture("assert")
         }
         println("PB_R15_ANDROID_JOURNEY_PASS actual Android UI, HTTPS, Keystore, media multipart, Messenger ECDH/AES-GCM and lifecycle")

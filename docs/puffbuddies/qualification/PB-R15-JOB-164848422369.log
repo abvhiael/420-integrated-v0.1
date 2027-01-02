@@ -1,0 +1,1159 @@
+﻿2027-01-02T01:55:49.2836982Z Current runner version: '2.338.2'
+2027-01-02T01:55:49.2857666Z ##[group]Runner Image Provisioner
+2027-01-02T01:55:49.2858435Z Hosted Compute Agent
+2027-01-02T01:55:49.2858952Z Version: 20261111.635
+2027-01-02T01:55:49.2859506Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T01:55:49.2860524Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T01:55:49.2861080Z Worker ID: {64cb9c79-a207-4fb7-9fd6-05f526d8b322}
+2027-01-02T01:55:49.2861647Z Region: eastus2
+2027-01-02T01:55:49.2862115Z Cloud: Azure
+2027-01-02T01:55:49.2862545Z ##[endgroup]
+2027-01-02T01:55:49.2863668Z ##[group]Operating System
+2027-01-02T01:55:49.2864330Z Ubuntu
+2027-01-02T01:55:49.2864750Z 24.04.5
+2027-01-02T01:55:49.2865219Z LTS
+2027-01-02T01:55:49.2865685Z ##[endgroup]
+2027-01-02T01:55:49.2866184Z ##[group]Runner Image
+2027-01-02T01:55:49.2866670Z Image: ubuntu-24.04
+2027-01-02T01:55:49.2867107Z Version: 20261129.29.1
+2027-01-02T01:55:49.2868183Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T01:55:49.2869413Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T01:55:49.2870178Z ##[endgroup]
+2027-01-02T01:55:49.2871074Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T01:55:49.2873033Z Contents: read
+2027-01-02T01:55:49.2873545Z Metadata: read
+2027-01-02T01:55:49.2874250Z ##[endgroup]
+2027-01-02T01:55:49.2876096Z Secret source: Actions
+2027-01-02T01:55:49.2876902Z Cache mode: write
+2027-01-02T01:55:49.2877748Z Prepare workflow directory
+2027-01-02T01:55:49.3157897Z Prepare all required actions
+2027-01-02T01:55:49.3215856Z Getting action download info
+2027-01-02T01:55:49.6706018Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T01:55:49.8221256Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2027-01-02T01:55:50.1758618Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T01:55:50.3034202Z Download action repository 'android-actions/setup-android@v3' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2027-01-02T01:55:50.4256085Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2027-01-02T01:55:51.3549495Z Download action repository 'reactivecircus/android-emulator-runner@v2' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2027-01-02T01:55:51.5819242Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T01:55:51.8314941Z Complete job name: android
+2027-01-02T01:55:51.8942210Z ##[group]Run actions/checkout@v4
+2027-01-02T01:55:51.8942730Z with:
+2027-01-02T01:55:51.8943010Z   persist-credentials: false
+2027-01-02T01:55:51.8943363Z   sparse-checkout: puffbuddies/mobile
+2027-01-02T01:55:51.8943689Z   sparse-checkout-cone-mode: true
+2027-01-02T01:55:51.8944260Z   repository: abvhiael/420-integrated-v0.1
+2027-01-02T01:55:51.8946276Z   token: ***
+2027-01-02T01:55:51.8946557Z   ssh-strict: true
+2027-01-02T01:55:51.8946856Z   ssh-user: git
+2027-01-02T01:55:51.8947110Z   clean: true
+2027-01-02T01:55:51.8947357Z   fetch-depth: 1
+2027-01-02T01:55:51.8947646Z   fetch-tags: false
+2027-01-02T01:55:51.8947909Z   show-progress: true
+2027-01-02T01:55:51.8948215Z   lfs: false
+2027-01-02T01:55:51.8948458Z   submodules: false
+2027-01-02T01:55:51.8948721Z   set-safe-directory: true
+2027-01-02T01:55:51.8949044Z   allow-unsafe-pr-checkout: false
+2027-01-02T01:55:51.8949490Z ##[endgroup]
+2027-01-02T01:55:52.1432565Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-02T01:55:52.1435174Z ##[group]Getting Git version info
+2027-01-02T01:55:52.1435899Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T01:55:52.1437064Z [command]/usr/bin/git version
+2027-01-02T01:55:52.1498187Z git version 2.56.1
+2027-01-02T01:55:52.1512937Z ##[endgroup]
+2027-01-02T01:55:52.1524591Z Temporarily overriding HOME='/home/runner/work/_temp/c961615e-396a-49ca-a583-05dddd138a31' before making global git config changes
+2027-01-02T01:55:52.1526254Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T01:55:52.1529134Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T01:55:52.1567038Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T01:55:52.1570666Z ##[group]Initializing the repository
+2027-01-02T01:55:52.1574654Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T01:55:52.1659721Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T01:55:52.1660667Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T01:55:52.1661481Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T01:55:52.1661956Z hint: call:
+2027-01-02T01:55:52.1662210Z hint:
+2027-01-02T01:55:52.1662575Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T01:55:52.1662923Z hint:
+2027-01-02T01:55:52.1663274Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T01:55:52.1663737Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T01:55:52.1664349Z hint:
+2027-01-02T01:55:52.1664610Z hint: 	git branch -m <name>
+2027-01-02T01:55:52.1664927Z hint:
+2027-01-02T01:55:52.1665308Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T01:55:52.1674966Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-02T01:55:52.1682988Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T01:55:52.1723408Z ##[endgroup]
+2027-01-02T01:55:52.1724417Z ##[group]Disabling automatic garbage collection
+2027-01-02T01:55:52.1736979Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T01:55:52.1771631Z ##[endgroup]
+2027-01-02T01:55:52.1772323Z ##[group]Setting up auth
+2027-01-02T01:55:52.1777019Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T01:55:52.1809548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T01:55:52.2095105Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T01:55:52.2120784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T01:55:52.2297830Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T01:55:52.2324269Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T01:55:52.2481246Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T01:55:52.2515439Z ##[endgroup]
+2027-01-02T01:55:52.2516087Z ##[group]Fetching the repository
+2027-01-02T01:55:52.2526120Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +58bd91b6db7cbdc07c0e1a11343c4a430e1b1461:refs/remotes/origin/puffbuddies-pb-r15-android-20270102
+2027-01-02T01:55:52.5700860Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T01:55:52.5701593Z  * [new ref]         58bd91b6db7cbdc07c0e1a11343c4a430e1b1461 -> origin/puffbuddies-pb-r15-android-20270102
+2027-01-02T01:55:52.5704875Z ##[endgroup]
+2027-01-02T01:55:52.5705401Z ##[group]Determining the checkout info
+2027-01-02T01:55:52.5707350Z ##[endgroup]
+2027-01-02T01:55:52.5707867Z ##[group]Setting up sparse checkout
+2027-01-02T01:55:52.5712688Z [command]/usr/bin/git sparse-checkout set puffbuddies/mobile
+2027-01-02T01:55:52.5782130Z ##[endgroup]
+2027-01-02T01:55:52.5782808Z ##[group]Checking out the ref
+2027-01-02T01:55:52.5786671Z [command]/usr/bin/git checkout --progress --force -B puffbuddies-pb-r15-android-20270102 refs/remotes/origin/puffbuddies-pb-r15-android-20270102
+2027-01-02T01:55:52.8626659Z Switched to a new branch 'puffbuddies-pb-r15-android-20270102'
+2027-01-02T01:55:52.8634273Z branch 'puffbuddies-pb-r15-android-20270102' set up to track 'origin/puffbuddies-pb-r15-android-20270102'.
+2027-01-02T01:55:52.8638284Z ##[endgroup]
+2027-01-02T01:55:52.8696006Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T01:55:52.8722575Z 58bd91b6db7cbdc07c0e1a11343c4a430e1b1461
+2027-01-02T01:55:52.8736890Z ##[group]Removing auth
+2027-01-02T01:55:52.8739470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T01:55:52.8769216Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T01:55:52.8983848Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T01:55:52.9006234Z http.https://github.com/.extraheader
+2027-01-02T01:55:52.9012661Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T01:55:52.9041708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T01:55:52.9238237Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T01:55:52.9262090Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T01:55:52.9456222Z ##[endgroup]
+2027-01-02T01:55:52.9680875Z ##[group]Run actions/setup-java@v4
+2027-01-02T01:55:52.9681211Z with:
+2027-01-02T01:55:52.9681481Z   distribution: temurin
+2027-01-02T01:55:52.9681768Z   java-version: 17
+2027-01-02T01:55:52.9682051Z   java-package: jdk
+2027-01-02T01:55:52.9682293Z   check-latest: false
+2027-01-02T01:55:52.9682571Z   server-id: github
+2027-01-02T01:55:52.9682836Z   server-username: GITHUB_ACTOR
+2027-01-02T01:55:52.9683175Z   server-password: GITHUB_TOKEN
+2027-01-02T01:55:52.9683485Z   overwrite-settings: true
+2027-01-02T01:55:52.9683747Z   job-status: success
+2027-01-02T01:55:52.9685806Z   token: ***
+2027-01-02T01:55:52.9686063Z ##[endgroup]
+2027-01-02T01:55:53.1318939Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2027-01-02T01:55:53.1325231Z ##[group]Installed distributions
+2027-01-02T01:55:53.1410277Z Resolved Java 17.0.21+2 from tool-cache
+2027-01-02T01:55:53.1410807Z Setting Java 17.0.21+2 as the default
+2027-01-02T01:55:53.1418622Z (node:2147) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T01:55:53.1419827Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T01:55:53.1420909Z Creating toolchains.xml for JDK version 17 from temurin
+2027-01-02T01:55:53.1476340Z Writing to /home/runner/.m2/toolchains.xml
+2027-01-02T01:55:53.1476785Z 
+2027-01-02T01:55:53.1477054Z Java configuration:
+2027-01-02T01:55:53.1477485Z   Distribution: temurin
+2027-01-02T01:55:53.1477902Z   Version: 17.0.21+2
+2027-01-02T01:55:53.1478471Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:55:53.1478897Z 
+2027-01-02T01:55:53.1479494Z ##[endgroup]
+2027-01-02T01:55:53.1495710Z Creating settings.xml with server-id: github
+2027-01-02T01:55:53.1516536Z Writing to /home/runner/.m2/settings.xml
+2027-01-02T01:55:53.1680789Z ##[group]Run actions/setup-node@v4
+2027-01-02T01:55:53.1681105Z with:
+2027-01-02T01:55:53.1681370Z   node-version: 22
+2027-01-02T01:55:53.1681631Z   always-auth: false
+2027-01-02T01:55:53.1681925Z   check-latest: false
+2027-01-02T01:55:53.1683969Z   token: ***
+2027-01-02T01:55:53.1684360Z env:
+2027-01-02T01:55:53.1684702Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:55:53.1685170Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:55:53.1685592Z ##[endgroup]
+2027-01-02T01:55:53.2922832Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2027-01-02T01:55:53.2926873Z (node:2159) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T01:55:53.2927885Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T01:55:53.2929215Z ##[group]Environment details
+2027-01-02T01:55:57.2336964Z node: v22.23.5
+2027-01-02T01:55:57.2337883Z npm: 10.9.9
+2027-01-02T01:55:57.2338345Z yarn: 1.22.22
+2027-01-02T01:55:57.2339242Z ##[endgroup]
+2027-01-02T01:55:57.2447098Z ##[group]Run android-actions/setup-android@v3
+2027-01-02T01:55:57.2447466Z with:
+2027-01-02T01:55:57.2447846Z   packages: platform-tools platforms;android-35 build-tools;35.0.0 emulator
+2027-01-02T01:55:57.2448244Z   log-accepted-android-sdk-licenses: false
+2027-01-02T01:55:57.2448595Z   cmdline-tools-version: 12266719
+2027-01-02T01:55:57.2448898Z   accept-android-sdk-licenses: true
+2027-01-02T01:55:57.2449193Z env:
+2027-01-02T01:55:57.2449540Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:55:57.2450014Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:55:57.2450413Z ##[endgroup]
+2027-01-02T01:55:57.3219886Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2027-01-02T01:55:57.3220953Z Pkg.Revision=12.0
+2027-01-02T01:55:57.3221442Z Pkg.Path=cmdline-tools;12.0
+2027-01-02T01:55:57.3221798Z Pkg.Desc=Android SDK Command-line Tools
+2027-01-02T01:55:57.3222149Z 
+2027-01-02T01:55:57.3222320Z Wrong version in preinstalled sdkmanager
+2027-01-02T01:55:57.3223052Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+2027-01-02T01:55:57.8189650Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/051f9e7a-d137-4b89-8238-a4d558a5df7b
+2027-01-02T01:55:58.6115840Z Accepting Android SDK licenses
+2027-01-02T01:56:01.1835936Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager platform-tools
+2027-01-02T01:56:01.8377756Z Loading package information...                                                  
+2027-01-02T01:56:01.9322916Z Loading local repository...                                                     
+2027-01-02T01:56:01.9328587Z [                                       ] 3% Loading local repository...        
+2027-01-02T01:56:01.9406789Z [                                       ] 3% Fetch remote repository...         
+2027-01-02T01:56:02.1396992Z [=                                      ] 3% Fetch remote repository...         
+2027-01-02T01:56:02.1836559Z [=                                      ] 4% Fetch remote repository...         
+2027-01-02T01:56:02.2156970Z [=                                      ] 5% Fetch remote repository...         
+2027-01-02T01:56:02.2452132Z [==                                     ] 5% Fetch remote repository...         
+2027-01-02T01:56:02.2816849Z [==                                     ] 6% Fetch remote repository...         
+2027-01-02T01:56:02.3435502Z [==                                     ] 7% Fetch remote repository...         
+2027-01-02T01:56:02.3455423Z [==                                     ] 7% Computing updates...               
+2027-01-02T01:56:02.3535282Z [===                                    ] 8% Computing updates...               
+2027-01-02T01:56:02.3596308Z [===                                    ] 10% Computing updates...              
+2027-01-02T01:56:02.3634987Z [=======================================] 100% Computing updates...             
+2027-01-02T01:56:02.3635314Z 
+2027-01-02T01:56:02.3840947Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager platforms;android-35
+2027-01-02T01:56:03.0446302Z Loading package information...                                                  
+2027-01-02T01:56:03.1332470Z Loading local repository...                                                     
+2027-01-02T01:56:03.1356260Z [                                       ] 3% Loading local repository...        
+2027-01-02T01:56:03.1419017Z [                                       ] 3% Fetch remote repository...         
+2027-01-02T01:56:03.3413383Z [=                                      ] 3% Fetch remote repository...         
+2027-01-02T01:56:03.4577914Z [=                                      ] 4% Fetch remote repository...         
+2027-01-02T01:56:03.4856484Z [=                                      ] 5% Fetch remote repository...         
+2027-01-02T01:56:03.5377876Z [==                                     ] 5% Fetch remote repository...         
+2027-01-02T01:56:03.5917191Z [==                                     ] 6% Fetch remote repository...         
+2027-01-02T01:56:03.6697646Z [==                                     ] 7% Fetch remote repository...         
+2027-01-02T01:56:03.6725376Z [==                                     ] 7% Computing updates...               
+2027-01-02T01:56:03.6813487Z [===                                    ] 8% Computing updates...               
+2027-01-02T01:56:03.6866188Z [===                                    ] 10% Computing updates...              
+2027-01-02T01:56:03.6866974Z [=======================================] 100% Computing updates...             
+2027-01-02T01:56:03.6867329Z 
+2027-01-02T01:56:03.7130349Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager build-tools;35.0.0
+2027-01-02T01:56:04.3715814Z Loading package information...                                                  
+2027-01-02T01:56:04.4548822Z Loading local repository...                                                     
+2027-01-02T01:56:04.4552892Z [                                       ] 3% Loading local repository...        
+2027-01-02T01:56:04.4636093Z [                                       ] 3% Fetch remote repository...         
+2027-01-02T01:56:04.6726325Z [=                                      ] 3% Fetch remote repository...         
+2027-01-02T01:56:04.7712383Z [=                                      ] 4% Fetch remote repository...         
+2027-01-02T01:56:04.7995179Z [=                                      ] 5% Fetch remote repository...         
+2027-01-02T01:56:04.8507968Z [==                                     ] 5% Fetch remote repository...         
+2027-01-02T01:56:04.8970993Z [==                                     ] 6% Fetch remote repository...         
+2027-01-02T01:56:04.9535424Z [==                                     ] 7% Fetch remote repository...         
+2027-01-02T01:56:04.9552801Z [==                                     ] 7% Computing updates...               
+2027-01-02T01:56:04.9629094Z [===                                    ] 8% Computing updates...               
+2027-01-02T01:56:04.9666188Z [===                                    ] 10% Computing updates...              
+2027-01-02T01:56:04.9674720Z [=======================================] 100% Computing updates...             
+2027-01-02T01:56:04.9675191Z 
+2027-01-02T01:56:04.9996629Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager emulator
+2027-01-02T01:56:05.6490006Z Loading package information...                                                  
+2027-01-02T01:56:05.7298964Z Loading local repository...                                                     
+2027-01-02T01:56:05.7302890Z [                                       ] 3% Loading local repository...        
+2027-01-02T01:56:05.7389675Z [                                       ] 3% Fetch remote repository...         
+2027-01-02T01:56:06.0355897Z [=                                      ] 3% Fetch remote repository...         
+2027-01-02T01:56:06.0957291Z [=                                      ] 4% Fetch remote repository...         
+2027-01-02T01:56:06.1360875Z [=                                      ] 5% Fetch remote repository...         
+2027-01-02T01:56:06.1795935Z [==                                     ] 5% Fetch remote repository...         
+2027-01-02T01:56:06.2565944Z [==                                     ] 6% Fetch remote repository...         
+2027-01-02T01:56:06.3007180Z [==                                     ] 7% Fetch remote repository...         
+2027-01-02T01:56:06.3035111Z [==                                     ] 7% Computing updates...               
+2027-01-02T01:56:06.3115327Z [===                                    ] 8% Computing updates...               
+2027-01-02T01:56:06.3215289Z [===                                    ] 10% Computing updates...              
+2027-01-02T01:56:06.5536152Z [===                                    ] 10% Installing Android Emulator       
+2027-01-02T01:56:06.7315307Z [===                                    ] 10% Downloading emulator-linux_x64-169
+2027-01-02T01:56:06.9624351Z [====                                   ] 10% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.2300350Z [====                                   ] 11% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.3152191Z [====                                   ] 12% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.3769637Z [=====                                  ] 13% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.4166635Z [=====                                  ] 14% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.4483262Z [=====                                  ] 15% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.4691046Z [======                                 ] 15% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.5105239Z [======                                 ] 16% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.5611441Z [======                                 ] 17% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.6009671Z [=======                                ] 18% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.6493460Z [=======                                ] 19% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.6685158Z [=======                                ] 20% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.6873153Z [========                               ] 20% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.7342131Z [========                               ] 21% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.7651438Z [========                               ] 22% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.7846688Z [=========                              ] 23% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.8139164Z [=========                              ] 24% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.8266523Z [=========                              ] 25% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.8402840Z [==========                             ] 25% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.8692117Z [==========                             ] 26% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.8937598Z [==========                             ] 27% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.9245865Z [===========                            ] 28% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.9479736Z [===========                            ] 29% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.9588672Z [===========                            ] 30% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.9785484Z [============                           ] 30% Downloading emulator-linux_x64-169
+2027-01-02T01:56:07.9972588Z [============                           ] 31% Downloading emulator-linux_x64-169
+2027-01-02T01:56:08.0195346Z [============                           ] 32% Downloading emulator-linux_x64-169
+2027-01-02T01:56:08.0198397Z [============                           ] 33% Downloading emulator-linux_x64-169
+2027-01-02T01:56:08.0805303Z [============                           ] 33% Unzipping...                      
+2027-01-02T01:56:08.0830690Z [============                           ] 33% Unzipping... emulator/            
+2027-01-02T01:56:08.0831310Z [============                           ] 33% Unzipping... emulator/resources/  
+2027-01-02T01:56:08.0836528Z [============                           ] 33% Unzipping... emulator/qsn         
+2027-01-02T01:56:08.1171316Z [=============                          ] 33% Unzipping... emulator/qsn         
+2027-01-02T01:56:08.1752862Z [=============                          ] 33% Unzipping... emulator/emulator    
+2027-01-02T01:56:08.4335008Z [=============                          ] 33% Unzipping... emulator/netsimd     
+2027-01-02T01:56:08.4335744Z [=============                          ] 34% Unzipping... emulator/netsimd     
+2027-01-02T01:56:08.4337030Z [=============                          ] 34% Unzipping... emulator/bin64/      
+2027-01-02T01:56:08.4337567Z [=============                          ] 34% Unzipping... emulator/qemu/       
+2027-01-02T01:56:08.4352031Z [=============                          ] 34% Unzipping... emulator/NOTICE.txt  
+2027-01-02T01:56:08.4524170Z [=============                          ] 34% Unzipping... emulator/crashpad_han
+2027-01-02T01:56:08.4526593Z [=============                          ] 34% Unzipping... emulator/source.prope
+2027-01-02T01:56:08.5123137Z [=============                          ] 34% Unzipping... emulator/nimble_bridg
+2027-01-02T01:56:08.5124418Z [=============                          ] 34% Unzipping... emulator/LICENSE     
+2027-01-02T01:56:08.5125267Z [=============                          ] 34% Unzipping... emulator/lib/        
+2027-01-02T01:56:08.5205321Z [=============                          ] 34% Unzipping... emulator/qemu-img    
+2027-01-02T01:56:08.5206376Z [=============                          ] 34% Unzipping... emulator/include/    
+2027-01-02T01:56:08.5208635Z [=============                          ] 34% Unzipping... emulator/NOTICE.csv  
+2027-01-02T01:56:08.5209511Z [=============                          ] 34% Unzipping... emulator/lib64/      
+2027-01-02T01:56:08.5373429Z [=============                          ] 34% Unzipping... emulator/emulator-che
+2027-01-02T01:56:08.5575318Z [=============                          ] 34% Unzipping... emulator/crashreport 
+2027-01-02T01:56:08.5576197Z [=============                          ] 34% Unzipping... emulator/mksdcard    
+2027-01-02T01:56:08.5725664Z [=============                          ] 34% Unzipping... emulator/resources/To
+2027-01-02T01:56:08.5758872Z [=============                          ] 35% Unzipping... emulator/resources/To
+2027-01-02T01:56:08.6469045Z [=============                          ] 35% Unzipping... emulator/resources/de
+2027-01-02T01:56:08.6470242Z [=============                          ] 35% Unzipping... emulator/resources/To
+2027-01-02T01:56:08.6482115Z [=============                          ] 35% Unzipping... emulator/resources/de
+2027-01-02T01:56:08.6606623Z [=============                          ] 35% Unzipping... emulator/resources/To
+2027-01-02T01:56:08.6607935Z [=============                          ] 35% Unzipping... emulator/resources/ma
+2027-01-02T01:56:08.6631914Z [=============                          ] 35% Unzipping... emulator/resources/de
+2027-01-02T01:56:08.6632993Z [=============                          ] 35% Unzipping... emulator/resources/sk
+2027-01-02T01:56:08.6658672Z [=============                          ] 35% Unzipping... emulator/resources/de
+2027-01-02T01:56:08.6659232Z [=============                          ] 35% Unzipping... emulator/resources/ma
+2027-01-02T01:56:08.6671730Z [=============                          ] 35% Unzipping... emulator/resources/po
+2027-01-02T01:56:08.6704270Z [=============                          ] 35% Unzipping... emulator/resources/ma
+2027-01-02T01:56:08.6732145Z [==============                         ] 35% Unzipping... emulator/resources/ma
+2027-01-02T01:56:08.6767959Z [==============                         ] 35% Unzipping... emulator/resources/sk
+2027-01-02T01:56:08.6778533Z [==============                         ] 35% Unzipping... emulator/resources/ma
+2027-01-02T01:56:08.6811274Z [==============                         ] 35% Unzipping... emulator/bin64/e2fsck
+2027-01-02T01:56:08.6843488Z [==============                         ] 35% Unzipping... emulator/bin64/fsck.e
+2027-01-02T01:56:08.6864185Z [==============                         ] 35% Unzipping... emulator/bin64/tune2f
+2027-01-02T01:56:08.6877949Z [==============                         ] 35% Unzipping... emulator/bin64/resize
+2027-01-02T01:56:08.6900272Z [==============                         ] 35% Unzipping... emulator/bin64/mkfs.e
+2027-01-02T01:56:08.7611525Z [==============                         ] 35% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:09.0610824Z [==============                         ] 36% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:09.4964405Z [==============                         ] 37% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:09.6786300Z [===============                        ] 38% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:09.9736915Z [===============                        ] 39% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:10.1683555Z [===============                        ] 40% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:10.3796366Z [================                       ] 40% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:10.4868052Z [================                       ] 41% Unzipping... emulator/qemu/linux-x
+2027-01-02T01:56:10.4869415Z [================                       ] 41% Unzipping... emulator/lib/emulator
+2027-01-02T01:56:10.4872489Z [================                       ] 41% Unzipping... emulator/lib/rtc_serv
+2027-01-02T01:56:10.4877002Z [================                       ] 41% Unzipping... emulator/lib/advanced
+2027-01-02T01:56:10.4885743Z [================                       ] 41% Unzipping... emulator/lib/cmake/  
+2027-01-02T01:56:10.6025444Z [================                       ] 41% Unzipping... emulator/lib/emulator
+2027-01-02T01:56:10.6026615Z [================                       ] 41% Unzipping... emulator/lib/control_
+2027-01-02T01:56:10.6027914Z [================                       ] 41% Unzipping... emulator/lib/emulated
+2027-01-02T01:56:10.6030827Z [================                       ] 41% Unzipping... emulator/lib/rtc_serv
+2027-01-02T01:56:10.6032753Z [================                       ] 41% Unzipping... emulator/lib/emu-orig
+2027-01-02T01:56:10.6035666Z [================                       ] 41% Unzipping... emulator/lib/hardware
+2027-01-02T01:56:10.6036277Z [================                       ] 41% Unzipping... emulator/lib/pkgconfi
+2027-01-02T01:56:10.6037199Z [================                       ] 41% Unzipping... emulator/lib/pc-bios/
+2027-01-02T01:56:10.6039260Z [================                       ] 41% Unzipping... emulator/lib/snapshot
+2027-01-02T01:56:10.6041605Z [================                       ] 41% Unzipping... emulator/lib/adb_serv
+2027-01-02T01:56:10.6048848Z [================                       ] 41% Unzipping... emulator/lib/hostapd.
+2027-01-02T01:56:10.6051722Z [================                       ] 41% Unzipping... emulator/lib/grpc_end
+2027-01-02T01:56:10.6075317Z [================                       ] 41% Unzipping... emulator/lib/ca-bundl
+2027-01-02T01:56:10.6081385Z [================                       ] 41% Unzipping... emulator/lib/ui_contr
+2027-01-02T01:56:10.6082360Z [================                       ] 41% Unzipping... emulator/lib/snapshot
+2027-01-02T01:56:10.6083207Z [================                       ] 41% Unzipping... emulator/lib/ice_conf
+2027-01-02T01:56:10.6412177Z [================                       ] 41% Unzipping... emulator/lib/libflatb
+2027-01-02T01:56:10.6419933Z [================                       ] 41% Unzipping... emulator/lib/emulator
+2027-01-02T01:56:10.6421572Z [================                       ] 41% Unzipping... emulator/lib/waterfal
+2027-01-02T01:56:10.6424413Z [================                       ] 41% Unzipping... emulator/lib/emulated
+2027-01-02T01:56:10.6432174Z [================                       ] 41% Unzipping... emulator/lib/cmake/fl
+2027-01-02T01:56:10.6433392Z [================                       ] 41% Unzipping... emulator/lib/pkgconfi
+2027-01-02T01:56:10.7293153Z [================                       ] 41% Unzipping... emulator/lib/pc-bios/
+2027-01-02T01:56:10.7359481Z [================                       ] 41% Unzipping... emulator/include/flat
+2027-01-02T01:56:10.7433144Z [================                       ] 41% Unzipping... emulator/lib64/libgli
+2027-01-02T01:56:10.7553030Z [================                       ] 41% Unzipping... emulator/lib64/libpro
+2027-01-02T01:56:10.7553975Z [================                       ] 41% Unzipping... emulator/lib64/qt/   
+2027-01-02T01:56:10.7839691Z [================                       ] 41% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:10.7958794Z [================                       ] 42% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:10.8681613Z [================                       ] 42% Unzipping... emulator/lib64/libgfx
+2027-01-02T01:56:10.8683017Z [================                       ] 42% Unzipping... emulator/lib64/gles_l
+2027-01-02T01:56:10.8689786Z [================                       ] 42% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:10.8690811Z [================                       ] 42% Unzipping... emulator/lib64/vulkan
+2027-01-02T01:56:10.8691366Z [================                       ] 42% Unzipping... emulator/lib64/gles_s
+2027-01-02T01:56:10.8693338Z [================                       ] 42% Unzipping... emulator/lib64/libemu
+2027-01-02T01:56:10.8819126Z [================                       ] 42% Unzipping... emulator/lib64/libpro
+2027-01-02T01:56:10.9790260Z [================                       ] 42% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:11.1615723Z [=================                      ] 43% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:11.1633701Z [=================                      ] 43% Unzipping... emulator/lib64/libtcm
+2027-01-02T01:56:11.1636014Z [=================                      ] 43% Unzipping... emulator/lib64/libima
+2027-01-02T01:56:11.1699656Z [=================                      ] 43% Unzipping... emulator/lib64/libc++
+2027-01-02T01:56:11.1994205Z [=================                      ] 43% Unzipping... emulator/lib64/liband
+2027-01-02T01:56:11.2038916Z [=================                      ] 43% Unzipping... emulator/lib64/libabs
+2027-01-02T01:56:11.2039880Z [=================                      ] 43% Unzipping... emulator/lib64/gles_a
+2027-01-02T01:56:11.2107938Z [=================                      ] 43% Unzipping... emulator/lib64/libsha
+2027-01-02T01:56:11.2171022Z [=================                      ] 43% Unzipping... emulator/lib64/libc++
+2027-01-02T01:56:11.2171972Z [=================                      ] 43% Unzipping... emulator/lib64/qt/res
+2027-01-02T01:56:11.2172683Z [=================                      ] 43% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:11.2173430Z [=================                      ] 43% Unzipping... emulator/lib64/qt/tra
+2027-01-02T01:56:11.2175802Z [=================                      ] 43% Unzipping... emulator/lib64/qt/plu
+2027-01-02T01:56:11.2294483Z [=================                      ] 43% Unzipping... emulator/lib64/qt/res
+2027-01-02T01:56:11.3878490Z [=================                      ] 44% Unzipping... emulator/lib64/qt/res
+2027-01-02T01:56:11.4001260Z [=================                      ] 44% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:11.5565520Z [=================                      ] 45% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:11.7071715Z [==================                     ] 45% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:11.8991270Z [==================                     ] 46% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:12.1003568Z [==================                     ] 47% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:12.3229302Z [===================                    ] 48% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:13.2303465Z [===================                    ] 49% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:13.3958787Z [===================                    ] 50% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:13.4955136Z [====================                   ] 50% Unzipping... emulator/lib64/qt/lib
+2027-01-02T01:56:13.5082278Z [====================                   ] 50% Unzipping... emulator/lib64/qt/tra
+2027-01-02T01:56:13.6473339Z [====================                   ] 51% Unzipping... emulator/lib64/qt/tra
+2027-01-02T01:56:13.6576766Z [====================                   ] 51% Unzipping... emulator/lib64/qt/plu
+2027-01-02T01:56:13.7400177Z [====================                   ] 51% Unzipping... emulator/lib64/gles_l
+2027-01-02T01:56:13.8716472Z [====================                   ] 51% Unzipping... emulator/lib64/vulkan
+2027-01-02T01:56:14.1458562Z [====================                   ] 52% Unzipping... emulator/lib64/vulkan
+2027-01-02T01:56:14.3818078Z [=====================                  ] 53% Unzipping... emulator/lib64/vulkan
+2027-01-02T01:56:15.0681112Z [=====================                  ] 54% Unzipping... emulator/lib64/vulkan
+2027-01-02T01:56:15.0955110Z [=====================                  ] 54% Unzipping... emulator/lib64/gles_s
+2027-01-02T01:56:15.1375036Z [=====================                  ] 55% Unzipping... emulator/lib64/gles_s
+2027-01-02T01:56:15.2333580Z [=====================                  ] 55% Unzipping... emulator/lib64/gles_a
+2027-01-02T01:56:15.2334776Z [=======================================] 100% Unzipping... emulator/lib64/gles_
+2027-01-02T01:56:15.3452032Z 
+2027-01-02T01:56:15.3933414Z ##[group]Run gradle/actions/setup-gradle@v4
+2027-01-02T01:56:15.3933800Z with:
+2027-01-02T01:56:15.3934288Z   gradle-version: 8.10.2
+2027-01-02T01:56:15.3934649Z   cache-disabled: false
+2027-01-02T01:56:15.3934913Z   cache-read-only: true
+2027-01-02T01:56:15.3935167Z   cache-write-only: false
+2027-01-02T01:56:15.3935499Z   cache-overwrite-existing: false
+2027-01-02T01:56:15.3935799Z   cache-cleanup: on-success
+2027-01-02T01:56:15.3936115Z   gradle-home-cache-includes: caches
+notifications
+
+2027-01-02T01:56:15.3936465Z   add-job-summary: always
+2027-01-02T01:56:15.3936755Z   add-job-summary-as-pr-comment: never
+2027-01-02T01:56:15.3937129Z   dependency-graph: disabled
+2027-01-02T01:56:15.3937462Z   dependency-graph-report-dir: dependency-graph-reports
+2027-01-02T01:56:15.3937841Z   dependency-graph-continue-on-failure: true
+2027-01-02T01:56:15.3938185Z   build-scan-publish: false
+2027-01-02T01:56:15.3938466Z   validate-wrappers: true
+2027-01-02T01:56:15.3938900Z   allow-snapshot-wrappers: false
+2027-01-02T01:56:15.3939206Z   gradle-home-cache-strict-match: false
+2027-01-02T01:56:15.3939524Z   workflow-job-context: null
+2027-01-02T01:56:15.3941352Z   github-token: ***
+2027-01-02T01:56:15.3941620Z env:
+2027-01-02T01:56:15.3941949Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:15.3942410Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:15.3942827Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T01:56:15.3943149Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T01:56:15.3943441Z ##[endgroup]
+2027-01-02T01:56:15.7025521Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2027-01-02T01:56:15.7026988Z ##[group]Restore Gradle state from cache
+2027-01-02T01:56:15.7817797Z Cache hit for restore-key: gradle-home-v1|Linux-X64|build-android-native[e87b76b3d0c4c643667cae62cabb22d2]-c4740e647e2477931b66218b4c962ff5988229d4
+2027-01-02T01:56:15.9713035Z Received 2230948 of 2230948 (100.0%), 16.8 MBs/sec
+2027-01-02T01:56:15.9713910Z Cache Size: ~2 MB (2230948 B)
+2027-01-02T01:56:15.9741591Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2e127b2e-cff0-42db-8f86-0d6837332afe/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:16.0209800Z Cache restored successfully
+2027-01-02T01:56:16.0215023Z Restored cache entry with key gradle-home-v1|Linux-X64|android[73cd2a627bd1d81a14a44efa031a697e]-58bd91b6db7cbdc07c0e1a11343c4a430e1b1461 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 317ms
+2027-01-02T01:56:16.0937114Z Cache hit for: gradle-generated-gradle-jars-v1-2745217bed79d67c9856a7ed393e27bf
+2027-01-02T01:56:16.0971452Z Cache hit for: gradle-transforms-v1-12222f6756f30ac6e3c9e0fad6da9f4f
+2027-01-02T01:56:16.0996394Z Cache hit for: gradle-kotlin-dsl-v1-727aa916bb28c58231867ab5a7464335
+2027-01-02T01:56:16.1016793Z Cache hit for: gradle-groovy-dsl-v1-8d9afbece9e3674b137ac96fc1d6b4d7
+2027-01-02T01:56:16.1099725Z Cache hit for: gradle-dependencies-v1-9fa178eee45ed6a837ce2f66a03b3688
+2027-01-02T01:56:16.1219325Z Cache hit for: gradle-instrumented-jars-v1-2f720bfbb889aff1734a6351138c28c4
+2027-01-02T01:56:16.2148900Z Received 110524 of 110524 (100.0%), 2.8 MBs/sec
+2027-01-02T01:56:16.2149623Z Cache Size: ~0 MB (110524 B)
+2027-01-02T01:56:16.2616095Z Received 76757 of 76757 (100.0%), 0.9 MBs/sec
+2027-01-02T01:56:16.2616865Z Cache Size: ~0 MB (76757 B)
+2027-01-02T01:56:16.3031391Z Received 127843 of 127843 (100.0%), 1.0 MBs/sec
+2027-01-02T01:56:16.3032263Z Cache Size: ~0 MB (127843 B)
+2027-01-02T01:56:16.4695328Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b26f0008-79d9-49f8-9065-3839a9718907/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:16.5493126Z Cache restored successfully
+2027-01-02T01:56:16.5676307Z Restored cache entry with key gradle-kotlin-dsl-v1-727aa916bb28c58231867ab5a7464335 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 545ms
+2027-01-02T01:56:16.5809485Z Received 39708998 of 39708998 (100.0%), 85.5 MBs/sec
+2027-01-02T01:56:16.5811234Z Cache Size: ~38 MB (39708998 B)
+2027-01-02T01:56:16.6056371Z [command]/usr/bin/tar -xf /home/runner/work/_temp/136535b1-0c48-4d06-85ac-4ce397820d3e/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:16.6323580Z Cache restored successfully
+2027-01-02T01:56:16.6416005Z Restored cache entry with key gradle-instrumented-jars-v1-2f720bfbb889aff1734a6351138c28c4 to /home/runner/.gradle/caches/jars-*/*/ in 619ms
+2027-01-02T01:56:16.6649634Z [command]/usr/bin/tar -xf /home/runner/work/_temp/dfbf887c-d502-4d91-8746-3bad7ffdbaec/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:16.7332595Z Cache restored successfully
+2027-01-02T01:56:16.7635008Z Restored cache entry with key gradle-groovy-dsl-v1-8d9afbece9e3674b137ac96fc1d6b4d7 to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 741ms
+2027-01-02T01:56:16.8822758Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bf986bdf-8526-4246-b19e-7b8babffc248/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:16.9871460Z Received 101946622 of 101946622 (100.0%), 115.6 MBs/sec
+2027-01-02T01:56:16.9872713Z Cache Size: ~97 MB (101946622 B)
+2027-01-02T01:56:17.0566899Z [command]/usr/bin/tar -xf /home/runner/work/_temp/116c7e32-4788-416c-bf39-df7e24a0053e/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:17.1858441Z Received 134217728 of 323044748 (41.5%), 127.9 MBs/sec
+2027-01-02T01:56:17.1905455Z Cache restored successfully
+2027-01-02T01:56:17.1919270Z Restored cache entry with key gradle-generated-gradle-jars-v1-2745217bed79d67c9856a7ed393e27bf to /home/runner/.gradle/caches/8.10.2/generated-gradle-jars/gradle-api-8.10.2.jar in 1170ms
+2027-01-02T01:56:17.9774299Z Received 323044748 of 323044748 (100.0%), 171.9 MBs/sec
+2027-01-02T01:56:17.9775652Z Cache Size: ~308 MB (323044748 B)
+2027-01-02T01:56:17.9999943Z [command]/usr/bin/tar -xf /home/runner/work/_temp/653ac842-6463-4282-960e-12c92661f4f2/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2027-01-02T01:56:18.1635192Z Cache restored successfully
+2027-01-02T01:56:18.1690182Z Restored cache entry with key gradle-transforms-v1-12222f6756f30ac6e3c9e0fad6da9f4f to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 2144ms
+2027-01-02T01:56:18.4541338Z Cache restored successfully
+2027-01-02T01:56:18.4635769Z Restored cache entry with key gradle-dependencies-v1-9fa178eee45ed6a837ce2f66a03b3688 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 2441ms
+2027-01-02T01:56:18.5708744Z ##[endgroup]
+2027-01-02T01:56:18.5756304Z ##[group]All Gradle Wrapper jars are valid
+2027-01-02T01:56:18.5757030Z 
+2027-01-02T01:56:18.5757374Z ##[endgroup]
+2027-01-02T01:56:18.7421520Z ##[group]Provision Gradle 8.10.2
+2027-01-02T01:56:21.2730752Z Gradle distribution 8.10.2 not found in cache. Will download.
+2027-01-02T01:56:22.1485404Z Downloaded https://services.gradle.org/distributions/gradle-8.10.2-bin.zip to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.10.2-bin.zip (size 136715430)
+2027-01-02T01:56:22.1522166Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.10.2-bin.zip
+2027-01-02T01:56:23.0767289Z Extracted Gradle 8.10.2 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2
+2027-01-02T01:56:23.0769230Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/bin/gradle
+2027-01-02T01:56:23.0770728Z ##[endgroup]
+2027-01-02T01:56:23.1743218Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2027-01-02T01:56:23.1743809Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-02T01:56:23.1744517Z [36;1mtest -f "$ANDROID_HOME/platforms/android-35/android.jar"[0m
+2027-01-02T01:56:23.1745083Z [36;1mmkdir -p "$RUNNER_TEMP/pb-r15-evidence"[0m
+2027-01-02T01:56:23.2943058Z shell: /usr/bin/bash -e {0}
+2027-01-02T01:56:23.2943586Z env:
+2027-01-02T01:56:23.2944292Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:23.2944891Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:23.2945449Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T01:56:23.2945861Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T01:56:23.2946275Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T01:56:23.2946684Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T01:56:23.2947090Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T01:56:23.2947628Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T01:56:23.2948116Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T01:56:23.2948702Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T01:56:23.2949116Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T01:56:23.2949675Z ##[endgroup]
+2027-01-02T01:56:23.3128162Z ##[group]Run set -euo pipefail
+2027-01-02T01:56:23.3128854Z [36;1mset -euo pipefail[0m
+2027-01-02T01:56:23.3129242Z [36;1mpython -m pip install cryptography Pillow[0m
+2027-01-02T01:56:23.3129739Z [36;1mcd puffbuddies/mobile/android[0m
+2027-01-02T01:56:23.3130117Z [36;1mdir="$RUNNER_TEMP/pb-r15-tls"[0m
+2027-01-02T01:56:23.3130561Z [36;1mmkdir -p "$dir" app/src/debug/res/raw app/src/debug/res/xml[0m
+2027-01-02T01:56:23.3131400Z [36;1mopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=10.0.2.2 -addext subjectAltName=IP:10.0.2.2 -addext basicConstraints=critical,CA:TRUE -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null[0m
+2027-01-02T01:56:23.3132234Z [36;1mcp "$dir/cert.pem" app/src/debug/res/raw/pb_fixture_ca.crt[0m
+2027-01-02T01:56:23.3133237Z [36;1mprintf '%s\n' '<network-security-config><debug-overrides><trust-anchors><certificates src="@raw/pb_fixture_ca"/></trust-anchors></debug-overrides></network-security-config>' > app/src/debug/res/xml/pb_fixture_network.xml[0m
+2027-01-02T01:56:23.3134831Z [36;1mprintf '%s\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/pb_fixture_network"/></manifest>' > app/src/debug/AndroidManifest.xml[0m
+2027-01-02T01:56:23.3135901Z [36;1mnohup python -u qualification/fixture.py "$dir/cert.pem" "$dir/key.pem" > "$RUNNER_TEMP/pb-r15-evidence/fixture.log" 2>&1 </dev/null &[0m
+2027-01-02T01:56:23.3136514Z [36;1mecho $! > "$RUNNER_TEMP/pb-r15-fixture.pid"[0m
+2027-01-02T01:56:23.3137129Z [36;1mfor i in $(seq 1 20); do grep -q PB_R15_FIXTURE_READY "$RUNNER_TEMP/pb-r15-evidence/fixture.log" && break; sleep 1; done[0m
+2027-01-02T01:56:23.3137756Z [36;1mgrep -q PB_R15_FIXTURE_READY "$RUNNER_TEMP/pb-r15-evidence/fixture.log"[0m
+2027-01-02T01:56:23.3138693Z [36;1mgradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true[0m
+2027-01-02T01:56:23.3159838Z shell: /usr/bin/bash -e {0}
+2027-01-02T01:56:23.3160294Z env:
+2027-01-02T01:56:23.3160710Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:23.3161273Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:56:23.3161736Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T01:56:23.3162197Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T01:56:23.3162606Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T01:56:23.3163014Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T01:56:23.3163418Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T01:56:23.3163814Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T01:56:23.3164619Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T01:56:23.3165183Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T01:56:23.3165614Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T01:56:23.3166038Z ##[endgroup]
+2027-01-02T01:56:24.3601283Z Defaulting to user installation because normal site-packages is not writeable
+2027-01-02T01:56:24.9557749Z Requirement already satisfied: cryptography in /usr/lib/python3/dist-packages (41.0.7)
+2027-01-02T01:56:25.2401969Z Collecting Pillow
+2027-01-02T01:56:25.2934625Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2027-01-02T01:56:25.3229829Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2027-01-02T01:56:25.4207928Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 74.9 MB/s eta 0:00:00
+2027-01-02T01:56:25.6399586Z Installing collected packages: Pillow
+2027-01-02T01:56:25.8995760Z Successfully installed Pillow-13.0.0
+2027-01-02T01:56:27.7862146Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2027-01-02T01:56:28.5836377Z Daemon will be stopped at the end of the build 
+2027-01-02T01:57:01.9886181Z > Task :app:preBuild UP-TO-DATE
+2027-01-02T01:57:01.9887337Z > Task :app:preDebugBuild UP-TO-DATE
+2027-01-02T01:57:02.0834206Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2027-01-02T01:57:02.0837793Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2027-01-02T01:57:02.1834806Z > Task :app:generateDebugResValues
+2027-01-02T01:57:02.1845391Z > Task :app:checkDebugAarMetadata
+2027-01-02T01:57:02.1875415Z > Task :app:mapDebugSourceSetPaths
+2027-01-02T01:57:02.1905280Z > Task :app:generateDebugResources
+2027-01-02T01:57:02.3845779Z > Task :app:packageDebugResources
+2027-01-02T01:57:02.9832151Z > Task :app:mergeDebugResources
+2027-01-02T01:57:03.2868636Z > Task :app:createDebugCompatibleScreenManifests
+2027-01-02T01:57:03.2883641Z > Task :app:extractDeepLinksDebug
+2027-01-02T01:57:03.2919241Z > Task :app:parseDebugLocalResources
+2027-01-02T01:57:03.3846820Z > Task :app:processDebugMainManifest
+2027-01-02T01:57:03.4832370Z > Task :app:processDebugManifest
+2027-01-02T01:57:03.4855839Z > Task :app:javaPreCompileDebug
+2027-01-02T01:57:03.4885616Z > Task :app:mergeDebugShaders
+2027-01-02T01:57:03.4895077Z > Task :app:compileDebugShaders NO-SOURCE
+2027-01-02T01:57:03.4895973Z > Task :app:generateDebugAssets UP-TO-DATE
+2027-01-02T01:57:03.4896792Z > Task :app:mergeDebugAssets
+2027-01-02T01:57:03.4897573Z > Task :app:compressDebugAssets
+2027-01-02T01:57:03.4898367Z > Task :app:desugarDebugFileDependencies
+2027-01-02T01:57:03.5856612Z > Task :app:mergeDebugJniLibFolders
+2027-01-02T01:57:03.5875892Z > Task :app:checkDebugDuplicateClasses
+2027-01-02T01:57:03.5887127Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2027-01-02T01:57:11.4836406Z > Task :app:processDebugManifestForPackage
+2027-01-02T01:57:11.8865810Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2027-01-02T01:57:11.9855590Z > Task :app:mergeLibDexDebug
+2027-01-02T01:57:12.1835263Z > Task :app:processDebugResources
+2027-01-02T01:57:12.3861556Z > Task :app:mergeExtDexDebug
+2027-01-02T01:57:12.9863239Z > Task :app:validateSigningDebug
+2027-01-02T01:57:15.7875979Z > Task :app:writeDebugAppMetadata
+2027-01-02T01:57:15.8833150Z > Task :app:writeDebugSigningConfigVersions
+2027-01-02T01:57:15.8865803Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2027-01-02T01:57:16.6849178Z > Task :app:generateDebugAndroidTestResValues
+2027-01-02T01:57:16.6875438Z > Task :app:checkDebugAndroidTestAarMetadata
+2027-01-02T01:57:16.7833193Z > Task :app:mapDebugAndroidTestSourceSetPaths
+2027-01-02T01:57:16.7855792Z > Task :app:generateDebugAndroidTestResources
+2027-01-02T01:57:16.8889787Z > Task :app:mergeDebugAndroidTestResources
+2027-01-02T01:57:16.9865819Z > Task :app:processDebugAndroidTestManifest
+2027-01-02T01:57:17.1855916Z > Task :app:javaPreCompileDebugAndroidTest
+2027-01-02T01:57:17.1856993Z > Task :app:mergeDebugAndroidTestShaders
+2027-01-02T01:57:17.1915517Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2027-01-02T01:57:17.1935303Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2027-01-02T01:57:17.1980311Z > Task :app:mergeDebugAndroidTestAssets
+2027-01-02T01:57:17.2028542Z > Task :app:compressDebugAndroidTestAssets
+2027-01-02T01:57:17.2075132Z > Task :app:desugarDebugAndroidTestFileDependencies
+2027-01-02T01:57:17.3833057Z > Task :app:processDebugAndroidTestResources
+2027-01-02T01:57:17.4856574Z > Task :app:checkDebugAndroidTestDuplicateClasses
+2027-01-02T01:57:17.4965370Z > Task :app:mergeDebugAndroidTestJniLibFolders
+2027-01-02T01:57:26.5882080Z > Task :app:mergeLibDexDebugAndroidTest
+2027-01-02T01:57:26.5907120Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2027-01-02T01:57:26.5985387Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2027-01-02T01:57:26.6855868Z > Task :app:validateSigningDebugAndroidTest
+2027-01-02T01:57:26.6891486Z > Task :app:writeDebugAndroidTestSigningConfigVersions
+2027-01-02T01:57:27.3845986Z > Task :app:mergeExtDexDebugAndroidTest
+2027-01-02T01:57:33.1840038Z 
+2027-01-02T01:57:33.1841663Z > Task :app:compileDebugKotlin
+2027-01-02T01:57:33.1843952Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt:70:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+2027-01-02T01:57:33.1852679Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt:70:44 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+2027-01-02T01:57:33.1856858Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt:603:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+2027-01-02T01:57:33.1860949Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/mobile/android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt:603:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+2027-01-02T01:57:33.2836850Z 
+2027-01-02T01:57:33.2896041Z > Task :app:compileDebugJavaWithJavac NO-SOURCE
+2027-01-02T01:57:33.8856047Z > Task :app:dexBuilderDebug
+2027-01-02T01:57:33.8860074Z > Task :app:mergeDebugGlobalSynthetics
+2027-01-02T01:57:33.8886658Z > Task :app:processDebugJavaRes
+2027-01-02T01:57:33.8915126Z > Task :app:bundleDebugClassesToCompileJar
+2027-01-02T01:57:33.9840848Z > Task :app:mergeProjectDexDebug
+2027-01-02T01:57:34.1835727Z > Task :app:mergeDebugJavaResource
+2027-01-02T01:57:34.6845611Z > Task :app:packageDebug
+2027-01-02T01:57:34.6855761Z > Task :app:createDebugApkListingFileRedirect
+2027-01-02T01:57:34.6905132Z > Task :app:assembleDebug
+2027-01-02T01:57:35.6878912Z > Task :app:compileDebugAndroidTestKotlin
+2027-01-02T01:57:35.6905946Z > Task :app:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+2027-01-02T01:57:35.6913442Z > Task :app:dexBuilderDebugAndroidTest
+2027-01-02T01:57:35.7833963Z > Task :app:mergeDebugAndroidTestGlobalSynthetics
+2027-01-02T01:57:35.7850091Z > Task :app:processDebugAndroidTestJavaRes
+2027-01-02T01:57:35.7851690Z > Task :app:mergeProjectDexDebugAndroidTest
+2027-01-02T01:57:35.8833206Z > Task :app:mergeDebugAndroidTestJavaResource
+2027-01-02T01:57:35.9846076Z > Task :app:packageDebugAndroidTest
+2027-01-02T01:57:35.9847714Z > Task :app:createDebugAndroidTestApkListingFileRedirect
+2027-01-02T01:57:35.9848903Z > Task :app:assembleDebugAndroidTest
+2027-01-02T01:57:35.9850487Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798854990179.json
+2027-01-02T01:57:35.9851511Z 
+2027-01-02T01:57:35.9851926Z BUILD SUCCESSFUL in 1m 8s
+2027-01-02T01:57:35.9852751Z 60 actionable tasks: 60 executed
+2027-01-02T01:57:36.3942460Z ##[group]Run echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+2027-01-02T01:57:36.3943891Z [36;1mecho 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules[0m
+2027-01-02T01:57:36.3945180Z [36;1msudo udevadm control --reload-rules[0m
+2027-01-02T01:57:36.3945877Z [36;1msudo udevadm trigger --name-match=kvm[0m
+2027-01-02T01:57:36.3946481Z [36;1mtest -e /dev/kvm[0m
+2027-01-02T01:57:36.3983196Z shell: /usr/bin/bash -e {0}
+2027-01-02T01:57:36.3983751Z env:
+2027-01-02T01:57:36.3984543Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:57:36.3985423Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:57:36.3986212Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T01:57:36.3986829Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T01:57:36.3987618Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T01:57:36.3988236Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T01:57:36.3988907Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T01:57:36.3989476Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T01:57:36.3990253Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T01:57:36.3991170Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T01:57:36.3991807Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T01:57:36.3992337Z ##[endgroup]
+2027-01-02T01:57:36.4155297Z KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+2027-01-02T01:57:36.4671267Z ##[group]Run reactivecircus/android-emulator-runner@v2
+2027-01-02T01:57:36.4672174Z with:
+2027-01-02T01:57:36.4672688Z   api-level: 35
+2027-01-02T01:57:36.4673262Z   arch: x86_64
+2027-01-02T01:57:36.4673783Z   target: google_apis
+2027-01-02T01:57:36.4674522Z   profile: pixel_6
+2027-01-02T01:57:36.4675075Z   disable-animations: true
+2027-01-02T01:57:36.4675984Z   emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+2027-01-02T01:57:36.4678409Z   script: adb shell wm dismiss-keyguard
+gradle -p puffbuddies/mobile/android --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true || { adb logcat -d -s AndroidRuntime PB_R15_TEST > "$RUNNER_TEMP/pb-r15-evidence/android-runtime.log"; exit 1; }
+
+2027-01-02T01:57:36.4680462Z   cores: 2
+2027-01-02T01:57:36.4680941Z   avd-name: test
+2027-01-02T01:57:36.4681440Z   force-avd-creation: true
+2027-01-02T01:57:36.4682078Z   emulator-boot-timeout: 600
+2027-01-02T01:57:36.4682623Z   emulator-port: 5554
+2027-01-02T01:57:36.4683122Z   disable-spellchecker: false
+2027-01-02T01:57:36.4683672Z   disable-linux-hw-accel: auto
+2027-01-02T01:57:36.4684340Z   enable-hw-keyboard: false
+2027-01-02T01:57:36.4684955Z   channel: stable
+2027-01-02T01:57:36.4685845Z env:
+2027-01-02T01:57:36.4686433Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:57:36.4687280Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T01:57:36.4688061Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T01:57:36.4688696Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T01:57:36.4689320Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T01:57:36.4689947Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T01:57:36.4690552Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T01:57:36.4691177Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T01:57:36.4691978Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T01:57:36.4692858Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T01:57:36.4693563Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T01:57:36.4696987Z ##[endgroup]
+2027-01-02T01:57:36.5635631Z ##[group]Configure emulator
+2027-01-02T01:57:36.5637640Z API level: 35
+2027-01-02T01:57:36.5638453Z System image API level: 35
+2027-01-02T01:57:36.5647445Z target: google_apis
+2027-01-02T01:57:36.5651139Z CPU architecture: x86_64
+2027-01-02T01:57:36.5653609Z Hardware profile: pixel_6
+2027-01-02T01:57:36.5655173Z Cores: 2
+2027-01-02T01:57:36.5655730Z RAM size: 
+2027-01-02T01:57:36.5656324Z Heap size: 
+2027-01-02T01:57:36.5656988Z SD card path or size: 
+2027-01-02T01:57:36.5657671Z Disk size: 
+2027-01-02T01:57:36.5658196Z AVD name: test
+2027-01-02T01:57:36.5658869Z force avd creation: true
+2027-01-02T01:57:36.5659550Z Emulator boot timeout: 600
+2027-01-02T01:57:36.5660251Z emulator port: 5554
+2027-01-02T01:57:36.5661382Z emulator options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+2027-01-02T01:57:36.5662370Z disable animations: true
+2027-01-02T01:57:36.5663111Z disable spellchecker: false
+2027-01-02T01:57:36.5663898Z disable Linux hardware acceleration: false
+2027-01-02T01:57:36.5665682Z enable hardware keyboard: false
+2027-01-02T01:57:36.5666357Z Channel: 0 (stable)
+2027-01-02T01:57:36.5666926Z Script:
+2027-01-02T01:57:36.5667711Z adb shell wm dismiss-keyguard
+2027-01-02T01:57:36.5670351Z gradle -p puffbuddies/mobile/android --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true || { adb logcat -d -s AndroidRuntime PB_R15_TEST > "$RUNNER_TEMP/pb-r15-evidence/android-runtime.log"; exit 1; }
+2027-01-02T01:57:36.5672187Z Pre emulator launch script:
+2027-01-02T01:57:36.5673186Z ##[endgroup]
+2027-01-02T01:57:36.5673899Z ##[group]Install Android SDK
+2027-01-02T01:57:36.5725737Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2027-01-02T01:57:38.3217097Z Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2027-01-02T01:57:39.5867202Z Installing latest build tools, platform tools, and platform.
+2027-01-02T01:57:39.5880561Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-35'> /dev/null
+2027-01-02T01:57:40.0840281Z Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2027-01-02T01:57:40.7940991Z Installing latest emulator.
+2027-01-02T01:57:40.7951967Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2027-01-02T01:57:41.2757557Z Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2027-01-02T01:57:42.0492278Z Installing system images.
+2027-01-02T01:57:42.0503545Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-35;google_apis;x86_64' --channel=0 > /dev/null
+2027-01-02T01:57:42.5448880Z Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2027-01-02T01:58:16.4427702Z ##[endgroup]
+2027-01-02T01:58:16.4429097Z ##[group]Create AVD
+2027-01-02T01:58:16.4431587Z Creating AVD.
+2027-01-02T01:58:16.4445703Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-35;google_apis;x86_64' --device 'pixel_6'
+2027-01-02T01:58:16.9424687Z Loading local repository...                                                     
+2027-01-02T01:58:16.9427545Z Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2027-01-02T01:58:17.0494588Z [=========                              ] 25% Loading local repository...       
+2027-01-02T01:58:17.0496082Z [=========                              ] 25% Fetch remote repository...        
+2027-01-02T01:58:17.0497191Z [=======================================] 100% Fetch remote repository...       
+2027-01-02T01:58:17.2130887Z Auto-selecting single ABI x86_64
+2027-01-02T01:58:17.5026983Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+2027-01-02T01:58:17.5046208Z ##[endgroup]
+2027-01-02T01:58:17.5047331Z ##[group]Launch Emulator
+2027-01-02T01:58:17.5048066Z Starting emulator.
+2027-01-02T01:58:17.5057796Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim &
+2027-01-02T01:58:17.5154720Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+2027-01-02T01:58:17.5155605Z INFO         | Graphics backend: gfxstream
+2027-01-02T01:58:17.5156572Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/google_apis/x86_64/
+2027-01-02T01:58:17.5547831Z INFO         | Saving last run QEMU version for the AVD to 2
+2027-01-02T01:58:17.5548661Z INFO         | Increasing RAM size to 2560MB
+2027-01-02T01:58:17.5549456Z INFO         | Guest GLES Driver: Auto (ext controls)
+2027-01-02T01:58:17.5550279Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2027-01-02T01:58:17.5550950Z INFO         | Checking system compatibility:
+2027-01-02T01:58:17.5551780Z INFO         |   Checking: hasSufficientDiskSpace
+2027-01-02T01:58:17.5552383Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2027-01-02T01:58:17.5552918Z INFO         |   Checking: hasSufficientHwGpu
+2027-01-02T01:58:17.5553496Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2027-01-02T01:58:17.5554215Z INFO         |   Checking: hasSufficientSystem
+2027-01-02T01:58:17.5554840Z INFO         |      Ok: System requirements to run avd: `test` are met
+2027-01-02T01:58:17.5557738Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2027-01-02T01:58:18.2782290Z ERROR        | Unable to connect to adb daemon on port: 5037
+2027-01-02T01:58:18.2818262Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3278
+2027-01-02T01:58:18.2819599Z INFO         | Initializing gfxstream backend
+2027-01-02T01:58:18.2829200Z INFO         | startOpenglesRendererImpl: gpu info
+2027-01-02T01:58:18.2829919Z INFO         | 
+2027-01-02T01:58:18.2832635Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+2027-01-02T01:58:18.2834225Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+2027-01-02T01:58:18.2835424Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+2027-01-02T01:58:18.2836723Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+2027-01-02T01:58:18.2837527Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+2027-01-02T01:58:18.2838299Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+2027-01-02T01:58:18.2873680Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+2027-01-02T01:58:18.2874680Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+2027-01-02T01:58:18.3367414Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+2027-01-02T01:58:18.3389489Z INFO         | SharedLibrary::open for [libX11]
+2027-01-02T01:58:18.3390525Z WARNING      | Could not open libX11.so, try libX11.so.6
+2027-01-02T01:58:18.3391253Z INFO         | SharedLibrary::open for [libX11.so.6]
+2027-01-02T01:58:18.3391927Z INFO         | SharedLibrary::open for [libX11-xcb]
+2027-01-02T01:58:18.3392620Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+2027-01-02T01:58:18.3393481Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+2027-01-02T01:58:18.3410479Z INFO         | queryConfigs: Host EGL config 0x10 was not added
+2027-01-02T01:58:18.3411210Z INFO         | queryConfigs: Host EGL config 0x11 was not added
+2027-01-02T01:58:18.3411756Z INFO         | queryConfigs: Host EGL config 0x12 was not added
+2027-01-02T01:58:18.3412387Z INFO         | queryConfigs: Host EGL config 0x13 was not added
+2027-01-02T01:58:18.3413092Z INFO         | queryConfigs: Host EGL config 0x14 was not added
+2027-01-02T01:58:18.3413796Z INFO         | queryConfigs: Host EGL config 0x15 was not added
+2027-01-02T01:58:18.3414751Z INFO         | queryConfigs: Host EGL config 0x17 was not added
+2027-01-02T01:58:18.3415526Z INFO         | queryConfigs: Host EGL config 0x18 was not added
+2027-01-02T01:58:18.3416281Z INFO         | queryConfigs: Host EGL config 0x19 was not added
+2027-01-02T01:58:18.3417018Z INFO         | queryConfigs: Host EGL config 0x1a was not added
+2027-01-02T01:58:18.3417827Z INFO         | queryConfigs: Host EGL config 0x1b was not added
+2027-01-02T01:58:18.3418589Z INFO         | queryConfigs: Host EGL config 0x1c was not added
+2027-01-02T01:58:18.3419363Z INFO         | queryConfigs: Host EGL config 0x1d was not added
+2027-01-02T01:58:18.3420726Z INFO         | queryConfigs: Host EGL config 0x1e was not added
+2027-01-02T01:58:18.3421394Z INFO         | queryConfigs: Host EGL config 0x1f was not added
+2027-01-02T01:58:18.3421948Z INFO         | queryConfigs: Host EGL config 0x21 was not added
+2027-01-02T01:58:18.3422493Z INFO         | queryConfigs: Host EGL config 0x22 was not added
+2027-01-02T01:58:18.3423067Z INFO         | queryConfigs: Host EGL config 0x23 was not added
+2027-01-02T01:58:18.3423748Z INFO         | queryConfigs: Host EGL config 0x24 was not added
+2027-01-02T01:58:18.3424534Z INFO         | queryConfigs: Host EGL config 0x25 was not added
+2027-01-02T01:58:18.3425072Z INFO         | queryConfigs: Host EGL config 0x26 was not added
+2027-01-02T01:58:18.3425637Z INFO         | queryConfigs: Host EGL config 0x27 was not added
+2027-01-02T01:58:18.3426173Z INFO         | queryConfigs: Host EGL config 0x28 was not added
+2027-01-02T01:58:18.3426753Z INFO         | queryConfigs: Host EGL config 0x29 was not added
+2027-01-02T01:58:18.3427300Z INFO         | queryConfigs: Host EGL config 0x2a was not added
+2027-01-02T01:58:18.3427858Z INFO         | queryConfigs: Host EGL config 0x2b was not added
+2027-01-02T01:58:18.3428383Z INFO         | queryConfigs: Host EGL config 0x2c was not added
+2027-01-02T01:58:18.3428943Z INFO         | queryConfigs: Host EGL config 0x2d was not added
+2027-01-02T01:58:18.3429541Z INFO         | queryConfigs: Host EGL config 0x2e was not added
+2027-01-02T01:58:18.3430087Z INFO         | queryConfigs: Host EGL config 0x2f was not added
+2027-01-02T01:58:18.3430620Z INFO         | queryConfigs: Host EGL config 0x30 was not added
+2027-01-02T01:58:18.3431158Z INFO         | queryConfigs: Host EGL config 0x31 was not added
+2027-01-02T01:58:18.3431716Z INFO         | queryConfigs: Host EGL config 0x32 was not added
+2027-01-02T01:58:18.3432293Z INFO         | queryConfigs: Host EGL config 0x33 was not added
+2027-01-02T01:58:18.3432846Z INFO         | queryConfigs: Host EGL config 0x35 was not added
+2027-01-02T01:58:18.3433410Z INFO         | queryConfigs: Host EGL config 0x36 was not added
+2027-01-02T01:58:18.3433955Z INFO         | queryConfigs: Host EGL config 0x37 was not added
+2027-01-02T01:58:18.3434747Z INFO         | queryConfigs: Host EGL config 0x38 was not added
+2027-01-02T01:58:18.3435339Z INFO         | queryConfigs: Host EGL config 0x39 was not added
+2027-01-02T01:58:18.3435892Z INFO         | queryConfigs: Host EGL config 0x3a was not added
+2027-01-02T01:58:18.3436434Z INFO         | queryConfigs: Host EGL config 0x3b was not added
+2027-01-02T01:58:18.3436972Z INFO         | queryConfigs: Host EGL config 0x3c was not added
+2027-01-02T01:58:18.3437504Z INFO         | queryConfigs: Host EGL config 0x3d was not added
+2027-01-02T01:58:18.3438071Z INFO         | queryConfigs: Host EGL config 0x3f was not added
+2027-01-02T01:58:18.3438653Z INFO         | queryConfigs: Host EGL config 0x40 was not added
+2027-01-02T01:58:18.3439268Z INFO         | queryConfigs: Host EGL config 0x41 was not added
+2027-01-02T01:58:18.3439924Z INFO         | queryConfigs: Host EGL config 0x42 was not added
+2027-01-02T01:58:18.3440461Z INFO         | queryConfigs: Host EGL config 0x43 was not added
+2027-01-02T01:58:18.3441010Z INFO         | queryConfigs: Host EGL config 0x44 was not added
+2027-01-02T01:58:18.3441547Z INFO         | queryConfigs: Host EGL config 0x45 was not added
+2027-01-02T01:58:18.3442128Z INFO         | queryConfigs: Host EGL config 0x46 was not added
+2027-01-02T01:58:18.3442702Z INFO         | queryConfigs: Host EGL config 0x47 was not added
+2027-01-02T01:58:18.3443237Z INFO         | queryConfigs: Host EGL config 0x48 was not added
+2027-01-02T01:58:18.3443780Z INFO         | queryConfigs: Host EGL config 0x49 was not added
+2027-01-02T01:58:18.3444513Z INFO         | queryConfigs: Host EGL config 0x4a was not added
+2027-01-02T01:58:18.3445139Z INFO         | queryConfigs: Host EGL config 0x4b was not added
+2027-01-02T01:58:18.3445692Z INFO         | queryConfigs: Host EGL config 0x1 was not added
+2027-01-02T01:58:18.3446377Z INFO         | queryConfigs: Host EGL config 0x2 was not added
+2027-01-02T01:58:18.3446917Z INFO         | queryConfigs: Host EGL config 0x3 was not added
+2027-01-02T01:58:18.3447467Z INFO         | queryConfigs: Host EGL config 0x5 was not added
+2027-01-02T01:58:18.3448275Z INFO         | queryConfigs: Host EGL config 0x6 was not added
+2027-01-02T01:58:18.3448992Z INFO         | queryConfigs: Host EGL config 0x7 was not added
+2027-01-02T01:58:18.3449620Z INFO         | queryConfigs: Host EGL config 0x8 was not added
+2027-01-02T01:58:18.3450469Z INFO         | queryConfigs: Host EGL config 0xa was not added
+2027-01-02T01:58:18.3451160Z INFO         | queryConfigs: Host EGL config 0xb was not added
+2027-01-02T01:58:18.3451878Z INFO         | queryConfigs: Host EGL config 0xc was not added
+2027-01-02T01:58:18.3452424Z INFO         | queryConfigs: Host EGL config 0xd was not added
+2027-01-02T01:58:18.3452967Z INFO         | queryConfigs: Host EGL config 0xe was not added
+2027-01-02T01:58:18.3453523Z INFO         | queryConfigs: Host EGL config 0xf was not added
+2027-01-02T01:58:18.3489795Z INFO         | Initializing VkEmulation features:
+2027-01-02T01:58:18.3490702Z INFO         |     glInteropSupported: false
+2027-01-02T01:58:18.3491325Z INFO         |     useDeferredCommands: true
+2027-01-02T01:58:18.3492086Z INFO         |     createResourceWithRequirements: true
+2027-01-02T01:58:18.3492775Z INFO         |     useVulkanComposition: false
+2027-01-02T01:58:18.3493599Z INFO         |     useVulkanNativeSwapchain: false
+2027-01-02T01:58:18.3494633Z INFO         |     enable guestRenderDoc: false
+2027-01-02T01:58:18.3495351Z INFO         |     enable Ycbcr emulation: false
+2027-01-02T01:58:18.3496011Z INFO         |     guestVulkanOnly: false
+2027-01-02T01:58:18.3496676Z INFO         |     useDedicatedAllocations: false
+2027-01-02T01:58:18.3497334Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+2027-01-02T01:58:18.3498612Z INFO         |     enableProtectedMemoryEmulation: false
+2027-01-02T01:58:18.3500650Z INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+2027-01-02T01:58:18.3502819Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+2027-01-02T01:58:18.3503689Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+2027-01-02T01:58:18.3504718Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+2027-01-02T01:58:18.3507527Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+2027-01-02T01:58:18.3509228Z INFO         | Graphics Device Extensions N/A
+2027-01-02T01:58:18.3509751Z INFO         | Disabling sparse binding feature support
+2027-01-02T01:58:18.3603124Z INFO         | Sending adb public key [QAAAAJ03L0FL+W9BKhCdIQITH0ueBmvQ1e7oz3khl/cUlkhkCqBDJzAmS3r18KcuJnfiwh5Fs054/fJtwZbItriGUwSOGcVo04dKELlF5eiH1TdtOuYU4tnmyEb8QRX+ca83G2x33hwKWVSxDOKZRPKP3tCDsgXfjh1OxK9/TFnK0A4hPv8YegSKkC2FS0p4Rh78ublSu2mtrW4pu+zNwWg6hZlrOZy/EDHaSZ4cNHsODbTgkKKu85puqTLoTxXlM5WpCdDNSz8zfUyi5QAC5jw3l4V866nBoSUSVzw0k8U7wttdl9xLWJFh7HMFK0vf4DFqzOORZ7cXZYXBMgFzNoJmbjW2yxKfVAtfw5nTYgXyNeE72AZfCz6DQLKPY026ouYvyR6TU8hWDcKLwri4LayAn9vGd0yBVuyk2rVeLc2LzIUWlngn1JXe/GU+CBNVOUyU2jPvP/1L0ibMWlD/MbCssyx+uQ9mQeCWoC9y1r+tjQsT/XiPIr++3hWwi+iYOXUt0RLN6ACOcMWw1bBKxo90NXW4X0iGrVxjgr9CaPEX4nY6Y89t++TwEqK/swm6oFa3rrgEnewnDXo5X7U2fPxzdQ5gXBX8HrJHhl8DfIheV8wMeJ/tLnGFt7kiHkcCRD1mDbpE4qZpB6HgqFYOnHyWG/l7z6HVIHcEiIyUjMFA9eMcuTAYCQEAAQA= runner@unknown]
+2027-01-02T01:58:18.3606307Z INFO         | Userspace boot properties:
+2027-01-02T01:58:18.3606975Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+2027-01-02T01:58:18.3607609Z INFO         |   androidboot.dalvik.vm.heapsize=576m
+2027-01-02T01:58:18.3823242Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+2027-01-02T01:58:18.3824688Z INFO         |   androidboot.debug.sf.nobootanimation=1
+2027-01-02T01:58:18.3825324Z INFO         |   androidboot.hardware=ranchu
+2027-01-02T01:58:18.3825956Z INFO         |   androidboot.hardware.gltransport=pipe
+2027-01-02T01:58:18.3826593Z INFO         |   androidboot.hardware.vulkan=ranchu
+2027-01-02T01:58:18.3827177Z INFO         |   androidboot.logcat=*:V
+2027-01-02T01:58:18.3827786Z INFO         |   androidboot.opengles.version=196608
+2027-01-02T01:58:18.3828313Z INFO         |   androidboot.qemu=1
+2027-01-02T01:58:18.3833004Z INFO         |   androidboot.qemu.adb.pubkey=QAAAAJ03L0FL+W9BKhCdIQITH0ueBmvQ1e7oz3khl/cUlkhkCqBDJzAmS3r18KcuJnfiwh5Fs054/fJtwZbItriGUwSOGcVo04dKELlF5eiH1TdtOuYU4tnmyEb8QRX+ca83G2x33hwKWVSxDOKZRPKP3tCDsgXfjh1OxK9/TFnK0A4hPv8YegSKkC2FS0p4Rh78ublSu2mtrW4pu+zNwWg6hZlrOZy/EDHaSZ4cNHsODbTgkKKu85puqTLoTxXlM5WpCdDNSz8zfUyi5QAC5jw3l4V866nBoSUSVzw0k8U7wttdl9xLWJFh7HMFK0vf4DFqzOORZ7cXZYXBMgFzNoJmbjW2yxKfVAtfw5nTYgXyNeE72AZfCz6DQLKPY026ouYvyR6TU8hWDcKLwri4LayAn9vGd0yBVuyk2rVeLc2LzIUWlngn1JXe/GU+CBNVOUyU2jPvP/1L0ibMWlD/MbCssyx+uQ9mQeCWoC9y1r+tjQsT/XiPIr++3hWwi+iYOXUt0RLN6ACOcMWw1bBKxo90NXW4X0iGrVxjgr9CaPEX4nY6Y89t++TwEqK/swm6oFa3rrgEnewnDXo5X7U2fPxzdQ5gXBX8HrJHhl8DfIheV8wMeJ/tLnGFt7kiHkcCRD1mDbpE4qZpB6HgqFYOnHyWG/l7z6HVIHcEiIyUjMFA9eMcuTAYCQEAAQA= runner@unknown
+2027-01-02T01:58:18.3836405Z INFO         |   androidboot.qemu.avd_name=test
+2027-01-02T01:58:18.3836845Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+2027-01-02T01:58:18.3837282Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+2027-01-02T01:58:18.3837806Z INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+2027-01-02T01:58:18.3838287Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+2027-01-02T01:58:18.3838737Z INFO         |   androidboot.qemu.gltransport.name=pipe
+2027-01-02T01:58:18.3839221Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+2027-01-02T01:58:18.3839638Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+2027-01-02T01:58:18.3840081Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+2027-01-02T01:58:18.3840646Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+2027-01-02T01:58:18.3841112Z INFO         |   androidboot.qemu.skin=1080x2400
+2027-01-02T01:58:18.3841490Z INFO         |   androidboot.qemu.virtiowifi=1
+2027-01-02T01:58:18.3841953Z INFO         |   androidboot.qemu.vsync=60
+2027-01-02T01:58:18.3842479Z INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+2027-01-02T01:58:18.3843089Z INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+2027-01-02T01:58:18.3843741Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+2027-01-02T01:58:18.3844439Z INFO         |   androidboot.vbmeta.size=6720
+2027-01-02T01:58:18.3844930Z INFO         |   androidboot.veritymode=enforcing
+2027-01-02T01:58:18.3845813Z WARNING: cannnot unmap ptr 0x7f6894001000 as it is in the protected range from 0x7f67f4000000 to 0x7f6894200000
+2027-01-02T01:58:18.4148774Z INFO         | Monitoring duration of emulator setup.
+2027-01-02T01:58:19.3871521Z INFO         | Successfully initialized netsim WiFi
+2027-01-02T01:58:19.3872290Z INFO         | Activated packet streamer for bluetooth emulation
+2027-01-02T01:58:19.3925544Z INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+2027-01-02T01:58:19.3926331Z INFO         | setDisplayActiveConfig: id:0, 1080x2400
+2027-01-02T01:58:19.3927113Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+2027-01-02T01:58:19.3989585Z USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+2027-01-02T01:58:19.3990723Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2027-01-02T01:58:19.4993622Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2027-01-02T01:58:27.5106878Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:27.5157680Z * daemon not running; starting now at tcp:5037
+2027-01-02T01:58:27.6002122Z * daemon started successfully
+2027-01-02T01:58:27.6006634Z adb: device offline
+2027-01-02T01:58:27.6012572Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2027-01-02T01:58:29.6047112Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:29.6373150Z 
+2027-01-02T01:58:31.6465774Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:31.6634399Z 
+2027-01-02T01:58:33.6686063Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:33.6970920Z 
+2027-01-02T01:58:35.7040619Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:35.7223172Z 
+2027-01-02T01:58:37.7263569Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:37.7555975Z 
+2027-01-02T01:58:39.7622996Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:39.8009726Z 
+2027-01-02T01:58:41.8043612Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:41.8434724Z 
+2027-01-02T01:58:43.8490091Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:43.8697952Z 
+2027-01-02T01:58:45.8751621Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:45.8933313Z 
+2027-01-02T01:58:47.8987373Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:47.9210091Z 
+2027-01-02T01:58:49.8885196Z INFO         | Boot completed in 32350 ms
+2027-01-02T01:58:49.8891357Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+2027-01-02T01:58:49.9238772Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2027-01-02T01:58:49.9826754Z 1
+2027-01-02T01:58:50.0370934Z Emulator booted.
+2027-01-02T01:58:50.0391554Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+2027-01-02T01:58:50.2508298Z Disabling animations.
+2027-01-02T01:58:50.2537707Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+2027-01-02T01:58:50.3047339Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+2027-01-02T01:58:50.3334676Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+2027-01-02T01:58:50.4005779Z ##[endgroup]
+2027-01-02T01:58:50.4066665Z [command]/usr/bin/sh -c adb shell wm dismiss-keyguard
+2027-01-02T01:58:50.4647291Z [command]/usr/bin/sh -c gradle -p puffbuddies/mobile/android --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765/api/puffbuddies/v1 -PPUFFBUDDIES_LINK_HOST=fixture.example -Pandroid.useAndroidX=true || { adb logcat -d -s AndroidRuntime PB_R15_TEST > "$RUNNER_TEMP/pb-r15-evidence/android-runtime.log"; exit 1; }
+2027-01-02T01:58:51.5662525Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2027-01-02T01:58:53.2706517Z Daemon will be stopped at the end of the build 
+2027-01-02T01:59:05.9675456Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2027-01-02T01:59:05.9684398Z > Task :app:preBuild UP-TO-DATE
+2027-01-02T01:59:05.9685237Z > Task :app:preDebugBuild UP-TO-DATE
+2027-01-02T01:59:06.0649002Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2027-01-02T01:59:06.0663182Z > Task :app:generateDebugResValues UP-TO-DATE
+2027-01-02T01:59:06.0664355Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2027-01-02T01:59:06.1656477Z > Task :app:generateDebugResources UP-TO-DATE
+2027-01-02T01:59:06.1695027Z > Task :app:mergeDebugResources UP-TO-DATE
+2027-01-02T01:59:06.1722868Z > Task :app:packageDebugResources UP-TO-DATE
+2027-01-02T01:59:06.1732363Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2027-01-02T01:59:06.1748709Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2027-01-02T01:59:06.1774950Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2027-01-02T01:59:06.1855526Z > Task :app:processDebugMainManifest UP-TO-DATE
+2027-01-02T01:59:06.1865031Z > Task :app:processDebugManifest UP-TO-DATE
+2027-01-02T01:59:06.2726110Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2027-01-02T01:59:06.2805248Z > Task :app:processDebugResources UP-TO-DATE
+2027-01-02T01:59:06.3692308Z > Task :app:compileDebugKotlin UP-TO-DATE
+2027-01-02T01:59:06.4685566Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2027-01-02T01:59:06.4686663Z > Task :app:compileDebugJavaWithJavac NO-SOURCE
+2027-01-02T01:59:06.4710743Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2027-01-02T01:59:06.4735920Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2027-01-02T01:59:06.5695690Z > Task :app:checkDebugAndroidTestAarMetadata UP-TO-DATE
+2027-01-02T01:59:06.5705069Z > Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+2027-01-02T01:59:06.5765178Z > Task :app:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+2027-01-02T01:59:06.6646205Z > Task :app:generateDebugAndroidTestResources UP-TO-DATE
+2027-01-02T01:59:06.6695142Z > Task :app:mergeDebugAndroidTestResources UP-TO-DATE
+2027-01-02T01:59:06.7746929Z > Task :app:processDebugAndroidTestManifest UP-TO-DATE
+2027-01-02T01:59:06.8705433Z > Task :app:processDebugAndroidTestResources UP-TO-DATE
+2027-01-02T01:59:07.0705485Z > Task :app:compileDebugAndroidTestKotlin UP-TO-DATE
+2027-01-02T01:59:07.0727838Z > Task :app:javaPreCompileDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.0737941Z > Task :app:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+2027-01-02T01:59:07.0775614Z > Task :app:mergeDebugShaders UP-TO-DATE
+2027-01-02T01:59:07.0815466Z > Task :app:compileDebugShaders NO-SOURCE
+2027-01-02T01:59:07.0818956Z > Task :app:generateDebugAssets UP-TO-DATE
+2027-01-02T01:59:07.0876576Z > Task :app:mergeDebugAssets UP-TO-DATE
+2027-01-02T01:59:07.0894863Z > Task :app:compressDebugAssets UP-TO-DATE
+2027-01-02T01:59:07.0922453Z > Task :app:desugarDebugFileDependencies UP-TO-DATE
+2027-01-02T01:59:07.0955112Z > Task :app:dexBuilderDebug UP-TO-DATE
+2027-01-02T01:59:07.1692655Z > Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+2027-01-02T01:59:07.1714925Z > Task :app:processDebugJavaRes UP-TO-DATE
+2027-01-02T01:59:07.1764905Z > Task :app:mergeDebugJavaResource UP-TO-DATE
+2027-01-02T01:59:07.1782346Z > Task :app:checkDebugDuplicateClasses UP-TO-DATE
+2027-01-02T01:59:07.1804933Z > Task :app:mergeExtDexDebug UP-TO-DATE
+2027-01-02T01:59:07.1826375Z > Task :app:mergeLibDexDebug UP-TO-DATE
+2027-01-02T01:59:07.2690843Z > Task :app:mergeProjectDexDebug UP-TO-DATE
+2027-01-02T01:59:07.2727983Z > Task :app:mergeDebugJniLibFolders UP-TO-DATE
+2027-01-02T01:59:07.2775134Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2027-01-02T01:59:07.2794881Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2027-01-02T01:59:07.2824971Z > Task :app:validateSigningDebug UP-TO-DATE
+2027-01-02T01:59:07.2845788Z > Task :app:writeDebugAppMetadata UP-TO-DATE
+2027-01-02T01:59:07.2885431Z > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+2027-01-02T01:59:07.2925498Z > Task :app:packageDebug UP-TO-DATE
+2027-01-02T01:59:07.2959747Z > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+2027-01-02T01:59:07.2984946Z > Task :app:mergeDebugAndroidTestShaders UP-TO-DATE
+2027-01-02T01:59:07.3016060Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2027-01-02T01:59:07.3038068Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2027-01-02T01:59:07.3655001Z > Task :app:mergeDebugAndroidTestAssets UP-TO-DATE
+2027-01-02T01:59:07.3686685Z > Task :app:compressDebugAndroidTestAssets UP-TO-DATE
+2027-01-02T01:59:07.3715514Z > Task :app:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+2027-01-02T01:59:07.3720817Z > Task :app:dexBuilderDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.3761628Z > Task :app:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+2027-01-02T01:59:07.4707563Z > Task :app:processDebugAndroidTestJavaRes UP-TO-DATE
+2027-01-02T01:59:07.4746147Z > Task :app:mergeDebugAndroidTestJavaResource UP-TO-DATE
+2027-01-02T01:59:07.4781331Z > Task :app:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+2027-01-02T01:59:07.4794965Z > Task :app:mergeExtDexDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.4805626Z > Task :app:mergeLibDexDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.4846113Z > Task :app:mergeProjectDexDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.5665826Z > Task :app:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+2027-01-02T01:59:07.5695104Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2027-01-02T01:59:07.5725050Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2027-01-02T01:59:07.5725779Z > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.5726526Z > Task :app:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+2027-01-02T01:59:07.5727015Z > Task :app:packageDebugAndroidTest UP-TO-DATE
+2027-01-02T01:59:07.5727496Z > Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+2027-01-02T01:59:11.4755546Z [EmulatorConsole]: Failed to start Emulator console for 5554
+2027-01-02T01:59:26.5664958Z 
+2027-01-02T01:59:26.5675308Z > Task :app:connectedDebugAndroidTest
+2027-01-02T01:59:26.5705353Z Starting 1 tests on emulator-5554 - 15
+2027-01-02T01:59:36.5661254Z 
+2027-01-02T01:59:36.5676036Z emulator-5554 - 15 Tests 0/1 completed. (0 skipped) (0 failed)
+2027-01-02T02:00:39.8674616Z 
+2027-01-02T02:00:39.8695127Z > Task :app:connectedDebugAndroidTest
+2027-01-02T02:00:39.8695539Z 
+2027-01-02T02:00:39.8696746Z org.fourtwenty.puffbuddies.ConsumerJourney > canonicalJourney[emulator-5554 - 15] [31mFAILED [0m
+2027-01-02T02:00:39.8697760Z 	androidx.test.uiautomator.StaleObjectException
+2027-01-02T02:00:39.8698778Z 	at androidx.test.uiautomator.UiObject2.getAccessibilityNodeInfo(UiObject2.java:1018)
+2027-01-02T02:00:42.7645169Z Tests on emulator-5554 - 15 failed: There was 1 failure(s).
+2027-01-02T02:00:42.7647393Z 
+2027-01-02T02:00:42.7648291Z Finished 1 tests on emulator-5554 - 15
+2027-01-02T02:00:43.5732792Z 
+2027-01-02T02:00:43.5768382Z > Task :app:connectedDebugAndroidTest FAILED
+2027-01-02T02:00:43.6709951Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798855136088.json
+2027-01-02T02:00:43.7678418Z 
+2027-01-02T02:00:43.7708003Z FAILURE: Build failed with an exception.
+2027-01-02T02:00:43.7764818Z 
+2027-01-02T02:00:43.7810775Z * What went wrong:
+2027-01-02T02:00:43.7895399Z Execution failed for task ':app:connectedDebugAndroidTest'.
+2027-01-02T02:00:43.7966032Z > There were failing tests. See the report at: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/mobile/android/app/build/reports/androidTests/connected/debug/index.html
+2027-01-02T02:00:43.7968184Z 
+2027-01-02T02:00:43.8014549Z * Try:
+2027-01-02T02:00:43.8075271Z > Run with --stacktrace option to get the stack trace.
+2027-01-02T02:00:43.8115126Z > Run with --info or --debug option to get more log output.
+2027-01-02T02:00:43.8155105Z > Run with --scan to get full insights.
+2027-01-02T02:00:43.8213521Z > Get more help at https://help.gradle.org.
+2027-01-02T02:00:43.8246967Z 
+2027-01-02T02:00:43.8304785Z BUILD FAILED in 1m 53s
+2027-01-02T02:00:43.8307154Z 61 actionable tasks: 1 executed, 60 up-to-date
+2027-01-02T02:00:44.8135380Z ##[error]The process '/usr/bin/sh' failed with exit code 1
+2027-01-02T02:00:44.8137031Z ##[group]Terminate Emulator
+2027-01-02T02:00:44.8159298Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2027-01-02T02:00:44.8183048Z OK: killing emulator, bye bye
+2027-01-02T02:00:44.8191839Z OK
+2027-01-02T02:00:44.8193343Z INFO         | Wait for emulator (pid 3278) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+2027-01-02T02:00:44.8194557Z 
+2027-01-02T02:00:44.8195434Z ##[endgroup]
+2027-01-02T02:00:44.8356097Z USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+2027-01-02T02:00:44.8363141Z INFO         | Saving snapshot 'default_boot' took 1 ms
+2027-01-02T02:00:45.5193200Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+2027-01-02T02:00:45.5297321Z INFO         | removeAll
+2027-01-02T02:00:45.5745003Z WARNING      | Netsim Wifi dns:///localhost:42165 is gone due to Stream removed (CANCELLED)
+2027-01-02T02:00:46.5912264Z ##[group]Run mkdir -p "$RUNNER_TEMP/pb-r15-evidence"
+2027-01-02T02:00:46.5912655Z [36;1mmkdir -p "$RUNNER_TEMP/pb-r15-evidence"[0m
+2027-01-02T02:00:46.5913276Z [36;1mfind puffbuddies/mobile/android/app/build/outputs/androidTest-results -type f -name '*.xml' -exec cp {} "$RUNNER_TEMP/pb-r15-evidence/" \; 2>/dev/null || true[0m
+2027-01-02T02:00:46.5914212Z [36;1mif test -f "$RUNNER_TEMP/pb-r15-fixture.pid"; then kill "$(cat "$RUNNER_TEMP/pb-r15-fixture.pid")" || true; fi[0m
+2027-01-02T02:00:46.5915054Z [36;1m(cd "$RUNNER_TEMP/pb-r15-evidence" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && if test -s SHA256SUMS; then sha256sum -c SHA256SUMS; fi)[0m
+2027-01-02T02:00:46.5940768Z shell: /usr/bin/bash -e {0}
+2027-01-02T02:00:46.5941032Z env:
+2027-01-02T02:00:46.5941327Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T02:00:46.5941800Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T02:00:46.5942161Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T02:00:46.5942443Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T02:00:46.5942752Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T02:00:46.5943038Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T02:00:46.5943313Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T02:00:46.5943590Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T02:00:46.5943974Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T02:00:46.5944625Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T02:00:46.5944939Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T02:00:46.5945224Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2027-01-02T02:00:46.5945499Z ##[endgroup]
+2027-01-02T02:00:46.6076196Z ./TEST-emulator-5554 - 15-_app-.xml: OK
+2027-01-02T02:00:46.6076752Z ./android-runtime.log: OK
+2027-01-02T02:00:46.6077211Z ./fixture.log: OK
+2027-01-02T02:00:46.6133759Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T02:00:46.6134375Z with:
+2027-01-02T02:00:46.6134627Z   name: pb-r15-android-test-candidate-evidence
+2027-01-02T02:00:46.6134958Z   path: /home/runner/work/_temp/pb-r15-evidence
+2027-01-02T02:00:46.6135244Z   if-no-files-found: warn
+2027-01-02T02:00:46.6135483Z   compression-level: 6
+2027-01-02T02:00:46.6135699Z   overwrite: false
+2027-01-02T02:00:46.6135915Z   include-hidden-files: false
+2027-01-02T02:00:46.6136149Z env:
+2027-01-02T02:00:46.6136427Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T02:00:46.6136842Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2027-01-02T02:00:46.6137188Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2027-01-02T02:00:46.6137468Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2027-01-02T02:00:46.6137764Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2027-01-02T02:00:46.6138043Z   GRADLE_USER_HOME: /home/runner/.gradle
+2027-01-02T02:00:46.6138347Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2027-01-02T02:00:46.6138623Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2027-01-02T02:00:46.6138997Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2027-01-02T02:00:46.6139540Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2027-01-02T02:00:46.6139838Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2027-01-02T02:00:46.6140115Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2027-01-02T02:00:46.6140386Z ##[endgroup]
+2027-01-02T02:00:46.7616971Z (node:4063) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T02:00:46.7617685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T02:00:46.7685802Z With the provided path, there will be 4 files uploaded
+2027-01-02T02:00:46.7686748Z Artifact name is valid!
+2027-01-02T02:00:46.7687317Z Root directory input is valid!
+2027-01-02T02:00:46.9845457Z Beginning upload of artifact content to blob storage
+2027-01-02T02:00:47.0076139Z (node:4063) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T02:00:47.0332476Z Uploaded bytes 1417
+2027-01-02T02:00:47.0451669Z Finished uploading artifact content to blob storage!
+2027-01-02T02:00:47.0452372Z SHA256 digest of uploaded artifact zip is 2a1ae60bd19eff6b21257be8f48db30c4ec4e34b8605896e9dce4f5b4c0ebcf9
+2027-01-02T02:00:47.0453247Z Finalizing artifact upload
+2027-01-02T02:00:47.3620829Z Artifact pb-r15-android-test-candidate-evidence.zip successfully finalized. Artifact ID 18438663980
+2027-01-02T02:00:47.3621887Z Artifact pb-r15-android-test-candidate-evidence has been successfully uploaded! Final size is 1417 bytes. Artifact ID is 18438663980
+2027-01-02T02:00:47.3626726Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/53232443059/artifacts/18438663980
+2027-01-02T02:00:47.3819379Z Post job cleanup.
+2027-01-02T02:00:47.5918358Z In post-action step
+2027-01-02T02:00:47.5929827Z Cache is read-only: will not save state for use in subsequent builds.
+2027-01-02T02:00:47.5936839Z Generating Job Summary
+2027-01-02T02:00:47.5956971Z Completed post-action step
+2027-01-02T02:00:47.6075174Z Post job cleanup.
+2027-01-02T02:00:47.7333348Z (node:4087) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T02:00:47.7334279Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T02:00:47.7497427Z Post job cleanup.
+2027-01-02T02:00:47.8311362Z [command]/usr/bin/git version
+2027-01-02T02:00:47.8381425Z git version 2.56.1
+2027-01-02T02:00:47.8411015Z Temporarily overriding HOME='/home/runner/work/_temp/09ad7163-43ef-4768-878a-81451a56cb04' before making global git config changes
+2027-01-02T02:00:47.8412704Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T02:00:47.8416164Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T02:00:47.8450289Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T02:00:47.8482251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T02:00:47.8741178Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T02:00:47.8778666Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T02:00:47.9046990Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T02:00:47.9078375Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T02:00:48.1831746Z Cleaning up orphan processes
+2027-01-02T02:00:48.2103026Z Terminate orphan process: pid (3345) (netsimd)
+2027-01-02T02:00:48.2175499Z Terminate orphan process: pid (3386) (adb)
+2027-01-02T02:00:48.2261166Z Terminate orphan process: pid (3975) (sh)
+2027-01-02T02:00:48.2336775Z Terminate orphan process: pid (3990) (sh)
+2027-01-02T02:00:48.2416191Z Terminate orphan process: pid (4003) (sh)
+2027-01-02T02:00:48.2490720Z Terminate orphan process: pid (4005) (sh)
+2027-01-02T02:00:48.2565846Z Terminate orphan process: pid (4015) (sh)
+2027-01-02T02:00:48.2640440Z Terminate orphan process: pid (4028) (sh)
+2027-01-02T02:00:48.2692814Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/setup-node@v4, actions/upload-artifact@v4, android-actions/setup-android@v3, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

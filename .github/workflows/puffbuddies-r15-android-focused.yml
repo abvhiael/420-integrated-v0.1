@@ -56,7 +56,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           test -e /dev/kvm
-      - name: Actual Android emulator consumer journey (picker fixture corrected)
+      - name: Actual Android emulator consumer journey (current-view instrumentation)
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35

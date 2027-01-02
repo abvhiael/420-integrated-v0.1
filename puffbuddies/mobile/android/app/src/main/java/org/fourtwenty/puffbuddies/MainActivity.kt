@@ -110,7 +110,7 @@ class MainActivity: Activity() {
     }
     private fun edit(parent:LinearLayout,title:String,value:String="",max:Int=500,multi:Boolean=false,secret:Boolean=false):EditText {
         label(parent,title,14,true)
-        val e=EditText(this).apply{hint=title;setText(value);filters=arrayOf(InputFilter.LengthFilter(max));inputType=if(secret)InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD else InputType.TYPE_CLASS_TEXT or (if(multi)InputType.TYPE_TEXT_FLAG_MULTI_LINE else InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);if(multi)minLines=2;setTextColor(ink);setSaveEnabled(false);setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO)}
+        val e=EditText(this).apply{contentDescription=title;hint=title;setText(value);filters=arrayOf(InputFilter.LengthFilter(max));inputType=if(secret)InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD else InputType.TYPE_CLASS_TEXT or (if(multi)InputType.TYPE_TEXT_FLAG_MULTI_LINE else InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);if(multi)minLines=2;setTextColor(ink);setSaveEnabled(false);setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO)}
         parent.addView(e,LinearLayout.LayoutParams(-1,-2));return e
     }
     private fun select(parent:LinearLayout,title:String,values:List<String>,selected:String=""):Spinner{
@@ -127,14 +127,14 @@ class MainActivity: Activity() {
         top.addView(TextView(this).apply{text="  PuffBuddies";textSize=24f;setTextColor(Color.WHITE);setTypeface(null,Typeface.BOLD)},LinearLayout.LayoutParams(0,-2,1f))
         root.addView(top)
         val nav=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;setPadding(dp(6),0,dp(6),0)}
-        val hs=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=true;addView(nav)}
+        val hs=HorizontalScrollView(this).apply{contentDescription="PuffBuddies navigation";isHorizontalScrollBarEnabled=true;addView(nav)}
         for((key,name) in labels)if(allowed(key)){
             nav.addView(Button(this).apply{text=name;isAllCaps=false;minHeight=dp(48);setTextColor(if(key==r)Color.WHITE else green);backgroundTintList=android.content.res.ColorStateList.valueOf(if(key==r)green else Color.WHITE);contentDescription="Navigate "+name;setOnClickListener{navigate(key)}},LinearLayout.LayoutParams(-2,-2))
         }
         root.addView(hs)
         status=TextView(this).apply{setTextColor(muted);textSize=14f;setPadding(dp(12),dp(6),dp(12),dp(6));accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE}
         root.addView(status)
-        scroll=ScrollView(this).apply{isFillViewport=true}
+        scroll=ScrollView(this).apply{contentDescription="PuffBuddies content";isFillViewport=true}
         content=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(12),dp(8),dp(12),dp(22))}
         scroll.addView(content);root.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
         label(content,labels[r]?:labels.getValue("entry"),26,true)
@@ -348,7 +348,7 @@ class MainActivity: Activity() {
     }
     override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){
         super.onActivityResult(requestCode,resultCode,data)
-        if(requestCode==42&&resultCode==RESULT_OK){pendingPhoto=data?.data?.takeIf{it.scheme=="content"};wanted="profile"}
+        if(requestCode==42&&resultCode==RESULT_OK){pendingPhoto=data?.data?.takeIf{it.scheme=="content"};wanted="profile";if(foreground&&pendingPhoto!=null)resumeSession()}
     }
     private fun uploadPhoto(uri:Uri){
         runTask(work={a,t->

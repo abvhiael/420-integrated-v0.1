@@ -22,17 +22,17 @@ class PuffBuddiesSecureSessionStore(private val context: Context) {
             generator.generateKey()
         }
     }
-    fun save(token:String) {
-        require(token.isNotEmpty() && token.toByteArray().size<=4096)
+    @Synchronized fun save(token:String) {
+        require(token.matches(Regex("^[0-9a-f]{64}$")))
         val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key())
         val blob=cipher.iv+cipher.doFinal(token.toByteArray())
-        prefs.edit().putString(alias,Base64.encodeToString(blob,Base64.NO_WRAP)).apply()
+        prefs.edit().putString(alias,Base64.encodeToString(blob,Base64.NO_WRAP)).commit().also{check(it)}
     }
-    fun load():String? {
+    @Synchronized fun load():String? {
         val encoded=prefs.getString(alias,null)?:return null
         val blob=Base64.decode(encoded,Base64.NO_WRAP); if(blob.size<13)return null
         val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,key(),GCMParameterSpec(128,blob.copyOfRange(0,12)))
-        return String(cipher.doFinal(blob.copyOfRange(12,blob.size)))
+        return String(cipher.doFinal(blob.copyOfRange(12,blob.size)),Charsets.UTF_8).also{require(it.matches(Regex("^[0-9a-f]{64}$")))}
     }
-    fun clear(){ prefs.edit().remove(alias).apply() }
+    @Synchronized fun clear(){ check(prefs.edit().remove(alias).commit()) }
 }

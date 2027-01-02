@@ -13,6 +13,11 @@ object PuffBuddiesAuthorityPolicy {
     fun validateAction(action:String) { require(!forbidden.contains(action)) { "mobile client cannot manufacture PuffBuddies authority" } }
     fun validateApi(value:String) {
         val uri=URI(value)
-        require(uri.scheme.equals("https",true) && !uri.host.isNullOrBlank() && uri.userInfo == null) { "HTTPS PuffBuddies API required" }
+        require(uri.scheme=="https" && !uri.host.isNullOrBlank() && uri.userInfo==null && uri.query==null && uri.fragment==null && uri.path=="/api/puffbuddies/v1") { "Canonical HTTPS PuffBuddies API required" }
     }
+    fun routeLink(value:String,host:String):String? = try {
+        val u=URI(value)
+        val allowed=setOf("/matches","/messages","/notifications","/profile","/settings")
+        if(u.scheme=="https" && u.host==host && u.port==-1 && u.userInfo==null && u.query==null && u.fragment==null && u.rawPath in allowed) u.path.removePrefix("/") else null
+    } catch(_:Exception){null}
 }

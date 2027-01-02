@@ -6,7 +6,7 @@ import {createShell} from "./shell.js";
 
 const $=(id)=>document.getElementById(id);
 const shell=createShell();
-let sessionLifecycle=null,entryLoaded=false,entryBusy=false,pendingRequests=0,previewRequest=0,profileRequest=0,routeRevision=0;
+let sessionLifecycle=null,entryLoaded=false,entryTicket=null,pendingRequests=0,previewRequest=0,profileRequest=0,routeRevision=0;
 const empty=(root,message)=>{const p=document.createElement("p");p.className="empty-state";p.textContent=message;root.append(p)};
 const profileName=id=>[...clientState.discovery,...clientState.matches].find(x=>x.profileId===id)?.displayName||"Selected member";
 function syncAccess(){shell.setAccess({signedIn:clientState.status==="SIGNED_IN",eligible:clientState.eligibility?.state==="ELIGIBLE",active:sessionLifecycle==="ACTIVE"&&clientState.eligibility?.state==="ELIGIBLE"})}
@@ -228,8 +228,9 @@ async function hydrateEntry(){
  if(shell.route()==="entry")shell.go(sessionLifecycle==="ACTIVE"?"discovery":"profile",{focus:false,replace:true});
 }
 async function enter(){
-  if(suppressResume||entryBusy||navigator.onLine===false)return;
-  const epoch=authEpoch;entryBusy=true;
+  if(suppressResume||navigator.onLine===false)return;
+  const epoch=authEpoch;if(entryTicket?.epoch===epoch)return;
+  const ticket={epoch};entryTicket=ticket;
   try{
     const session=await api.session();if(epoch!==authEpoch)return;
     clientState.status="SIGNED_IN";sessionLifecycle=session.state;
@@ -242,7 +243,7 @@ async function enter(){
     const eligibility=await api.eligibility();if(epoch!==authEpoch)return;entryState(eligibility);
     if(["PROFILE_INCOMPLETE","ACTIVE","DEACTIVATED"].includes(session.state))await hydrateEntry();
     else if(clientState.eligibility?.state==="ELIGIBLE")await hydrateEntry();
-  }finally{entryBusy=false}
+  }finally{if(entryTicket===ticket)entryTicket=null}
 }
 
 
@@ -423,7 +424,7 @@ async function boot(){
 }
 boot().catch(e=>setOutput("runtime-status","PuffBuddies could not start. Reload to retry.",true));
 
-$("connect-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");resetPresentation();suppressResume=true;try{await login.signIn()}finally{suppressResume=false}await enter()},"entry-output"));
+$("connect-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");if(login.busy)return;const button=$("connect-session");button.disabled=true;resetPresentation();suppressResume=true;try{await login.signIn();suppressResume=false;await enter()}finally{suppressResume=false;button.disabled=false}},"entry-output"));
 $("clear-session").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(false);setOutput("entry-output","Signed out of this browser.");shell.feedback("Signed out of this browser.")},"entry-output"));
 $("clear-all-sessions").addEventListener("click",()=>guarded(async()=>{if(!login)throw new Error("Sign-in unavailable.");suppressResume=true;await login.signOut(true);setOutput("entry-output","Signed out of all current PuffBuddies sessions.");shell.feedback("Signed out of all devices.")},"entry-output"));
 

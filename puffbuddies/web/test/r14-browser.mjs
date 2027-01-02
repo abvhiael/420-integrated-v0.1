@@ -328,6 +328,10 @@ async function journey(browser,engine,size){
   assert.equal(await page.locator("#match-list article").count(),0);
   assert.deepEqual(routeErrors,[]);assert.deepEqual(errors,[]);
   console.log("PB_R14_BROWSER_PASS "+JSON.stringify({engine,viewport:size.name,width:size.w,height:size.h,requests:f.calls.length,screen_sha256:photoHash,axe:size.name==="desktop"?"welcome,profile,discovery,messages,membership,settings":"responsive/keyboard journey",fixture:"controlled API/Wallet, actual browser crypto"}));
+ }catch(error){
+  console.error("PB_R14_DIAGNOSTICS "+JSON.stringify({engine,viewport:size.name,errors,routeErrors,requests:f.calls.map(({endpoint,method})=>({endpoint,method})),ui:await page.evaluate(()=>Object.fromEntries(["connection-state","entry-output","app-error","profile-output","discovery-status","messenger-panel","app-feedback","settings-output","premium-checkout-status"].map(id=>[id,document.getElementById(id)?.textContent?.slice(0,800)]))).catch(()=>null)}));
+  await page.screenshot({path:path.join(evidence,engine+"-"+size.name+"-failure.png"),fullPage:true,animations:"disabled"}).catch(()=>{});
+  throw error;
  }finally{await ctx.close()}
 }
 const sizes=[{name:"desktop",w:1440,h:900},{name:"tablet",w:768,h:1024},{name:"mobile",w:390,h:844}];

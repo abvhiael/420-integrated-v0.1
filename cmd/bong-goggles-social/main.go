@@ -132,6 +132,9 @@ func main(){
  }
  ffMode:=os.Getenv("SOCIAL420_FORTY_FIVES_MODE")
  if e=authorizeFortyFivesRelease(ffMode,os.Getenv("SOCIAL420_FORTY_FIVES_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
+ bacMode:=os.Getenv("SOCIAL420_BACCARAT_MODE")
+ if bacMode!=""&&bacMode!="disabled"&&bacMode!="restricted-acceptance"{log.Fatal("BAC-08 production activation not authorized")}
+ if bacMode=="restricted-acceptance"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableBaccarat(ctx);e!=nil{done();log.Fatal("BAC-08 schema/grants unavailable")};done()}
  if ffMode=="restricted-acceptance"||ffMode=="production"{ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableFortyFives(ctx);e!=nil{done();log.Fatal("FF-08 schema/grants or room authority unavailable")};done()}
  rummyMode:=os.Getenv("SOCIAL420_RUMMY_MODE")
  if e=authorizeRummyMode(rummyMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
@@ -366,6 +369,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
+ if handler.Baccarat!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Baccarat.Sweep(ctx);e!=nil{log.Print("BAC-08 work sweep unavailable")};done()}}}()}
  if handler.FortyFives!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.FortyFives.Sweep(ctx);e!=nil{log.Print("FF-08 work sweep unavailable")};done()}}}()}
  if handler.Rummy!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Rummy.Sweep(ctx);e!=nil{log.Print("RUM-07 work sweep unavailable")};done()}}}()}
  if handler.Canasta!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Canasta.Sweep(ctx);e!=nil{log.Print("CA-05 work sweep unavailable")};done()}}}()}

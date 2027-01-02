@@ -45,7 +45,8 @@ try{
  const sharedWinner=({PLAYER:'Player wins',BANKER:'Banker wins',TIE:'Tie'})[publicHost.last.result.outcome];
  for(const p of [a,b,c]){await p.getByText(sharedWinner,{exact:true}).waitFor({timeout:10000});assert.equal(await p.locator('#player-cards img').count(),publicHost.last.player.length);assert.equal(await p.locator('#banker-cards img').count(),publicHost.last.banker.length);}
  const expectedTie=500000+(publicHost.last.result.outcome==='TIE'?800:-100);assert.equal(publicPlayer.seats[publicPlayer.seat].balanceMinor,expectedTie);
- await press(c,id,'Leave table','leave');await c.waitForURL(root);await press(a,id,'Close table and return to lobby','close');await a.waitForURL(root);
  for(const p of [a,b,c])assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
+ await press(c,id,'Leave table','leave');await c.waitForURL(root);await press(a,id,'Close table and return to lobby','close');await a.waitForURL(root);
+
  assert.deepEqual(errors,[]);console.log('BAC09_BROWSER_PASS Chromium host, Firefox independent participant, WebKit mobile complete public round and decline; authentication, invitation, ready, shared settlement, independent balances, chat, reconnect, leave, spectator and responsive layout');
 }catch(e){for(const [i,c] of contexts.entries())for(const p of c.pages()){try{console.error('BAC09 browser '+i+' '+new URL(p.url()).pathname+' '+(await p.locator('body').innerText({timeout:1000})).slice(0,1800))}catch{}}throw e;}finally{for(const b of browsers)await b.close();}

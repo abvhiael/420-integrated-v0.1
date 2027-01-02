@@ -1,6 +1,6 @@
 # PB-R13 — 420Pay and premium entitlement integration
 
-Status: approved subscription catalogue and local checkout/lifecycle/Wallet qualification PASS; actual PostgreSQL 16 partition and executable runtime qualification PASS. Actual deployed payment-owner execution and native/USD feed activation remain open. PB-R13 is not closed.
+Status: approved subscription catalogue and local checkout/lifecycle/Wallet qualification PASS; actual PostgreSQL 16 partition and executable runtime qualification PASS. Live deployment requirements explicitly deferred to PB-17 by owner direction on 2027-01-01. Independent merchant executor implementation and local contract-backed qualification remain open. PB-R13 is not closed.
 
 ## Approved catalogue
 
@@ -47,3 +47,7 @@ CI: dedicated push-only exact-branch runs; no PR opened with temporary workflows
 ## Live-authority preflight — 2027-01-01
 
 The [retained preflight receipt](qualification/PB-R13-LIVE-AUTHORITY-PREFLIGHT.json) records the exact inspected repository commit and source blobs. Canonical Step 5 launch is not authorized; canary has not started; official RPC and Genesis digests remain placeholders; PAY-AUDIT-7 live qualification is blocked. No authorized PuffBuddies merchant controller/payout or independently operating invoice executor has been evidenced, no approved live native/USD source has been established, and no network payment was submitted. Testnet tokens have no monetary value: an approved reference feed used for testnet pricing must be identified as such, never presented as an actual market price. Keep checkout fail-closed. The existing PB-17 item 17 now explicitly records deployment-only acceptance; this does not excuse any remaining achievable repository executor work or close PB-R13.
+
+## Owner-authorized testnet deferral — 2027-01-01
+
+Live merchant registration/controller/payout provisioning, live executor deployment and credentials, live approved Oracle feed activation, deployed database migration and actual canonical testnet transactions are deferred to existing PB-17 item 17. None is a pre-testnet closure prerequisite or a claimed PASS. Retain the 33 passing tests and existing receipts. Remaining PB-R13 repository acceptance: implement or bind a genuine independent merchant invoice execution owner (not the TLS test fixture), verify authorized/idempotent invoice issuance and interrupted recovery, then exercise the subscription path against locally deployed canonical Pay contracts, including settlement, activation and refund reconciliation. Archive exact candidate evidence, retire any focused trigger, integrate and independently verify, reconcile register/roadmap, and close. No live infrastructure, pricing source, payout address or signing secret is invented. Checkout remains fail-closed until approved deployment bindings exist.

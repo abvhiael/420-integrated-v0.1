@@ -1,6 +1,6 @@
 # PB-R14 — Complete web application and user experience
 
-Status: complete consumer application implemented and locally qualified; formal closure upon verified integration.
+Status: CLOSED_PRE_TESTNET — all fifteen submilestones implemented, locally qualified and integrated on `main` at `38ee54a289ab4d503867ad483a85f3e8d2c17c14`. Next: PB-R15 — Android application reconciliation.
 
 ## Scope and architectural decisions
 

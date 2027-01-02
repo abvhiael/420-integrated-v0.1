@@ -1,0 +1,39 @@
+{
+  "schema": "puffbuddies-pb-r14-closure-v1",
+  "status": "CLOSED_PRE_TESTNET",
+  "date": "2027-01-02",
+  "qualified_candidate": "08efe1c2ecb9a6a8efec9e262e2aed7dd92ba21b",
+  "last_browser_candidate": "6306e65d975fdec9abda52dc250370c1348467d8",
+  "evidence_head": "9bc3ccc91cf0b595aa279205e37cc43f862dee7a",
+  "merge_commit": "38ee54a289ab4d503867ad483a85f3e8d2c17c14",
+  "verified_main": "38ee54a289ab4d503867ad483a85f3e8d2c17c14",
+  "integrated_blobs": 25,
+  "blob_match": true,
+  "passing_browser_runs": [
+    53227414359,
+    53227596957
+  ],
+  "passing_browser_jobs": [
+    164832232119,
+    164832817919,
+    164832818299
+  ],
+  "passing_browser_journeys": 9,
+  "retained_web_tests": 26,
+  "new_regression_tests": 1,
+  "corrective_runs": [
+    53226287395,
+    53227099681,
+    53227261498,
+    53227414359,
+    53227596957
+  ],
+  "initial_run": 53225829515,
+  "focused_runs_total": 6,
+  "failed_browser_jobs": 8,
+  "temporary_workflow_retired": true,
+  "unrelated_branch_runs_observed": 0,
+  "merge_push_runs_observed": 0,
+  "qualification_boundary": "Actual built browsers and WebCrypto with controlled API/Wallet fixture; live network, payments and deployment remain separate.",
+  "next": "PB-R15 — Android application reconciliation"
+}

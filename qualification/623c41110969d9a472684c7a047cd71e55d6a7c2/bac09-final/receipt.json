@@ -1,0 +1,27 @@
+{
+  "source": "623c41110969d9a472684c7a047cd71e55d6a7c2",
+  "browser": {
+    "run": 53249445553,
+    "job": 164903081778,
+    "artifact": 18445783037,
+    "sha256": "180c2a82ab6f950fb1d8db182787b5a097a4533f4a062e3958960d360ed526b9",
+    "gitBlob": "6ed21b9b97bf3e8f241cb2f2f57f37ab602e4eb9",
+    "verifiedMemberHashes": 2,
+    "conclusion": "success"
+  },
+  "documentation": {
+    "run": 53249455930,
+    "job": 164903114524,
+    "conclusion": "success"
+  },
+  "logs": [
+    {
+      "name": "browser-job.log",
+      "sha": "f23c4f5fb84b68e4e51bd1c6da46118106742736"
+    },
+    {
+      "name": "documentation-job.log",
+      "sha": "e1d97d65c65a7be9dad77d54c9af4f6de4194a25"
+    }
+  ]
+}

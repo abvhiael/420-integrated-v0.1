@@ -1,0 +1,14 @@
+[
+  {
+    "name": "bac09-original.zip",
+    "gitBlob": "616dd9fc65624b73658373e50e330d8b989191b3",
+    "sha256": "d8ef99130256eed5cda749e56f8cddc788886225d8a6b13924c712fef9943195",
+    "verifiedMemberHashes": 3
+  },
+  {
+    "name": "bac09-corrective.zip",
+    "gitBlob": "24f21f8f30263a82a71d01f749128f5efdd64b85",
+    "sha256": "be21616c6f1e9adb6c03c597760bbd67b18231c107b3c51561a9784401d9f689",
+    "verifiedMemberHashes": 2
+  }
+]

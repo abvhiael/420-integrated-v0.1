@@ -1,0 +1,122 @@
+name: PuffBuddies PB-R15 Android focused qualification
+on:
+  push:
+    branches: [puffbuddies-pb-r15-android-20270102]
+    paths: ['.github/workflows/puffbuddies-r15-android-focused.yml']
+permissions:
+  contents: read
+jobs:
+  native-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual local Wallet and Identity owner native admission
+        env:
+          PB_R05_TEST_DSN: 'host=127.0.0.1 port=5432 dbname=postgres user=postgres password=fixture sslmode=disable'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install 'psycopg[binary]' cryptography Pillow
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null
+          export PB_R04_TEST_CERT="$dir/cert.pem" PB_R04_TEST_KEY="$dir/key.pem"
+          python -m py_compile puffbuddies/api/browser_auth.py puffbuddies/tests/pb_r06_actual_browser.py
+          go test ./puffbuddies/ownerhttp -run '^TestPBR15ActualNativeAuthJourney$' -count=1 -v
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: puffbuddies/mobile
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Android SDK and source qualification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          cd puffbuddies/mobile
+          npm run check
+          npm run build
+          cd android
+          gradle --no-daemon :app:assembleDebug
+          mkdir -p "$RUNNER_TEMP/pb-r15-evidence"
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/pb-r15-evidence/puffbuddies-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$RUNNER_TEMP/pb-r15-evidence/puffbuddies-debug.apk"
+      - name: Prepare isolated TLS emulator fixture
+        run: |
+          set -euo pipefail
+          python -m pip install cryptography Pillow
+          cd puffbuddies/mobile/android
+          dir="$RUNNER_TEMP/pb-r15-tls"
+          mkdir -p "$dir" app/src/debug/res/raw app/src/debug/res/xml
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=10.0.2.2 -addext subjectAltName=IP:10.0.2.2 -addext basicConstraints=critical,CA:TRUE -keyout "$dir/key.pem" -out "$dir/cert.pem" 2>/dev/null
+          cp "$dir/cert.pem" app/src/debug/res/raw/pb_fixture_ca.crt
+          printf '%s\n' '<network-security-config><debug-overrides><trust-anchors><certificates src="@raw/pb_fixture_ca"/></trust-anchors></debug-overrides></network-security-config>' > app/src/debug/res/xml/pb_fixture_network.xml
+          printf '%s\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/pb_fixture_network"/></manifest>' > app/src/debug/AndroidManifest.xml
+          nohup python -u qualification/fixture.py "$dir/cert.pem" "$dir/key.pem" > "$RUNNER_TEMP/pb-r15-evidence/fixture.log" 2>&1 </dev/null &
+          echo $! > "$RUNNER_TEMP/pb-r15-fixture.pid"
+          for i in $(seq 1 20); do grep -q PB_R15_FIXTURE_READY "$RUNNER_TEMP/pb-r15-evidence/fixture.log" && break; sleep 1; done
+          grep -q PB_R15_FIXTURE_READY "$RUNNER_TEMP/pb-r15-evidence/fixture.log"
+      - name: Enable KVM access
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -e /dev/kvm
+      - name: Actual Android emulator consumer journey
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            cd puffbuddies/mobile/android
+            adb shell wm dismiss-keyguard
+            gradle --no-daemon :app:connectedDebugAndroidTest -PPUFFBUDDIES_API_BASE=https://10.0.2.2:18765 -PPUFFBUDDIES_LINK_HOST=fixture.example
+      - if: always()
+        name: Archive Android evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/pb-r15-evidence"
+          find puffbuddies/mobile/android/app/build/outputs/androidTest-results -type f -name '*.xml' -exec cp {} "$RUNNER_TEMP/pb-r15-evidence/" \; 2>/dev/null || true
+          if test -f "$RUNNER_TEMP/pb-r15-fixture.pid"; then kill "$(cat "$RUNNER_TEMP/pb-r15-fixture.pid")" || true; fi
+          (cd "$RUNNER_TEMP/pb-r15-evidence" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && if test -s SHA256SUMS; then sha256sum -c SHA256SUMS; fi)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pb-r15-android-test-candidate-evidence
+          path: ${{ runner.temp }}/pb-r15-evidence
+          if-no-files-found: warn

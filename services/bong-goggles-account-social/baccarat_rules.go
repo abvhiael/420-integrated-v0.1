@@ -8,13 +8,13 @@ func bacValue(c bacCard)int{for i,r:=range bacRanks{if r==c.Rank{if i<9{return i
 func bacTotal(cards []bacCard)int{v:=0;for _,c:=range cards{v+=bacValue(c)};return v%10}
 func bacDeal(cards []bacCard)(bacRound,int,error){
  var out bacRound
- if len(cards)<6{return out,0,ErrInvalid}
- for _,c:=range cards[:6]{if bacValue(c)<0{return out,0,ErrInvalid}}
+ if len(cards)<4{return out,0,ErrInvalid}
+ for _,c:=range cards[:min(6,len(cards))]{if bacValue(c)<0{return out,0,ErrInvalid}}
  out.Player=[]bacCard{cards[0],cards[2]};out.Banker=[]bacCard{cards[1],cards[3]}
  n:=4;p,b:=bacTotal(out.Player),bacTotal(out.Banker);natural:=p>=8||b>=8
- if !natural{third:=-1;if p<=5{third=bacValue(cards[n]);out.Player=append(out.Player,cards[n]);n++}
+ if !natural{third:=-1;if p<=5{if n>=len(cards){return out,0,ErrInvalid};third=bacValue(cards[n]);out.Player=append(out.Player,cards[n]);n++}
  matrix:=[]string{"1111111111","1111111111","1111111111","1111111101","0011111100","0000111100","0000001100","0000000000"}
- if (third<0&&b<=5)||(third>=0&&b<8&&matrix[b][third]=='1'){out.Banker=append(out.Banker,cards[n]);n++}}
+ if (third<0&&b<=5)||(third>=0&&b<8&&matrix[b][third]=='1'){if n>=len(cards){return out,0,ErrInvalid};out.Banker=append(out.Banker,cards[n]);n++}}
  p,b=bacTotal(out.Player),bacTotal(out.Banker);o:="TIE";if p>b{o="PLAYER"}else if b>p{o="BANKER"}
  out.Result=bacResult{p,b,o,natural,n};return out,n,nil
 }

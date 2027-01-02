@@ -49,7 +49,7 @@ func(b *BaccaratTables)Get(ctx context.Context,viewer,id string)(map[string]any,
  tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacLockMembers(ctx,tx,s,viewer,"");e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()
 }
 func(b *BaccaratTables)List(ctx context.Context,viewer string)([]map[string]any,error){
- rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE visibility='public' AND state->>'phase' <> 'CLOSED' ORDER BY created_at DESC LIMIT 100");if e!=nil{return nil,e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
+ rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE (visibility='public' OR state->'invited' @> jsonb_build_array($1::text) OR state->'seats' @> jsonb_build_array(jsonb_build_object('subject',$1::text))) AND state->>'phase' <> 'CLOSED' ORDER BY created_at DESC LIMIT 100",viewer);if e!=nil{return nil,e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  out:=[]map[string]any{};for _,id:=range ids{v,e:=b.Get(ctx,viewer,id);if errors.Is(e,ErrNotFound){continue};if e!=nil{return nil,e};out=append(out,v)};return out,nil
 }
 func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(map[string]any,error){
@@ -58,7 +58,7 @@ func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(ma
  tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e}
  hash:=sha256.Sum256(bacJSON(c));var old []byte
  e=tx.QueryRowContext(ctx,"SELECT fingerprint FROM bg_account_social.bac_requests WHERE table_id=$1 AND subject=$2 AND request_id=$3",id,viewer,c.RequestID).Scan(&old)
- if e==nil{if !bytes.Equal(old,hash[:]){return nil,ErrConflict};return bacView(s,viewer,now),tx.Commit()};if !errors.Is(e,sql.ErrNoRows){return nil,e}
+ if e==nil{if !bytes.Equal(old,hash[:]){return nil,ErrConflict};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()};if !errors.Is(e,sql.ErrNoRows){return nil,e}
  if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e}
  if s.Revision!=c.ExpectedRevision{if e=tx.Commit();e!=nil{return nil,e};return nil,ErrConflict}
  i:=bacIndex(s,viewer);if c.Type!="join"&&i<0{return nil,ErrNotFound};if s.Phase=="CLOSED"{return nil,ErrConflict}

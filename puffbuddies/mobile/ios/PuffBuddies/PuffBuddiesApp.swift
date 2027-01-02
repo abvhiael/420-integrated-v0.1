@@ -222,7 +222,9 @@ struct PBCards:View{
 struct PBReport:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     let item:PBJSON;var message:PBMessage?=nil;let close:()->Void
-    @State private var category="OTHER",note=""
+    @State private var category="OTHER"
+    @State private var note=""
+    init(model:PuffBuddiesNativeBridge,item:PBJSON,message:PBMessage?=nil,close:@escaping ()->Void){self.model=model;self.item=item;self.message=message;self.close=close}
     var body:some View{
         NavigationStack{
             Form{

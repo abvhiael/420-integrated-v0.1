@@ -1,4 +1,4 @@
-name: PuffBuddies PB-R16 corrective iOS build and simulator qualification
+name: PuffBuddies PB-R16 SwiftUI corrective compile and simulator qualification
 on:
   push:
     branches: [puffbuddies-pb-r16-ios-20270102]

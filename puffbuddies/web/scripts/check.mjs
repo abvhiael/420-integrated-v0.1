@@ -4,7 +4,7 @@ import path from "node:path";
 const root=path.resolve(import.meta.dirname,"..");
 const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 const errors=[];
-const required=["index.html","styles.css","app.js","api-client.js","state.js","wallet-login.js","messenger-panel.js","messenger-crypto.js","runtime-config.json","package.json"];
+const required=["index.html","styles.css","app.js","api-client.js","state.js","wallet-login.js","messenger-panel.js","messenger-crypto.js","runtime-config.json","package.json","shell.js","puffbuddies-logo.webp","puffbuddies-favicon.png"];
 for(const f of required) if(!fs.existsSync(path.join(root,f))) errors.push(`missing ${f}`);
 
 const html=read("index.html");
@@ -22,7 +22,7 @@ for(const pattern of [
 }
 
 if(html.includes('id="session-token"')) errors.push("manual token entry prohibited");
-const js=[read("app.js"),read("api-client.js"),read("state.js"),read("wallet-login.js")].join("\n");
+const js=[read("app.js"),read("api-client.js"),read("state.js"),read("wallet-login.js"),read("shell.js")].join("\n");
 for(const forbidden of ["localStorage","sessionStorage","indexedDB","document.cookie"]){
   if(js.includes(forbidden)) errors.push(`persistent browser authority forbidden: ${forbidden}`);
 }

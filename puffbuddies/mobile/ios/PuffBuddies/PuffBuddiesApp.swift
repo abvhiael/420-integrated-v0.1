@@ -58,7 +58,9 @@ struct PBHome:View {
 @MainActor
 struct PBEntry:View {
     @ObservedObject var model:PuffBuddiesNativeBridge
-    @State private var address="",kind="eoa",signature=""
+    @State private var address=""
+    @State private var kind="eoa"
+    @State private var signature=""
     @Environment(\.openURL) private var openURL
     var body:some View{
         Form{
@@ -91,7 +93,9 @@ struct PBEntry:View {
 struct PBProfile:View {
     @ObservedObject var model:PuffBuddiesNativeBridge
     @State private var fields:[String:String]=[:]
-    @State private var intent="BOTH",field="display_name",audience="PRIVATE_SELF"
+    @State private var intent="BOTH"
+    @State private var field="display_name"
+    @State private var audience="PRIVATE_SELF"
     @State private var picked:PhotosPickerItem?
     @State private var remove:String?
     private let names=[("displayName","Display name"),("about","About"),("prompt","Prompt"),("prompt2","Prompt 2"),("prompt3","Prompt 3"),("pronouns","Pronouns"),("relationshipIntent","Relationship intentions"),("lifestyle","Lifestyle"),("interests","Interests")]
@@ -165,9 +169,12 @@ struct PBPreview:View{
 struct PBCards:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
     let matched:Bool
-    @State private var target:PBJSON=[:],action=""
+    @State private var target:PBJSON=[:]
+    @State private var action=""
     @State private var report:PBJSON=[:]
-    @State private var area="",distance="LOCAL",modes:Set<String> = ["BOTH"]
+    @State private var area=""
+    @State private var distance="LOCAL"
+    @State private var modes:Set<String> = ["BOTH"]
     var body:some View{
         Form{
             Section(matched ? "Mutual connections":"Find your people"){
@@ -283,7 +290,12 @@ struct PBMembership:View{
 @MainActor
 struct PBMessages:View{
     @ObservedObject var model:PuffBuddiesNativeBridge
-    @State private var sig="",text="",deviceID="",report=false,block=false,discard=false
+    @State private var sig=""
+    @State private var text=""
+    @State private var deviceID=""
+    @State private var report=false
+    @State private var block=false
+    @State private var discard=false
     @State private var message:PBMessage?
     @Environment(\.openURL) private var openURL
     var body:some View{

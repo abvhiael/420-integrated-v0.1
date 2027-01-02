@@ -45,7 +45,7 @@ func TestBAC08RuntimeSecurityRecovery(t *testing.T){
  if _,e=act(2,"join","","",0);!errors.Is(e,ErrNotFound){t.Fatal("uninvited join",e)}
  must(0,"invite",ids[1],"",0);must(1,"join","","",0)
  if _,e=act(1,"start","","",0);!errors.Is(e,ErrForbidden){t.Fatal("nonhost start",e)}
- must(0,"start","","",0)
+ must(0,"ready","","",0);must(1,"ready","","",0);must(0,"start","","",0)
  if _,e=act(0,"select","","PLAYER",500001);!errors.Is(e,ErrInvalid){t.Fatal("invalid stake",e)}
  must(0,"select","","BANKER",100);must(1,"disconnect","","",0)
  path:="/v1/baccarat-tables/"+id+"/action"

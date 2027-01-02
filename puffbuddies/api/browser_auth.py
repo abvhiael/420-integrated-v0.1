@@ -105,9 +105,70 @@ class AuthEdge:
         raw=e["wsgi.input"].read(n)
         if len(raw)!=n:raise Denied("truncated body")
         return strict_object(raw)
+    def _native(self,e,start):
+        # Native clients receive a short-lived owner grant only after the same
+        # canonical Wallet proof. Browser cookie/Origin requests cannot enter
+        # this transport. No CORS response or alternate identity authority.
+        try:
+            host=e.get("HTTP_HOST")
+            if (host not in self.hosts or e.get("wsgi.url_scheme")!="https"
+                or e.get("HTTP_X_PUFFBUDDIES_CLIENT")!="android-v1"
+                or e.get("HTTP_COOKIE") or e.get("HTTP_ORIGIN")
+                or e.get("HTTP_SEC_FETCH_SITE") or e.get("QUERY_STRING")):
+                raise Denied("native transport")
+            if self.wallet is None:return self._reply(start,503,{"error":"authentication_unavailable"})
+            name=e["PATH_INFO"].removeprefix(BASE+"/native-auth/")
+            method=e.get("REQUEST_METHOD")
+            auth=e.get("HTTP_AUTHORIZATION","")
+            now=int(self.clock())
+            if name=="config" and method=="GET":
+                if auth or e.get("CONTENT_LENGTH","") not in ("","0"):raise Denied("unexpected native authority")
+                return self._reply(start,200,{"chainId":self.wallet.chain,"adultFloor":18,"walletProofRequired":True})
+            if name not in ("challenge","complete","sign-out","sign-out-all") or method!="POST":
+                return self._reply(start,404,{"error":"request_denied"})
+            if not self.store.allow(session_ref="auth:source:"+e.get("REMOTE_ADDR","unknown"),route_id="auth:"+name,now_epoch=now):
+                return self._reply(start,429,{"error":"request_denied"})
+            data=self._body(e)
+            if name=="challenge":
+                if auth:raise Denied("unexpected native authority")
+                data=exact(data,("address","kind","chainId"))
+                if not self.store.allow(session_ref="auth:global",route_id="challenge",now_epoch=now):
+                    return self._reply(start,429,{"error":"request_denied"})
+                cid,message,expires=self.wallet.begin(data["address"],data["kind"],data["chainId"])
+                return self._reply(start,200,{"challengeId":cid,"message":message,"expiresAt":expires})
+            if name=="complete":
+                if auth:raise Denied("unexpected native authority")
+                data=exact(data,("challengeId","signature"))
+                issued,session=self.wallet.complete(token(data["challengeId"]),data["signature"])
+                try:
+                    result=self.store_session(session)
+                    if session.expires_at_epoch<=int(self.clock()):raise Denied("expired grant")
+                except Exception:
+                    try:self.wallet.revoke(issued)
+                    except Exception:pass
+                    raise
+                return self._reply(start,200,result|{"token":issued})
+            exact(data,())
+            if not auth.startswith("Bearer "):return self._reply(start,401,{"error":"request_denied"})
+            issued=token(auth[7:])
+            current=self.providers.authenticate(issued,now_epoch=now)
+            if current is None or current.revoked or current.expires_at_epoch<=now:
+                return self._reply(start,401,{"error":"request_denied"})
+            self.wallet.revoke(issued,all_clients=name=="sign-out-all")
+            with self.store.transaction():
+                profile=self.store.subject(current,allow_deleted=True)
+                if not self.store.marker(profile).deletion_complete:
+                    from puffbuddies.api.reviews import wallet_proof
+                    wallet_proof(self.store,profile,now)
+            return self._reply(start,200,{"signedOut":True})
+        except (Denied,ValueError,TypeError,KeyError):
+            return self._reply(start,403,{"error":"request_denied"})
+        except Exception:
+            return self._reply(start,503,{"error":"authentication_unavailable"})
     def __call__(self,e,start):
         path=e.get("PATH_INFO","")
         method=e.get("REQUEST_METHOD","")
+        if path.startswith(BASE+"/native-auth/"):return self._native(e,start)
         auth_route=path.startswith(BASE+"/auth/")
         raw=e.get("HTTP_COOKIE","")
         if not auth_route and SESSION not in raw and CHALLENGE not in raw:

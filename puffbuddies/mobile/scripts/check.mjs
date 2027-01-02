@@ -13,6 +13,9 @@ const required=[
  "android/app/src/main/AndroidManifest.xml",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesAuthorityPolicy.kt",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesSecureSessionStore.kt",
+ "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesApi.kt",
+ "android/app/src/main/java/org/fourtwenty/puffbuddies/NativeMessenger.kt",
+ "android/app/src/main/res/drawable/puffbuddies_logo.webp",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt"
 ];
 for(const file of required)if(!fs.existsSync(path.join(root,file)))errors.push(`missing native source: ${file}`);

@@ -1,0 +1,34 @@
+{
+  "schema": "puffbuddies-pb-r15-final-functional-qualification-v1",
+  "status": "PASS_LOCAL_ANDROID",
+  "candidate": "6b7e5798205aeaec1e3e43d2d5c67b0c4a9313c3",
+  "run": 53249943000,
+  "job": 164904657154,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "artifact": {
+    "id": 18446032650,
+    "zip_sha256": "be3f8498d351b3d121e4623861ddff0e72bedbcab982a2ea87c4113671c0faf6",
+    "members": {
+      "TEST-emulator-5554 - 15-_app-.xml": "f319b73b3ce6f5dd1cd1f08b33215d7109dc6d43523550350f5d0c64ee46887d",
+      "fixture.log": "a424979c77050be12df45fd2fbd26eb0f17c29f74fdc3e7a4f593a2b24ba6426"
+    },
+    "verified": true
+  },
+  "retained_actual_auth_job": 164843969717,
+  "retained_ordinary_apk_job": 164844735192,
+  "production_source_changed": false,
+  "scope": [
+    "native confirmation cancel and confirm",
+    "exactly one block and match removal",
+    "session/match revalidation on resume",
+    "hidden visibility",
+    "local sign-out and fixture server revocation",
+    "revoked bearer HTTP 401",
+    "full consumer journey"
+  ],
+  "live_deployment": false,
+  "closure": "pending"
+}

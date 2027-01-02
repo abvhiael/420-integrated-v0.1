@@ -13,7 +13,9 @@ import (
  account "github.com/420integrated/420-integrated/services/420id"
 )
 
-func TestPBR06ActualBrowserAuthJourney(t *testing.T) {
+func TestPBR06ActualBrowserAuthJourney(t *testing.T) { runAuthJourney(t,false) }
+func TestPBR15ActualNativeAuthJourney(t *testing.T) { runAuthJourney(t,true) }
+func runAuthJourney(t *testing.T,native bool) {
  x:=setup(t)
  cert:=pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:x.server.Certificate().Raw})
  file:=filepath.Join(t.TempDir(),"ca.pem");if e:=os.WriteFile(file,cert,0600);e!=nil{t.Fatal(e)}
@@ -23,6 +25,7 @@ func TestPBR06ActualBrowserAuthJourney(t *testing.T) {
   "PB_R06_ADDRESS="+x.walletKey.Address(),"PB_R06_WALLET_READ="+x.cfg.ReadCredentials["420Wallet"],
   "PB_R06_IDENTITY_READ="+x.cfg.ReadCredentials["420Identity"],"PB_R06_NOTIFICATIONS_READ="+x.cfg.ReadCredentials["420Notifications"],
   "PB_R06_WALLET_CONTROL="+x.cfg.ControlCredentials["420Wallet"])
+ if native { cmd.Env=append(cmd.Env,"PB_R15_NATIVE_ONLY=1") }
  cmd.Stderr=os.Stderr
  out,e:=cmd.StdoutPipe();if e!=nil{t.Fatal(e)}
  in,e:=cmd.StdinPipe();if e!=nil{t.Fatal(e)}
@@ -47,5 +50,5 @@ func TestPBR06ActualBrowserAuthJourney(t *testing.T) {
  }
  if e=scanner.Err();e!=nil{t.Fatal(e)}
  if e=cmd.Wait();e!=nil||!done{t.Fatalf("actual browser authentication journey incomplete: %v",e)}
- t.Log("PB-R06 actual TLS Wallet signing, independent signed Identity admission, browser cookie, account recovery, rotation and cross-client revocation PASS")
+ if native { t.Log("PB-R15 actual TLS native Wallet proof, independent Identity, bearer admission, replay denial and browser/native revocation PASS") } else { t.Log("PB-R06 actual TLS Wallet signing, independent signed Identity admission, browser cookie, account recovery, rotation and cross-client revocation PASS") }
 }

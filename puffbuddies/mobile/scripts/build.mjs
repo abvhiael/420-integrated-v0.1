@@ -12,6 +12,9 @@ const files=[
  "android/settings.gradle.kts","android/build.gradle.kts","android/app/build.gradle.kts","android/app/src/main/AndroidManifest.xml",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesAuthorityPolicy.kt",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesSecureSessionStore.kt",
+ "android/app/src/main/java/org/fourtwenty/puffbuddies/PuffBuddiesApi.kt",
+ "android/app/src/main/java/org/fourtwenty/puffbuddies/NativeMessenger.kt",
+ "android/app/src/main/res/drawable/puffbuddies_logo.webp",
  "android/app/src/main/java/org/fourtwenty/puffbuddies/MainActivity.kt"
 ];
 const manifest={schema:"puffbuddies-mobile-repository-bundle-v1",distributionQualified:false,files:[]};

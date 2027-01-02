@@ -56,6 +56,77 @@ class Client:
         assert SESSION in self.jar and CHALLENGE not in self.jar
         return d
 
+class NativeClient:
+    def __init__(self,host,port):
+        self.host,self.port=host,port
+        self.token=None
+    def req(self,path,method="GET",body=None,extra=None,status=200,authorize=True):
+        import secrets
+        headers={"Host":self.host,"X-PuffBuddies-Client":"android-v1","Accept":"application/json"}
+        if authorize and self.token:headers["Authorization"]="Bearer "+self.token
+        if method!="GET":headers.update({"Content-Type":"application/json","Idempotency-Key":secrets.token_hex(20)})
+        headers.update(extra or {})
+        con=http.client.HTTPSConnection("127.0.0.1",self.port,context=ssl.create_default_context(cafile=os.environ["PB_R04_TEST_CERT"]),timeout=15)
+        try:
+            con.request(method,BASE+path,body=json.dumps(body).encode() if body is not None else None,headers=headers)
+            res=con.getresponse();data=json.loads(res.read())
+            expected=(status,) if isinstance(status,int) else status
+            assert res.status in expected,(path,res.status,expected,data if "token" not in data else {"token":"redacted"})
+            assert not any(k.lower()=="set-cookie" for k,v in res.getheaders())
+            assert "no-store" in res.getheader("Cache-Control","")
+            if path!="/native-auth/complete" or res.status!=200:assert "token" not in data
+            return data
+        finally:con.close()
+    def challenge(self,address):
+        d=self.req("/native-auth/challenge","POST",{"address":address,"kind":"eoa","chainId":420},authorize=False)
+        assert d["challengeId"] in d["message"]
+        return d,step("sign",message=d["message"])["signature"]
+    def login(self,address):
+        d,sig=self.challenge(address)
+        grant=self.req("/native-auth/complete","POST",{"challengeId":d["challengeId"],"signature":sig},authorize=False)
+        self.token=grant["token"]
+        assert len(self.token)==64 and grant["expiresAt"]>NOW
+        return grant
+
+def native_journey(host,port,address):
+    a,b=NativeClient(host,port),NativeClient(host,port)
+    assert a.req("/native-auth/config")["adultFloor"]==18
+    a.req("/session",status=401)
+    for headers in ({"Origin":"https://"+host},{"Cookie":SESSION+"="+"a"*64},
+                    {"Sec-Fetch-Site":"same-origin"},{"X-PuffBuddies-Client":"web-v1"}):
+        a.req("/native-auth/config",extra=headers,status=403)
+    a.req("/native-auth/config",extra={"Authorization":"Bearer "+"a"*64},status=403)
+    a.req("/native-auth/challenge","POST",{"address":address,"kind":"eoa","chainId":421},status=403)
+    a.req("/native-auth/challenge","POST",{"address":address,"kind":"eoa","chainId":420,"extra":"denied"},status=403)
+    d,sig=a.challenge(address)
+    a.req("/native-auth/complete","POST",{"challengeId":d["challengeId"],"signature":sig},extra={"Origin":"https://"+host},status=403)
+    grant=a.req("/native-auth/complete","POST",{"challengeId":d["challengeId"],"signature":sig})
+    a.token=grant["token"]
+    first=grant["profileId"]
+    assert a.req("/session")["profileId"]==first
+    a.req("/native-auth/complete","POST",{"challengeId":d["challengeId"],"signature":sig},authorize=False,status=(403,503))
+    assert a.req("/eligibility")["state"]=="UNKNOWN"
+    payload={"profile":{"displayName":"Native fixture","intent":"BOTH","about":"Private test"}}
+    a.req("/profile","PUT",payload,status=403)
+    step("issue",profile=first,decision="ELIGIBLE",revision=1,revoked=False)
+    assert a.req("/eligibility")["state"]=="ELIGIBLE"
+    a.req("/profile","PUT",payload)
+    assert a.req("/profile")["profile"]["displayName"]=="Native fixture"
+    assert b.login(address)["profileId"]==first
+    web=Client(host,port);assert web.login(address)["profileId"]==first
+    a.req("/native-auth/sign-out","POST",{})
+    a.req("/session",status=401)
+    assert b.req("/session")["profileId"]==first
+    assert web.req("/session")["profileId"]==first
+    assert a.login(address)["profileId"]==first
+    a.req("/native-auth/sign-out-all","POST",{})
+    a.req("/session",status=401);b.req("/session",status=401);web.req("/session",status=401)
+    assert a.login(address)["profileId"]==first
+    assert a.req("/profile")["profile"]["displayName"]=="Native fixture"
+    a.req("/native-auth/sign-out","POST",{})
+    a.req("/session",status=401)
+    print(json.dumps({"kind":"done"}),flush=True)
+
 def main():
     origin=os.environ["PB_R06_OWNER_ORIGIN"]
     address=os.environ["PB_R06_ADDRESS"].lower()
@@ -77,6 +148,9 @@ def main():
             runtime=Runtime(cfg,providers=providers,clock=lambda:NOW)
             server=make_runtime_server(runtime);thread=threading.Thread(target=server.serve_forever,kwargs={"poll_interval":.01},daemon=True);thread.start()
             try:
+                if os.environ.get("PB_R15_NATIVE_ONLY")=="1":
+                    native_journey(host,port,address)
+                    return
                 a,b=Client(host,port),Client(host,port)
                 assert a.req("/auth/config")["adultFloor"]==18
                 a.req("/session",status=401)

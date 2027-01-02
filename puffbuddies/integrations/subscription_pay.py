@@ -70,13 +70,37 @@ class CanonicalSubscriptionPay:
         service=self.chain._service("420Pay",block,stamp)
         return block,stamp,service
 
-    def _merchant_terms(self,block):
+    def _merchant_terms(self,block,stamp):
         c=self.chain
         registry=self._component("merchant",block)
         row=c._view(registry,"20003022",self.merchant_id[2:],6,block)
-        payout=c._view(registry,"10a76eda",self.merchant_id[2:],3,block)
-        if (address(row[0])!=self.merchant or not boolean(row[4])
-                or address(payout[0])!=self.payout or int(payout[1],16)<=0 or payout[2]!=ZERO):
+        if address(row[0])!=self.merchant or not boolean(row[4]):
+            raise ProviderUnavailable("approved active merchant required")
+        version=int(row[5],16)
+        if not 0<version<2**32:
+            raise ProviderUnavailable("canonical payout version unavailable")
+        try:
+            payout=c._view(registry,"10a76eda",self.merchant_id[2:],3,block)
+        except ProviderUnavailable:
+            # Reproduce MerchantRegistry420.currentPayout's descending active
+            # profile search at the SAME finalized hash and its verified timestamp.
+            # Some historical RPC execution environments revert for the
+            # timestamp-dependent helper while the canonical getters remain
+            # available. Never use latest state or a local wall-clock fallback.
+            payout=None
+            for v in range(version,max(0,version-64),-1):
+                primary,activates,plan,active=c._view(registry,"8cfecbee",
+                    self.merchant_id[2:]+_word(v),4,block)
+                at=int(activates,16)
+                if at>=2**64:
+                    raise ProviderUnavailable("invalid canonical payout activation")
+                if boolean(active) and at<=stamp:
+                    payout=(primary,_word(v),plan)
+                    break
+            if payout is None:
+                raise ProviderUnavailable("no active finalized payout within approved search bound")
+        if (address(payout[0])!=self.payout or not 0<int(payout[1],16)<=version
+                or payout[2]!=ZERO):
             raise ProviderUnavailable("approved active merchant and single payout required")
         source=self._component("native_quote",block)
         assets=c._view(source,"e7eceeea","",1,block)[0]
@@ -84,8 +108,8 @@ class CanonicalSubscriptionPay:
         return assets
 
     def ready(self):
-        block,_,_=self._snapshot()
-        self._merchant_terms(block)
+        block,stamp,_=self._snapshot()
+        self._merchant_terms(block,stamp)
         self._component("invoice",block)
         self._component("payment",block)
         return True
@@ -98,7 +122,7 @@ class CanonicalSubscriptionPay:
         block,stamp,service=self._snapshot()
         c=self.chain
         target=self._component("invoice",block)
-        assets=self._merchant_terms(block)
+        assets=self._merchant_terms(block,stamp)
         row=c._view(target,"cb802c8b",ref[2:],15,block)
         if all(w==ZERO for w in row):
             return InvoiceObservation(stamp,None,None,False,None)
@@ -130,8 +154,8 @@ class CanonicalSubscriptionPay:
         now=int(self.chain.clock())
         if not now<expires<=now+300 or amount<=0:
             raise ProviderUnavailable("invalid locked subscription invoice deadline")
-        block,_,_=self._snapshot()
-        assets=self._merchant_terms(block)
+        block,stamp,_=self._snapshot()
+        assets=self._merchant_terms(block,stamp)
         target=self._component("invoice",block)
         # InvoiceRegistry420.createMerchantInvoice: SINGLE_USE, FINALIZED,
         # native 420, no metadata, tips, partial payment, or split settlement.

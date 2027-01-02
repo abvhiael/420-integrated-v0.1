@@ -1,0 +1,65 @@
+{
+  "schema": "puffbuddies-pb-r13-merchant-local-evidence-v1",
+  "milestone": "PB-R13",
+  "candidate": "4c984fdfd9a60c45dd1ac91647ae96e231c20daf",
+  "disposition": "PASS_LOCAL_ONLY",
+  "attempts": [
+    {
+      "run": 53222654741,
+      "job": 164816782526,
+      "sha": "8586291f0604ee0e3b5d8498b58ec5365a3a108a",
+      "result": "failure",
+      "reason": "initial funding receipt not yet mined",
+      "log": "docs/puffbuddies/qualification/PB-R13-MERCHANT-JOB-164816782526.log"
+    },
+    {
+      "run": 53222958512,
+      "job": 164817773610,
+      "sha": "6e8b3713dc74754734a92a50fa622064f3014d97",
+      "result": "failure",
+      "reason": "historical currentPayout call reverted",
+      "log": "docs/puffbuddies/qualification/PB-R13-MERCHANT-JOB-164817773610.log"
+    },
+    {
+      "run": 53223408903,
+      "job": 164819228439,
+      "sha": "540b41e5332475fc9595a00b19214beeb545526e",
+      "result": "failure",
+      "reason": "confirmed registration and latest payout; historical finalized currentPayout still reverted",
+      "log": "docs/puffbuddies/qualification/PB-R13-MERCHANT-JOB-164819228439.log"
+    },
+    {
+      "run": 53223867671,
+      "job": 164820703479,
+      "sha": "4c984fdfd9a60c45dd1ac91647ae96e231c20daf",
+      "result": "success",
+      "reason": "actual canonical contract-backed purchase, interrupted invoice recovery and funded refund passed",
+      "log": "docs/puffbuddies/qualification/PB-R13-MERCHANT-JOB-164820703479.log",
+      "local_transactions": {
+        "invoice": "0x8e1df1a4363de5a2c79f031dfc5feceaf2f837829f5ada051b5b4cf706e67c48",
+        "payment": "0xcc8a75fabff1f54c2fd0bbb0d2a45b26167706150ec4ec0d0ff237ecbc19b065",
+        "refund": "0x9428283a9187dbf36837147adc807851066bb981a00d2fbb488c91650f17b202"
+      },
+      "scoped_solidity_sources": 36
+    }
+  ],
+  "retained_tests": 33,
+  "new_contract_backed_integration_tests": 1,
+  "scope": [
+    "canonical Registry/Pay contract source closure",
+    "actual independently signed native invoice through TLS owner",
+    "durable journal and lost broadcast acknowledgment/restart",
+    "duplicate invoice/charge and altered command rejection",
+    "native payout balance delta",
+    "settled-only entitlement activation and persistence",
+    "wrong payer denial",
+    "actual funded partial refund balance delta and entitlement revocation",
+    "finalized payout profile fallback"
+  ],
+  "limitations": [
+    "Disposable Anvil chain; no live network or monetary value",
+    "Genesis policy dependencies use existing local helper contracts; payer binding and reference price controlled locally; prior Wallet and PostgreSQL evidence retained",
+    "No production merchant keys, Oracle sources, deployed migration or live transaction asserted",
+    "Three failed corrective attempts retained; no unrelated suites launched"
+  ]
+}

@@ -1,0 +1,1414 @@
+﻿2027-01-02T00:32:13.7078333Z Current runner version: '2.338.2'
+2027-01-02T00:32:13.7104013Z ##[group]Runner Image Provisioner
+2027-01-02T00:32:13.7104863Z Hosted Compute Agent
+2027-01-02T00:32:13.7105476Z Version: 20261111.635
+2027-01-02T00:32:13.7106090Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T00:32:13.7106871Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T00:32:13.7107536Z Worker ID: {8ce30ad1-40e6-4e06-a9b9-3ae147aceab4}
+2027-01-02T00:32:13.7108254Z Region: us-east-1
+2027-01-02T00:32:13.7108824Z Cloud: AWS
+2027-01-02T00:32:13.7109326Z ##[endgroup]
+2027-01-02T00:32:13.7110742Z ##[group]Operating System
+2027-01-02T00:32:13.7111385Z Ubuntu
+2027-01-02T00:32:13.7112092Z 24.04.5
+2027-01-02T00:32:13.7112960Z LTS
+2027-01-02T00:32:13.7113481Z ##[endgroup]
+2027-01-02T00:32:13.7113990Z ##[group]Runner Image
+2027-01-02T00:32:13.7114633Z Image: ubuntu-24.04
+2027-01-02T00:32:13.7115201Z Version: 20261129.29.1
+2027-01-02T00:32:13.7116482Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T00:32:13.7118002Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T00:32:13.7119046Z ##[endgroup]
+2027-01-02T00:32:13.7120092Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T00:32:13.7122784Z Contents: read
+2027-01-02T00:32:13.7123344Z Metadata: read
+2027-01-02T00:32:13.7123910Z ##[endgroup]
+2027-01-02T00:32:13.7126135Z Secret source: Actions
+2027-01-02T00:32:13.7127099Z Cache mode: write
+2027-01-02T00:32:13.7127895Z Prepare workflow directory
+2027-01-02T00:32:13.7458109Z Prepare all required actions
+2027-01-02T00:32:13.7532361Z Getting action download info
+2027-01-02T00:32:13.9916906Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T00:32:15.5869488Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-02T00:32:15.7774034Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2027-01-02T00:32:16.0634982Z Complete job name: native-pay
+2027-01-02T00:32:16.1263222Z ##[group]Run actions/checkout@v4
+2027-01-02T00:32:16.1263911Z with:
+2027-01-02T00:32:16.1264352Z   persist-credentials: false
+2027-01-02T00:32:16.1265107Z   repository: abvhiael/420-integrated-v0.1
+2027-01-02T00:32:16.1268918Z   token: ***
+2027-01-02T00:32:16.1269579Z   ssh-strict: true
+2027-01-02T00:32:16.1270198Z   ssh-user: git
+2027-01-02T00:32:16.1270794Z   clean: true
+2027-01-02T00:32:16.1271445Z   sparse-checkout-cone-mode: true
+2027-01-02T00:32:16.1272458Z   fetch-depth: 1
+2027-01-02T00:32:16.1273094Z   fetch-tags: false
+2027-01-02T00:32:16.1273765Z   show-progress: true
+2027-01-02T00:32:16.1274352Z   lfs: false
+2027-01-02T00:32:16.1274965Z   submodules: false
+2027-01-02T00:32:16.1275642Z   set-safe-directory: true
+2027-01-02T00:32:16.1276398Z   allow-unsafe-pr-checkout: false
+2027-01-02T00:32:16.1277334Z ##[endgroup]
+2027-01-02T00:32:18.5906837Z Syncing repository: abvhiael/420-integrated-v0.1
+2027-01-02T00:32:18.5908202Z ##[group]Getting Git version info
+2027-01-02T00:32:18.5908753Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T00:32:18.5909469Z [command]/usr/bin/git version
+2027-01-02T00:32:18.8320391Z git version 2.56.1
+2027-01-02T00:32:18.8336025Z ##[endgroup]
+2027-01-02T00:32:18.8346440Z Temporarily overriding HOME='/home/runner/work/_temp/6cdd6da8-336a-4911-bcd6-57d53be81355' before making global git config changes
+2027-01-02T00:32:18.8347170Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T00:32:18.8350511Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:32:18.8713723Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2027-01-02T00:32:18.8716650Z ##[group]Initializing the repository
+2027-01-02T00:32:18.8719927Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:32:18.9885164Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T00:32:18.9885996Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T00:32:18.9886506Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T00:32:18.9886972Z hint: call:
+2027-01-02T00:32:18.9887268Z hint:
+2027-01-02T00:32:18.9887634Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T00:32:18.9887948Z hint:
+2027-01-02T00:32:18.9888323Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T00:32:18.9888805Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T00:32:18.9889223Z hint:
+2027-01-02T00:32:18.9889545Z hint: 	git branch -m <name>
+2027-01-02T00:32:18.9889866Z hint:
+2027-01-02T00:32:18.9890323Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T00:32:18.9891259Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2027-01-02T00:32:18.9908264Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T00:32:18.9957202Z ##[endgroup]
+2027-01-02T00:32:18.9957930Z ##[group]Disabling automatic garbage collection
+2027-01-02T00:32:18.9960709Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T00:32:18.9985483Z ##[endgroup]
+2027-01-02T00:32:18.9986187Z ##[group]Setting up auth
+2027-01-02T00:32:18.9990936Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:32:19.0016664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:32:19.3547789Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:32:19.3574024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:32:19.3726415Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:32:19.3750722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:32:19.3897833Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T00:32:19.3924343Z ##[endgroup]
+2027-01-02T00:32:19.3925017Z ##[group]Fetching the repository
+2027-01-02T00:32:19.3937816Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +540b41e5332475fc9595a00b19214beeb545526e:refs/remotes/origin/puffbuddies-pb-r13-merchant-20270102
+2027-01-02T00:33:31.9294136Z From https://github.com/abvhiael/420-integrated-v0.1
+2027-01-02T00:33:31.9296298Z  * [new ref]           540b41e5332475fc9595a00b19214beeb545526e -> origin/puffbuddies-pb-r13-merchant-20270102
+2027-01-02T00:33:31.9297663Z ##[endgroup]
+2027-01-02T00:33:31.9298418Z ##[group]Determining the checkout info
+2027-01-02T00:33:31.9300186Z ##[endgroup]
+2027-01-02T00:33:31.9305886Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T00:33:31.9374572Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T00:33:31.9397935Z ##[group]Checking out the ref
+2027-01-02T00:33:31.9423377Z [command]/usr/bin/git checkout --progress --force -B puffbuddies-pb-r13-merchant-20270102 refs/remotes/origin/puffbuddies-pb-r13-merchant-20270102
+2027-01-02T00:33:33.4223717Z Updating files:  10% (3149/30773)
+2027-01-02T00:33:33.8102661Z Updating files:  11% (3386/30773)
+2027-01-02T00:33:33.9695761Z Updating files:  12% (3693/30773)
+2027-01-02T00:33:34.3268843Z Updating files:  12% (3854/30773)
+2027-01-02T00:33:34.9683908Z Updating files:  13% (4001/30773)
+2027-01-02T00:33:34.9957890Z Updating files:  13% (4288/30773)
+2027-01-02T00:33:35.2053672Z Updating files:  14% (4309/30773)
+2027-01-02T00:33:35.3064000Z Updating files:  15% (4616/30773)
+2027-01-02T00:33:35.5168060Z Updating files:  16% (4924/30773)
+2027-01-02T00:33:35.6257949Z Updating files:  17% (5232/30773)
+2027-01-02T00:33:35.7372984Z Updating files:  18% (5540/30773)
+2027-01-02T00:33:35.8438416Z Updating files:  19% (5847/30773)
+2027-01-02T00:33:35.8844561Z Updating files:  20% (6155/30773)
+2027-01-02T00:33:35.9573716Z Updating files:  21% (6463/30773)
+2027-01-02T00:33:35.9774014Z Updating files:  22% (6771/30773)
+2027-01-02T00:33:35.9902624Z Updating files:  22% (6829/30773)
+2027-01-02T00:33:36.0015043Z Updating files:  23% (7078/30773)
+2027-01-02T00:33:36.0118385Z Updating files:  24% (7386/30773)
+2027-01-02T00:33:36.5518242Z Updating files:  25% (7694/30773)
+2027-01-02T00:33:36.9679162Z Updating files:  26% (8001/30773)
+2027-01-02T00:33:36.9978971Z Updating files:  26% (8305/30773)
+2027-01-02T00:33:37.2150942Z Updating files:  27% (8309/30773)
+2027-01-02T00:33:37.2829323Z Updating files:  28% (8617/30773)
+2027-01-02T00:33:37.2901261Z Updating files:  29% (8925/30773)
+2027-01-02T00:33:37.3695909Z Updating files:  30% (9232/30773)
+2027-01-02T00:33:37.3827437Z Updating files:  31% (9540/30773)
+2027-01-02T00:33:37.3940254Z Updating files:  32% (9848/30773)
+2027-01-02T00:33:37.4053306Z Updating files:  33% (10156/30773)
+2027-01-02T00:33:37.4155413Z Updating files:  34% (10463/30773)
+2027-01-02T00:33:37.4232070Z Updating files:  35% (10771/30773)
+2027-01-02T00:33:37.4338335Z Updating files:  36% (11079/30773)
+2027-01-02T00:33:37.4478087Z Updating files:  37% (11387/30773)
+2027-01-02T00:33:37.4980521Z Updating files:  38% (11694/30773)
+2027-01-02T00:33:37.5192409Z Updating files:  39% (12002/30773)
+2027-01-02T00:33:37.5622232Z Updating files:  40% (12310/30773)
+2027-01-02T00:33:37.5742404Z Updating files:  41% (12617/30773)
+2027-01-02T00:33:37.5852647Z Updating files:  42% (12925/30773)
+2027-01-02T00:33:37.5920120Z Updating files:  43% (13233/30773)
+2027-01-02T00:33:37.6070589Z Updating files:  44% (13541/30773)
+2027-01-02T00:33:38.0535478Z Updating files:  45% (13848/30773)
+2027-01-02T00:33:38.1036450Z Updating files:  45% (14016/30773)
+2027-01-02T00:33:38.5756277Z Updating files:  46% (14156/30773)
+2027-01-02T00:33:38.5887318Z Updating files:  47% (14464/30773)
+2027-01-02T00:33:38.6076642Z Updating files:  48% (14772/30773)
+2027-01-02T00:33:38.6886621Z Updating files:  49% (15079/30773)
+2027-01-02T00:33:38.6970823Z Updating files:  50% (15387/30773)
+2027-01-02T00:33:38.7128832Z Updating files:  51% (15695/30773)
+2027-01-02T00:33:38.7265460Z Updating files:  52% (16002/30773)
+2027-01-02T00:33:38.7373300Z Updating files:  53% (16310/30773)
+2027-01-02T00:33:38.7702553Z Updating files:  54% (16618/30773)
+2027-01-02T00:33:38.7820195Z Updating files:  55% (16926/30773)
+2027-01-02T00:33:38.7970185Z Updating files:  56% (17233/30773)
+2027-01-02T00:33:39.0904738Z Updating files:  57% (17541/30773)
+2027-01-02T00:33:39.3748646Z Updating files:  57% (17840/30773)
+2027-01-02T00:33:39.6561931Z Updating files:  58% (17849/30773)
+2027-01-02T00:33:39.7185904Z Updating files:  59% (18157/30773)
+2027-01-02T00:33:39.7536770Z Updating files:  60% (18464/30773)
+2027-01-02T00:33:39.8022838Z Updating files:  61% (18772/30773)
+2027-01-02T00:33:39.8110854Z Updating files:  62% (19080/30773)
+2027-01-02T00:33:39.8219584Z Updating files:  63% (19387/30773)
+2027-01-02T00:33:39.8621073Z Updating files:  64% (19695/30773)
+2027-01-02T00:33:39.8737833Z Updating files:  65% (20003/30773)
+2027-01-02T00:33:39.9000684Z Updating files:  66% (20311/30773)
+2027-01-02T00:33:39.9104052Z Updating files:  67% (20618/30773)
+2027-01-02T00:33:39.9829818Z Updating files:  68% (20926/30773)
+2027-01-02T00:33:40.8131400Z Updating files:  68% (21011/30773)
+2027-01-02T00:33:40.9520927Z Updating files:  69% (21234/30773)
+2027-01-02T00:33:40.9707141Z Updating files:  70% (21542/30773)
+2027-01-02T00:33:41.1093595Z Updating files:  70% (21649/30773)
+2027-01-02T00:33:41.1576678Z Updating files:  71% (21849/30773)
+2027-01-02T00:33:41.4980891Z Updating files:  72% (22157/30773)
+2027-01-02T00:33:41.9282480Z Updating files:  73% (22465/30773)
+2027-01-02T00:33:41.9688777Z Updating files:  74% (22773/30773)
+2027-01-02T00:33:41.9864825Z Updating files:  74% (23029/30773)
+2027-01-02T00:33:42.0445419Z Updating files:  75% (23080/30773)
+2027-01-02T00:33:42.7589304Z Updating files:  76% (23388/30773)
+2027-01-02T00:33:42.8548720Z Updating files:  77% (23696/30773)
+2027-01-02T00:33:42.8826759Z Updating files:  78% (24003/30773)
+2027-01-02T00:33:42.9716460Z Updating files:  79% (24311/30773)
+2027-01-02T00:33:43.0134109Z Updating files:  79% (24506/30773)
+2027-01-02T00:33:43.0630625Z Updating files:  80% (24619/30773)
+2027-01-02T00:33:43.3944606Z Updating files:  81% (24927/30773)
+2027-01-02T00:33:44.0561470Z Updating files:  82% (25234/30773)
+2027-01-02T00:33:44.1906030Z Updating files:  82% (25521/30773)
+2027-01-02T00:33:44.5734403Z Updating files:  83% (25542/30773)
+2027-01-02T00:33:44.5825855Z Updating files:  84% (25850/30773)
+2027-01-02T00:33:44.6828835Z Updating files:  85% (26158/30773)
+2027-01-02T00:33:44.6937623Z Updating files:  86% (26465/30773)
+2027-01-02T00:33:44.7037759Z Updating files:  87% (26773/30773)
+2027-01-02T00:33:44.7141724Z Updating files:  88% (27081/30773)
+2027-01-02T00:33:44.7246769Z Updating files:  89% (27388/30773)
+2027-01-02T00:33:44.7346225Z Updating files:  90% (27696/30773)
+2027-01-02T00:33:44.7466741Z Updating files:  91% (28004/30773)
+2027-01-02T00:33:44.7642527Z Updating files:  92% (28312/30773)
+2027-01-02T00:33:44.7740306Z Updating files:  93% (28619/30773)
+2027-01-02T00:33:44.7852585Z Updating files:  94% (28927/30773)
+2027-01-02T00:33:44.8665098Z Updating files:  95% (29235/30773)
+2027-01-02T00:33:44.8768912Z Updating files:  96% (29543/30773)
+2027-01-02T00:33:44.8892444Z Updating files:  97% (29850/30773)
+2027-01-02T00:33:44.9234155Z Updating files:  98% (30158/30773)
+2027-01-02T00:33:44.9677216Z Updating files:  99% (30466/30773)
+2027-01-02T00:33:44.9678746Z Updating files: 100% (30773/30773)
+2027-01-02T00:33:44.9679278Z Updating files: 100% (30773/30773), done.
+2027-01-02T00:33:45.0310055Z Switched to a new branch 'puffbuddies-pb-r13-merchant-20270102'
+2027-01-02T00:33:45.0311115Z branch 'puffbuddies-pb-r13-merchant-20270102' set up to track 'origin/puffbuddies-pb-r13-merchant-20270102'.
+2027-01-02T00:33:45.0683372Z ##[endgroup]
+2027-01-02T00:33:45.0732773Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T00:33:45.0749916Z 540b41e5332475fc9595a00b19214beeb545526e
+2027-01-02T00:33:45.0769595Z ##[group]Removing auth
+2027-01-02T00:33:45.0772245Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:33:45.0796632Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:33:45.0996469Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:33:45.1015555Z http.https://github.com/.extraheader
+2027-01-02T00:33:45.1020368Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T00:33:45.1121107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:33:45.1299728Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:33:45.1326091Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:33:45.1514003Z ##[endgroup]
+2027-01-02T00:33:45.1713786Z ##[group]Run actions/setup-python@v5
+2027-01-02T00:33:45.1714082Z with:
+2027-01-02T00:33:45.1714314Z   python-version: 3.12
+2027-01-02T00:33:45.1714555Z   check-latest: false
+2027-01-02T00:33:45.1716511Z   token: ***
+2027-01-02T00:33:45.1716774Z   update-environment: true
+2027-01-02T00:33:45.1717182Z   allow-prereleases: false
+2027-01-02T00:33:45.1717426Z   freethreaded: false
+2027-01-02T00:33:45.1717666Z ##[endgroup]
+2027-01-02T00:33:45.2797496Z ##[group]Installed versions
+2027-01-02T00:33:45.5208588Z (node:2187) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T00:33:45.5209345Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T00:33:45.5210002Z Successfully set up CPython (3.12.16)
+2027-01-02T00:33:45.5210926Z ##[endgroup]
+2027-01-02T00:33:45.5385463Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2027-01-02T00:33:45.5385791Z with:
+2027-01-02T00:33:45.5386018Z   version: v1.8.6
+2027-01-02T00:33:45.5386244Z   network: ethereum
+2027-01-02T00:33:45.5386491Z   cache: true
+2027-01-02T00:33:45.5386778Z   cache-key: native-pay-540b41e5332475fc9595a00b19214beeb545526e
+2027-01-02T00:33:45.5387150Z   cache-restore-keys: native-pay-
+2027-01-02T00:33:45.5387409Z env:
+2027-01-02T00:33:45.5387689Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:45.5388129Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T00:33:45.5388507Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:45.5388843Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:45.5389211Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:45.5389561Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T00:33:45.5389968Z ##[endgroup]
+2027-01-02T00:33:45.6821078Z Installing Foundry (version: v1.8.6)
+2027-01-02T00:33:45.6822464Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2027-01-02T00:33:45.7588291Z Running foundryup installer...
+2027-01-02T00:33:45.9909387Z Running: foundryup --install 1.8.6
+2027-01-02T00:33:48.7951096Z Added /home/runner/.foundry/bin to PATH
+2027-01-02T00:33:48.7952090Z Primary key: linux-foundry-chain-fork-native-pay-540b41e5332475fc9595a00b19214beeb545526e
+2027-01-02T00:33:48.7956587Z Restore keys: linux-foundry-chain-fork-native-pay-
+2027-01-02T00:33:48.8413998Z Cache not found
+2027-01-02T00:33:48.8414321Z Running: forge --version
+2027-01-02T00:33:48.8471062Z forge Version: 1.8.6
+2027-01-02T00:33:48.8471615Z Commit SHA: 6bad0a66de7c83f7b33695044138f0f5fa4c5990
+2027-01-02T00:33:48.8472303Z Build Timestamp: 2026-10-21T17:56:11.890310850Z (1792605371)
+2027-01-02T00:33:48.8472768Z Build Profile: dist
+2027-01-02T00:33:48.8475066Z Running: cast --version
+2027-01-02T00:33:48.8550064Z cast Version: 1.8.6
+2027-01-02T00:33:48.8550742Z Commit SHA: 6bad0a66de7c83f7b33695044138f0f5fa4c5990
+2027-01-02T00:33:48.8551156Z Build Timestamp: 2026-10-21T17:56:11.890310850Z (1792605371)
+2027-01-02T00:33:48.8551512Z Build Profile: dist
+2027-01-02T00:33:48.8554803Z Running: anvil --version
+2027-01-02T00:33:48.8585045Z anvil Version: 1.8.6
+2027-01-02T00:33:48.8585567Z Commit SHA: 6bad0a66de7c83f7b33695044138f0f5fa4c5990
+2027-01-02T00:33:48.8586077Z Build Timestamp: 2026-10-21T17:56:11.890310850Z (1792605371)
+2027-01-02T00:33:48.8586433Z Build Profile: dist
+2027-01-02T00:33:48.8586797Z Running: chisel --version
+2027-01-02T00:33:48.8618022Z chisel Version: 1.8.6
+2027-01-02T00:33:48.8618606Z Commit SHA: 6bad0a66de7c83f7b33695044138f0f5fa4c5990
+2027-01-02T00:33:48.8619049Z Build Timestamp: 2026-10-21T17:56:11.890310850Z (1792605371)
+2027-01-02T00:33:48.8619410Z Build Profile: dist
+2027-01-02T00:33:48.8738256Z ##[group]Run set -euo pipefail
+2027-01-02T00:33:48.8738663Z [36;1mset -euo pipefail[0m
+2027-01-02T00:33:48.8739043Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-02T00:33:48.8739529Z [36;1mpython -m pip install -r puffbuddies/requirements.txt -r puffbuddies/merchant_owner/requirements.txt[0m
+2027-01-02T00:33:48.8739972Z [36;1mwork="$(mktemp -d)"[0m
+2027-01-02T00:33:48.8740376Z [36;1mpython puffbuddies/merchant_owner/stage_contracts.py "$work" "$work/source-closure.json"[0m
+2027-01-02T00:33:48.8740806Z [36;1mforge build --root "$work/contracts"[0m
+2027-01-02T00:33:48.8741540Z [36;1mopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1 -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null[0m
+2027-01-02T00:33:48.8742529Z [36;1mexport PB_R13_TLS_CERT="$work/cert.pem" PB_R13_TLS_KEY="$work/key.pem" SSL_CERT_FILE="$work/cert.pem"[0m
+2027-01-02T00:33:48.8743279Z [36;1manvil --host 127.0.0.1 --port 8545 --chain-id 420 --gas-limit 30000000 > "$work/anvil.log" 2>&1 &[0m
+2027-01-02T00:33:48.8743712Z [36;1mpid=$![0m
+2027-01-02T00:33:48.8744004Z [36;1mtrap 'kill "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT[0m
+2027-01-02T00:33:48.8744536Z [36;1mfor i in $(seq 1 50); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep .2; done[0m
+2027-01-02T00:33:48.8745152Z [36;1mPB_R13_LOCAL_EVM=1 PB_R13_EVM_ARTIFACTS="$work/contracts/out" python -m unittest -v puffbuddies.tests.test_pb_r13_merchant_chain[0m
+2027-01-02T00:33:48.8745677Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-02T00:33:49.4189056Z shell: /usr/bin/bash -e {0}
+2027-01-02T00:33:49.4189318Z env:
+2027-01-02T00:33:49.4189554Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:49.4189887Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T00:33:49.4190204Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:49.4190518Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:49.4190799Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T00:33:49.4191114Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T00:33:49.4191357Z ##[endgroup]
+2027-01-02T00:33:52.9559921Z Collecting Pillow==13.0.0 (from -r puffbuddies/requirements.txt (line 1))
+2027-01-02T00:33:52.9981256Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2027-01-02T00:33:53.0110090Z Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-02T00:33:53.0142474Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2027-01-02T00:33:53.1214444Z Collecting cryptography<49,>=44 (from -r puffbuddies/requirements.txt (line 3))
+2027-01-02T00:33:53.1244982Z   Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2027-01-02T00:33:53.1354988Z Collecting eth-account==0.13.7 (from -r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.1382207Z   Downloading eth_account-0.13.7-py3-none-any.whl.metadata (3.7 kB)
+2027-01-02T00:33:53.1530969Z Collecting typing-extensions>=4.6 (from psycopg==3.3.10->psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-02T00:33:53.1558276Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2027-01-02T00:33:53.3457821Z Collecting bitarray>=2.4.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.3499367Z   Downloading bitarray-3.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+2027-01-02T00:33:53.3647743Z Collecting eth-abi>=4.0.0-b.2 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.3687430Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2027-01-02T00:33:53.3764851Z Collecting eth-keyfile<0.9.0,>=0.7.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.3793254Z   Downloading eth_keyfile-0.8.1-py3-none-any.whl.metadata (8.5 kB)
+2027-01-02T00:33:53.3892887Z Collecting eth-keys>=0.4.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.3928468Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2027-01-02T00:33:53.4019057Z Collecting eth-rlp>=2.1.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.4048283Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2027-01-02T00:33:53.4171034Z Collecting eth-utils>=2.0.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.4210851Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2027-01-02T00:33:53.4314419Z Collecting hexbytes>=1.2.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.4343179Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2027-01-02T00:33:53.4453745Z Collecting rlp>=1.0.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.4480578Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2027-01-02T00:33:53.5075657Z Collecting ckzg>=2.0.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.5107120Z   Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2027-01-02T00:33:53.5856497Z Collecting pydantic>=2.0.0 (from eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.5906791Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2027-01-02T00:33:53.6927165Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r puffbuddies/requirements.txt (line 2))
+2027-01-02T00:33:53.6960436Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2027-01-02T00:33:53.7564511Z Collecting cffi>=2.0.0 (from cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-02T00:33:53.7619947Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2027-01-02T00:33:53.8176551Z Collecting pycryptodome<4,>=3.6.6 (from eth-keyfile<0.9.0,>=0.7.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.8222160Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2027-01-02T00:33:53.8324928Z Collecting pycparser (from cffi>=2.0.0->cryptography<49,>=44->-r puffbuddies/requirements.txt (line 3))
+2027-01-02T00:33:53.8356273Z   Downloading pycparser-3.13-py3-none-any.whl.metadata (9.7 kB)
+2027-01-02T00:33:53.8470678Z Collecting eth-typing>=3.0.0 (from eth-abi>=4.0.0-b.2->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.8502416Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2027-01-02T00:33:53.8591160Z Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=4.0.0-b.2->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:53.8623813Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2027-01-02T00:33:54.1786464Z Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=4.0.0-b.2->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.1872636Z   Downloading regex-2027.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2027-01-02T00:33:54.2017531Z Collecting eth-hash>=0.3.1 (from eth-utils>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.2051285Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2027-01-02T00:33:54.2491170Z Collecting cytoolz>=0.10.1 (from eth-utils>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.2518628Z   Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2027-01-02T00:33:54.2643654Z Collecting annotated-types>=0.6.0 (from pydantic>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.2672273Z   Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)
+2027-01-02T00:33:54.6902772Z Collecting pydantic-core==2.50.5 (from pydantic>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.6942148Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2027-01-02T00:33:54.7029038Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.7060309Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2027-01-02T00:33:54.7156433Z Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=2.0.0->eth-account==0.13.7->-r puffbuddies/merchant_owner/requirements.txt (line 2))
+2027-01-02T00:33:54.7190720Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2027-01-02T00:33:54.7277555Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2027-01-02T00:33:54.7724202Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 182.0 MB/s  0:00:00
+2027-01-02T00:33:54.7763107Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2027-01-02T00:33:54.7808051Z Downloading eth_account-0.13.7-py3-none-any.whl (587 kB)
+2027-01-02T00:33:54.7923006Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 587.5/587.5 kB 51.0 MB/s  0:00:00
+2027-01-02T00:33:54.7952791Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2027-01-02T00:33:54.8985478Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 36.6 MB/s  0:00:00
+2027-01-02T00:33:54.9039754Z Downloading cryptography-48.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2027-01-02T00:33:54.9293228Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 199.0 MB/s  0:00:00
+2027-01-02T00:33:54.9320416Z Downloading eth_keyfile-0.8.1-py3-none-any.whl (7.5 kB)
+2027-01-02T00:33:54.9367580Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2027-01-02T00:33:54.9636109Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 85.3 MB/s  0:00:00
+2027-01-02T00:33:54.9855531Z Downloading bitarray-3.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (423 kB)
+2027-01-02T00:33:54.9904900Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2027-01-02T00:33:54.9948904Z Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2027-01-02T00:33:54.9997117Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2027-01-02T00:33:55.0036676Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2027-01-02T00:33:55.0070596Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2027-01-02T00:33:55.0107157Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2027-01-02T00:33:55.0146627Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2027-01-02T00:33:55.0182380Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2027-01-02T00:33:55.0221620Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2027-01-02T00:33:55.0274000Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2027-01-02T00:33:55.0370856Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 251.0 MB/s  0:00:00
+2027-01-02T00:33:55.0400024Z Downloading annotated_types-0.9.0-py3-none-any.whl (13 kB)
+2027-01-02T00:33:55.0440786Z Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+2027-01-02T00:33:55.0708861Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 127.5 MB/s  0:00:00
+2027-01-02T00:33:55.0738960Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2027-01-02T00:33:55.0780094Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2027-01-02T00:33:55.0821246Z Downloading regex-2027.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (891 kB)
+2027-01-02T00:33:55.0863557Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 891.7/891.7 kB 251.9 MB/s  0:00:00
+2027-01-02T00:33:55.0888958Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2027-01-02T00:33:55.0926525Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2027-01-02T00:33:55.0980903Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2027-01-02T00:33:55.1026234Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2027-01-02T00:33:55.1081258Z Downloading pycparser-3.13-py3-none-any.whl (64 kB)
+2027-01-02T00:33:55.4593251Z Installing collected packages: ckzg, typing-extensions, toolz, regex, pycryptodome, pycparser, psycopg-binary, Pillow, hexbytes, eth-hash, bitarray, annotated-types, typing-inspection, pydantic-core, psycopg, parsimonious, eth-typing, cytoolz, cffi, pydantic, cryptography, eth-utils, rlp, eth-keys, eth-abi, eth-rlp, eth-keyfile, eth-account
+2027-01-02T00:33:58.4779961Z 
+2027-01-02T00:33:58.4814562Z Successfully installed Pillow-13.0.0 annotated-types-0.9.0 bitarray-3.13.1 cffi-2.1.1 ckzg-2.1.8 cryptography-48.0.1 cytoolz-1.2.0 eth-abi-6.0.0 eth-account-0.13.7 eth-hash-0.8.0 eth-keyfile-0.8.1 eth-keys-0.8.0 eth-rlp-3.0.0 eth-typing-6.0.0 eth-utils-6.0.0 hexbytes-2.0.0 parsimonious-0.10.0 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.13 pycryptodome-3.24.1 pydantic-2.14.4 pydantic-core-2.50.5 regex-2027.1.1 rlp-5.0.0 toolz-1.2.0 typing-extensions-4.16.0 typing-inspection-0.4.5
+2027-01-02T00:33:58.4816327Z 
+2027-01-02T00:33:58.4816501Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2027-01-02T00:33:58.4816999Z [notice] To update, run: pip install --upgrade pip
+2027-01-02T00:33:58.6658045Z Scoped Solidity sources: 36
+2027-01-02T00:33:58.9991611Z Compiling 36 files with Solc 0.8.24
+2027-01-02T00:34:21.0323082Z Solc 0.8.24 finished in 22.03s
+2027-01-02T00:34:21.0368775Z Compiler run successful!
+2027-01-02T00:34:21.0516518Z warning[missing-events-access-control]: `pendingController` is changed without an event but is used for access control
+2027-01-02T00:34:21.0517890Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:94:20
+2027-01-02T00:34:21.0519037Z    │
+2027-01-02T00:34:21.0542620Z 94 │             delete pendingController[merchantId];
+2027-01-02T00:34:21.0556073Z    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0556597Z    │
+2027-01-02T00:34:21.0557177Z    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0557637Z 
+2027-01-02T00:34:21.0558181Z warning[missing-events-access-control]: `pendingController` is changed without an event but is used for access control
+2027-01-02T00:34:21.0559521Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:118:16
+2027-01-02T00:34:21.0572440Z     │
+2027-01-02T00:34:21.0602484Z 118 │         delete pendingController[merchantId];
+2027-01-02T00:34:21.0612533Z     │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0632359Z     │
+2027-01-02T00:34:21.0638375Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0638862Z 
+2027-01-02T00:34:21.0639393Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0640097Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:117:95
+2027-01-02T00:34:21.0640545Z     │
+2027-01-02T00:34:21.0641167Z 117 │         refunds[refundId] = Refund(paymentId, settlementAsset, recipient, amount, reasonHash, uint64(block.timestamp));
+2027-01-02T00:34:21.0642125Z     │                                                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0642554Z     │
+2027-01-02T00:34:21.0643348Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0643792Z     │       
+2027-01-02T00:34:21.0644144Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0644621Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0644981Z     │       
+2027-01-02T00:34:21.0645209Z     │       
+2027-01-02T00:34:21.0645578Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0645860Z 
+2027-01-02T00:34:21.0646209Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0646885Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:91:31
+2027-01-02T00:34:21.0647301Z    │
+2027-01-02T00:34:21.0647824Z 91 │         require(i.currency == bytes3("420") && i.assetPolicy == nativeAcceptedAssetsHash, "native asset");
+2027-01-02T00:34:21.0648428Z    │                               ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0648719Z    │
+2027-01-02T00:34:21.0649111Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0649529Z    │       
+2027-01-02T00:34:21.0649859Z    │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0650323Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0650681Z    │       
+2027-01-02T00:34:21.0650896Z    │       
+2027-01-02T00:34:21.0651239Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0651521Z 
+2027-01-02T00:34:21.0651682Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0652401Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:114:31
+2027-01-02T00:34:21.0652830Z     │
+2027-01-02T00:34:21.0653339Z 114 │         require(i.currency == bytes3("420") && i.assetPolicy == nativeAcceptedAssetsHash, "native asset");
+2027-01-02T00:34:21.0653919Z     │                               ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0654217Z     │
+2027-01-02T00:34:21.0654615Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0655097Z     │       
+2027-01-02T00:34:21.0655441Z     │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0655919Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0656294Z     │       
+2027-01-02T00:34:21.0656519Z     │       
+2027-01-02T00:34:21.0656876Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0657160Z 
+2027-01-02T00:34:21.0657381Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0658001Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:116:9
+2027-01-02T00:34:21.0658430Z     │
+2027-01-02T00:34:21.0658867Z 116 │ ┏         SettlementRouter420(_resolveRequired(PayIds420.SETTLEMENT_ROUTER))
+2027-01-02T00:34:21.0659518Z 117 │ ┃             .validateSplit(policy.recipients, policy.bps, policy.primary);
+2027-01-02T00:34:21.0660160Z     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0660529Z     │
+2027-01-02T00:34:21.0660873Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0661149Z 
+2027-01-02T00:34:21.0661477Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0662390Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:147:21
+2027-01-02T00:34:21.0662910Z     │
+2027-01-02T00:34:21.0663407Z 147 │             require(token.transferFrom(msg.sender, address(this), amount), "fund transfer");
+2027-01-02T00:34:21.0664260Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0664614Z     │
+2027-01-02T00:34:21.0664987Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0665280Z 
+2027-01-02T00:34:21.0665496Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0666192Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:128:13
+2027-01-02T00:34:21.0666626Z     │
+2027-01-02T00:34:21.0667142Z 128 │             InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).posTerms(invoiceId);
+2027-01-02T00:34:21.0667944Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0668351Z     │
+2027-01-02T00:34:21.0668695Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0668998Z 
+2027-01-02T00:34:21.0669169Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0669748Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:84:63
+2027-01-02T00:34:21.0670172Z    │
+2027-01-02T00:34:21.0670723Z 84 │         payoutProfiles[merchantId][1] = PayoutProfile(payout, uint64(block.timestamp), bytes32(0), true);
+2027-01-02T00:34:21.0671415Z    │                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0671946Z    │
+2027-01-02T00:34:21.0672339Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0672710Z    │       
+2027-01-02T00:34:21.0673026Z    │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0673504Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0673872Z    │       
+2027-01-02T00:34:21.0674097Z    │       
+2027-01-02T00:34:21.0674461Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0674754Z 
+2027-01-02T00:34:21.0675234Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0676118Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:150:9
+2027-01-02T00:34:21.0676516Z     │
+2027-01-02T00:34:21.0676877Z 150 │         emit AuthorizedRefundFunded(paymentId, asset, amount);
+2027-01-02T00:34:21.0677404Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0677739Z     │
+2027-01-02T00:34:21.0678098Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0678394Z 
+2027-01-02T00:34:21.0678557Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0679093Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:86:60
+2027-01-02T00:34:21.0679530Z    │
+2027-01-02T00:34:21.0680032Z 86 │         emit PayoutProfileScheduled(merchantId, 1, payout, uint64(block.timestamp), bytes32(0));
+2027-01-02T00:34:21.0680678Z    │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0681036Z    │
+2027-01-02T00:34:21.0681410Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0681960Z    │       
+2027-01-02T00:34:21.0682309Z    │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0682771Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0683249Z    │       
+2027-01-02T00:34:21.0683474Z    │       
+2027-01-02T00:34:21.0683832Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0684119Z 
+2027-01-02T00:34:21.0684335Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0684919Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:136:13
+2027-01-02T00:34:21.0685330Z     │
+2027-01-02T00:34:21.0685799Z 136 │             IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+2027-01-02T00:34:21.0686479Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0686940Z     │
+2027-01-02T00:34:21.0687280Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0687554Z 
+2027-01-02T00:34:21.0687754Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0688360Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:158:13
+2027-01-02T00:34:21.0688788Z     │
+2027-01-02T00:34:21.0689354Z 158 │             IPayMarketRegistry420(_resolveRequired(SwapIds420.CANONICAL_MARKET_REGISTRY)).markets(r.marketId);
+2027-01-02T00:34:21.0690198Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0690624Z     │
+2027-01-02T00:34:21.0690962Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0691239Z 
+2027-01-02T00:34:21.0691583Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0692465Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:148:21
+2027-01-02T00:34:21.0692868Z     │
+2027-01-02T00:34:21.0693374Z 148 │             require(token.balanceOf(address(this)) - beforeBalance == amount, "fund delta");
+2027-01-02T00:34:21.0694009Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0694361Z     │
+2027-01-02T00:34:21.0694761Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0695158Z 
+2027-01-02T00:34:21.0695329Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0695907Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:174:46
+2027-01-02T00:34:21.0696341Z     │
+2027-01-02T00:34:21.0696777Z 174 │             conversionFee: fee, slippageBps: uint16(impact), quotedAt: r.quotedAt
+2027-01-02T00:34:21.0697327Z     │                                              ━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0697667Z     │
+2027-01-02T00:34:21.0698059Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0698486Z     │       
+2027-01-02T00:34:21.0698827Z     │       // casting to 'uint16' is safe because [explain why]
+2027-01-02T00:34:21.0699304Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0699678Z     │       
+2027-01-02T00:34:21.0699902Z     │       
+2027-01-02T00:34:21.0700362Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0700647Z 
+2027-01-02T00:34:21.0700988Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0701731Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:187:17
+2027-01-02T00:34:21.0702305Z     │
+2027-01-02T00:34:21.0702874Z 187 │         require(quotedAt <= block.timestamp && block.timestamp - quotedAt <= QUOTE_LIFETIME, "quote expired");
+2027-01-02T00:34:21.0703518Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0703904Z     │
+2027-01-02T00:34:21.0704258Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0704549Z 
+2027-01-02T00:34:21.0704886Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0705628Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:187:48
+2027-01-02T00:34:21.0706073Z     │
+2027-01-02T00:34:21.0706628Z 187 │         require(quotedAt <= block.timestamp && block.timestamp - quotedAt <= QUOTE_LIFETIME, "quote expired");
+2027-01-02T00:34:21.0707368Z     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0707742Z     │
+2027-01-02T00:34:21.0708091Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0708380Z 
+2027-01-02T00:34:21.0708703Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0709454Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:190:62
+2027-01-02T00:34:21.0709881Z     │
+2027-01-02T00:34:21.0710492Z 190 │         require(i.active && !invoices.isClosed(invoiceId) && block.timestamp <= i.expiresAt, "invoice unavailable");
+2027-01-02T00:34:21.0711240Z     │                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0711625Z     │
+2027-01-02T00:34:21.0712107Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0712387Z 
+2027-01-02T00:34:21.0712604Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0713225Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:192:49
+2027-01-02T00:34:21.0713651Z     │
+2027-01-02T00:34:21.0714080Z 192 │         (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+2027-01-02T00:34:21.0714690Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0715063Z     │
+2027-01-02T00:34:21.0715412Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0715686Z 
+2027-01-02T00:34:21.0715858Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0716423Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/CanonicalPayQuote420.sol:205:49
+2027-01-02T00:34:21.0716834Z     │
+2027-01-02T00:34:21.0717262Z 205 │             expiresAt: deadline < i.expiresAt ? uint64(deadline) : i.expiresAt,
+2027-01-02T00:34:21.0717784Z     │                                                 ━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0718102Z     │
+2027-01-02T00:34:21.0718477Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0718889Z     │       
+2027-01-02T00:34:21.0719220Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0719681Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0720050Z     │       
+2027-01-02T00:34:21.0720272Z     │       
+2027-01-02T00:34:21.0720623Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0720905Z 
+2027-01-02T00:34:21.0721236Z warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0722069Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:171:26
+2027-01-02T00:34:21.0722477Z     │
+2027-01-02T00:34:21.0722934Z 171 │             (bool ok,) = payable(msg.sender).call{value: amount}("");
+2027-01-02T00:34:21.0723449Z     │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0723778Z     │
+2027-01-02T00:34:21.0724123Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+2027-01-02T00:34:21.0724397Z 
+2027-01-02T00:34:21.0724711Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0725466Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:177:21
+2027-01-02T00:34:21.0725951Z     │
+2027-01-02T00:34:21.0726358Z 177 │             require(token.transfer(msg.sender, amount), "fund unwind transfer");
+2027-01-02T00:34:21.0726895Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0727208Z     │
+2027-01-02T00:34:21.0727563Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0727856Z 
+2027-01-02T00:34:21.0728340Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0729194Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:181:9
+2027-01-02T00:34:21.0729603Z     │
+2027-01-02T00:34:21.0730015Z 181 │         emit AuthorizedRefundFundingCancelled(paymentId, asset, amount);
+2027-01-02T00:34:21.0730629Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0730984Z     │
+2027-01-02T00:34:21.0731348Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0731669Z 
+2027-01-02T00:34:21.0732013Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0732617Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:167:41
+2027-01-02T00:34:21.0733029Z     │
+2027-01-02T00:34:21.0733652Z 167 │         (, address canonicalAsset,,,) = IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+2027-01-02T00:34:21.0734507Z     │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0734976Z     │
+2027-01-02T00:34:21.0735340Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0735628Z 
+2027-01-02T00:34:21.0735978Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0736724Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:178:21
+2027-01-02T00:34:21.0737147Z     │
+2027-01-02T00:34:21.0737672Z 178 │             require(token.balanceOf(msg.sender) - beforeRecipient == amount, "fund unwind recipient");
+2027-01-02T00:34:21.0738370Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0738725Z     │
+2027-01-02T00:34:21.0739116Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0739438Z 
+2027-01-02T00:34:21.0739889Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0740621Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:179:21
+2027-01-02T00:34:21.0741027Z     │
+2027-01-02T00:34:21.0741460Z 179 │             require(beforeContract - token.balanceOf(address(this)) == amount, "fund unwind delta");
+2027-01-02T00:34:21.0742217Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0742540Z     │
+2027-01-02T00:34:21.0742924Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0743352Z 
+2027-01-02T00:34:21.0743695Z warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0744419Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:258:28
+2027-01-02T00:34:21.0744826Z     │
+2027-01-02T00:34:21.0745208Z 258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+2027-01-02T00:34:21.0745737Z     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0746076Z     │
+2027-01-02T00:34:21.0746436Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+2027-01-02T00:34:21.0746717Z 
+2027-01-02T00:34:21.0747043Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0747751Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:264:21
+2027-01-02T00:34:21.0748158Z     │
+2027-01-02T00:34:21.0748551Z 264 │             require(token.transfer(recipient, amount), "refund transfer");
+2027-01-02T00:34:21.0749088Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0749409Z     │
+2027-01-02T00:34:21.0749772Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0750111Z 
+2027-01-02T00:34:21.0750611Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0751469Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:217:9
+2027-01-02T00:34:21.0752013Z     │
+2027-01-02T00:34:21.0752376Z 217 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+2027-01-02T00:34:21.0752905Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0753251Z     │
+2027-01-02T00:34:21.0753608Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0753907Z 
+2027-01-02T00:34:21.0754378Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0755244Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:218:9
+2027-01-02T00:34:21.0755658Z     │
+2027-01-02T00:34:21.0756063Z 218 │         emit FundedRefundPaid(refundId, paymentId, recipient, asset, amount);
+2027-01-02T00:34:21.0756677Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0757036Z     │
+2027-01-02T00:34:21.0757382Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0757672Z 
+2027-01-02T00:34:21.0757993Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0758687Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:96:17
+2027-01-02T00:34:21.0759088Z    │
+2027-01-02T00:34:21.0759587Z 96 │         require(block.timestamp <= uint256(limits.quoteTimestamp) + QUOTE_LIFETIME, "stale quote");
+2027-01-02T00:34:21.0760283Z    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0760651Z    │
+2027-01-02T00:34:21.0760995Z    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0761274Z 
+2027-01-02T00:34:21.0761436Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0762205Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:213:85
+2027-01-02T00:34:21.0762611Z     │
+2027-01-02T00:34:21.0763165Z 213 │         refunds[refundId] = Refund(paymentId, asset, recipient, amount, reasonHash, uint64(block.timestamp));
+2027-01-02T00:34:21.0763888Z     │                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0764264Z     │
+2027-01-02T00:34:21.0764639Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0765060Z     │       
+2027-01-02T00:34:21.0765456Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0765921Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0766282Z     │       
+2027-01-02T00:34:21.0766505Z     │       
+2027-01-02T00:34:21.0766860Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0767147Z 
+2027-01-02T00:34:21.0767531Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0768275Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:139:9
+2027-01-02T00:34:21.0768672Z     │
+2027-01-02T00:34:21.0769323Z 139 │         SettlementRouter420(settlementRouter).executeNativeSplit{value: msg.value}(paymentId, q.amount, recipients, bps, 0);
+2027-01-02T00:34:21.0770276Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0770732Z     │
+2027-01-02T00:34:21.0771104Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0771397Z 
+2027-01-02T00:34:21.0771704Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0772520Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:130:9
+2027-01-02T00:34:21.0772922Z     │
+2027-01-02T00:34:21.0773681Z 130 │ …     InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(invoiceId, msg.sender, address(0), q.amount);
+2027-01-02T00:34:21.0774773Z     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0775343Z     │
+2027-01-02T00:34:21.0775711Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0776011Z 
+2027-01-02T00:34:21.0776323Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0777030Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:140:17
+2027-01-02T00:34:21.0777441Z     │
+2027-01-02T00:34:21.0778001Z 140 │           require(payments.recordInvoiceCheckout(invoiceId, msg.sender, q.merchant, address(0), q.amount,
+2027-01-02T00:34:21.0778607Z     │ ┏━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0778986Z 141 │ ┃             address(0), q.amount, q.quoteId, payerNonce)
+2027-01-02T00:34:21.0779595Z     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0779935Z     │
+2027-01-02T00:34:21.0780301Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0780599Z 
+2027-01-02T00:34:21.0780908Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0781599Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:368:9
+2027-01-02T00:34:21.0782142Z     │
+2027-01-02T00:34:21.0782675Z 368 │         IReplayConsumer420(replayAddress).consume(paymentId, ReplayDomainIds420.PAY_SETTLEMENT);
+2027-01-02T00:34:21.0783531Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0783937Z     │
+2027-01-02T00:34:21.0784289Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0784581Z 
+2027-01-02T00:34:21.0784860Z warning[reentrancy-no-eth]: external call can be reentered before `refunds` is updated
+2027-01-02T00:34:21.0785542Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:238:9
+2027-01-02T00:34:21.0785953Z     │
+2027-01-02T00:34:21.0786289Z 238 │         ledger.applyMerchantRefund(paymentId, amount);
+2027-01-02T00:34:21.0786768Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0787092Z     │
+2027-01-02T00:34:21.0787448Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0787741Z 
+2027-01-02T00:34:21.0788216Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0789091Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:143:9
+2027-01-02T00:34:21.0789508Z     │
+2027-01-02T00:34:21.0789919Z 143 │         emit PaymentAuthorized(paymentId, msg.sender, q.amount, q.amount);
+2027-01-02T00:34:21.0790529Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0790890Z     │
+2027-01-02T00:34:21.0791260Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0791558Z 
+2027-01-02T00:34:21.0791980Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2027-01-02T00:34:21.0792699Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:248:21
+2027-01-02T00:34:21.0793106Z     │
+2027-01-02T00:34:21.0793637Z 248 │             require(token.transferFrom(msg.sender, address(this), amount), "refund funding transfer");
+2027-01-02T00:34:21.0794322Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0794709Z     │
+2027-01-02T00:34:21.0795079Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0795380Z 
+2027-01-02T00:34:21.0795766Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0796607Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:165:9
+2027-01-02T00:34:21.0797011Z     │
+2027-01-02T00:34:21.0797463Z 165 │ ┏         SettlementRouter420(settlementRouter).executeNativeSplit{value: q.amount}(
+2027-01-02T00:34:21.0798155Z 166 │ ┃             paymentId, q.amount, policy.recipients, policy.bps, policy.primary
+2027-01-02T00:34:21.0798610Z 167 │ ┃         );
+2027-01-02T00:34:21.0798861Z     │ ┗━━━━━━━━━┛
+2027-01-02T00:34:21.0799083Z     │
+2027-01-02T00:34:21.0799440Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0799737Z 
+2027-01-02T00:34:21.0800096Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0800954Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:173:13
+2027-01-02T00:34:21.0801358Z     │
+2027-01-02T00:34:21.0801959Z 173 │ ┏             SettlementRouter420(settlementRouter).executeNativeSplit{value: policy.tip}(
+2027-01-02T00:34:21.0802859Z 174 │ ┃                 keccak256(abi.encode(keccak256("420/PAY/TIP_DELIVERY/V1"), paymentId)), policy.tip, recipients, bps, 0
+2027-01-02T00:34:21.0803447Z 175 │ ┃             );
+2027-01-02T00:34:21.0803712Z     │ ┗━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0803942Z     │
+2027-01-02T00:34:21.0804295Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0804589Z 
+2027-01-02T00:34:21.0804912Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0805606Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:232:16
+2027-01-02T00:34:21.0806013Z     │
+2027-01-02T00:34:21.0806441Z 232 │             && block.timestamp <= invoice.refundUntil, "refund controller/window");
+2027-01-02T00:34:21.0806982Z     │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0807294Z     │
+2027-01-02T00:34:21.0807632Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0807907Z 
+2027-01-02T00:34:21.0808392Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0809225Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:252:9
+2027-01-02T00:34:21.0809620Z     │
+2027-01-02T00:34:21.0809969Z 252 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+2027-01-02T00:34:21.0810482Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0810776Z     │
+2027-01-02T00:34:21.0811115Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0811368Z 
+2027-01-02T00:34:21.0811952Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0812807Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:253:9
+2027-01-02T00:34:21.0813177Z     │
+2027-01-02T00:34:21.0813535Z 253 │         emit FundedRefundPaid(refundId, paymentId, payment.payer, asset, amount);
+2027-01-02T00:34:21.0813959Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0814213Z     │
+2027-01-02T00:34:21.0814456Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0814639Z 
+2027-01-02T00:34:21.0814780Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0815248Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:234:49
+2027-01-02T00:34:21.0815525Z     │
+2027-01-02T00:34:21.0815841Z 234 │         (address controller,,,, bool active,) = merchants.merchants(invoice.merchantId);
+2027-01-02T00:34:21.0816272Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0816512Z     │
+2027-01-02T00:34:21.0816760Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0816939Z 
+2027-01-02T00:34:21.0817060Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0817555Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:241:89
+2027-01-02T00:34:21.0817829Z     │
+2027-01-02T00:34:21.0818210Z 241 │         refunds[refundId] = Refund(paymentId, asset, payment.payer, amount, reasonHash, uint64(block.timestamp));
+2027-01-02T00:34:21.0818715Z     │                                                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0818974Z     │
+2027-01-02T00:34:21.0819239Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0819590Z     │       
+2027-01-02T00:34:21.0819827Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0820146Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0820396Z     │       
+2027-01-02T00:34:21.0820556Z     │       
+2027-01-02T00:34:21.0820805Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0820993Z 
+2027-01-02T00:34:21.0821223Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0821696Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:249:21
+2027-01-02T00:34:21.0822130Z     │
+2027-01-02T00:34:21.0822479Z 249 │             require(token.balanceOf(address(this)) - beforeContract == amount, "refund funding delta");
+2027-01-02T00:34:21.0822927Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0823164Z     │
+2027-01-02T00:34:21.0823429Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0823643Z 
+2027-01-02T00:34:21.0823885Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0824362Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:258:28
+2027-01-02T00:34:21.0824623Z     │
+2027-01-02T00:34:21.0824895Z 258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+2027-01-02T00:34:21.0825247Z     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0825518Z     │
+2027-01-02T00:34:21.0825760Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0825950Z 
+2027-01-02T00:34:21.0826154Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0826602Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:160:9
+2027-01-02T00:34:21.0826869Z     │
+2027-01-02T00:34:21.0827348Z 160 │ …     InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(invoiceId, msg.sender, address(0), q.amount);
+2027-01-02T00:34:21.0828061Z     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0828403Z     │
+2027-01-02T00:34:21.0828647Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0828901Z 
+2027-01-02T00:34:21.0829113Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0829572Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:177:17
+2027-01-02T00:34:21.0829840Z     │
+2027-01-02T00:34:21.0830233Z 177 │           require(payments.recordNativeCheckoutWithTip(invoiceId, msg.sender, q.merchant, q.amount, policy.tip,
+2027-01-02T00:34:21.0830655Z     │ ┏━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0830966Z 178 │ ┃             q.quoteId, payerNonce) == paymentId, "checkout payment identity");
+2027-01-02T00:34:21.0831367Z     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0831568Z     │
+2027-01-02T00:34:21.0831942Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0832157Z 
+2027-01-02T00:34:21.0832393Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0832891Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:265:21
+2027-01-02T00:34:21.0833159Z     │
+2027-01-02T00:34:21.0833481Z 265 │             require(token.balanceOf(recipient) - beforeRecipient == amount, "recipient delta");
+2027-01-02T00:34:21.0833911Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0834164Z     │
+2027-01-02T00:34:21.0834425Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0834633Z 
+2027-01-02T00:34:21.0834860Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0835340Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/RefundManager420.sol:266:21
+2027-01-02T00:34:21.0835599Z     │
+2027-01-02T00:34:21.0835960Z 266 │             require(beforeContract - token.balanceOf(address(this)) == amount, "payout delta");
+2027-01-02T00:34:21.0836416Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0836683Z     │
+2027-01-02T00:34:21.0836967Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0837178Z 
+2027-01-02T00:34:21.0837498Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0838070Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:179:9
+2027-01-02T00:34:21.0838360Z     │
+2027-01-02T00:34:21.0838666Z 179 │         emit PaymentAuthorized(paymentId, msg.sender, msg.value, q.amount);
+2027-01-02T00:34:21.0839078Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0839335Z     │
+2027-01-02T00:34:21.0839589Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0839793Z 
+2027-01-02T00:34:21.0840084Z warning[missing-events-access-control]: `approvedInvoiceGuards` is changed without an event but is used for access control
+2027-01-02T00:34:21.0840631Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:70:9
+2027-01-02T00:34:21.0840914Z    │
+2027-01-02T00:34:21.0841215Z 70 │         approvedInvoiceGuards[guard] = approved ? guard.codehash : bytes32(0);
+2027-01-02T00:34:21.0841570Z    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0841877Z    │
+2027-01-02T00:34:21.0842188Z    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0842428Z 
+2027-01-02T00:34:21.0842626Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0843109Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:195:9
+2027-01-02T00:34:21.0843390Z     │
+2027-01-02T00:34:21.0843947Z 195 │ …     InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(r.invoiceId, msg.sender, r.settlementAsset, q.invoiceAmount);
+2027-01-02T00:34:21.0844814Z     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0845191Z     │
+2027-01-02T00:34:21.0845544Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0845748Z 
+2027-01-02T00:34:21.0845941Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0846449Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:200:46
+2027-01-02T00:34:21.0846741Z     │
+2027-01-02T00:34:21.0847072Z 200 │           (uint256 spent, uint256 delivered) = ICanonicalSettlement420(settlementAdapter)
+2027-01-02T00:34:21.0847539Z     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0847880Z 201 │ ┃             .execute(q.swap, msg.sender, q.recipient, r.minOutput);
+2027-01-02T00:34:21.0848261Z     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0848526Z     │
+2027-01-02T00:34:21.0848796Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0848998Z 
+2027-01-02T00:34:21.0849200Z warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+2027-01-02T00:34:21.0849648Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:203:17
+2027-01-02T00:34:21.0849927Z     │
+2027-01-02T00:34:21.0850300Z 203 │           require(payments.recordInvoiceCheckout(r.invoiceId, msg.sender, q.merchant, r.inputAsset, spent,
+2027-01-02T00:34:21.0850702Z     │ ┏━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0851119Z 204 │ ┃             r.settlementAsset, delivered, q.swap.quoteId, r.payerNonce) == paymentId, "checkout payment identity");
+2027-01-02T00:34:21.0851613Z     │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0851998Z     │
+2027-01-02T00:34:21.0852268Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0852473Z 
+2027-01-02T00:34:21.0852742Z warning[missing-events-access-control]: `paidAmount` is changed without an event but is used for access control
+2027-01-02T00:34:21.0853247Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:292:13
+2027-01-02T00:34:21.0853538Z     │
+2027-01-02T00:34:21.0853752Z 292 │             paidAmount[invoiceId] = amount;
+2027-01-02T00:34:21.0854021Z     │             ━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0854227Z     │
+2027-01-02T00:34:21.0854520Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0854756Z 
+2027-01-02T00:34:21.0855048Z warning[missing-events-access-control]: `closed` is changed without an event but is used for access control
+2027-01-02T00:34:21.0855585Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:293:13
+2027-01-02T00:34:21.0855878Z     │
+2027-01-02T00:34:21.0856087Z 293 │             closed[invoiceId] = true;
+2027-01-02T00:34:21.0856351Z     │             ━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0856561Z     │
+2027-01-02T00:34:21.0856922Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0857166Z 
+2027-01-02T00:34:21.0857478Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0858047Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:205:9
+2027-01-02T00:34:21.0858348Z     │
+2027-01-02T00:34:21.0858637Z 205 │         emit PaymentAuthorized(paymentId, msg.sender, spent, delivered);
+2027-01-02T00:34:21.0859034Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0859386Z     │
+2027-01-02T00:34:21.0859701Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0859939Z 
+2027-01-02T00:34:21.0860230Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0860875Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:221:35
+2027-01-02T00:34:21.0861232Z     │
+2027-01-02T00:34:21.0861730Z 221 │           (inputSpent, delivered) = ICanonicalSettlement420(settlementAdapter).execute{ value: msg.value }(
+2027-01-02T00:34:21.0862372Z     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0862687Z 222 │ ┃             q, payer, recipient, invoiceSettlementAmount
+2027-01-02T00:34:21.0862960Z 223 │ ┃         );
+2027-01-02T00:34:21.0863164Z     │ ┗━━━━━━━━━┛
+2027-01-02T00:34:21.0863340Z     │
+2027-01-02T00:34:21.0863606Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0863808Z 
+2027-01-02T00:34:21.0863938Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0864310Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:28:43
+2027-01-02T00:34:21.0864608Z    │
+2027-01-02T00:34:21.0864869Z 28 │     bytes3 public constant CURRENCY_CAD = bytes3("CAD");
+2027-01-02T00:34:21.0865184Z    │                                           ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0865413Z    │
+2027-01-02T00:34:21.0865698Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0865996Z    │       
+2027-01-02T00:34:21.0866244Z    │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0866576Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0866838Z    │       
+2027-01-02T00:34:21.0867051Z    │       
+2027-01-02T00:34:21.0867303Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0867482Z 
+2027-01-02T00:34:21.0867599Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0867965Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:145:32
+2027-01-02T00:34:21.0868236Z     │
+2027-01-02T00:34:21.0868461Z 145 │         uint64 minActivation = uint64(block.timestamp);
+2027-01-02T00:34:21.0868760Z     │                                ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0868968Z     │
+2027-01-02T00:34:21.0869300Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0869581Z     │       
+2027-01-02T00:34:21.0869818Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0870133Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0870373Z     │       
+2027-01-02T00:34:21.0870530Z     │       
+2027-01-02T00:34:21.0870771Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0870953Z 
+2027-01-02T00:34:21.0871062Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0871462Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:29:43
+2027-01-02T00:34:21.0871731Z    │
+2027-01-02T00:34:21.0872098Z 29 │     bytes3 public constant CURRENCY_USD = bytes3("USD");
+2027-01-02T00:34:21.0872400Z    │                                           ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0872605Z    │
+2027-01-02T00:34:21.0872859Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0873148Z    │       
+2027-01-02T00:34:21.0873369Z    │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0873667Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0873896Z    │       
+2027-01-02T00:34:21.0874046Z    │       
+2027-01-02T00:34:21.0874276Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0874457Z 
+2027-01-02T00:34:21.0874567Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0874910Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:30:43
+2027-01-02T00:34:21.0875180Z    │
+2027-01-02T00:34:21.0875393Z 30 │     bytes3 public constant CURRENCY_420 = bytes3("420");
+2027-01-02T00:34:21.0875672Z    │                                           ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0875872Z    │
+2027-01-02T00:34:21.0876123Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0876392Z    │       
+2027-01-02T00:34:21.0876612Z    │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0876910Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0877147Z    │       
+2027-01-02T00:34:21.0877299Z    │       
+2027-01-02T00:34:21.0877572Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0877750Z 
+2027-01-02T00:34:21.0877863Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0878222Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:147:29
+2027-01-02T00:34:21.0878494Z     │
+2027-01-02T00:34:21.0878733Z 147 │             minActivation = uint64(block.timestamp + 1 days);
+2027-01-02T00:34:21.0879119Z     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0879392Z     │
+2027-01-02T00:34:21.0879654Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0879926Z     │       
+2027-01-02T00:34:21.0880165Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0880482Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0880730Z     │       
+2027-01-02T00:34:21.0880895Z     │       
+2027-01-02T00:34:21.0881144Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0881335Z 
+2027-01-02T00:34:21.0881550Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0882145Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/MerchantRegistry420.sol:199:29
+2027-01-02T00:34:21.0882444Z     │
+2027-01-02T00:34:21.0882769Z 199 │             if (p.active && p.activatesAt <= block.timestamp) return (p.primary, v, p.planHash);
+2027-01-02T00:34:21.0883166Z     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0883391Z     │
+2027-01-02T00:34:21.0883639Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0883831Z 
+2027-01-02T00:34:21.0884138Z warning[missing-events-access-control]: `payments` is changed without an event but is used for access control
+2027-01-02T00:34:21.0884635Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRegistry420.sol:146:9
+2027-01-02T00:34:21.0884913Z     │
+2027-01-02T00:34:21.0885121Z 146 │         p.receiptHash = receiptHash;
+2027-01-02T00:34:21.0885362Z     │         ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0885544Z     │
+2027-01-02T00:34:21.0885827Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0886049Z 
+2027-01-02T00:34:21.0886346Z warning[missing-events-access-control]: `checkoutPaymentForInvoice` is changed without an event but is used for access control
+2027-01-02T00:34:21.0886978Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRegistry420.sol:227:9
+2027-01-02T00:34:21.0887257Z     │
+2027-01-02T00:34:21.0887498Z 227 │         checkoutPaymentForInvoice[invoiceId] = paymentId;
+2027-01-02T00:34:21.0887808Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0888031Z     │
+2027-01-02T00:34:21.0888304Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2027-01-02T00:34:21.0888522Z 
+2027-01-02T00:34:21.0888691Z warning[uninitialized-local]: local variable is read before being initialized
+2027-01-02T00:34:21.0889103Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:90:13
+2027-01-02T00:34:21.0889379Z    │
+2027-01-02T00:34:21.0889560Z 90 │             total += bps[i];
+2027-01-02T00:34:21.0889772Z    │             ━━━━━
+2027-01-02T00:34:21.0889939Z    │
+2027-01-02T00:34:21.0890188Z    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+2027-01-02T00:34:21.0890399Z 
+2027-01-02T00:34:21.0890546Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2027-01-02T00:34:21.0890944Z    ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:89:13
+2027-01-02T00:34:21.0891218Z    │
+2027-01-02T00:34:21.0891461Z 89 │             require(recipients[i] != address(0), "zero recipient");
+2027-01-02T00:34:21.0891929Z    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0892198Z    │
+2027-01-02T00:34:21.0892458Z    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2027-01-02T00:34:21.0892664Z 
+2027-01-02T00:34:21.0892825Z warning[uninitialized-local]: local variable is read before being initialized
+2027-01-02T00:34:21.0893274Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:107:13
+2027-01-02T00:34:21.0893543Z     │
+2027-01-02T00:34:21.0893718Z 107 │             totalBps += bps[i];
+2027-01-02T00:34:21.0893949Z     │             ━━━━━━━━
+2027-01-02T00:34:21.0894127Z     │
+2027-01-02T00:34:21.0894372Z     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+2027-01-02T00:34:21.0894566Z 
+2027-01-02T00:34:21.0894722Z warning[uninitialized-local]: local variable is read before being initialized
+2027-01-02T00:34:21.0895219Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:109:13
+2027-01-02T00:34:21.0895497Z     │
+2027-01-02T00:34:21.0895700Z 109 │             assigned += amounts[i];
+2027-01-02T00:34:21.0895934Z     │             ━━━━━━━━
+2027-01-02T00:34:21.0896110Z     │
+2027-01-02T00:34:21.0896352Z     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+2027-01-02T00:34:21.0896536Z 
+2027-01-02T00:34:21.0896844Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0897377Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:226:9
+2027-01-02T00:34:21.0897641Z     │
+2027-01-02T00:34:21.0897908Z 226 │         emit PaymentAuthorized(paymentId, payer, inputSpent, delivered);
+2027-01-02T00:34:21.0898290Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0898527Z     │
+2027-01-02T00:34:21.0898762Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0898946Z 
+2027-01-02T00:34:21.0899162Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0899548Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:168:49
+2027-01-02T00:34:21.0899822Z     │
+2027-01-02T00:34:21.0900101Z 168 │         (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+2027-01-02T00:34:21.0900493Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0900727Z     │
+2027-01-02T00:34:21.0900968Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0901146Z 
+2027-01-02T00:34:21.0901459Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0902069Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:243:35
+2027-01-02T00:34:21.0902346Z     │
+2027-01-02T00:34:21.0902747Z 243 │           (inputSpent, delivered) = ICanonicalSplitSettlement420(settlementAdapter).executeSplit{ value: msg.value }(
+2027-01-02T00:34:21.0903198Z     │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+2027-01-02T00:34:21.0903565Z 244 │ ┃             q, payer, paymentId, invoiceSettlementAmount, recipients, bps, primaryIndex
+2027-01-02T00:34:21.0903893Z 245 │ ┃         );
+2027-01-02T00:34:21.0904078Z     │ ┗━━━━━━━━━┛
+2027-01-02T00:34:21.0904230Z     │
+2027-01-02T00:34:21.0904468Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0904658Z 
+2027-01-02T00:34:21.0904873Z warning[reentrancy-balance]: external call can be reentered before a stale contract balance is checked
+2027-01-02T00:34:21.0905348Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:133:30
+2027-01-02T00:34:21.0905619Z     │
+2027-01-02T00:34:21.0905864Z 133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+2027-01-02T00:34:21.0906198Z     │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0906424Z     │
+2027-01-02T00:34:21.0906682Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-balance
+2027-01-02T00:34:21.0906871Z 
+2027-01-02T00:34:21.0907063Z warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `_entered` is updated
+2027-01-02T00:34:21.0907502Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:133:30
+2027-01-02T00:34:21.0907780Z     │
+2027-01-02T00:34:21.0908023Z 133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+2027-01-02T00:34:21.0908344Z     │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0908554Z     │
+2027-01-02T00:34:21.0908808Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+2027-01-02T00:34:21.0908999Z 
+2027-01-02T00:34:21.0909102Z warning[calls-loop]: external call inside a loop
+2027-01-02T00:34:21.0909450Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:133:30
+2027-01-02T00:34:21.0909715Z     │
+2027-01-02T00:34:21.0909950Z 133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+2027-01-02T00:34:21.0910338Z     │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0910570Z     │
+2027-01-02T00:34:21.0910795Z     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+2027-01-02T00:34:21.0910967Z 
+2027-01-02T00:34:21.0911256Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0911902Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:136:13
+2027-01-02T00:34:21.0912223Z     │
+2027-01-02T00:34:21.0912551Z 136 │             emit SplitPaid(paymentId, recipients[i], amounts[i], bps[i]);
+2027-01-02T00:34:21.0912913Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0913146Z     │
+2027-01-02T00:34:21.0913389Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0913580Z 
+2027-01-02T00:34:21.0913873Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0914415Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:139:9
+2027-01-02T00:34:21.0914694Z     │
+2027-01-02T00:34:21.0914926Z 139 │         emit NativeSettlement(paymentId, address(0), amount);
+2027-01-02T00:34:21.0915252Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0915471Z     │
+2027-01-02T00:34:21.0915701Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0915898Z 
+2027-01-02T00:34:21.0916038Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2027-01-02T00:34:21.0916420Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:134:26
+2027-01-02T00:34:21.0916686Z     │
+2027-01-02T00:34:21.0916889Z 134 │                 if (!ok) revert TransferFailed();
+2027-01-02T00:34:21.0917172Z     │                          ━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0917379Z     │
+2027-01-02T00:34:21.0917640Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2027-01-02T00:34:21.0917837Z 
+2027-01-02T00:34:21.0918065Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0918536Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:138:13
+2027-01-02T00:34:21.0918804Z     │
+2027-01-02T00:34:21.0919077Z 138 │         if (address(this).balance != residualBefore) revert AccountingMismatch();
+2027-01-02T00:34:21.0919435Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0919663Z     │
+2027-01-02T00:34:21.0919919Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0920122Z 
+2027-01-02T00:34:21.0920385Z warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+2027-01-02T00:34:21.0920900Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:162:14
+2027-01-02T00:34:21.0921171Z     │
+2027-01-02T00:34:21.0921463Z 162 │         if (!token.transferFrom(payer, address(this), amount)) revert TransferFailed();
+2027-01-02T00:34:21.0921947Z     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0922187Z     │
+2027-01-02T00:34:21.0922445Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+2027-01-02T00:34:21.0922637Z 
+2027-01-02T00:34:21.0922819Z warning[reentrancy-no-eth]: external call can be reentered before `_entered` is updated
+2027-01-02T00:34:21.0923254Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:162:14
+2027-01-02T00:34:21.0923526Z     │
+2027-01-02T00:34:21.0923820Z 162 │         if (!token.transferFrom(payer, address(this), amount)) revert TransferFailed();
+2027-01-02T00:34:21.0924195Z     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0924412Z     │
+2027-01-02T00:34:21.0924748Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0924946Z 
+2027-01-02T00:34:21.0925086Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0925465Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:190:49
+2027-01-02T00:34:21.0925728Z     │
+2027-01-02T00:34:21.0926007Z 190 │         (address controller,,,, bool active,) = merchants.merchants(merchantId);
+2027-01-02T00:34:21.0926384Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0926610Z     │
+2027-01-02T00:34:21.0926895Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0927071Z 
+2027-01-02T00:34:21.0927237Z warning[reentrancy-no-eth]: external call can be reentered before `_entered` is updated
+2027-01-02T00:34:21.0927669Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:220:37
+2027-01-02T00:34:21.0927940Z     │
+2027-01-02T00:34:21.0928263Z 220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+2027-01-02T00:34:21.0928667Z     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0928891Z     │
+2027-01-02T00:34:21.0929123Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2027-01-02T00:34:21.0929309Z 
+2027-01-02T00:34:21.0929441Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0929796Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:201:79
+2027-01-02T00:34:21.0930067Z     │
+2027-01-02T00:34:21.0930429Z 201 │         _createInvoice(invoiceId, Invoice(merchantId, controller, bytes32(0), bytes3("420"), subtotal + tax,
+2027-01-02T00:34:21.0930883Z     │                                                                               ━━━━━━━━━━━━━
+2027-01-02T00:34:21.0931123Z     │
+2027-01-02T00:34:21.0931376Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0931650Z     │       
+2027-01-02T00:34:21.0932022Z     │       // casting to 'bytes3' is safe because [explain why]
+2027-01-02T00:34:21.0932353Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0932597Z     │       
+2027-01-02T00:34:21.0932757Z     │       
+2027-01-02T00:34:21.0933009Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0933189Z 
+2027-01-02T00:34:21.0933489Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0934036Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:222:13
+2027-01-02T00:34:21.0934323Z     │
+2027-01-02T00:34:21.0934584Z 222 │             emit SplitPaid(paymentId, recipients[i], amounts[i], bps[i]);
+2027-01-02T00:34:21.0935068Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0935324Z     │
+2027-01-02T00:34:21.0935573Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0935833Z 
+2027-01-02T00:34:21.0936072Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0936565Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:163:13
+2027-01-02T00:34:21.0936844Z     │
+2027-01-02T00:34:21.0937173Z 163 │         if (token.balanceOf(address(this)) - balanceBefore != amount) revert AccountingMismatch();
+2027-01-02T00:34:21.0937604Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0937839Z     │
+2027-01-02T00:34:21.0938153Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0938366Z 
+2027-01-02T00:34:21.0938576Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0939048Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:223:33
+2027-01-02T00:34:21.0939325Z     │
+2027-01-02T00:34:21.0939612Z 223 │         require(i.amount > 0 && i.expiresAt > block.timestamp, "amount/expiry");
+2027-01-02T00:34:21.0939978Z     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0940201Z     │
+2027-01-02T00:34:21.0940441Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0940633Z 
+2027-01-02T00:34:21.0940771Z warning[unused-return]: return value of an external call is not used
+2027-01-02T00:34:21.0941155Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:219:53
+2027-01-02T00:34:21.0941434Z     │
+2027-01-02T00:34:21.0941735Z 219 │             (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+2027-01-02T00:34:21.0942318Z     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0942586Z     │
+2027-01-02T00:34:21.0942827Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2027-01-02T00:34:21.0943012Z 
+2027-01-02T00:34:21.0943317Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0943860Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:248:9
+2027-01-02T00:34:21.0944136Z     │
+2027-01-02T00:34:21.0944415Z 248 │         emit PaymentAuthorized(paymentId, payer, inputSpent, delivered);
+2027-01-02T00:34:21.0944802Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0945038Z     │
+2027-01-02T00:34:21.0945279Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0945484Z 
+2027-01-02T00:34:21.0945581Z warning[calls-loop]: external call inside a loop
+2027-01-02T00:34:21.0945935Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:219:39
+2027-01-02T00:34:21.0946212Z     │
+2027-01-02T00:34:21.0946467Z 219 │             uint256 recipientBefore = token.balanceOf(recipients[i]);
+2027-01-02T00:34:21.0946829Z     │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0947048Z     │
+2027-01-02T00:34:21.0947266Z     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+2027-01-02T00:34:21.0947439Z 
+2027-01-02T00:34:21.0947543Z warning[calls-loop]: external call inside a loop
+2027-01-02T00:34:21.0947896Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:220:37
+2027-01-02T00:34:21.0948176Z     │
+2027-01-02T00:34:21.0948504Z 220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+2027-01-02T00:34:21.0948925Z     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0949165Z     │
+2027-01-02T00:34:21.0949402Z     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+2027-01-02T00:34:21.0949570Z 
+2027-01-02T00:34:21.0949673Z warning[calls-loop]: external call inside a loop
+2027-01-02T00:34:21.0950021Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:221:17
+2027-01-02T00:34:21.0950330Z     │
+2027-01-02T00:34:21.0950749Z 221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+2027-01-02T00:34:21.0951164Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0951376Z     │
+2027-01-02T00:34:21.0951600Z     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+2027-01-02T00:34:21.0951887Z 
+2027-01-02T00:34:21.0952073Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2027-01-02T00:34:21.0952490Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:220:80
+2027-01-02T00:34:21.0952834Z     │
+2027-01-02T00:34:21.0953156Z 220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+2027-01-02T00:34:21.0953591Z     │                                                                                ━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0953840Z     │
+2027-01-02T00:34:21.0954095Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2027-01-02T00:34:21.0954308Z 
+2027-01-02T00:34:21.0954450Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2027-01-02T00:34:21.0954850Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:221:81
+2027-01-02T00:34:21.0955125Z     │
+2027-01-02T00:34:21.0955466Z 221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+2027-01-02T00:34:21.0955930Z     │                                                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0956185Z     │
+2027-01-02T00:34:21.0956444Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2027-01-02T00:34:21.0956646Z 
+2027-01-02T00:34:21.0956875Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0957345Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:221:17
+2027-01-02T00:34:21.0957619Z     │
+2027-01-02T00:34:21.0957958Z 221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+2027-01-02T00:34:21.0958401Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0958637Z     │
+2027-01-02T00:34:21.0958893Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0959102Z 
+2027-01-02T00:34:21.0959392Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0959933Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:270:9
+2027-01-02T00:34:21.0960198Z     │
+2027-01-02T00:34:21.0960447Z 270 │         emit PaymentAuthorized(paymentId, payer, amount, amount);
+2027-01-02T00:34:21.0960795Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0961025Z     │
+2027-01-02T00:34:21.0961261Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0961493Z 
+2027-01-02T00:34:21.0961722Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2027-01-02T00:34:21.0962306Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/SettlementRouter420.sol:224:13
+2027-01-02T00:34:21.0962579Z     │
+2027-01-02T00:34:21.0962896Z 224 │         if (token.balanceOf(address(this)) != expectedResidual) revert AccountingMismatch();
+2027-01-02T00:34:21.0963302Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0963526Z     │
+2027-01-02T00:34:21.0963842Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2027-01-02T00:34:21.0964040Z 
+2027-01-02T00:34:21.0964277Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2027-01-02T00:34:21.0964751Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:288:9
+2027-01-02T00:34:21.0965010Z     │
+2027-01-02T00:34:21.0965324Z 288 │ ┏         SettlementRouter420(settlementRouter).executeNativeSplit{ value: msg.value }(
+2027-01-02T00:34:21.0965736Z 289 │ ┃             paymentId, msg.value, recipients, bps, primaryIndex
+2027-01-02T00:34:21.0966003Z 290 │ ┃         );
+2027-01-02T00:34:21.0966183Z     │ ┗━━━━━━━━━┛
+2027-01-02T00:34:21.0966342Z     │
+2027-01-02T00:34:21.0966581Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2027-01-02T00:34:21.0966767Z 
+2027-01-02T00:34:21.0966979Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0967437Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/InvoiceRegistry420.sol:288:17
+2027-01-02T00:34:21.0967707Z     │
+2027-01-02T00:34:21.0967936Z 288 │         require(block.timestamp <= i.expiresAt, "expired");
+2027-01-02T00:34:21.0968236Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0968449Z     │
+2027-01-02T00:34:21.0968679Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0968852Z 
+2027-01-02T00:34:21.0969151Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2027-01-02T00:34:21.0969675Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:291:9
+2027-01-02T00:34:21.0969928Z     │
+2027-01-02T00:34:21.0970190Z 291 │         emit PaymentAuthorized(paymentId, payer, msg.value, msg.value);
+2027-01-02T00:34:21.0970553Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0970788Z     │
+2027-01-02T00:34:21.0971060Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2027-01-02T00:34:21.0971247Z 
+2027-01-02T00:34:21.0971453Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0972030Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:317:17
+2027-01-02T00:34:21.0972317Z     │
+2027-01-02T00:34:21.0972622Z 317 │         require(block.timestamp <= uint256(q.quotedAt) + QUOTE_LIFETIME, "stale quote");
+2027-01-02T00:34:21.0973021Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0973252Z     │
+2027-01-02T00:34:21.0973490Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0973677Z 
+2027-01-02T00:34:21.0973884Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2027-01-02T00:34:21.0974327Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/pay/PaymentRouter420.sol:334:42
+2027-01-02T00:34:21.0974600Z     │
+2027-01-02T00:34:21.0975034Z 334 │         if (fees.quoteId != q.quoteId || block.timestamp > fees.expiresAt) revert Errors420.StaleQuote(q.quoteId);
+2027-01-02T00:34:21.0975504Z     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0975746Z     │
+2027-01-02T00:34:21.0975984Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2027-01-02T00:34:21.0976172Z 
+2027-01-02T00:34:21.0976396Z warning[unsafe-typecast]: typecast can truncate values
+2027-01-02T00:34:21.0976780Z     ╭▸ /tmp/tmp.7ZEZkK4JyP/contracts/src/apps/ProtocolRegistry.sol:184:13
+2027-01-02T00:34:21.0977052Z     │
+2027-01-02T00:34:21.0977241Z 184 │             uint64(block.timestamp),
+2027-01-02T00:34:21.0977485Z     │             ━━━━━━━━━━━━━━━━━━━━━━━
+2027-01-02T00:34:21.0977677Z     │
+2027-01-02T00:34:21.0977932Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2027-01-02T00:34:21.0978205Z     │       
+2027-01-02T00:34:21.0978431Z     │       // casting to 'uint64' is safe because [explain why]
+2027-01-02T00:34:21.0978795Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2027-01-02T00:34:21.0979044Z     │       
+2027-01-02T00:34:21.0979202Z     │       
+2027-01-02T00:34:21.0979439Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2027-01-02T00:34:21.0979618Z 
+2027-01-02T00:34:25.2892697Z LOCAL_MERCHANT_REGISTERED 0x044b25179b5bb2db58af70f2adb855d9983f13c8765ef067f7c6a7749f77cd8b
+2027-01-02T00:34:25.3986788Z LOCAL_FINALIZED_PAYOUT_CHECK 0x81432109230dbcae15bba669ad7cdb2e1b8da3de9a2e9a0823302843ae43ef8f 1798850065
+2027-01-02T00:34:25.3994434Z LOCAL_RPC_CALL_ERROR 0x10a76eda execution reverted
+2027-01-02T00:34:25.4000896Z test_actual_signed_invoice_purchase_refund_and_recovery (puffbuddies.tests.test_pb_r13_merchant_chain.ActualMerchantChain.test_actual_signed_invoice_purchase_refund_and_recovery) ... ERROR
+2027-01-02T00:34:25.4001537Z 
+2027-01-02T00:34:25.4001646Z ======================================================================
+2027-01-02T00:34:25.4002561Z ERROR: test_actual_signed_invoice_purchase_refund_and_recovery (puffbuddies.tests.test_pb_r13_merchant_chain.ActualMerchantChain.test_actual_signed_invoice_purchase_refund_and_recovery)
+2027-01-02T00:34:25.4003146Z ----------------------------------------------------------------------
+2027-01-02T00:34:25.4003435Z Traceback (most recent call last):
+2027-01-02T00:34:25.4009633Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/tests/test_pb_r13_merchant_chain.py", line 201, in test_actual_signed_invoice_purchase_refund_and_recovery
+2027-01-02T00:34:25.4010353Z     self.assertEqual(address(actual._view(merchants,"10a76eda",merchant_id[2:],3,block)[0]),payout.lower())
+2027-01-02T00:34:25.4010732Z                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T00:34:25.4011209Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/integrations/chain_reader.py", line 151, in _view
+2027-01-02T00:34:25.4011646Z     return words(self._rpc("eth_call", [
+2027-01-02T00:34:25.4012052Z                  ^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T00:34:25.4012468Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/puffbuddies/integrations/chain_reader.py", line 123, in _rpc
+2027-01-02T00:34:25.4012958Z     raise ProviderUnavailable("canonical RPC response unavailable")
+2027-01-02T00:34:25.4013387Z puffbuddies.integrations.native_transport.ProviderUnavailable: canonical RPC response unavailable
+2027-01-02T00:34:25.4013683Z 
+2027-01-02T00:34:25.4013805Z ----------------------------------------------------------------------
+2027-01-02T00:34:25.4014051Z Ran 1 test in 3.309s
+2027-01-02T00:34:25.4014151Z 
+2027-01-02T00:34:25.4014223Z FAILED (errors=1)
+2027-01-02T00:34:25.4481688Z ##[error]Process completed with exit code 1.
+2027-01-02T00:34:25.4572635Z Post job cleanup.
+2027-01-02T00:34:25.5232568Z [command]/usr/bin/git version
+2027-01-02T00:34:25.5265591Z git version 2.56.1
+2027-01-02T00:34:25.5291422Z Temporarily overriding HOME='/home/runner/work/_temp/29f560d6-3924-4aad-b25b-3c8d7aa39d15' before making global git config changes
+2027-01-02T00:34:25.5292508Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T00:34:25.5295837Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2027-01-02T00:34:25.5329198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T00:34:25.5355088Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T00:34:25.5567721Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T00:34:25.5603032Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T00:34:25.5829866Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T00:34:25.5852657Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T00:34:25.6176092Z Cleaning up orphan processes
+2027-01-02T00:34:25.6408243Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

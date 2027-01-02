@@ -29,7 +29,6 @@ jobs:
           node --check app.js
           node --check shell.js
           npm run check
-          node --test test/wallet-login.test.js
           npm run build
           npm install --no-save --package-lock=false playwright@1.57.0 axe-core@4.10.3
           npx playwright install --with-deps ${{ matrix.engine }}

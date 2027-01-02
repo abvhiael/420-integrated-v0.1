@@ -497,10 +497,10 @@ $("refresh-notifications").addEventListener("click",()=>guarded(refreshNotices,"
 $("load-notification-preferences").addEventListener("click",()=>guarded(async()=>{
   const data=await api.notificationPreferences();
   clientState.applyAuthorityGeneration(generationOf(data));
-  for(const k of ["matches","messages","account","safety"])$("notification-preferences").elements.namedItem(k).checked=data.preferences[k]===true;
+  for(const k of ["matches","messages","account","safety"])$("notification-preferences").elements.namedItem("notify-"+k).checked=data.preferences[k]===true;
 },"notification-list"));
 $("notification-preferences").addEventListener("submit",ev=>{
-  ev.preventDefault();const values={};for(const k of ["matches","messages","account","safety"])values[k]=ev.currentTarget.elements.namedItem(k).checked;
+  ev.preventDefault();const values={};for(const k of ["matches","messages","account","safety"])values[k]=ev.currentTarget.elements.namedItem("notify-"+k).checked;
   guarded(async()=>{await api.saveNotificationPreferences(values);clearNotices();await refreshNotices()},"notification-list");
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearNotices();else if(clientState.status==="SIGNED_IN")guarded(refreshNotices,"notification-list")});

@@ -19,13 +19,14 @@ func TestBAC08RuntimeSecurityRecovery(t *testing.T){
  if os.Getenv("ACCOUNT420_TEST_DSN")==""{t.Fatal("isolated PostgreSQL required")}
  ctx:=context.Background();store,broker,_,h:=fixture(t)
  ids:=[]string{};cookies:=[]*http.Cookie{};for i:=0;i<3;i++{id,e:=newID();if e!=nil{t.Fatal(e)};ids=append(ids,id);cookies=append(cookies,bc05Login(t,h,broker,id,fmt.Sprintf("198.51.100.%d",230+i)))}
+ for _,pair:=range [][2]string{{ids[0],ids[1]},{ids[1],ids[0]}}{if e:=store.Relationship(ctx,pair[0],pair[1],"follow",true);e!=nil{t.Fatal(e)}}
  role:="bac08_runtime_"+strings.ReplaceAll(ids[0],"-","")
  admin:=func(q string){t.Helper();if _,e:=store.DB.ExecContext(ctx,q);e!=nil{t.Fatal(q,e)}}
  admin("CREATE ROLE "+role+" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT")
  defer func(){admin("DROP OWNED BY "+role);admin("DROP ROLE "+role)}()
  admin("GRANT USAGE ON SCHEMA bg_account_social TO "+role)
  admin("GRANT SELECT,UPDATE(display_name) ON bg_account_social.members TO "+role)
- admin("GRANT SELECT ON bg_account_social.blocks TO "+role)
+ admin("GRANT SELECT ON bg_account_social.blocks,bg_account_social.follows TO "+role)
  grants,e:=os.ReadFile("../../deployments/bong-goggles-baccarat/runtime-grants.sql");if e!=nil{t.Fatal(e)}
  db,e:=sql.Open("postgres",os.Getenv("ACCOUNT420_TEST_DSN"));if e!=nil{t.Fatal(e)};defer db.Close();db.SetMaxOpenConns(1);db.SetMaxIdleConns(1)
  if _,e=db.ExecContext(ctx,"SET ROLE "+role);e!=nil{t.Fatal(e)}
@@ -44,7 +45,7 @@ func TestBAC08RuntimeSecurityRecovery(t *testing.T){
  if _,e=act(2,"join","","",0);!errors.Is(e,ErrNotFound){t.Fatal("uninvited join",e)}
  must(0,"invite",ids[1],"",0);must(1,"join","","",0)
  if _,e=act(1,"start","","",0);!errors.Is(e,ErrForbidden){t.Fatal("nonhost start",e)}
- must(0,"start","","",0)
+ must(0,"ready","","",0);must(1,"ready","","",0);must(0,"start","","",0)
  if _,e=act(0,"select","","PLAYER",500001);!errors.Is(e,ErrInvalid){t.Fatal("invalid stake",e)}
  must(0,"select","","BANKER",100);must(1,"disconnect","","",0)
  path:="/v1/baccarat-tables/"+id+"/action"

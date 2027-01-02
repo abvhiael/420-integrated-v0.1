@@ -8,14 +8,14 @@ export function validateRoomChat(r,room,after=0){
  if(c.hasMore&&c.messages.length!==50)return null;
  return c;
 }
-export function mountRoomChat(root,{client,roomId,principal,actor,win=window}){
- if(!client?.enabled||!isSubjectID(roomId)||!isSubjectID(actor))throw Error('Invalid room chat context');
+export function mountRoomChat(root,{client,roomId,principal,actor,win=window,channel="classic-rooms"}){
+ if(!["classic-rooms","baccarat-tables"].includes(channel)||!client?.enabled||!isSubjectID(roomId)||!isSubjectID(actor))throw Error('Invalid room chat context');
  const doc=root.ownerDocument,el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n;};
  const section=el('section');section.className='classic-room-chat';section.setAttribute('aria-label','Room chat');
  const heading=el('h3','Room chat'),status=el('p','Connecting…'),list=el('ol'),form=el('form'),label=el('label','Message'),input=el('textarea'),send=el('button','Send'),more=el('button','Load more messages');
  status.setAttribute('role','status');list.setAttribute('aria-label','Room messages');list.style.cssText='max-height:360px;overflow:auto;overflow-wrap:anywhere;padding-left:24px';input.required=true;input.maxLength=500;input.rows=2;label.append(input);send.type='submit';more.type='button';more.hidden=true;form.append(label,send);section.append(heading,status,list,more,form);root.replaceChildren(section);
  let disposed=false,busy=false,after=0,pending=null,timer,history=[];
- const path='/v1/classic-rooms/'+roomId+'/chat';
+ const path='/v1/'+channel+'/'+roomId+'/chat';
  function hide(text){list.replaceChildren();status.textContent=text;send.disabled=true;input.disabled=true;more.hidden=true;after=0;history=[];}
  function render(page){for(const m of page.messages){history.push(m);after=m.sequence;}history=history.slice(-200);list.replaceChildren(...history.map(m=>{const li=el('li');li.append(el('strong',m.displayName+': '),doc.createTextNode(m.body));return li;}));more.hidden=!page.hasMore;status.textContent='Connected · only room participants';input.disabled=false;send.disabled=!!pending;}
  async function sync(){

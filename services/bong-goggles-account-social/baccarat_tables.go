@@ -36,7 +36,7 @@ func(b *BaccaratTables)Create(ctx context.Context,viewer,visibility string,capac
  if !uuid.MatchString(viewer)||(visibility!="public"&&visibility!="private")||capacity<1||capacity>7||seconds<10||seconds>120{return nil,ErrInvalid}
  id,e:=newID();if e!=nil{return nil,e};shoe,cursor,e:=bacNewShoe();if e!=nil{return nil,e};tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();now,e:=bacNow(ctx,tx);if e!=nil{return nil,e}
  s:=&bacState{Version:1,ID:id,Host:viewer,Visibility:visibility,Capacity:capacity,Seconds:seconds,Revision:1,Phase:"LOBBY",Seats:[]bacSeat{{Subject:viewer,Balance:bacStarting,Seen:now}},Shoe:shoe,Cursor:cursor,Generation:1}
- if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_tables(id,host,visibility,revision,state) VALUES($1,$2,$3,$4,$5)",id,viewer,visibility,s.Revision,string(bacJSON(s)));e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()
+ if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_tables(id,host,visibility,revision,state) VALUES($1,$2,$3,$4,$5)",id,viewer,visibility,s.Revision,string(bacJSON(s)));e!=nil{return nil,e};return bacCommitView(ctx,tx,s,viewer,now)
 }
 func bacSettle(ctx context.Context,tx *sql.Tx,s *bacState,now int64)error{
  if s.Phase!="OPEN"||now<s.Deadline{return nil}
@@ -46,7 +46,7 @@ func bacSettle(ctx context.Context,tx *sql.Tx,s *bacState,now int64)error{
  if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_rounds(table_id,round_no,result) VALUES($1,$2,$3)",s.ID,s.Round,string(bacJSON(struct{Round bacRound;Before []bacSeat;After []bacSeat}{round,before,s.Seats})));e!=nil{return e};return bacSave(ctx,tx,s)
 }
 func(b *BaccaratTables)Get(ctx context.Context,viewer,id string)(map[string]any,error){
- tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacLockMembers(ctx,tx,s,viewer,"");e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()
+ tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if e=bacLockMembers(ctx,tx,s,viewer,"");e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacCommitView(ctx,tx,s,viewer,now)
 }
 func(b *BaccaratTables)List(ctx context.Context,viewer string)([]map[string]any,error){
  rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE (visibility='public' OR state->'invited' @> jsonb_build_array($1::text) OR state->'seats' @> jsonb_build_array(jsonb_build_object('subject',$1::text))) AND state->>'phase' <> 'CLOSED' ORDER BY created_at DESC LIMIT 100",viewer);if e!=nil{return nil,e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
@@ -58,14 +58,14 @@ func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(ma
  tx,e:=b.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();s,e:=bacRead(ctx,tx,id);if e!=nil{return nil,e};if c.Target!=""&&!uuid.MatchString(c.Target){return nil,ErrInvalid};if !uuid.MatchString(viewer){return nil,ErrInvalid};if e=bacLockMembers(ctx,tx,s,viewer,c.Target);e!=nil{return nil,e};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e};now,e:=bacNow(ctx,tx);if e!=nil{return nil,e}
  hash:=sha256.Sum256(bacJSON(c));var old []byte
  e=tx.QueryRowContext(ctx,"SELECT fingerprint FROM bg_account_social.bac_requests WHERE table_id=$1 AND subject=$2 AND request_id=$3",id,viewer,c.RequestID).Scan(&old)
- if e==nil{if !bytes.Equal(old,hash[:]){return nil,ErrConflict};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacView(s,viewer,now),tx.Commit()};if !errors.Is(e,sql.ErrNoRows){return nil,e}
+ if e==nil{if !bytes.Equal(old,hash[:]){return nil,ErrConflict};if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e};return bacCommitView(ctx,tx,s,viewer,now)};if !errors.Is(e,sql.ErrNoRows){return nil,e}
  if e=bacSettle(ctx,tx,s,now);e!=nil{return nil,e}
  if s.Revision!=c.ExpectedRevision{if e=tx.Commit();e!=nil{return nil,e};return nil,ErrConflict}
  i:=bacIndex(s,viewer);if c.Type!="join"&&c.Type!="decline"&&i<0{return nil,ErrNotFound};if s.Phase=="CLOSED"{return nil,ErrConflict}
  switch c.Type{
  case "invite":
   if viewer!=s.Host{return nil,ErrForbidden};if s.Phase!="LOBBY"||!uuid.MatchString(c.Target)||len(s.Invited)>=64{return nil,ErrInvalid};if bacIndex(s,c.Target)>=0||bacInvited(s,c.Target){return nil,ErrConflict}
-  var exists bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.members WHERE subject=$1)",c.Target).Scan(&exists);e!=nil{return nil,e};if !exists{return nil,ErrNotFound};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e}
+  var mutual bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.follows a JOIN bg_account_social.follows b ON a.follower=b.followed AND a.followed=b.follower WHERE a.follower=$1 AND a.followed=$2)",viewer,c.Target).Scan(&mutual);e!=nil{return nil,e};if !mutual{return nil,ErrForbidden};if e=bacAccess(ctx,tx,s,viewer);e!=nil{return nil,e}
   for _,p:=range s.Seats{blocked,e:=blockedBetween(ctx,tx,c.Target,p.Subject);if e!=nil{return nil,e};if blocked{return nil,ErrForbidden}};s.Invited=append(s.Invited,c.Target)
  case "join":
   if i>=0||s.Phase!="LOBBY"||len(s.Seats)>=s.Capacity{return nil,ErrConflict};s.Seats=append(s.Seats,bacSeat{Subject:viewer,Balance:bacStarting,Seen:now});s.Invited=bacRemoveInvite(s.Invited,viewer)
@@ -90,7 +90,7 @@ func(b *BaccaratTables)Act(ctx context.Context,viewer,id string,c BACCommand)(ma
  default:return nil,ErrInvalid}
  s.Revision++;if e=bacSave(ctx,tx,s);e!=nil{return nil,e}
  if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.bac_requests(table_id,subject,request_id,fingerprint,revision) VALUES($1,$2,$3,$4,$5)",id,viewer,c.RequestID,hash[:],s.Revision);e!=nil{return nil,e}
- return bacView(s,viewer,now),tx.Commit()
+ return bacCommitView(ctx,tx,s,viewer,now)
 }
 func(b *BaccaratTables)Sweep(ctx context.Context)error{
  rows,e:=b.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.bac_tables WHERE due_at<=clock_timestamp() ORDER BY due_at LIMIT 32");if e!=nil{return e};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return e}
@@ -106,3 +106,7 @@ func bacValidState(s *bacState)bool{
 }
 
 func bacRemoveInvite(ids []string,id string)[]string{out:=[]string{};for _,x:=range ids{if x!=id{out=append(out,x)}};return out}
+
+func bacCommitView(ctx context.Context,tx *sql.Tx,s *bacState,viewer string,now int64)(map[string]any,error){
+ v:=bacView(s,viewer,now);for _,seat:=range v["seats"].([]map[string]any){var name string;if e:=tx.QueryRowContext(ctx,"SELECT display_name FROM bg_account_social.members WHERE subject=$1",seat["subject"]).Scan(&name);e!=nil{return nil,e};seat["displayName"]=name};return v,tx.Commit()
+}

@@ -12,7 +12,7 @@ func TestBAC08PostgresComposition(t *testing.T){
  if w=request(h,"GET",base+"/"+id,"",cookies[7]);w.Code!=404{t.Fatal("private leakage",w.Code)}
  svc:=h.Baccarat;var rev int64=1
  command:=func(who int,kind,target,sel string,stake int64)map[string]any{t.Helper();rq,e:=newID();if e!=nil{t.Fatal(e)};v,e:=svc.Act(ctx,ids[who],id,BACCommand{rq,rev,kind,target,sel,stake});if e!=nil{t.Fatal(kind,who,e)};rev=v["revision"].(int64);return v}
- for i:=1;i<7;i++{command(0,"invite",ids[i],"",0);command(i,"join","","",0)}
+ for i:=1;i<7;i++{for _,pair:=range [][2]string{{ids[0],ids[i]},{ids[i],ids[0]}}{if e:=store.Relationship(ctx,pair[0],pair[1],"follow",true);e!=nil{t.Fatal(e)}};command(0,"invite",ids[i],"",0);command(i,"join","","",0)}
  command(0,"start","","",0)
  for i:=0;i<7;i++{sel:=[]string{"PLAYER","BANKER","TIE"}[i%3];command(i,"select","",sel,100)}
  rq,_:=newID();c:=BACCommand{rq,rev,"disconnect","","",0}

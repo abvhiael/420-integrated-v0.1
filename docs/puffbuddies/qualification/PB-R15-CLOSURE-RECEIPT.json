@@ -1,0 +1,35 @@
+{
+  "schema": "puffbuddies-pb-r15-closure-v1",
+  "status": "CLOSED_PRE_TESTNET",
+  "qualified_candidate": "6b7e5798205aeaec1e3e43d2d5c67b0c4a9313c3",
+  "retired_workflow_head": "68bda00719788046f31a6bcdae0ece0bcfcd3afe",
+  "merge_commit": "850c3c4c94684635299b3d907add91304aa47740",
+  "verified_main": "850c3c4c94684635299b3d907add91304aa47740",
+  "integrated_files": 25,
+  "blob_match": true,
+  "overlapping_paths": 0,
+  "final_run": 53249943000,
+  "final_job": 164904657154,
+  "final_test": {
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "retained_auth_job": 164843969717,
+  "retained_apk_job": 164844735192,
+  "merge_push_runs": 0,
+  "temporary_workflow_retired": true,
+  "live_deployment": false,
+  "next": "PB-R16 — iOS application reconciliation",
+  "external_gates": [
+    "automatic native Wallet signing callback",
+    "production app-link association",
+    "physical-device interoperability",
+    "production signing and distribution"
+  ],
+  "web_supported_paths": [
+    "encrypted attachment handling",
+    "membership checkout"
+  ]
+}

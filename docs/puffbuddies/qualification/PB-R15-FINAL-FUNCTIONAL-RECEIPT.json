@@ -30,5 +30,7 @@
     "full consumer journey"
   ],
   "live_deployment": false,
-  "closure": "pending"
+  "closure": "CLOSED_PRE_TESTNET",
+  "merge_commit": "850c3c4c94684635299b3d907add91304aa47740",
+  "temporary_workflow_retired": true
 }

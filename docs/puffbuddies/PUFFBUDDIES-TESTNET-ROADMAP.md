@@ -59,6 +59,10 @@ Deploy PuffBuddies into the approved production-equivalent closed testnet enviro
 15. Validate live 420Messenger authorization, post-block/unmatch revocation and delayed/offline delivery behavior.
 16. Validate live 420Notifications minimization, lock-screen/push payload privacy, stale-event suppression and device deregistration.
 17. Validate live 420Pay settlement→premium entitlement mapping while proving payment cannot create consent/private access.
+    - Verify the authorized network manifest, chain ID, Genesis and finalized Registry/Pay/Oracle release bindings. Register the approved PuffBuddies merchant controller and payout via canonical merchant authority; provision and verify the independently authorized, idempotent invoice execution service and its secret binding. Do not infer a payout address or expose signing material.
+    - Activate the approved native $420/USD feed with independently established source provenance and current finalized observation. Testnet reference pricing is not a live market price; testnet 420 has no monetary value. Reject missing/stale prices.
+    - Deploy the subscription persistence migration and approved runtime configuration. With an authorized funded test wallet, issue and settle a canonical invoice, independently verify the exact finalized invoice/payment/payer/asset/amount and entitlement activation, then verify recovery, replay denial, refunds and consent isolation. Archive privacy-minimized evidence; do not retain wallet/profile linkages in application state.
+    - Current live preflight: BLOCKED, no authorized running canonical network; see [PB-R13 preflight receipt](qualification/PB-R13-LIVE-AUTHORITY-PREFLIGHT.json). This does not transfer unimplemented repository work or mark PB-R13 complete.
 18. Validate Registry/AppStore/Verify/service-version compatibility against deployed service identities.
 19. Validate Search/Indexer/Explorer/Analytics boundaries do not enumerate private PuffBuddies membership or relationship/safety state.
 20. Validate production-shaped observability without protected relationship/profile/location/message/report leakage.

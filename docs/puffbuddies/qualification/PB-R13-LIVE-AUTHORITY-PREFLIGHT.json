@@ -1,0 +1,77 @@
+{
+  "schema": "puffbuddies-pb-r13-live-authority-preflight-v1",
+  "date": "2027-01-01",
+  "source_commit": "89baecc492aa07b686bfca5eb3b0f36f92ac289e",
+  "result": "BLOCKED_NOT_EXECUTED",
+  "sources": [
+    {
+      "path": "config/protocol.json",
+      "blob": "a63f61aa519b370071d2a2e5bc2924c1885bbd9f"
+    },
+    {
+      "path": "testnet/public/metadata/chain.json",
+      "blob": "46b996546ac744fbc8a9768578fd5aeb650d848a"
+    },
+    {
+      "path": "testnet/services/endpoints.json",
+      "blob": "bed2875265c0684ff156e4ee5fd7681c10f3a286"
+    },
+    {
+      "path": "testnet/canary/state.json",
+      "blob": "00d3001ef74a7412a2b27b444813acf6e5eb42cc"
+    },
+    {
+      "path": "docs/audit/420PAY-AUDIT-7-TESTNET-QUALIFICATION.json",
+      "blob": "01d06f28b3ffcf5c8835e48508ced84896f10694"
+    }
+  ],
+  "observations": {
+    "public_testnet_authorized": false,
+    "canary_start_authorized": false,
+    "public_testnet_live": false,
+    "canary_phase": "S5-CANARY_PREP",
+    "canary_started_at": null,
+    "chain_id_status": "CANDIDATE_UNTIL_FINAL_PREFLIGHT_FREEZE",
+    "official_rpc_configured": false,
+    "genesis_digest_frozen": false,
+    "testnet_notice": "Testnet 420 has no monetary value and may be reset, halted, or retired.",
+    "pay_audit_status": "BLOCKED_PUBLIC_TESTNET_NOT_LIVE",
+    "pay_live_qualification_complete": false
+  },
+  "gates": [
+    {
+      "id": "merchant",
+      "status": "BLOCKED",
+      "merchant_id": null,
+      "controller": null,
+      "payout": null,
+      "execution_binding": null
+    },
+    {
+      "id": "oracle",
+      "status": "BLOCKED",
+      "approved_feed_id": null,
+      "approved_source_provenance": null,
+      "live_price": null
+    },
+    {
+      "id": "settlement",
+      "status": "NOT_EXECUTED",
+      "transaction_hash": null,
+      "finalized_block": null,
+      "activation_receipt": null
+    }
+  ],
+  "retained_qualification": {
+    "new_tests": 11,
+    "prior_tests": 22,
+    "run_ids": [
+      53210970679,
+      53211351448,
+      53202122968
+    ]
+  },
+  "ci_launched": 0,
+  "network_transactions_submitted": 0,
+  "disposition": "Keep PB-R13 open; existing PB-17 live payment gate records deployment-only requirements. Independent merchant executor implementation/qualification is not proven by this inspection. No price source or payout address authorized or inferred."
+}
